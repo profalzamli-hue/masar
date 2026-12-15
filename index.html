@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F4E3D" />
+  <meta name="description" content="مَسار: ضبط الزمن والورد البحثي وحوكمة الإشراف الأكاديمي" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مَسار" />
+  <title>مَسار | مختبر متابعة الأبحاث والدراسات العليا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #FAF8F4;
+      --bg-paper: #FFFFFF;
+      --bg-soft: #F3EFE8;
+      --bg-warm: #EFE9DF;
+      --ink-primary: #1E1C1A;
+      --ink-secondary: #534D46;
+      --ink-muted: #7C746B;
+      --forest: #1F4E3D;
+      --forest-dark: #15382B;
+      --forest-soft: rgba(31, 78, 61, 0.09);
+      --brown: #5C3A21;
+      --brown-soft: rgba(92, 58, 33, 0.09);
+      --accent: #F26619;
+      --accent-dark: #D4540E;
+      --accent-soft: rgba(242, 102, 25, 0.11);
+      --danger: #9E2A2B;
+      --danger-soft: rgba(158, 42, 43, 0.09);
+      --warn: #9A5B13;
+      --warn-soft: rgba(154, 91, 19, 0.10);
+      --border: rgba(30, 28, 26, 0.11);
+      --border-strong: rgba(30, 28, 26, 0.18);
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --shadow-sm: 0 2px 10px rgba(30, 28, 26, 0.04);
+      --shadow-md: 0 10px 28px rgba(30, 28, 26, 0.07);
+      --shadow-lg: 0 20px 45px rgba(30, 28, 26, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.dark-theme {
+      --bg-ivory: #141715;
+      --bg-paper: #1B201D;
+      --bg-soft: #222824;
+      --bg-warm: #272E29;
+      --ink-primary: #F2EFE9;
+      --ink-secondary: #C5BFB5;
+      --ink-muted: #938C82;
+      --forest: #3D8B6E;
+      --forest-dark: #2C6B53;
+      --forest-soft: rgba(61, 139, 110, 0.16);
+      --brown: #C2895B;
+      --brown-soft: rgba(194, 137, 91, 0.16);
+      --accent: #FF7A30;
+      --accent-dark: #E36119;
+      --accent-soft: rgba(255, 122, 48, 0.16);
+      --danger: #E06C6E;
+      --danger-soft: rgba(224, 108, 110, 0.15);
+      --warn: #E5A952;
+      --warn-soft: rgba(229, 169, 82, 0.15);
+      --border: rgba(242, 239, 233, 0.11);
+      --border-strong: rgba(242, 239, 233, 0.2);
+      --glass-bg: rgba(27, 32, 29, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--bg-ivory);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .font-serif-editorial {
+      font-family: 'Amiri', serif;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--glass-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--forest), var(--forest-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-family: 'Amiri', serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-primary);
+    }
+
+    .brand-subtitle {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Glassmorphic & Standard Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--forest);
+    }
+
+    .btn-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-forest {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-forest:hover {
+      background: var(--forest-dark);
+      border-color: var(--forest-dark);
+    }
+
+    .btn-soft {
+      background: var(--bg-soft);
+      border-color: var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      margin-top: 22px;
+      padding: 26px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill-forest {
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    .pill-brown {
+      background: var(--brown-soft);
+      color: var(--brown);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .pill-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .pill-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    .mode-switcher-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .mode-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-paper);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      padding: 9px 12px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .seg-btn.active {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .identity-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    /* Section & Cards */
+    .section-header {
+      margin-top: 28px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .priority-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--brown-soft);
+      color: var(--brown);
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .card-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .kpi-big {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+      margin: 6px 0;
+    }
+
+    .kpi-big.accent-text {
+      color: var(--accent-dark);
+    }
+
+    .kpi-big.brown-text {
+      color: var(--brown);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--forest), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    /* Project Tabs */
+    .project-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .project-chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .project-chip.active {
+      background: var(--brown);
+      border-color: var(--brown);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Inline Deadline Editor */
+    .deadline-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .inline-edit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    /* Timer */
+    .timer-display {
+      font-size: 36px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--brown);
+      text-align: center;
+      margin: 8px 0;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Forms & Attention Hierarchy */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group.primary-field label {
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .form-group.secondary-field {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink-primary);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-ivory);
+      color: var(--ink-primary);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 13.5px;
+      transition: border-color var(--transition);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* Milestones & Lists */
+    .milestone-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      margin-bottom: 8px;
+    }
+
+    .milestone-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .milestone-done {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .juthadah-card {
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--forest);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: var(--bg-ivory);
+      margin-bottom: 12px;
+    }
+
+    .juthadah-card[data-cat="تلخيص"] {
+      border-right-color: var(--brown);
+    }
+
+    .juthadah-card[data-cat="تعليق الباحث"] {
+      border-right-color: var(--accent);
+    }
+
+    .quote-text {
+      font-family: 'Amiri', serif;
+      font-size: 18px;
+      line-height: 1.75;
+      margin: 8px 0;
+    }
+
+    .citation-box {
+      background: var(--bg-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+    }
+
+    /* Supervisor Table & Logs */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 700;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+    }
+
+    .split-log {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .split-log {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .log-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+
+    .log-student {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .log-supervisor {
+      background: var(--forest-soft);
+      border: 1px solid rgba(31, 78, 61, 0.22);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 14, 12, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .privacy-insight {
+      background: var(--bg-soft);
+      border-right: 4px solid var(--forest);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .privacy-insight h4 {
+      font-size: 14px;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 120;
+      background: var(--forest-dark);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* شريط التثبيت */
+    .install-bar {
+      position: fixed;
+      right: 12px;
+      left: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 110;
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--forest);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .install-bar img {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+
+    .install-bar-body {
+      flex: 1;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .install-bar-body strong {
+      display: block;
+      color: var(--ink-primary);
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .install-bar-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .share-glyph {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      vertical-align: -3px;
+      margin: 0 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- شريط التنقل العلوي -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark">م</div>
+        <div>
+          <div class="brand-title">مَسار</div>
+          <div class="brand-subtitle">مختبر متابعة الأبحاث والدراسات العليا</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-glass btn-sm" onclick="openPrivacyModal()">
+          <span>🔒</span>
+          <span>الخصوصية المحلية</span>
+        </button>
+        <button class="btn btn-soft btn-sm" onclick="exportJsonBackup()">تصدير نسخة JSON</button>
+        <button class="btn btn-soft btn-sm" onclick="triggerImportJson()">استيراد بيانات</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden" onchange="handleJsonImport(event)" />
+        <button class="btn btn-glass btn-sm" onclick="toggleTheme()" id="themeBtn">الوضع الليلي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الترويسة التعريفية وتبديل الوضع -->
+    <section class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="pill pill-forest">منصة بحثية ذكية</span>
+          <span class="pill pill-brown">حفظ محلي بالكامل</span>
+          <span class="pill pill-accent" id="calendarModePill">هجري أم القرى / ميلادي</span>
+        </div>
+        <h1>مَسار: ضبط الزمن والورد البحثي وحوكمة الإشراف الأكاديمي</h1>
+        <p>
+          بيئة عمل تحريرية هادئة توازن بين العدّ التنازلي للتسليم، وحساب الورد اليومي للقراءة والكتابة، وتصنيف الجذاذات العلمية، مع لوحة مستقلة لمتابعة طلاب الدراسات العليا وتوثيق اللقاءات الإشرافية.
+        </p>
+      </div>
+
+      <div class="mode-switcher-box">
+        <span class="mode-label">اختر وضع العمل النشط</span>
+        <div class="segmented" role="tablist">
+          <button id="tabResearcher" class="seg-btn active" onclick="setActiveMode('researcher')">وضع الباحث</button>
+          <button id="tabSupervisor" class="seg-btn" onclick="setActiveMode('supervisor')">وضع المشرف الأكاديمي</button>
+        </div>
+
+        <div class="identity-strip">
+          <div>
+            <strong id="displayUserName">باحث / عضو هيئة تدريس</strong>
+            <div class="card-meta" id="displayUserRole">صلاحية محلية على هذا الجهاز</div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="openProfileModal()">تعديل الصفة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== وضع الباحث ==================== -->
+    <section id="researcherView">
+      <!-- أولاً: الأولوية العليا (المشروع النشط + التاريخ النهائي للعد التنازلي + الورد اليومي) -->
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="priority-tag">أولوية قصوى • الزمن والورد</span>
+          <h2 class="section-title">لوحة ضبط المسار البحثي</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="openNewProjectModal()">+ مشروع بحثي جديد</button>
+          <button class="btn btn-forest btn-sm" onclick="openSupervisorBridgeExport()">تصدير تقرير للمشرف</button>
+        </div>
+      </div>
+
+      <!-- شريط اختيار المشاريع -->
+      <div class="project-selector-bar" id="projectChipsContainer"></div>
+
+      <div id="researcherWorkspace">
+        <div class="grid-3">
+          <!-- البطاقة 1: العد التنازلي وتحديد/تعديل التاريخ النهائي مباشرة -->
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <div class="card-meta">العد التنازلي للتسليم</div>
+                <div class="card-title" id="activeProjectTitle">—</div>
+              </div>
+              <span class="pill pill-accent" id="paceBadge">مؤشر الوتيرة</span>
+            </div>
+
+            <div class="kpi-big accent-text" id="daysRemainingText">— يوم</div>
+            <div class="card-meta" id="deadlineFormattedText">التاريخ النهائي: —</div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="timeElapsedBar" style="width:0%"></div>
+            </div>
+            <div class="card-meta" id="timeElapsedLabel">الوقت المنقضي: 0% مقابل الإنجاز الفعلي: 0%</div>
+
+            <!-- موضع تحديد وتعديل التاريخ النهائي مباشرة من اللوحة -->
+            <div class="deadline-box">
+              <label for="quickDeadlineInput" style="margin-bottom:4px;">تاريخ التسليم النهائي (الذي يُحسب منه العدّ التنازلي)</label>
+              <div class="field-hint">يُحسب العدّ التنازلي والورد اليومي انطلاقاً من هذا التاريخ حتى تاريخ اليوم.</div>
+              <div class="inline-edit-row">
+                <input type="date" id="quickDeadlineInput" />
+                <button class="btn btn-forest btn-sm" onclick="updateActiveProjectDeadline()">تحديث الموعد</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- البطاقة 2: الورد اليومي للقراءة والكتابة -->
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <div class="card-meta">حساب الورد اليومي المطلوب</div>
+                <div class="card-title">الورد اليومي للإنهاء في الموعد</div>
+              </div>
+              <span class="pill pill-forest" id="completionPercentBadge">0% منجز</span>
+            </div>
+
+            <div class="kpi-big" id="dailyQuotaText">— صفحة / يوم</div>
+            <div class="card-meta" id="quotaBreakdownText">المتبقي من النطاق الكلي: —</div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="completionProgressBar" style="width:0%"></div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <label for="completedPagesInput">تحديث ما تم إنجازه فعلياً</label>
+              <div class="inline-edit-row">
+                <input type="number" id="completedPagesInput" min="0" placeholder="عدد الصفحات أو الوحدات المنجزة" />
+                <button class="btn btn-soft btn-sm" onclick="saveCompletedPages()">حفظ الإنجاز</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- البطاقة 3: مؤقت الجلسات البحثية -->
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <div class="card-meta">جلسة عمل مركّز</div>
+                <div class="card-title">مؤقت البحث والقراءة</div>
+              </div>
+              <span class="pill pill-brown" id="loggedHoursBadge">0.0 ساعة مسجلة</span>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">25:00</div>
+
+            <div class="timer-controls">
+              <button class="btn btn-forest btn-sm" id="timerStartBtn" onclick="toggleTimer()">بدء الجلسة</button>
+              <button class="btn btn-soft btn-sm" onclick="resetTimer()">إعادة ضبط</button>
+              <button class="btn btn-soft btn-sm" onclick="logCompletedSession()">اعتماد 25 د</button>
+            </div>
+
+            <div class="card-meta" style="margin-top:12px; text-align:center;" id="lastSessionNote">
+              يرتبط المؤقت بالمشروع البحثي النشط ويوثّق ساعات العمل الفعلي.
+            </div>
+          </div>
+        </div>
+
+        <!-- ثانياً: الأولوية المتوسطة (مراحل البحث والمهام + حقيبة الجذاذات العلمية) -->
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="priority-tag">أولوية متوسطة • المراحل والتوثيق</span>
+            <h2 class="section-title">مراحل البحث وحقيبة الجذاذات العلمية</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- مراحل البحث والمهام -->
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <div class="card-title">مراحل البحث والمهام المرحلية</div>
+                <div class="card-meta">رتّب خطوات البحث وتابع نسبة اكتمالها</div>
+              </div>
+            </div>
+
+            <div class="form-group primary-field">
+              <label for="newMilestoneTitle">عنوان المرحلة أو المهمة الجديدة</label>
+              <div class="inline-edit-row">
+                <input type="text" id="newMilestoneTitle" placeholder="مثال: تحرير المبحث الأول وتخريج النقول" />
+                <button class="btn btn-primary btn-sm" onclick="addMilestone()">إضافة</button>
+              </div>
+            </div>
+
+            <div id="milestonesList"></div>
+          </div>
+
+          <!-- حقيبة الجذاذات العلمية -->
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <div class="card-title">حقيبة الباحث الشرعي والجذاذات</div>
+                <div class="card-meta">فصل النقل الحرفي عن التلخيص وتعليق الباحث</div>
+              </div>
+              <select id="filterCategorySelect" style="width:auto; padding:6px 10px; font-size:12px;" onchange="renderJuthadat()">
+                <option value="الكل">كل التصنيفات</option>
+                <option value="نقل حرفي">نقل حرفي</option>
+                <option value="تلخيص">تلخيص</option>
+                <option value="تعليق الباحث">تعليق الباحث</option>
+              </select>
+            </div>
+
+            <!-- ترتيب الحقول حسب الأهمية: النص أولاً، ثم التصنيف، ثم المصدر، ثم التفاصيل الثانوية -->
+            <div class="form-group primary-field">
+              <label for="juthadahText">النص أو الفكرة العلمية</label>
+              <textarea id="juthadahText" placeholder="اكتب النقل الحرفي أو الخلاصة أو تعليقك المنهجي..."></textarea>
+            </div>
+
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-group primary-field" style="margin-bottom:8px;">
+                <label for="juthadahCategory">تصنيف المادة</label>
+                <select id="juthadahCategory">
+                  <option value="نقل حرفي">نقل حرفي</option>
+                  <option value="تلخيص">تلخيص</option>
+                  <option value="تعليق الباحث">تعليق الباحث</option>
+                </select>
+              </div>
+
+              <div class="form-group primary-field" style="margin-bottom:8px;">
+                <label for="juthadahSource">المصدر أو المرجع</label>
+                <input type="text" id="juthadahSource" placeholder="اسم الكتاب والمؤلف" />
+              </div>
+            </div>
+
+            <div class="form-group secondary-field">
+              <label for="juthadahLocation">بيانات الطبعة والجزء والصفحة (تفصيل إضافي)</label>
+              <input type="text" id="juthadahLocation" placeholder="مثال: ط دار المجمع، ج ٢، ص ١٤٥" />
+            </div>
+
+            <button class="btn btn-forest btn-sm" onclick="addJuthadah()">حفظ الجذاذة في المشروع</button>
+
+            <div id="juthadatList" style="margin-top:16px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== وضع المشرف الأكاديمي ==================== -->
+    <section id="supervisorView" class="hidden">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="priority-tag">أولوية قصوى • متابعة الطلاب والتنبيهات</span>
+          <h2 class="section-title">لوحة الإشراف الأكاديمي</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="openNewStudentModal()">+ إضافة طالب / خطة بحثية</button>
+          <button class="btn btn-soft btn-sm" onclick="triggerStudentReportImport()">استيراد تقرير طالب (JSON)</button>
+          <input type="file" id="studentReportFileInput" accept=".json,application/json" class="hidden" onchange="handleStudentReportImport(event)" />
+        </div>
+      </div>
+
+      <!-- مؤشرات الإشراف الفورية -->
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="card-meta">إجمالي المسارات المشرف عليها</div>
+          <div class="kpi-big" id="supTotalStudents">0</div>
+          <div class="card-meta">رسائل وأبحاث قيد المتابعة</div>
+        </div>
+        <div class="card">
+          <div class="card-meta">حالات تستدعي تنبيهاً</div>
+          <div class="kpi-big accent-text" id="supAlertCount">0</div>
+          <div class="card-meta">تجاوز مدة أو اقتراب موعد مع بطء إنجاز</div>
+        </div>
+        <div class="card">
+          <div class="card-meta">متوسط الإنجاز العام</div>
+          <div class="kpi-big brown-text" id="supAvgProgress">0%</div>
+          <div class="card-meta">مقارنة بالخطط والمدد النظامية</div>
+        </div>
+      </div>
+
+      <!-- جدول متابعة الطلاب -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-top">
+          <div>
+            <div class="card-title">سجل متابعة الطلاب والمراحل</div>
+            <div class="card-meta">فرز تلقائي للحالات التي تتطلب متابعة أو تنبيهاً</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الطالب وعنوان البحث</th>
+                <th>المرحلة الحالية</th>
+                <th>الإنجاز</th>
+                <th>الموعد النهائي</th>
+                <th>حالة التنبيه</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- سجل اللقاءات الإشرافية المؤرخة (فصل إفادة الطالب عن توجيه المشرف) -->
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="priority-tag">أولوية متوسطة • محاضر اللقاءات</span>
+          <h2 class="section-title">سجل اللقاءات الإشرافية المؤرخة</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px;">توثيق لقاء إشرافي جديد</div>
+
+          <div class="form-group primary-field">
+            <label for="logStudentSelect">الطالب أو المسار البحثي</label>
+            <select id="logStudentSelect"></select>
+          </div>
+
+          <div class="form-group primary-field">
+            <label for="logSupervisorDecision">توجيهات المشرف وقرارات الجلسة</label>
+            <textarea id="logSupervisorDecision" placeholder="ما المطلوب تعديله أو اعتماده قبل اللقاء القادم؟"></textarea>
+          </div>
+
+          <div class="form-group secondary-field">
+            <label for="logStudentSubmission">إفادة الطالب وآخر تسليم</label>
+            <textarea id="logStudentSubmission" placeholder="ملخص ما سلّمه الطالب أو أفاد به خلال الجلسة..."></textarea>
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div class="form-group secondary-field">
+              <label for="logMeetingDate">تاريخ اللقاء</label>
+              <input type="date" id="logMeetingDate" />
+            </div>
+            <div class="form-group secondary-field">
+              <label for="logNextAction">المطلوب التالي وموعده</label>
+              <input type="text" id="logNextAction" placeholder="مثال: تسليم الفصل الثاني خلال أسبوعين" />
+            </div>
+          </div>
+
+          <button class="btn btn-forest btn-sm" onclick="addSupervisionLog()">حفظ محضر اللقاء</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px;">المحاضر المسجلة</div>
+          <div id="supervisionLogsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== نافذة الخصوصية العلمية ==================== -->
+  <div class="modal-backdrop" id="privacyModal" onclick="closeBackdrop(event, 'privacyModal')">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title">الخصوصية المحلية: أين تُحفظ بياناتك ولماذا تُعدّ ميزة علمية؟</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('privacyModal')">إغلاق</button>
+      </div>
+
+      <div class="privacy-insight">
+        <h4>١. أين تُحفظ البيانات فعلياً؟</h4>
+        <p style="font-size:13.5px; color:var(--ink-secondary);">
+          تُحفظ جميع مشاريعك، وجذاذاتك العلمية، وساعات تركيزك، ومحاضر الإشراف <strong>محلياً داخل ذاكرة المتصفح (Local Storage) على جهازك نفسه</strong>، ولا تُرسل تلقائياً إلى أي خادم خارجي أو قاعدة بيانات مركزية. وعند تضمين المنصة داخل صفحة ويب، تبقى البيانات مرتبطة بنطاق التضمين في متصفح الجهاز الذي تستخدمه.
+        </p>
+      </div>
+
+      <div class="privacy-insight" style="border-right-color: var(--brown);">
+        <h4>٢. لماذا تُعدّ «العزلة المحلية» ميزة علمية وذكية للباحث والمشرف؟</h4>
+        <p style="font-size:13.5px; color:var(--ink-secondary);">
+          البحث العلمي في مراحله التكوينية يمر بفرضيات أولية، ومسودات غير مكتملة، وملاحظات نقدية دقيقة حول الكتب والرسائل. حفظ هذه المادة محلياً يمنحك <strong>سيادة معرفية كاملة</strong>: لا تتعرض مسوداتك للعرض غير المقصود، ولا ترتبط استمرارية عملك بانقطاع اتصال أو تغيير في خدمة سحابية، وتبقى أنت صاحب القرار في متى وكيف تصدّر تقريراً أو نسخة احتياطية.
+        </p>
+      </div>
+
+      <div class="privacy-insight" style="border-right-color: var(--accent);">
+        <h4>٣. قاعدة الانضباط المرافقة للخصوصية</h4>
+        <p style="font-size:13.5px; color:var(--ink-secondary);">
+          لأن التخزين محلي، يُنصح بتصدير <strong>نسخة احتياطية بصيغة JSON</strong> بشكل دوري عند إتمام المراحل الكبرى أو قبل مسح بيانات المتصفح أو الانتقال إلى جهاز آخر، كما يُفضّل تجنب «التصفح الخاص» إذا كنت ترغب في بقاء السجل محفوظاً بين الجلسات.
+        </p>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button class="btn btn-soft btn-sm" onclick="exportJsonBackup()">تصدير نسخة احتياطية الآن</button>
+        <button class="btn btn-forest btn-sm" onclick="closeModal('privacyModal')">فهمت وأتابع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إضافة مشروع بحثي ==================== -->
+  <div class="modal-backdrop" id="newProjectModal" onclick="closeBackdrop(event, 'newProjectModal')">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title">إضافة مشروع بحثي جديد</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('newProjectModal')">إغلاق</button>
+      </div>
+
+      <!-- ترتيب الحقول حسب الأهمية: العنوان والتاريخ النهائي أولاً، ثم نطاق الورد، ثم الخيارات الإضافية -->
+      <div class="form-group primary-field">
+        <label for="projTitleInput">عنوان البحث أو الرسالة العلمية</label>
+        <input type="text" id="projTitleInput" placeholder="مثال: ضوابط الاستدلال في المسائل العقدية المعاصرة" />
+      </div>
+
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group primary-field">
+          <label for="projDeadlineInput">تاريخ التسليم النهائي (حساب العدّ التنازلي)</label>
+          <input type="date" id="projDeadlineInput" />
+        </div>
+
+        <div class="form-group primary-field">
+          <label for="projTotalPagesInput">إجمالي الصفحات أو الوحدات المستهدفة</label>
+          <input type="number" id="projTotalPagesInput" min="1" value="120" />
+        </div>
+      </div>
+
+      <div class="form-group secondary-field">
+        <label for="projTypeInput">نوع المشروع (تفصيل تصنيفي)</label>
+        <select id="projTypeInput">
+          <option value="رسالة علمية">رسالة علمية</option>
+          <option value="بحث محكّم">بحث محكّم</option>
+          <option value="تحقيق مخطوط">تحقيق مخطوط</option>
+          <option value="قراءة منهجية">قراءة منهجية</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-soft" onclick="closeModal('newProjectModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="createProject()">إنشاء المشروع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إضافة طالب / خطة بحثية للمشرف ==================== -->
+  <div class="modal-backdrop" id="newStudentModal" onclick="closeBackdrop(event, 'newStudentModal')">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title">إضافة مسار طالب لمتابعة الإشراف</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('newStudentModal')">إغلاق</button>
+      </div>
+
+      <div class="form-group primary-field">
+        <label for="stuNameInput">اسم الباحث / الطالب</label>
+        <input type="text" id="stuNameInput" placeholder="مثال: باحث ماجستير / باحث دكتوراه" />
+      </div>
+
+      <div class="form-group primary-field">
+        <label for="stuThesisTitleInput">عنوان الخطة أو الرسالة</label>
+        <input type="text" id="stuThesisTitleInput" placeholder="عنوان المشروع البحثي للطالب" />
+      </div>
+
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group primary-field">
+          <label for="stuDeadlineInput">الموعد النهائي للمرحلة أو التسليم</label>
+          <input type="date" id="stuDeadlineInput" />
+        </div>
+
+        <div class="form-group primary-field">
+          <label for="stuProgressInput">نسبة الإنجاز الحالية (%)</label>
+          <input type="number" id="stuProgressInput" min="0" max="100" value="25" />
+        </div>
+      </div>
+
+      <div class="form-group secondary-field">
+        <label for="stuStageInput">المرحلة البحثية الحالية</label>
+        <select id="stuStageInput">
+          <option value="إعداد الخطة وتأصيل الإشكالية">إعداد الخطة وتأصيل الإشكالية</option>
+          <option value="جمع المادة العلمية والجرد">جمع المادة العلمية والجرد</option>
+          <option value="تحرير الفصول والكتابة">تحرير الفصول والكتابة</option>
+          <option value="المراجعة العلمية والتدقيق">المراجعة العلمية والتدقيق</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-soft" onclick="closeModal('newStudentModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="createStudentRecord()">حفظ المسار</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة تعديل الصفة ==================== -->
+  <div class="modal-backdrop" id="profileModal" onclick="closeBackdrop(event, 'profileModal')">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title">تحديث الصفة والبيانات التعريفية المحلية</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('profileModal')">إغلاق</button>
+      </div>
+
+      <div class="form-group primary-field">
+        <label for="profileNameInput">الاسم أو الصفة الظاهرة في الترويسة</label>
+        <input type="text" id="profileNameInput" placeholder="مثال: باحث دراسات عليا / مشرف أكاديمي" />
+      </div>
+
+      <div class="form-group secondary-field">
+        <label for="profileRoleInput">الوصف المختصر للصفة</label>
+        <input type="text" id="profileRoleInput" placeholder="مثال: متابعة الأبحاث والإشراف العلمي" />
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-soft" onclick="closeModal('profileModal')">إلغاء</button>
+        <button class="btn btn-forest" onclick="saveProfile()">حفظ الصفة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة تصدير تقرير للمشرف ==================== -->
+  <div class="modal-backdrop" id="supervisorBridgeModal" onclick="closeBackdrop(event, 'supervisorBridgeModal')">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title">تصدير تقرير مرحلي للمشرف الأكاديمي</h3>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('supervisorBridgeModal')">إغلاق</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:12px;">
+        يمكنك تنزيل ملف التقرير بصيغة JSON وإرساله للمشرف لاستيراده في لوحة الإشراف، أو نسخ الملخص النصي السريع أدناه.
+      </p>
+      <textarea id="supervisorBridgeSummaryText" readonly style="min-height:150px; margin-bottom:12px;"></textarea>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-soft btn-sm" onclick="copyBridgeSummary()">نسخ الملخص النصي</button>
+        <button class="btn btn-forest btn-sm" onclick="downloadStudentReportJson()">تنزيل ملف تقرير JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- شريط التثبيت على الشاشة الرئيسية -->
+  <div class="install-bar hidden" id="installBar" role="dialog" aria-label="تثبيت مَسار">
+    <img src="icon-192.png" alt="" />
+    <div class="install-bar-body">
+      <strong>ثبّت مَسار على جوالك</strong>
+      <div id="installBarText">ليفتح من الشاشة الرئيسية مثل أي تطبيق، ويعمل دون إنترنت.</div>
+      <div class="install-bar-actions">
+        <button class="btn btn-forest btn-sm hidden" id="installNowBtn" onclick="installNow()">تثبيت الآن</button>
+        <button class="btn btn-soft btn-sm" onclick="dismissInstallBar()">لاحقًا</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'masar_research_lab_v2';
+
+    function toLocalIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getDefaultFutureDate(daysAhead = 45) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysAhead);
+      return toLocalIsoDate(d);
+    }
+
+    function getTodayDate() {
+      return toLocalIsoDate(new Date());
+    }
+
+    function createInitialState() {
+      const defaultDeadline = getDefaultFutureDate(60);
+      return {
+        theme: 'light',
+        activeMode: 'researcher',
+        profile: {
+          name: 'باحث / عضو هيئة تدريس',
+          role: 'حفظ محلي على هذا الجهاز'
+        },
+        activeProjectId: 'proj-1',
+        projects: [
+          {
+            id: 'proj-1',
+            title: 'مشروع بحثي رئيسي — تأصيل المنهج وتحرير المسائل',
+            type: 'رسالة علمية',
+            startDate: getTodayDate(),
+            deadline: defaultDeadline,
+            totalPages: 180,
+            completedPages: 45,
+            loggedMinutes: 150,
+            milestones: [
+              { id: 'm-1', title: 'حصر المصادر الأولية وتقسيم الفصول', done: true },
+              { id: 'm-2', title: 'تحرير الباب الأول ومراجعة الأدلة', done: false },
+              { id: 'm-3', title: 'الضبط المنهجي والمراجعة اللغوية', done: false }
+            ],
+            juthadat: [
+              {
+                id: 'j-1',
+                category: 'نقل حرفي',
+                text: 'الأصل في النظر العلمي التمييز بين مناط المسألة ومحل النزاع قبل استدعاء الفروع.',
+                source: 'مدونة منهجية مختارة',
+                location: 'ج ١، ص ٤٢'
+              },
+              {
+                id: 'j-2',
+                category: 'تعليق الباحث',
+                text: 'يلزم إبراز أثر هذا الضابط في ضبط المصطلحات المتداخلة في الفصول المتأخرة.',
+                source: 'ملحوظة تحريرية شخصية',
+                location: 'المبحث الثاني'
+              }
+            ]
+          }
+        ],
+        students: [
+          {
+            id: 'stu-1',
+            studentName: 'مسار بحثي — مرحلة الماجستير',
+            thesisTitle: 'دراسة تأصيلية في ضوابط الاستدلال والترجيح',
+            stage: 'تحرير الفصول والكتابة',
+            progress: 35,
+            deadline: getDefaultFutureDate(12)
+          }
+        ],
+        supervisionLogs: [
+          {
+            id: 'log-1',
+            studentId: 'stu-1',
+            studentName: 'مسار بحثي — مرحلة الماجستير',
+            date: getTodayDate(),
+            studentSubmission: 'تم تسليم مسودة المبحث الأول مع قائمة أولية بالمصادر المعتمدة.',
+            supervisorDecision: 'اعتماد هيكل المبحث، وتعميق المناقشة في المسألة الثالثة قبل الانتقال للمبحث الثاني.',
+            nextAction: 'تسليم المسودة المنقحة خلال ١٠ أيام'
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return { ...createInitialState(), ...parsed };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('تعذّر الحفظ المحلي: تحقق من مساحة المتصفح');
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    function formatDualDate(isoDateStr) {
+      if (!isoDateStr) return 'غير محدد';
+      const dateObj = new Date(isoDateStr + 'T00:00:00');
+      if (isNaN(dateObj.getTime())) return isoDateStr;
+
+      const gregorian = dateObj.toLocaleDateString('ar-SA', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      let hijri = '';
+      try {
+        hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        }).format(dateObj);
+      } catch (e) {
+        hijri = '';
+      }
+
+      return hijri ? `${hijri} هـ (${gregorian} م)` : gregorian;
+    }
+
+    function getActiveProject() {
+      return state.projects.find(p => p.id === state.activeProjectId) || state.projects[0] || null;
+    }
+
+    /* Theme & Mode */
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.body.classList.toggle('dark-theme', isDark);
+      document.getElementById('themeBtn').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function setActiveMode(mode) {
+      state.activeMode = mode;
+      saveState();
+      renderAll();
+    }
+
+    /* Modals */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeBackdrop(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+
+    function openPrivacyModal() {
+      openModal('privacyModal');
+    }
+
+    function openNewProjectModal() {
+      document.getElementById('projTitleInput').value = '';
+      document.getElementById('projDeadlineInput').value = getDefaultFutureDate(45);
+      document.getElementById('projTotalPagesInput').value = 150;
+      openModal('newProjectModal');
+    }
+
+    function openNewStudentModal() {
+      document.getElementById('stuNameInput').value = '';
+      document.getElementById('stuThesisTitleInput').value = '';
+      document.getElementById('stuDeadlineInput').value = getDefaultFutureDate(30);
+      document.getElementById('stuProgressInput').value = 20;
+      openModal('newStudentModal');
+    }
+
+    function openProfileModal() {
+      document.getElementById('profileNameInput').value = state.profile.name;
+      document.getElementById('profileRoleInput').value = state.profile.role;
+      openModal('profileModal');
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('profileNameInput').value.trim();
+      const role = document.getElementById('profileRoleInput').value.trim();
+      if (name) state.profile.name = name;
+      if (role) state.profile.role = role;
+      saveState();
+      closeModal('profileModal');
+      renderAll();
+      showToast('تم تحديث الصفة المحلية');
+    }
+
+    /* Projects & Deadline Countdown */
+    function createProject() {
+      const title = document.getElementById('projTitleInput').value.trim();
+      const deadline = document.getElementById('projDeadlineInput').value;
+      const totalPages = Math.max(1, parseInt(document.getElementById('projTotalPagesInput').value, 10) || 100);
+      const type = document.getElementById('projTypeInput').value;
+
+      if (!title) {
+        showToast('يرجى إدخال عنوان المشروع البحثي');
+        return;
+      }
+      if (!deadline) {
+        showToast('يرجى تحديد تاريخ التسليم النهائي لحساب العدّ التنازلي');
+        return;
+      }
+
+      const newProj = {
+        id: 'proj-' + Date.now(),
+        title,
+        type,
+        startDate: getTodayDate(),
+        deadline,
+        totalPages,
+        completedPages: 0,
+        loggedMinutes: 0,
+        milestones: [
+          { id: 'ms-' + Date.now(), title: 'تحديد خطة العمل والمراجع الأساسية', done: false }
+        ],
+        juthadat: []
+      };
+
+      state.projects.push(newProj);
+      state.activeProjectId = newProj.id;
+      saveState();
+      closeModal('newProjectModal');
+      renderAll();
+      showToast('تم إنشاء المشروع وحساب العدّ التنازلي');
+    }
+
+    function selectProject(id) {
+      state.activeProjectId = id;
+      saveState();
+      renderResearcherView();
+    }
+
+    function updateActiveProjectDeadline() {
+      const proj = getActiveProject();
+      if (!proj) return;
+      const newDate = document.getElementById('quickDeadlineInput').value;
+      if (!newDate) {
+        showToast('اختر تاريخاً صحيحاً للتسليم النهائي');
+        return;
+      }
+      proj.deadline = newDate;
+      saveState();
+      renderResearcherView();
+      showToast('تم تحديث تاريخ التسليم وإعادة حساب العدّ التنازلي والورد اليومي');
+    }
+
+    function saveCompletedPages() {
+      const proj = getActiveProject();
+      if (!proj) return;
+      const val = Math.max(0, parseInt(document.getElementById('completedPagesInput').value, 10) || 0);
+      proj.completedPages = val;
+      saveState();
+      renderResearcherView();
+      showToast('تم تحديث الإنجاز والورد اليومي');
+    }
+
+    function renderProjectChips() {
+      const container = document.getElementById('projectChipsContainer');
+      container.innerHTML = '';
+      state.projects.forEach(proj => {
+        const btn = document.createElement('button');
+        btn.className = 'project-chip' + (proj.id === state.activeProjectId ? ' active' : '');
+        btn.textContent = `${proj.title} (${proj.type})`;
+        btn.onclick = () => selectProject(proj.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderResearcherView() {
+      renderProjectChips();
+      const proj = getActiveProject();
+      const workspace = document.getElementById('researcherWorkspace');
+
+      if (!proj) {
+        workspace.innerHTML = '<div class="empty-state">لا توجد مشاريع حالياً. أضف مشروعاً بحثياً للبدء.</div>';
+        return;
+      }
+
+      document.getElementById('activeProjectTitle').textContent = proj.title;
+      document.getElementById('quickDeadlineInput').value = proj.deadline || '';
+      document.getElementById('deadlineFormattedText').textContent = 'التاريخ النهائي: ' + formatDualDate(proj.deadline);
+      document.getElementById('completedPagesInput').value = proj.completedPages;
+
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const deadlineDate = new Date((proj.deadline || getTodayDate()) + 'T00:00:00');
+      const startDate = new Date((proj.startDate || getTodayDate()) + 'T00:00:00');
+
+      const msPerDay = 1000 * 60 * 60 * 24;
+      const diffDays = Math.ceil((deadlineDate - todayMidnight) / msPerDay);
+
+      const daysEl = document.getElementById('daysRemainingText');
+      if (diffDays > 0) {
+        daysEl.textContent = `${diffDays} يوم متبقٍ`;
+      } else if (diffDays === 0) {
+        daysEl.textContent = 'موعد التسليم اليوم';
+      } else {
+        daysEl.textContent = `متأخر بـ ${Math.abs(diffDays)} يوم`;
+      }
+
+      const totalSpan = Math.max(1, (deadlineDate - startDate) / msPerDay);
+      const elapsedSpan = Math.min(totalSpan, Math.max(0, (todayMidnight - startDate) / msPerDay));
+      const elapsedPct = Math.round((elapsedSpan / totalSpan) * 100);
+
+      const completionPct = Math.min(100, Math.round(((proj.completedPages || 0) / Math.max(1, proj.totalPages || 1)) * 100));
+
+      document.getElementById('timeElapsedBar').style.width = elapsedPct + '%';
+      document.getElementById('timeElapsedLabel').textContent = `الوقت المنقضي: ${elapsedPct}% مقابل الإنجاز الفعلي: ${completionPct}%`;
+      document.getElementById('completionPercentBadge').textContent = `${completionPct}% منجز`;
+      document.getElementById('completionProgressBar').style.width = completionPct + '%';
+
+      const paceBadge = document.getElementById('paceBadge');
+      if (diffDays < 0) {
+        paceBadge.className = 'pill pill-danger';
+        paceBadge.textContent = 'تجاوز الموعد';
+      } else if (completionPct + 12 < elapsedPct) {
+        paceBadge.className = 'pill pill-warn';
+        paceBadge.textContent = 'يحتاج تسريع الوتيرة';
+      } else {
+        paceBadge.className = 'pill pill-forest';
+        paceBadge.textContent = 'وتيرة منضبطة';
+      }
+
+      const remainingPages = Math.max(0, (proj.totalPages || 0) - (proj.completedPages || 0));
+      const activeDaysForQuota = Math.max(1, diffDays > 0 ? diffDays : 1);
+      const dailyQuota = remainingPages === 0 ? 0 : Math.max(1, Math.ceil(remainingPages / activeDaysForQuota));
+
+      document.getElementById('dailyQuotaText').textContent = `${dailyQuota} صفحة / يوم`;
+      document.getElementById('quotaBreakdownText').textContent = `المتبقي: ${remainingPages} من أصل ${proj.totalPages} صفحة`;
+
+      const hours = ((proj.loggedMinutes || 0) / 60).toFixed(1);
+      document.getElementById('loggedHoursBadge').textContent = `${hours} ساعة مسجلة`;
+
+      renderMilestones(proj);
+      renderJuthadat(proj);
+    }
+
+    /* Milestones */
+    function addMilestone() {
+      const proj = getActiveProject();
+      if (!proj) return;
+      const input = document.getElementById('newMilestoneTitle');
+      const title = input.value.trim();
+      if (!title) return;
+      proj.milestones.push({ id: 'ms-' + Date.now(), title, done: false });
+      input.value = '';
+      saveState();
+      renderMilestones(proj);
+      showToast('تمت إضافة المرحلة');
+    }
+
+    function toggleMilestone(msId) {
+      const proj = getActiveProject();
+      if (!proj) return;
+      const item = proj.milestones.find(m => m.id === msId);
+      if (!item) return;
+      item.done = !item.done;
+      saveState();
+      renderMilestones(proj);
+    }
+
+    function deleteMilestone(msId) {
+      const proj = getActiveProject();
+      if (!proj) return;
+      proj.milestones = proj.milestones.filter(m => m.id !== msId);
+      saveState();
+      renderMilestones(proj);
+    }
+
+    function renderMilestones(proj) {
+      const list = document.getElementById('milestonesList');
+      if (!proj.milestones || !proj.milestones.length) {
+        list.innerHTML = '<div class="empty-state">لا توجد مراحل مسجلة في هذا المشروع بعد.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      proj.milestones.forEach(ms => {
+        const row = document.createElement('div');
+        row.className = 'milestone-item';
+        row.innerHTML = `
+          <div class="milestone-left">
+            <input type="checkbox" ${ms.done ? 'checked' : ''} onchange="toggleMilestone('${ms.id}')" />
+            <span class="${ms.done ? 'milestone-done' : ''}" style="font-size:13.5px;">${escapeHtml(ms.title)}</span>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="deleteMilestone('${ms.id}')">حذف</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    /* Juthadat */
+    function addJuthadah() {
+      const proj = getActiveProject();
+      if (!proj) return;
+      const text = document.getElementById('juthadahText').value.trim();
+      const category = document.getElementById('juthadahCategory').value;
+      const source = document.getElementById('juthadahSource').value.trim();
+      const location = document.getElementById('juthadahLocation').value.trim();
+
+      if (!text) {
+        showToast('اكتب نص الجذاذة أو الفكرة أولاً');
+        return;
+      }
+
+      proj.juthadat.unshift({
+        id: 'j-' + Date.now(),
+        text,
+        category,
+        source: source || 'مصدر غير مسمى',
+        location
+      });
+
+      document.getElementById('juthadahText').value = '';
+      document.getElementById('juthadahSource').value = '';
+      document.getElementById('juthadahLocation').value = '';
+
+      saveState();
+      renderJuthadat(proj);
+      showToast('تم حفظ الجذاذة العلمية');
+    }
+
+    function copyCitation(text, source, location) {
+      const formatted = `${source}${location ? '، ' + location : ''} — «${text}»`;
+      navigator.clipboard?.writeText(formatted).then(() => {
+        showToast('تم نسخ التوثيق والجذاذة');
+      }).catch(() => {
+        showToast('تعذّر النسخ التلقائي');
+      });
+    }
+
+    function renderJuthadat(currentProj) {
+      const proj = currentProj || getActiveProject();
+      const container = document.getElementById('juthadatList');
+      if (!proj) return;
+
+      const filter = document.getElementById('filterCategorySelect').value;
+      const items = (proj.juthadat || []).filter(j => filter === 'الكل' || j.category === filter);
+
+      if (!items.length) {
+        container.innerHTML = '<div class="empty-state">لا توجد جذاذات مطابقة للتصنيف المختار.</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      items.forEach(j => {
+        const card = document.createElement('div');
+        card.className = 'juthadah-card';
+        card.setAttribute('data-cat', j.category);
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="pill pill-forest">${escapeHtml(j.category)}</span>
+            <button class="btn btn-soft btn-sm" onclick='copyCitation(${JSON.stringify(j.text)}, ${JSON.stringify(j.source)}, ${JSON.stringify(j.location || "")})'>نسخ التوثيق</button>
+          </div>
+          <div class="quote-text">${escapeHtml(j.text)}</div>
+          <div class="citation-box">
+            <strong>المصدر:</strong> ${escapeHtml(j.source)} ${j.location ? '• ' + escapeHtml(j.location) : ''}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* Timer */
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'استئناف';
+        return;
+      }
+      btn.textContent = 'إيقاف مؤقت';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          document.getElementById('timerDisplay').textContent = formatTimer(timerSeconds);
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = 'بدء الجلسة';
+          logCompletedSession();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 25 * 60;
+      document.getElementById('timerDisplay').textContent = formatTimer(timerSeconds);
+      document.getElementById('timerStartBtn').textContent = 'بدء الجلسة';
+    }
+
+    function logCompletedSession() {
+      const proj = getActiveProject();
+      if (!proj) return;
+      proj.loggedMinutes = (proj.loggedMinutes || 0) + 25;
+      saveState();
+      resetTimer();
+      renderResearcherView();
+      showToast('تم اعتماد ٢٥ دقيقة ضمن ساعات العمل البحثي');
+    }
+
+    /* Supervisor Mode */
+    function createStudentRecord() {
+      const studentName = document.getElementById('stuNameInput').value.trim();
+      const thesisTitle = document.getElementById('stuThesisTitleInput').value.trim();
+      const deadline = document.getElementById('stuDeadlineInput').value;
+      const progress = Math.min(100, Math.max(0, parseInt(document.getElementById('stuProgressInput').value, 10) || 0));
+      const stage = document.getElementById('stuStageInput').value;
+
+      if (!studentName || !thesisTitle) {
+        showToast('يرجى إدخال اسم الطالب وعنوان البحث');
+        return;
+      }
+
+      state.students.push({
+        id: 'stu-' + Date.now(),
+        studentName,
+        thesisTitle,
+        stage,
+        progress,
+        deadline: deadline || getDefaultFutureDate(30)
+      });
+
+      saveState();
+      closeModal('newStudentModal');
+      renderSupervisorView();
+      showToast('تمت إضافة مسار الطالب بنجاح');
+    }
+
+    function bumpStudentProgress(stuId) {
+      const stu = state.students.find(s => s.id === stuId);
+      if (!stu) return;
+      stu.progress = Math.min(100, (stu.progress || 0) + 10);
+      saveState();
+      renderSupervisorView();
+      showToast('تم تحديث نسبة إنجاز الطالب');
+    }
+
+    function renderSupervisorView() {
+      const tbody = document.getElementById('studentsTableBody');
+      const select = document.getElementById('logStudentSelect');
+      tbody.innerHTML = '';
+      select.innerHTML = '';
+
+      let alertCount = 0;
+      let progressSum = 0;
+
+      const todayMidnight = new Date();
+      todayMidnight.setHours(0, 0, 0, 0);
+      const msPerDay = 1000 * 60 * 60 * 24;
+
+      state.students.forEach(stu => {
+        progressSum += (stu.progress || 0);
+
+        const opt = document.createElement('option');
+        opt.value = stu.id;
+        opt.textContent = `${stu.studentName} — ${stu.thesisTitle}`;
+        select.appendChild(opt);
+
+        const dDate = new Date((stu.deadline || getDefaultFutureDate(30)) + 'T00:00:00');
+        const daysLeft = Math.ceil((dDate - todayMidnight) / msPerDay);
+
+        let statusBadge = '<span class="pill pill-forest">منتظم</span>';
+        if (daysLeft < 0) {
+          statusBadge = '<span class="pill pill-danger">تجاوز الموعد</span>';
+          alertCount++;
+        } else if (daysLeft <= 14 && (stu.progress || 0) < 75) {
+          statusBadge = '<span class="pill pill-warn">اقتراب الموعد مع بطء إنجاز</span>';
+          alertCount++;
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <strong>${escapeHtml(stu.studentName)}</strong>
+            <div class="card-meta">${escapeHtml(stu.thesisTitle)}</div>
+          </td>
+          <td>${escapeHtml(stu.stage)}</td>
+          <td><strong>${stu.progress}%</strong></td>
+          <td>${formatDualDate(stu.deadline)}</td>
+          <td>${statusBadge}</td>
+          <td>
+            <button class="btn btn-soft btn-sm" onclick="bumpStudentProgress('${stu.id}')">+١٠٪ إنجاز</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('supTotalStudents').textContent = state.students.length;
+      document.getElementById('supAlertCount').textContent = alertCount;
+      document.getElementById('supAvgProgress').textContent = state.students.length
+        ? Math.round(progressSum / state.students.length) + '%'
+        : '0%';
+
+      renderSupervisionLogs();
+    }
+
+    function addSupervisionLog() {
+      const stuId = document.getElementById('logStudentSelect').value;
+      const stu = state.students.find(s => s.id === stuId);
+      const studentSubmission = document.getElementById('logStudentSubmission').value.trim();
+      const supervisorDecision = document.getElementById('logSupervisorDecision').value.trim();
+      const date = document.getElementById('logMeetingDate').value || getTodayDate();
+      const nextAction = document.getElementById('logNextAction').value.trim();
+
+      if (!supervisorDecision && !studentSubmission) {
+        showToast('أدخل توجيهات المشرف أو إفادة الطالب لحفظ المحضر');
+        return;
+      }
+
+      state.supervisionLogs.unshift({
+        id: 'log-' + Date.now(),
+        studentId: stuId,
+        studentName: stu ? stu.studentName : 'مسار بحثي',
+        date,
+        studentSubmission: studentSubmission || 'لم تُسجّل إفادة نصية للقاء.',
+        supervisorDecision: supervisorDecision || 'لم تُسجّل توجيهات نصية للقاء.',
+        nextAction
+      });
+
+      document.getElementById('logStudentSubmission').value = '';
+      document.getElementById('logSupervisorDecision').value = '';
+      document.getElementById('logNextAction').value = '';
+
+      saveState();
+      renderSupervisionLogs();
+      showToast('تم حفظ محضر اللقاء الإشرافي');
+    }
+
+    function renderSupervisionLogs() {
+      const list = document.getElementById('supervisionLogsList');
+      if (!state.supervisionLogs.length) {
+        list.innerHTML = '<div class="empty-state">لا توجد محاضر لقاءات مسجلة بعد.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      state.supervisionLogs.forEach(log => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.marginBottom = '12px';
+        card.innerHTML = `
+          <div class="card-top">
+            <div>
+              <div class="card-title">${escapeHtml(log.studentName)}</div>
+              <div class="card-meta">تاريخ اللقاء: ${formatDualDate(log.date)}</div>
+            </div>
+            ${log.nextAction ? `<span class="pill pill-brown">${escapeHtml(log.nextAction)}</span>` : ''}
+          </div>
+          <div class="split-log">
+            <div class="log-box log-student">
+              <strong style="display:block; margin-bottom:4px;">إفادة الطالب وتسليمه</strong>
+              <div>${escapeHtml(log.studentSubmission)}</div>
+            </div>
+            <div class="log-box log-supervisor">
+              <strong style="display:block; margin-bottom:4px; color:var(--forest);">توجيهات المشرف وقراره</strong>
+              <div>${escapeHtml(log.supervisorDecision)}</div>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    /* Export / Import & Supervisor Bridge */
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `masar-backup-${getTodayDate()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير النسخة الاحتياطية JSON');
+    }
+
+    function triggerImportJson() {
+      document.getElementById('jsonFileInput').click();
+    }
+
+    function handleJsonImport(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !Array.isArray(imported.projects)) {
+            showToast('ملف JSON غير مطابق لبنية منصة مَسار');
+            return;
+          }
+          state = { ...createInitialState(), ...imported };
+          saveState();
+          renderAll();
+          showToast('تم استيراد البيانات بنجاح');
+        } catch (err) {
+          showToast('تعذّر قراءة ملف JSON');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openSupervisorBridgeExport() {
+      const proj = getActiveProject();
+      if (!proj) return;
+      const doneMilestones = (proj.milestones || []).filter(m => m.done).map(m => m.title);
+      const summary = [
+        `تقرير مرحلي — منصة مَسار`,
+        `الباحث: ${state.profile.name}`,
+        `المشروع: ${proj.title}`,
+        `تاريخ التسليم النهائي: ${formatDualDate(proj.deadline)}`,
+        `الإنجاز: ${proj.completedPages} من ${proj.totalPages} صفحة`,
+        `ساعات العمل المسجلة: ${((proj.loggedMinutes || 0) / 60).toFixed(1)} ساعة`,
+        `المراحل المنجزة: ${doneMilestones.length ? doneMilestones.join('؛ ') : 'لا يوجد'}`
+      ].join('\n');
+
+      document.getElementById('supervisorBridgeSummaryText').value = summary;
+      openModal('supervisorBridgeModal');
+    }
+
+    function copyBridgeSummary() {
+      const txt = document.getElementById('supervisorBridgeSummaryText').value;
+      navigator.clipboard?.writeText(txt).then(() => showToast('تم نسخ الملخص النصي'));
+    }
+
+    function downloadStudentReportJson() {
+      const proj = getActiveProject();
+      if (!proj) return;
+      const reportPayload = {
+        reportType: 'masar_student_progress_report',
+        exportedAt: new Date().toISOString(),
+        studentName: state.profile.name,
+        thesisTitle: proj.title,
+        stage: proj.type,
+        deadline: proj.deadline,
+        progress: Math.min(100, Math.round(((proj.completedPages || 0) / Math.max(1, proj.totalPages || 1)) * 100))
+      };
+      const blob = new Blob([JSON.stringify(reportPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `masar-student-report-${getTodayDate()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تنزيل تقرير الطالب للمشرف');
+    }
+
+    function triggerStudentReportImport() {
+      document.getElementById('studentReportFileInput').click();
+    }
+
+    function handleStudentReportImport(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const rep = JSON.parse(e.target.result);
+          if (!rep || !rep.thesisTitle) {
+            showToast('ملف تقرير الطالب غير مكتمل');
+            return;
+          }
+          state.students.push({
+            id: 'stu-' + Date.now(),
+            studentName: rep.studentName || 'باحث مستورد',
+            thesisTitle: rep.thesisTitle,
+            stage: rep.stage || 'متابعة مرحلية',
+            progress: Math.min(100, Math.max(0, Number(rep.progress) || 0)),
+            deadline: rep.deadline || getDefaultFutureDate(30)
+          });
+          saveState();
+          renderSupervisorView();
+          showToast('تمت إضافة تقرير الطالب إلى لوحة المشرف');
+        } catch (err) {
+          showToast('تعذّر قراءة ملف التقرير');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      applyTheme();
+      document.getElementById('displayUserName').textContent = state.profile.name;
+      document.getElementById('displayUserRole').textContent = state.profile.role;
+
+      const isRes = state.activeMode === 'researcher';
+      document.getElementById('tabResearcher').classList.toggle('active', isRes);
+      document.getElementById('tabSupervisor').classList.toggle('active', !isRes);
+      document.getElementById('researcherView').classList.toggle('hidden', !isRes);
+      document.getElementById('supervisorView').classList.toggle('hidden', isRes);
+
+      document.getElementById('logMeetingDate').value = getTodayDate();
+
+      if (isRes) {
+        renderResearcherView();
+      } else {
+        renderSupervisorView();
+      }
+    }
+
+    renderAll();
+
+    // تشغيل التطبيق بلا إنترنت وتثبيته على الشاشة الرئيسية
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    // شريط التثبيت: يظهر لمن فتح الرابط في المتصفح ولم يثبّت التطبيق بعد
+    const INSTALL_DISMISS_KEY = 'masar_install_dismissed_at';
+    let deferredInstallPrompt = null;
+
+    function isStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function installRecentlyDismissed() {
+      try {
+        const t = Number(localStorage.getItem(INSTALL_DISMISS_KEY) || 0);
+        return Date.now() - t < 7 * 24 * 60 * 60 * 1000;
+      } catch (e) { return false; }
+    }
+
+    function dismissInstallBar() {
+      document.getElementById('installBar').classList.add('hidden');
+      try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) {}
+    }
+
+    function showInstallBar(html, withButton) {
+      if (isStandalone() || installRecentlyDismissed()) return;
+      if (html) document.getElementById('installBarText').innerHTML = html;
+      document.getElementById('installNowBtn').classList.toggle('hidden', !withButton);
+      document.getElementById('installBar').classList.remove('hidden');
+    }
+
+    async function installNow() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice.catch(() => null);
+      deferredInstallPrompt = null;
+      document.getElementById('installBar').classList.add('hidden');
+      if (choice && choice.outcome === 'accepted') showToast('ثُبّت مَسار على جهازك');
+    }
+
+    // أندرويد وكروم الكمبيوتر: زر تثبيت مباشر
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      showInstallBar('ليفتح من الشاشة الرئيسية مثل أي تطبيق، ويعمل دون إنترنت.', true);
+    });
+
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('installBar').classList.add('hidden');
+    });
+
+    // آيفون وآيباد: لا زر تثبيت في Safari، فنشرح الخطوتين
+    (function () {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!isIOS || isStandalone()) return;
+      const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line|Snapchat|Twitter/i.test(ua);
+      const shareIcon = '<svg class="share-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="زر المشاركة"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
+      const html = isSafari
+        ? `اضغط زر المشاركة ${shareIcon} أسفل الشاشة، ثم اختر <strong style="display:inline;font-size:inherit;">«إضافة إلى الشاشة الرئيسية»</strong>.`
+        : 'افتح هذا الرابط في متصفح <strong style="display:inline;font-size:inherit;">Safari</strong>، ثم اضغط زر المشاركة واختر «إضافة إلى الشاشة الرئيسية».';
+      setTimeout(() => showInstallBar(html, false), 1200);
+    })();
+
+    // طلب حفظ دائم حتى لا يمسح المتصفح البيانات المحلية عند امتلاء المساحة
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+  </script>
+</body>
+</html>
