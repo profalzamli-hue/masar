@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>دليل استخدام مَسار</title>
 <meta name="description" content="دليل مصوّر لاستخدام مَسار: للباحث والمشرف، خطوة بخطوة." />
-<meta name="theme-color" content="#1F4E3D" />
+<meta name="theme-color" content="#194B3C" />
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <style>
@@ -19,21 +19,21 @@
 @font-face{font-family:'Plex';font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 
 :root{
-  --bg:#FAF8F4; --paper:#FFFFFF; --soft:#F3EFE8; --sand:#EDE6DA;
-  --ink:#1E1C1A; --ink2:#4F4943; --muted:#6B645B;
-  --forest:#1F4E3D; --forest-d:#15382B; --forest-s:rgba(31,78,61,.09);
-  --gold:#B8914A; --gold-ink:#7A5B1F; --gold-s:rgba(184,145,74,.15);
-  --warn:#8F5411; --warn-s:rgba(154,91,19,.12); --danger:#9E2A2B; --danger-s:rgba(158,42,43,.1);
-  --line:rgba(30,28,26,.12); --line2:rgba(30,28,26,.22);
+  --bg:#FAF8F4; --paper:#FFFFFF; --soft:#F2EFE8; --sand:#EAE5DA;
+  --ink:#1C2420; --ink2:#3E4741; --muted:#78786F;
+  --forest:#194B3C; --forest-d:#123A2E; --forest-s:rgba(25,75,60,.08);
+  --gold:#B99B60; --gold-ink:#7D6431; --gold-s:rgba(185,155,96,.16);
+  --warn:#8F5411; --warn-s:rgba(143,84,17,.1); --danger:#9E2A2B; --danger-s:rgba(158,42,43,.08);
+  --line:rgba(28,36,32,.1); --line2:rgba(28,36,32,.2); --mark:#194B3C;
   --serif:'Amiri','Plex',serif; --sans:'Plex',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root{
-  --bg:#121513; --paper:#1A1F1C; --soft:#222824; --sand:#2A312C;
-  --ink:#F2EFE9; --ink2:#CBC5BB; --muted:#9C958A;
-  --forest:#6DBB9B; --forest-d:#2C6B53; --forest-s:rgba(109,187,155,.13);
-  --gold:#D4AF63; --gold-ink:#E2C27F; --gold-s:rgba(212,175,99,.15);
-  --warn:#E5A952; --warn-s:rgba(229,169,82,.14); --danger:#E57B7D; --danger-s:rgba(229,123,125,.14);
-  --line:rgba(242,239,233,.11); --line2:rgba(242,239,233,.22);
+  --bg:#111613; --paper:#18201C; --soft:#202925; --sand:#283230;
+  --ink:#EEF0EC; --ink2:#C3C8C2; --muted:#8F938B;
+  --forest:#6FB59A; --forest-d:#123A2E; --forest-s:rgba(111,181,154,.13);
+  --gold:#CDB07A; --gold-ink:#D9BE88; --gold-s:rgba(205,176,122,.15);
+  --warn:#E5A952; --warn-s:rgba(229,169,82,.13); --danger:#E57B7D; --danger-s:rgba(229,123,125,.13);
+  --line:rgba(238,240,236,.1); --line2:rgba(238,240,236,.2); --mark:#E9E4D8;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -49,15 +49,19 @@ b,strong{font-weight:700}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .brand img{width:36px;height:36px;border-radius:10px}
-.brand span{font-family:var(--serif);font-size:22px;font-weight:700}
+.brand span{font-size:21px;font-weight:700;color:var(--forest)}
+@media (prefers-color-scheme: dark){.brand span{color:var(--ink)}}
+.gmark{width:38px;height:38px;display:block}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:600 14.5px var(--sans);text-decoration:none;cursor:pointer}
 .btn.pri{background:var(--forest-d);border-color:var(--forest-d);color:#fff}
 @media (prefers-color-scheme: dark){.btn.pri{background:#2E6E56;border-color:#2E6E56}}
 
 /* Hero */
 .hero{padding:44px 0 26px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.hero h1{font-family:var(--serif);font-size:clamp(46px,8vw,84px);line-height:1.05;font-weight:700;letter-spacing:0}
-.hero h1 small{display:block;font-size:.42em;color:var(--gold-ink);font-weight:400;margin-top:10px;line-height:1.4}
+.hero h1{font-size:clamp(42px,7vw,72px);line-height:1.1;font-weight:700;letter-spacing:0;color:var(--forest)}
+@media (prefers-color-scheme: dark){.hero h1{color:var(--ink)}}
+.hero h1 small{display:flex;align-items:center;gap:12px;font-size:.3em;color:var(--muted);font-weight:500;margin-top:14px;line-height:1.4}
+.hero h1 small::before{content:'';width:32px;height:1.5px;background:var(--gold)}
 .hero p{font-size:18px;color:var(--ink2);margin-top:16px;max-width:34em}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .fact{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--ink2)}
@@ -77,7 +81,7 @@ b,strong{font-weight:700}
 .part-head{display:flex;align-items:flex-end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
 .part-head .who{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--forest-d);color:#fff;flex-shrink:0}
 .part-head .who svg{width:30px;height:30px}
-.part-head h2{font-family:var(--serif);font-size:clamp(32px,5vw,46px);line-height:1.15}
+.part-head h2{font-size:clamp(28px,4.4vw,38px);line-height:1.2}
 .part-head p{color:var(--muted);font-size:15px}
 .lead{font-size:18px;color:var(--ink2);max-width:42em;margin:18px 0 8px}
 
@@ -87,10 +91,10 @@ b,strong{font-weight:700}
 .st{position:relative;padding:6px 0 46px}
 .st:last-child{padding-bottom:10px}
 .st-n{position:absolute;right:-58px;top:0;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:700 20px var(--sans);box-shadow:0 0 0 6px var(--bg)}
-.st h3{font-family:var(--serif);font-size:30px;line-height:1.3;margin-bottom:6px}
+.st h3{font-size:24px;line-height:1.35;margin-bottom:6px}
 .st-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:start}
 .st-grid.flip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-@media (max-width:860px){.st-grid,.st-grid.flip{grid-template-columns:1fr}.path{padding-right:46px}.st-n{right:-46px;width:38px;height:38px;font-size:17px}.path::before{right:17px}.st h3{font-size:26px}}
+@media (max-width:860px){.st-grid,.st-grid.flip{grid-template-columns:1fr}.path{padding-right:46px}.st-n{right:-46px;width:38px;height:38px;font-size:17px}.path::before{right:17px}.st h3{font-size:22px}}
 .st p{color:var(--ink2);margin-bottom:10px;max-width:40em}
 
 /* Steps list */
@@ -116,7 +120,7 @@ ol.steps li::before{content:counter(s,arabic-indic);position:absolute;right:0;to
 /* Formula */
 .formula{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:14px 0}
 .formula .term{flex:1;min-width:120px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.formula .term b{display:block;font-family:var(--serif);font-size:34px;line-height:1.2;color:var(--forest)}
+.formula .term b{display:block;font-size:30px;line-height:1.2;color:var(--forest)}
 .formula .term span{font-size:13.5px;color:var(--muted)}
 .formula .op{display:grid;place-items:center;font-size:30px;color:var(--gold);font-weight:700;padding:0 2px}
 .formula .term.res{background:var(--forest-d);border-color:var(--forest-d)}
@@ -138,7 +142,7 @@ ol.steps li::before{content:counter(s,arabic-indic);position:absolute;right:0;to
 .m-big{font-weight:700;font-size:20px;color:var(--forest);line-height:1.3}
 .m-big.w{color:var(--warn)}
 .m-bar{height:6px;border-radius:6px;background:var(--soft);position:relative;margin:7px 0 4px}
-.m-bar i{position:absolute;inset:0 0 0 auto;border-radius:6px;background:linear-gradient(270deg,var(--forest),var(--gold))}
+.m-bar i{position:absolute;inset:0 0 0 auto;border-radius:6px;background:var(--forest)}
 .m-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
 .m-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .m-btn{display:inline-block;background:var(--forest-d);color:#fff;border-radius:999px;padding:2px 10px;font-weight:700;font-size:10.5px}
@@ -175,10 +179,10 @@ ol.steps li::before{content:counter(s,arabic-indic);position:absolute;right:0;to
 
 /* Word page mock */
 .page{background:#fff;color:#1E1C1A;border:1px solid var(--line2);border-radius:6px;padding:22px 22px 14px;font-size:12.5px;line-height:1.9;max-width:300px;margin:0 auto;box-shadow:0 10px 28px rgba(30,28,26,.12);position:relative}
-.page h5{font-family:var(--serif);font-size:17px;text-align:center;color:#1F4E3D}
-.page h6{font-size:13px;color:#1F4E3D;margin-top:8px}
+.page h5{font-size:15px;text-align:center;color:#194B3C}
+.page h6{font-size:13px;color:#194B3C;margin-top:8px}
 .page .lab{font-size:10px;color:#6B645B}
-.page sup{color:#1F4E3D;font-weight:700}
+.page sup{color:#194B3C;font-weight:700}
 .page .fn{border-top:1px solid #999;width:45%;margin-top:28px;padding-top:4px;font-size:10px;color:#444}
 .page .fn div{width:220%}
 .page .tag{position:absolute;left:-10px;top:-12px;background:#2B5797;color:#fff;border-radius:6px;padding:2px 8px;font:700 11px var(--sans)}
@@ -225,9 +229,9 @@ ol.steps li::before{content:counter(s,arabic-indic);position:absolute;right:0;to
 .faq details p{padding:0 18px 16px;color:var(--ink2)}
 
 footer{margin-top:60px;background:var(--forest-d);color:#fff;padding:36px 0 calc(36px + env(safe-area-inset-bottom))}
-footer h2{font-family:var(--serif);font-size:32px;line-height:1.3}
+footer h2{font-size:28px;line-height:1.3}
 footer p{color:rgba(255,255,255,.82);margin:6px 0 16px}
-footer .btn{background:#fff;color:#15382B;border-color:#fff}
+footer .btn{background:#fff;color:#123A2E;border-color:#fff}
 footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 
 @media print{
@@ -257,7 +261,7 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="./"><img src="icon-192.png" alt="" /><span>مَسار</span></a>
+    <a class="brand" href="./"><svg class="gmark" viewBox="2 -30 136 146" aria-hidden="true"><defs><linearGradient id="gmg" x1="0" x2="1"><stop offset="0" stop-color="#B99B60"/><stop offset=".5" stop-color="#E9D7A8"/><stop offset="1" stop-color="#B99B60" stop-opacity=".9"/></linearGradient><clipPath id="gmc0"><path d="M90 66 L90 -10 L107 -16.07142857142857 C123.25 -21.875 132 -13.75 132 0 L132 51 Z"/></clipPath><clipPath id="gmc1"><path d="M48 88 L48 18 L66 11.571428571428571 C81.6 6.0 90 13.8 90 27 L90 73 Z"/></clipPath><clipPath id="gmc2"><path d="M8 110 L8 46 L26 39.25 C40.3 33.8875 48 40.9 48 53 L48 95 Z"/></clipPath></defs><path d="M90 66 L90 -10 L107 -16.07142857142857 C123.25 -21.875 132 -13.75 132 0 L132 51 Z" fill="var(--mark)"/><rect x="90" y="-30" width="8" height="160" fill="url(#gmg)" clip-path="url(#gmc0)"/><path d="M48 88 L48 18 L66 11.571428571428571 C81.6 6.0 90 13.8 90 27 L90 73 Z" fill="var(--mark)"/><rect x="48" y="-30" width="8" height="160" fill="url(#gmg)" clip-path="url(#gmc1)"/><path d="M8 110 L8 46 L26 39.25 C40.3 33.8875 48 40.9 48 53 L48 95 Z" fill="var(--mark)"/></svg><span>مَسار</span></a>
     <div style="display:flex;gap:8px"><button class="btn" onclick="window.print()">احفظه PDF</button><a class="btn pri" href="./">افتح التطبيق</a></div>
   </div>
 </header>
@@ -265,7 +269,7 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
 <main class="wrap">
   <section class="hero">
     <div>
-      <h1>دليل مَسار<small>وردك البحثي، يومًا بيوم، حتى يوم المناقشة</small></h1>
+      <h1>دليل مَسار<small>رفيق رحلتك البحثية</small></h1>
       <p>مَسار أداة للباحث في الدراسات العليا ولمشرفه. يحسب للباحث وردًا يوميًا من الصفحات حتى موعد التسليم، ويحفظ له جذاذاته ومصادره. ويرى المشرف طلابه في لوحة واحدة، ويكتب محاضر اللقاءات ويرسلها إليهم.</p>
       <div class="facts">
         <span class="fact"><svg><use href="#i-gift"/></svg>مجاني ودون تسجيل حساب</span>
@@ -319,11 +323,11 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
         <div class="note green"><b>على الكمبيوتر</b> افتح الرابط في أي متصفح واستعمله مباشرة. ويمكن تثبيته من Chrome أو Edge أيضًا.</div>
       </div>
     </div>
-    <h3 style="font-family:var(--serif);font-size:28px;margin-top:26px">ثم اختر دورك</h3>
+    <h3 style="font-size:23px;margin-top:26px">ثم اختر دورك</h3>
     <p style="color:var(--ink2)">عند أول فتح يسألك مَسار سؤالًا واحدًا: <b>أنا باحث</b> أو <b>أنا مشرف</b>. يتغير بحسب جوابك ما تراه من أقسام. ويمكنك التبديل لاحقًا من <span class="kbd">الإعدادات</span>، ولا تضيع بيانات أيّ الوضعين.</p>
     <div class="note">تريد أن ترى المنصة قبل أن تُدخل بياناتك؟ اضغط <span class="kbd">جرّب بمثال</span>، فتمتلئ المنصة ببيانات تجريبية. ثم احذفها بزر <span class="kbd">احذف البيانات التجريبية</span> أعلى الصفحة.</div>
 
-    <h3 style="font-family:var(--serif);font-size:28px;margin-top:30px">كيف يتصل الباحث بمشرفه</h3>
+    <h3 style="font-size:23px;margin-top:30px">كيف يتصل الباحث بمشرفه</h3>
     <p style="color:var(--ink2)">لا يمر شيء عبر خادم. البيانات تنتقل في <b>روابط</b> يرسلها كل طرف للآخر في واتساب أو البريد، وكل رابط يحمل محتواه في داخله.</p>
     <div class="loop">
       <svg viewBox="0 0 760 400" role="img" aria-label="حلقة التواصل بين الباحث والمشرف">
@@ -388,7 +392,7 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
             <div class="note green">عندك أكثر من بحث؟ أنشئ مشروعًا لكل بحث، وتنقّل بينها من الأزرار أعلى الصفحة.</div>
           </div>
           <div class="phone" aria-hidden="true">
-            <div class="m-card"><div class="m-t" style="font-size:14px;font-family:var(--serif)">مشروع بحثي جديد</div></div>
+            <div class="m-card"><div class="m-t" style="font-size:14px">مشروع بحثي جديد</div></div>
             <div class="m-card"><div class="m-k">عنوان البحث</div><div style="border:1px solid var(--line2);border-radius:7px;padding:3px 7px;margin-top:3px">ضوابط الاستدلال في المسائل العقدية</div></div>
             <div class="m-card"><div class="m-k">موعد التسليم</div><div style="display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:4px;margin-top:3px"><span style="border:1px solid var(--line2);border-radius:7px;padding:2px 6px">٨</span><span style="border:1px solid var(--line2);border-radius:7px;padding:2px 6px">ذو القعدة</span><span style="border:1px solid var(--line2);border-radius:7px;padding:2px 6px">١٤٤٨ هـ</span></div><div class="m-k" style="margin-top:2px">يوافق ١٥ أبريل ٢٠٢٧ م</div></div>
             <div class="m-card"><div class="m-k">أيام العمل</div><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:3px">
@@ -583,7 +587,7 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
             <p>استعمل أزرار التصفية: <span class="kbd">الكل</span> <span class="kbd">يحتاج متابعة</span> <span class="kbd">منتظم</span> <span class="kbd">المؤرشفون</span>.</p>
           </div>
           <div class="phone" aria-hidden="true">
-            <div class="m-row" style="margin-bottom:6px"><span class="m-t" style="font-family:var(--serif);font-size:16px">طلابي</span><span class="m-btn">+ طالب</span></div>
+            <div class="m-row" style="margin-bottom:6px"><span class="m-t" style="font-size:15px">طلابي</span><span class="m-btn">+ طالب</span></div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px">
               <div class="m-card" style="margin:0;padding:6px"><div class="m-big" style="font-size:16px">٦</div><div class="m-k">قيد الإشراف</div></div>
               <div class="m-card" style="margin:0;padding:6px"><div class="m-big w" style="font-size:16px">٢</div><div class="m-k">يحتاجون متابعة</div></div>
@@ -650,7 +654,7 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
   <section class="part" id="data">
     <div class="part-head"><div class="who"><svg><use href="#i-shield"/></svg></div><div><h2>بياناتك</h2><p>أين تُحفظ، وكيف تحميها</p></div></div>
     <p class="lead">كل ما تكتبه يُحفظ في ذاكرة المتصفح <b>على جهازك وحده</b>. لا يُرسَل إلى خادم، ولا يراه أحد، ولا يخرج منه إلا ما ترسله أنت برابط. وهذا يعني أيضًا أن <b>النسخة الاحتياطية مسؤوليتك</b>.</p>
-    <h3 style="font-family:var(--serif);font-size:28px;margin-top:12px">احفظ نسخة كل أسبوع</h3>
+    <h3 style="font-size:23px;margin-top:12px">احفظ نسخة كل أسبوع</h3>
     <div class="cycle">
       <div><b>افتح الإعدادات</b>من زر الترس أعلى الصفحة.</div>
       <div><b>احفظ نسخة احتياطية</b>على الجوال تختار أين تحفظها.</div>
@@ -662,7 +666,7 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
       <div class="panel"><h4>تنبيهات مهمة</h4><p>• إذا مسحت بيانات المتصفح أو حذفت التطبيق، تضيع بياناتك إلا من نسخة احتياطية.</p><p>• على الآيفون، التطبيق المثبّت على الشاشة الرئيسية وموقع Safari <b>لكل منهما بياناته</b>. استعمل التطبيق المثبّت دائمًا.</p><p>• لا تستعمل التصفح الخاص، لأنه يمسح كل شيء عند الإغلاق.</p></div>
     </div>
 
-    <h3 style="font-family:var(--serif);font-size:28px;margin-top:30px">أسئلة شائعة</h3>
+    <h3 style="font-size:23px;margin-top:30px">أسئلة شائعة</h3>
     <div class="faq" style="margin-top:12px">
       <details><summary>هل يحتاج مَسار إلى إنترنت؟</summary><p>لا. بعد أول فتح يعمل دون إنترنت. يحتاجه فقط لإرسال الروابط واستقبالها، ولتصلك التحديثات.</p></details>
       <details><summary>هل يرى مشرفي جذاذاتي أو مسوداتي؟</summary><p>لا. لا يرى المشرف إلا التقرير الذي ترسله أنت، وهو ملخص للإنجاز والخطة، بلا جذاذات ولا مصادر.</p></details>
