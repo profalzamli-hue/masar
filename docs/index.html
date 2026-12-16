@@ -211,6 +211,14 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
   .tbl.st tr.cur td{background:none}
 }
 
+.sup-only[hidden]{display:none!important}
+.relseg{max-width:420px;margin-bottom:14px}
+.relseg .n{display:inline-block;min-width:22px;margin-right:6px;padding:0 6px;border-radius:var(--pill);background:var(--border);color:var(--ink2);font-size:12px;line-height:20px}
+.relseg button[aria-pressed="true"] .n{background:var(--forest);color:#fff}
+.pnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--forest);font-size:12px;font-weight:700;margin-left:8px;vertical-align:1px}
+.tbl.st tr.cur .pnum{background:var(--forest);color:#fff}
+.approved{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--forest-soft);color:var(--forest);font-weight:700;border-radius:var(--r-sm,10px);padding:10px 12px;margin-bottom:8px}
+.approved .btn{margin-right:auto}
 /* الصفحة الرئيسية: يومي، والتحية، والفقاعة */
 .dayhero{text-align:center;padding-bottom:6px}
 .myday{background:var(--soft);border-radius:var(--r-md);text-align:right}
@@ -413,7 +421,7 @@ body.dark .welcome h1{color:var(--ink)}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '3.3';
+const APP_VERSION = '3.4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -559,6 +567,7 @@ const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidd
 
 /* ===================== الحالة والترحيل ===================== */
 const DEFAULT_WORKDAYS = [6, 0, 1, 2, 3, 4];
+const PLAN_STEPS = [['اختيار الموضوع وعرض فكرته', 14], ['إعداد مسودة الخطة', 45], ['مراجعة الخطة وإجازتها مبدئيًا', 14], ['عرض الخطة في حلقة القسم', 21], ['إقرار مجلس القسم', 21], ['إقرار مجلس الكلية', 21], ['اعتماد عمادة الدراسات العليا وتعيين المشرف', 30]];
 const STAGES = ['إعداد الخطة وتأصيل الإشكالية', 'جمع المادة العلمية والجرد', 'تحرير الفصول والكتابة', 'المراجعة العلمية والتدقيق', 'التسليم والمناقشة'];
 const DEGREES = ['ماجستير', 'دكتوراه', 'بحث آخر'];
 const PTYPES = ['رسالة علمية', 'بحث محكّم', 'تحقيق مخطوط', 'قراءة منهجية'];
@@ -578,7 +587,7 @@ function freshState() {
     activeProjectId: null,
     projects: [], sources: [], students: [], supervisionLogs: [],
     timer: { projectId: null, duration: 25, startedAt: null, elapsedMs: 0 },
-    ui: { tab: 'today', studentId: null, jq: '', jcat: 'الكل', jch: '', jsrc: '', sfilter: 'all', mfilter: '', sview: 'cards' }
+    ui: { tab: 'today', srel: 'sup', studentId: null, jq: '', jcat: 'الكل', jch: '', jsrc: '', sfilter: 'all', mfilter: '', sview: 'cards' }
   };
 }
 function normProject(p) {
@@ -606,10 +615,11 @@ function normStudent(s) {
     id: s.id || uid('stu'), key: s.key || '', studentName: String(s.studentName || 'طالب'), thesisTitle: String(s.thesisTitle || ''),
     degree: DEGREES.includes(s.degree) ? s.degree : '', stage: s.stage || STAGES[0], progress: clamp(num(s.progress), 0, 100),
     deadline: validIso(s.deadline) ? s.deadline : '', registrationDate: validIso(s.registrationDate) ? s.registrationDate : '',
-    notes: String(s.notes || ''), archived: !!s.archived, stages: (s.stages || []).map(normStage), obstacles: (s.obstacles || []).map(normObs), lastReport: s.lastReport || null, reportHistory: Array.isArray(s.reportHistory) ? s.reportHistory.slice(-20) : [],
+    notes: String(s.notes || ''), archived: !!s.archived, rel: s.rel === 'adv' ? 'adv' : 'sup', plan: (s.plan || []).map(normPStep), stages: (s.stages || []).map(normStage), obstacles: (s.obstacles || []).map(normObs), lastReport: s.lastReport || null, reportHistory: Array.isArray(s.reportHistory) ? s.reportHistory.slice(-20) : [],
     demo: !!s.demo
   };
 }
+function normPStep(x) { return { id: x.id || uid('ps'), name: String(x.name || ''), due: validIso(x.due) ? x.due : '', done: !!x.done, doneDate: validIso(x.doneDate) ? x.doneDate : '', returned: !x.done && !!x.returned, note: String(x.note || '') }; }
 function normLog(l) {
   return { id: l.id || uid('log'), studentId: l.studentId || '', studentName: String(l.studentName || ''), date: validIso(l.date) ? l.date : today(), studentSubmission: String(l.studentSubmission || ''), supervisorDecision: String(l.supervisorDecision || ''), nextAction: String(l.nextAction || ''), nextDue: validIso(l.nextDue) ? l.nextDue : '', nextDone: !!l.nextDone, supTask: String(l.supTask || ''), supDue: validIso(l.supDue) ? l.supDue : '', supDone: !!l.supDone, demo: !!l.demo };
 }
@@ -770,9 +780,11 @@ function studentStatus(s) {
   if (validIso(s.deadline) && dnum(s.deadline) < dnum(t) && s.progress < 100) return { k: 'late', label: 'تجاوز الموعد', cls: 'b-danger', rank: 0 };
   if (reg && reg.used >= 100) return { k: 'late', label: 'تجاوز المدة النظامية', cls: 'b-danger', rank: 0 };
   if (s.stages.some(x => stageState(x).k === 'red')) return { k: 'late', label: 'مرحلة متأخرة', cls: 'b-danger', rank: 0 };
+  if (s.plan.some(x => pstepState(x).k === 'red')) return { k: 'late', label: 'تأخّر اعتماد الخطة', cls: 'b-danger', rank: 0 };
   if (last && validIso(last.nextDue) && dnum(last.nextDue) < dnum(t) && !(last.nextDone || reportDone(s, last.nextAction))) return { k: 'follow', label: 'حلّ موعد المطلوب التالي', cls: 'b-warn', rank: 1 };
   if (validIso(s.deadline)) { const dl = dnum(s.deadline) - dnum(t); if (dl <= num(state.settings.alertDays) && s.progress < num(state.settings.alertPct)) return { k: 'follow', label: 'اقتراب الموعد مع بطء الإنجاز', cls: 'b-warn', rank: 1 }; }
   if (reg && reg.used >= 85) return { k: 'follow', label: 'اقتربت نهاية المدة النظامية', cls: 'b-warn', rank: 1 };
+  { const pc = planInfo(s).cur; if (pc && pstepState(pc).k === 'orange') return { k: 'follow', label: pc.returned ? 'الخطة أُعيدت بملاحظات' : 'اقترب موعد خطوة في الخطة', cls: 'b-warn', rank: 1 }; }
   return { k: 'ok', label: 'منتظم', cls: 'b-good', rank: 2 };
 }
 function sortedStudents(list) {
@@ -937,6 +949,55 @@ function itemsTable(L, side) {
   }).join('');
   return `<div class="tbl-wrap"><table class="tbl it"><thead><tr><th>البند والموعد</th><th class="c-st">الحالة</th><th class="c-act2"></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
+
+/* اعتماد الخطة البحثية */
+function pstepState(x) {
+  if (x.done) return { k: 'done', cls: 'b-good', label: 'تمّت', rank: 3 };
+  const d = dueState(x.due, false);
+  if (x.returned) return d.k === 'red' ? Object.assign({}, d, { label: 'أُعيدت بملاحظات، ' + d.label }) : { k: 'orange', cls: 'b-warn', label: 'أُعيدت بملاحظات', rank: 1 };
+  return d;
+}
+function planInfo(s) {
+  const P = s.plan || [], done = P.filter(x => x.done).length;
+  return { total: P.length, done, cur: P.find(x => !x.done) || null, idx: P.findIndex(x => !x.done), approved: P.length > 0 && done === P.length, at: P.length && done === P.length ? (P[P.length - 1].doneDate || '') : '' };
+}
+function planLine(s) {
+  const pi = planInfo(s);
+  if (!pi.total) return s.rel === 'adv' ? '<span class="xs muted">لم تبدأ متابعة اعتماد الخطة</span>' : '';
+  if (pi.approved) return `<span class="badge b-good">${dotHtml('done')}الخطة معتمدة${pi.at ? ' ' + fmtShort(pi.at) : ''}</span>`;
+  return `${stBadge(pstepState(pi.cur))}<span>الخطة: ${esc(pi.cur.name)} (${ar(pi.idx + 1)} من ${ar(pi.total)})</span>`;
+}
+function planBlock(s) {
+  const pi = planInfo(s);
+  if (!pi.total) return `<div class="empty small">تابع خطة الطالب من اختيار الموضوع إلى اعتماد عمادة الدراسات العليا، لكل خطوة موعد متوقع يظهر بالأخضر أو البرتقالي أو الأحمر.<div><button class="btn primary" data-act="makePlan" data-id="${s.id}">${ic('plus', 'sm')} ابدأ متابعة الاعتماد</button></div></div>`;
+  const rows = s.plan.map((x, i) => {
+    const st = pstepState(x);
+    return `<tr class="${x === pi.cur ? 'cur' : ''}"><td class="c-chk"><input type="checkbox" data-change="togglePStep" data-id="${s.id}" data-pid="${x.id}" ${x.done ? 'checked' : ''} aria-label="تمّت الخطوة" /></td>
+      <td><div class="item-t"><span class="pnum">${ar(i + 1)}</span>${esc(x.name)}</div>${x === pi.cur ? '<div class="xs" style="color:var(--forest);font-weight:700">الخطوة الحالية</div>' : ''}<div class="xs muted">${x.done ? (x.doneDate ? 'تمّت في ' + fmtShort(x.doneDate) : 'تمّت') : (validIso(x.due) ? 'الموعد المتوقع ' + fmtShort(x.due) : 'بلا موعد')}</div>${x.note ? `<div class="xs" style="margin-top:3px;color:var(--ink2)">${esc(x.note)}</div>` : ''}</td>
+      <td class="c-st">${stBadge(st)}</td>
+      <td class="c-act"><button class="btn icon ghost" data-act="editPStep" data-id="${s.id}" data-pid="${x.id}" aria-label="تعديل الخطوة">${ic('edit', 'sm')}</button></td></tr>`;
+  }).join('');
+  const head = pi.approved
+    ? `<div class="approved">${ic('check', 'sm')} اعتُمدت الخطة${pi.at ? ' في ' + esc(fmtDual(pi.at)) : ''}.${s.rel === 'adv' ? ` <button class="btn primary" data-act="toSup" data-id="${s.id}">انقله إلى طلاب الإشراف</button>` : ''}</div>`
+    : `<div class="between xs muted" style="margin-bottom:4px"><span>تمّ ${ar(pi.done)} من ${ar(pi.total)}</span><span>${validIso(s.plan[s.plan.length - 1].due) ? 'الاعتماد المتوقع ' + fmtShort(s.plan[s.plan.length - 1].due) : ''}</span></div><div class="bar thin" style="margin:0 0 8px"><div class="fill" style="width:${pi.done / pi.total * 100}%"></div></div>`;
+  return `${head}<div class="tbl-wrap"><table class="tbl st"><thead><tr><th class="c-chk"></th><th>الخطوة والموعد المتوقع</th><th class="c-st">الحالة</th><th class="c-act"></th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="between" style="margin-top:8px"><span class="xs muted">الخطوات قابلة للتعديل بحسب لائحة جامعتك.</span><button class="btn ghost" style="min-height:36px;font-size:13px" data-act="addPStep" data-id="${s.id}">${ic('plus', 'sm')} خطوة</button></div>`;
+}
+function pstepForm(x) {
+  x = x || { name: '', due: addDays(today(), 14), done: false, doneDate: '', returned: false, note: '' };
+  const cur = x.done ? 'done' : x.returned ? 'ret' : 'open';
+  return `<div class="field"><label for="psName">الخطوة</label><input class="input" id="psName" value="${esc(x.name)}" placeholder="مثال: إقرار مجلس القسم" /></div>
+  <div class="field"><span class="lbl">حالتها</span><div class="seg" id="psSt" role="group">${[['open', 'قيد الإجراء'], ['ret', 'أُعيدت بملاحظات'], ['done', 'تمّت']].map(([k, l]) => `<button type="button" data-act="pickSeg" data-v="${k}" aria-pressed="${k === cur}">${l}</button>`).join('')}</div></div>
+  <div class="field"><label>الموعد المتوقع</label>${hField('psDue', x.due, { optional: true })}</div>
+  <div class="field"><label>تاريخ إتمامها</label>${hField('psDone', x.doneDate, { optional: true })}<div class="hint">إن تركته فارغًا وعلّمتها «تمّت» سُجّل تاريخ اليوم.</div></div>
+  <div class="field"><label for="psNote">القرار أو الملحوظات</label><textarea class="input" id="psNote" style="min-height:80px" placeholder="مثال: أقرّها المجلس بشرط تعديل العنوان">${esc(x.note)}</textarea></div>`;
+}
+function afterPlanChange(s, wasApproved) {
+  const pi = planInfo(s);
+  save(); render();
+  if (pi.approved && !wasApproved) toast('اعتُمدت الخطة. بارك الله في الطالب.', s.rel === 'adv' ? { label: 'انقله إلى الإشراف', fn: () => A.toSup({ id: s.id }) } : undefined);
+}
+
 /* التنبيهات الحمراء */
 function redForProject(p) {
   const out = [];
@@ -948,6 +1009,7 @@ function redForProject(p) {
 function redForStudent(s) {
   const out = [];
   s.stages.forEach(st => { if (stageState(st).k === 'red') out.push({ text: 'مرحلة «' + st.name + '» تجاوزت مدتها', due: st.end, kind: 'stage' }); });
+  s.plan.forEach(x => { if (pstepState(x).k === 'red') out.push({ text: 'اعتماد الخطة: «' + x.name + '» تجاوزت موعدها', due: x.due, kind: 'plan' }); });
   sortItems(itemsForStudent(s)).forEach(x => { if (x.st.k === 'red') out.push({ text: x.text, due: x.due, kind: x.kind, who: x.who }); });
   return out;
 }
@@ -1041,7 +1103,7 @@ function dayHero(p, c) {
   const lvl = Math.round(sum(parts) / parts.length * 100);
   const name = (state.profile.name || '').trim().split(/\s+/)[0];
   return `<section class="dayhero">
-    <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleDay" aria-expanded="${open}"><span>يومي</span><span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}</ul></div>
+    <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span><span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}</ul></div>
     <div class="greet"><h1>${greeting()}${name ? '، ' + esc(name) : ''}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p></div>
     <div class="orb-wrap"><button class="orb ${state.timer.startedAt ? 'run' : ''}" id="orb" data-act="timerToggle" style="--lvl:${lvl}%" data-lvl="${lvl}" data-tw="${c.tw}" data-qw="${c.quotaW}" aria-label="ورد اليوم ${pct(lvl)}. اضغط لتبدأ جلسة عمل مركّز أو توقفها"><span class="liquid" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span><span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>
     <div class="orb-hint" id="orbHint"></div>
@@ -1295,9 +1357,12 @@ function viewSources() {
 
 /* ===================== المشرف: الطلاب ===================== */
 function viewStudents() {
-  const active = state.students.filter(s => !s.archived);
+  const rel = state.ui.srel === 'adv' ? 'adv' : 'sup', adv = rel === 'adv';
+  const ofRel = state.students.filter(s => s.rel === rel);
+  const active = ofRel.filter(s => !s.archived);
+  const nSup = state.students.filter(s => s.rel === 'sup' && !s.archived).length, nAdv = state.students.filter(s => s.rel === 'adv' && !s.archived).length;
   const f = state.ui.sfilter;
-  let list = f === 'archived' ? state.students.filter(s => s.archived) : active;
+  let list = f === 'archived' ? ofRel.filter(s => s.archived) : active;
   if (f === 'follow') list = list.filter(s => studentStatus(s).k !== 'ok');
   if (f === 'ok') list = list.filter(s => studentStatus(s).k === 'ok');
   list = sortedStudents(list);
@@ -1306,10 +1371,16 @@ function viewStudents() {
   const mineLate = active.reduce((n, s) => n + itemsForStudent(s).filter(x => x.kind === 'sup' && dueState(x.due, x.done).k === 'red').length, 0);
   const reds = []; active.forEach(s => redForStudent(s).forEach(x => reds.push(Object.assign(x, { student: s.studentName }))));
   const tableView = state.ui.sview === 'table' && list.length;
-  const cards = tableView ? studentsTable(list) : list.length ? `<div class="grid g2">${list.map(studentCard).join('')}</div>` : `<div class="empty">${state.students.length ? 'لا طلاب في هذا التصنيف.' : 'أضف طلابك، أو الصق رابط تقرير أرسله لك أحدهم من مَسار.'}${state.students.length ? '' : `<div class="row" style="justify-content:center"><button class="btn primary" data-act="newStudent">${ic('plus')} أضف طالبًا</button><button class="btn soft" data-act="pasteReport">${ic('link', 'sm')} الصق تقريرًا</button><button class="btn soft" data-act="loadDemo">جرّب بمثال</button></div>`}</div>`;
-  return `<div class="page-head"><div class="page-title">طلابي</div><div class="row"><button class="btn soft" data-act="pasteReport">${ic('link', 'sm')} الصق تقريرًا</button><button class="btn primary" data-act="newStudent">${ic('plus')} طالب</button></div></div>
+  const emptyMsg = ofRel.length ? 'لا طلاب في هذا التصنيف.' : adv ? 'أضف طلاب الإرشاد لتتابع معهم اختيار الموضوع واعتماد الخطة خطوةً خطوة.' : state.students.length ? 'لا طلاب إشراف بعد.' : 'أضف طلابك، أو الصق رابط تقرير أرسله لك أحدهم من مَسار.';
+  const cards = tableView ? (adv ? advTable(list) : studentsTable(list)) : list.length ? `<div class="grid g2">${list.map(studentCard).join('')}</div>` : `<div class="empty">${emptyMsg}${ofRel.length ? '' : `<div class="row" style="justify-content:center"><button class="btn primary" data-act="newStudent">${ic('plus')} ${adv ? 'أضف طالب إرشاد' : 'أضف طالبًا'}</button>${adv ? '' : `<button class="btn soft" data-act="pasteReport">${ic('link', 'sm')} الصق تقريرًا</button>`}${state.students.length ? '' : '<button class="btn soft" data-act="loadDemo">جرّب بمثال</button>'}</div>`}</div>`;
+  const pending = active.filter(s => planInfo(s).total && !planInfo(s).approved).length, planLate = active.filter(s => s.plan.some(x => pstepState(x).k === 'red')).length, approvedN = active.filter(s => planInfo(s).approved).length;
+  const kpis = adv
+    ? `<div class="kpi"><b>${ar(active.length)}</b><span>طلاب الإرشاد</span></div><div class="kpi"><b>${ar(pending)}</b><span>خطط قيد الاعتماد</span></div><div class="kpi ${planLate ? 'warn' : ''}"><b>${ar(planLate)}</b><span>تأخّر في الاعتماد</span></div><div class="kpi"><b>${ar(approvedN)}</b><span>خطط معتمدة</span></div>`
+    : `<div class="kpi"><b>${ar(active.length)}</b><span>قيد الإشراف</span></div><div class="kpi ${need ? 'warn' : ''}"><b>${ar(need)}</b><span>يحتاجون متابعة</span></div><div class="kpi ${mineLate ? 'warn' : ''}"><b>${ar(mineLate)}</b><span>تأخّر ردّي</span></div><div class="kpi"><b>${pct(avg)}</b><span>متوسط الإنجاز</span></div>`;
+  return `<div class="page-head"><div class="page-title">طلابي</div><div class="row">${adv ? '' : `<button class="btn soft" data-act="pasteReport">${ic('link', 'sm')} الصق تقريرًا</button>`}<button class="btn primary" data-act="newStudent">${ic('plus')} ${adv ? 'طالب إرشاد' : 'طالب'}</button></div></div>
+  <div class="seg relseg" role="group" aria-label="نوع الطلاب"><button data-act="srel" data-v="sup" aria-pressed="${!adv}">طلاب الإشراف<span class="n">${ar(nSup)}</span></button><button data-act="srel" data-v="adv" aria-pressed="${adv}">طلاب الإرشاد<span class="n">${ar(nAdv)}</span></button></div>
   ${redBanner(reds, 'supervisor')}
-  <div class="kpis k4" style="margin-bottom:14px"><div class="kpi"><b>${ar(active.length)}</b><span>قيد الإشراف</span></div><div class="kpi ${need ? 'warn' : ''}"><b>${ar(need)}</b><span>يحتاجون متابعة</span></div><div class="kpi ${mineLate ? 'warn' : ''}"><b>${ar(mineLate)}</b><span>تأخّر ردّي</span></div><div class="kpi"><b>${pct(avg)}</b><span>متوسط الإنجاز</span></div></div>
+  <div class="kpis k4" style="margin-bottom:14px">${kpis}</div>
   <div class="between" style="margin-bottom:14px;flex-wrap:wrap"><div class="chips">${[['all', 'الكل'], ['follow', 'يحتاج متابعة'], ['ok', 'منتظم'], ['archived', 'المؤرشفون']].map(([k, l]) => `<button class="chip" data-act="sfilter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div><div class="seg mini" role="group" aria-label="طريقة العرض"><button data-act="sview" data-v="cards" aria-pressed="${state.ui.sview !== 'table'}">بطاقات</button><button data-act="sview" data-v="table" aria-pressed="${state.ui.sview === 'table'}">جدول</button></div></div>
   ${cards}`;
 }
@@ -1327,11 +1398,31 @@ function studentsTable(list) {
   }).join('');
   return `<div class="card" style="padding:12px 14px"><div class="tbl-wrap"><table class="tbl wide"><thead><tr><th>الطالب</th><th>المرحلة الحالية</th><th>المطلوب من الطالب</th><th>المطلوب مني</th><th>المعوقات</th><th>الإنجاز</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
+function advTable(list) {
+  const rows = list.map(s => {
+    const st = studentStatus(s), pi = planInfo(s), last = studentLogs(s.id)[0];
+    const cur = pi.approved ? `<span class="badge b-good">${dotHtml('done')}معتمدة</span>` : pi.cur ? `${stBadge(pstepState(pi.cur))}<div class="xs" style="margin-top:3px;white-space:normal;max-width:200px">${esc(pi.cur.name)} (${ar(pi.idx + 1)} من ${ar(pi.total)})</div>` : '<span class="muted xs">لم تبدأ</span>';
+    return `<tr data-act="openStudent" data-id="${s.id}" style="cursor:pointer"><td><div class="item-t">${esc(s.studentName)}</div><span class="badge ${st.cls}">${st.label}</span></td>
+      <td style="white-space:normal;max-width:220px" class="small">${esc(s.thesisTitle) || '<span class="muted">لم يُحدَّد</span>'}</td><td>${cur}</td><td class="xs">${last ? fmtShort(last.date) : '<span class="muted">—</span>'}</td></tr>`;
+  }).join('');
+  return `<div class="card" style="padding:12px 14px"><div class="tbl-wrap"><table class="tbl wide"><thead><tr><th>الطالب</th><th>الموضوع المقترح</th><th>خطوة الاعتماد الحالية</th><th>آخر لقاء</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
 function studentCard(s) {
+  if (s.rel === 'adv') {
+    const st = studentStatus(s), pi = planInfo(s), last = studentLogs(s.id)[0];
+    return `<div class="card scard" data-act="openStudent" data-id="${s.id}" role="button" tabindex="0" aria-label="${esc(s.studentName)}">
+    <div class="between" style="align-items:flex-start"><div style="min-width:0"><div class="card-t">${esc(s.studentName)}</div><div class="small muted" style="line-height:1.5">${esc(s.thesisTitle) || 'لم يُحدَّد الموضوع بعد'}</div></div><span class="badge ${st.cls}">${st.label}</span></div>
+    <div class="row xs muted" style="margin-top:8px">${s.degree ? `<span class="badge b-neutral">${s.degree}</span>` : ''}${planLine(s)}</div>
+    ${pi.total ? `<div class="bar thin"><div class="fill" style="width:${pi.done / pi.total * 100}%"></div></div><div class="between xs muted"><span>اعتماد الخطة: ${ar(pi.done)} من ${ar(pi.total)}</span><span>${!pi.approved && validIso(s.plan[s.plan.length - 1].due) ? 'المتوقع ' + fmtShort(s.plan[s.plan.length - 1].due) : ''}</span></div>` : ''}
+    ${pi.cur && pi.cur.note ? `<div class="xs" style="margin-top:6px;color:var(--ink2)"><b>ملحوظة:</b> ${esc(pi.cur.note)}</div>` : ''}
+    ${last && last.nextAction ? `<div class="xs" style="margin-top:6px;color:var(--ink2)"><b>المطلوب التالي:</b> ${esc(last.nextAction)}${validIso(last.nextDue) ? ' (' + fmtShort(last.nextDue) + ')' : ''}</div>` : ''}
+  </div>`;
+  }
   const st = studentStatus(s), last = studentLogs(s.id)[0], reg = regInfo(s);
   return `<div class="card scard" data-act="openStudent" data-id="${s.id}" role="button" tabindex="0" aria-label="${esc(s.studentName)}">
     <div class="between" style="align-items:flex-start"><div style="min-width:0"><div class="card-t">${esc(s.studentName)}</div><div class="small muted" style="line-height:1.5">${esc(s.thesisTitle)}</div></div><span class="badge ${st.cls}">${st.label}</span></div>
     <div class="row xs muted" style="margin-top:8px">${s.degree ? `<span class="badge b-neutral">${s.degree}</span>` : ''}${currentStage(s.stages) ? `${stBadge(stageState(currentStage(s.stages)))}<span>${esc(currentStage(s.stages).name)}</span>` : `<span>${esc(s.stage)}</span>`}</div>
+    ${planInfo(s).total && !planInfo(s).approved ? `<div class="row xs muted" style="margin-top:6px">${planLine(s)}</div>` : ''}
     ${(() => { const mine = sortItems(itemsForStudent(s).filter(x => x.kind === 'sup' && !x.done))[0]; return mine ? `<div class="xs" style="margin-top:6px"><b>المطلوب مني:</b> ${esc(mine.text)} ${stBadge(mine.st)}</div>` : ''; })()}
     ${s.obstacles.some(o => o.status === 'قائم') ? `<div class="xs" style="margin-top:4px;color:var(--danger);font-weight:600">${ar(s.obstacles.filter(o => o.status === 'قائم').length)} معوق قائم</div>` : ''}
     <div class="bar thin"><div class="fill" style="width:${s.progress}%"></div></div>
@@ -1346,6 +1437,7 @@ function viewStudent() {
   if (!s) { state.ui.studentId = null; return viewStudents(); }
   const st = studentStatus(s), L = studentLogs(s.id), reg = regInfo(s), r = s.lastReport;
   const tl = L.length ? `<div class="tl">${L.map(logItem).join('')}</div>` : `<div class="small muted">لا محاضر لهذا الطالب بعد.</div>`;
+  if (s.rel === 'adv') return viewAdvStudent(s);
   return `<div class="page-head"><button class="btn ghost" data-act="backStudents">${ic('back')} الطلاب</button><div class="row"><button class="btn soft" data-act="printStudent" data-id="${s.id}">${ic('print', 'sm')} تقرير للطباعة</button></div></div>
   <div class="card stack">
     <div class="between" style="align-items:flex-start"><div><div class="page-title" style="font-size:24px">${esc(s.studentName)}</div><div class="muted">${esc(s.thesisTitle)}</div></div><span class="badge ${st.cls}">${st.label}</span></div>
@@ -1364,9 +1456,31 @@ function viewStudent() {
     <div class="card"><div class="sec-title">جدول المراحل</div>${s.lastReport?.data?.st?.length ? '<div class="xs muted" style="margin:2px 0 4px">يحدّثه تقرير الباحث تلقائيًا.</div>' : ''}${stagesBlock(s.stages, 's', s.id)}</div>
     <div class="card"><div class="sec-title">المطلوبات</div><div class="xs muted" style="margin-bottom:4px">ما على الطالب وما عليك، من محاضر اللقاءات.</div>${itemsTable(itemsForStudent(s), 'sup')}</div>
   </div>
+  <div class="card" style="margin-top:14px"><div class="sec-title">اعتماد الخطة البحثية</div>${planInfo(s).total ? planBlock(s) : `<div class="between small muted" style="flex-wrap:wrap;gap:8px"><span>إن لم تُعتمد خطته بعد، تابع خطوات اعتمادها هنا.</span><button class="btn soft" data-act="makePlan" data-id="${s.id}">${ic('plus', 'sm')} ابدأ المتابعة</button></div>`}</div>
   <div class="card" style="margin-top:14px"><div class="sec-title">المعوقات والحلول</div>${obsBlock(s.obstacles, 's', s.id, s.stages)}</div>
   ${r ? `<div class="card" style="margin-top:14px"><div class="between"><div class="sec-title">آخر تقرير من الباحث</div><span class="xs muted">${fmtShort(r.receivedAt)}</span></div><div class="small" style="margin-top:6px;color:var(--ink2);white-space:pre-line">${esc(reportText(r.data))}</div></div>` : ''}
   <div class="card" style="margin-top:14px"><div class="between"><div class="sec-title">اللقاءات الإشرافية</div><button class="btn primary" data-act="newLog" data-sid="${s.id}">${ic('plus', 'sm')} محضر جديد</button></div><div style="margin-top:12px">${tl}</div></div>`;
+}
+function viewAdvStudent(s) {
+  const st = studentStatus(s), L = studentLogs(s.id);
+  const tl = L.length ? `<div class="tl">${L.map(logItem).join('')}</div>` : `<div class="small muted">لا لقاءات إرشادية مسجّلة بعد.</div>`;
+  return `<div class="page-head"><button class="btn ghost" data-act="backStudents">${ic('back')} طلاب الإرشاد</button><div class="row"><button class="btn soft" data-act="printStudent" data-id="${s.id}">${ic('print', 'sm')} تقرير للطباعة</button></div></div>
+  <div class="card stack">
+    <div class="between" style="align-items:flex-start"><div><div class="card-k">طالب إرشاد</div><div class="page-title" style="font-size:24px">${esc(s.studentName)}</div><div class="muted">${esc(s.thesisTitle) || 'لم يُحدَّد الموضوع بعد'}</div></div><span class="badge ${st.cls}">${st.label}</span></div>
+    <div class="grid g3 g3k" style="gap:10px">
+      <div><div class="xs muted">الدرجة</div><div class="small" style="font-weight:600">${s.degree || '—'}</div></div>
+      <div><div class="xs muted">التسجيل</div><div class="small" style="font-weight:600">${fmtShort(s.registrationDate)}</div></div>
+      <div><div class="xs muted">اللقاءات</div><div class="small" style="font-weight:600">${cw(L.length, W.meeting)}</div></div>
+    </div>
+    ${s.notes ? `<div class="box"><b>ملاحظات</b>${esc(s.notes)}</div>` : ''}
+    <div class="row"><button class="btn soft" data-act="editStudent" data-id="${s.id}">${ic('edit', 'sm')} تعديل البيانات</button><button class="btn soft" data-act="archiveStudent" data-id="${s.id}">${ic('archive', 'sm')} ${s.archived ? 'إعادة من الأرشيف' : 'أرشفة'}</button><button class="btn ghost danger" data-act="delStudent" data-id="${s.id}">${ic('trash', 'sm')} حذف</button></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="sec-title">اعتماد الخطة البحثية</div>${planBlock(s)}</div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><div class="sec-title">المطلوبات</div><div class="xs muted" style="margin-bottom:4px">ما على الطالب وما عليك، من محاضر اللقاءات.</div>${itemsTable(itemsForStudent(s), 'sup')}</div>
+    <div class="card"><div class="sec-title">المعوقات والحلول</div>${obsBlock(s.obstacles, 's', s.id, s.stages)}</div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="between"><div class="sec-title">اللقاءات الإرشادية</div><button class="btn primary" data-act="newLog" data-sid="${s.id}">${ic('plus', 'sm')} محضر جديد</button></div><div style="margin-top:12px">${tl}</div></div>`;
 }
 function logItem(l) {
   const late = validIso(l.nextDue) && dnum(l.nextDue) < dnum(today());
@@ -1599,15 +1713,18 @@ function printStudent(s) {
   const L = studentLogs(s.id), reg = regInfo(s), st = studentStatus(s);
   const rows = [['اسم الباحث', s.studentName], ['عنوان البحث', s.thesisTitle], ['الدرجة', s.degree || '—'], ['المرحلة الحالية', currentStage(s.stages)?.name || s.stage], ['نسبة الإنجاز', pct(s.progress)], ['تاريخ التسجيل', fmtDual(s.registrationDate)], ['الموعد النهائي', fmtDual(s.deadline)], ['الحالة', st.label]];
   if (reg) rows.push(['المدة النظامية', `تنتهي ${fmtDual(reg.end)}، ومضى منها ${pct(Math.min(reg.used, 100))}`]);
-  $('#printArea').innerHTML = `<h1>تقرير إشرافي</h1><div class="meta">صدر في ${esc(fmtDual(today()))}${state.profile.name ? ' — المشرف: ' + esc(state.profile.name) : ''}</div>
+  const adv = s.rel === 'adv';
+  if (adv) { rows.splice(3, 2); rows[1][0] = 'الموضوع المقترح'; }
+  $('#printArea').innerHTML = `<h1>${adv ? 'تقرير إرشادي' : 'تقرير إشرافي'}</h1><div class="meta">صدر في ${esc(fmtDual(today()))}${state.profile.name ? ' — المشرف: ' + esc(state.profile.name) : ''}</div>
   <table>${rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>
   ${s.lastReport ? `<h2>آخر تقرير من الباحث (${esc(fmtShort(s.lastReport.receivedAt))})</h2><div style="white-space:pre-line">${esc(reportText(s.lastReport.data))}</div>` : ''}
-  ${s.stages.length ? `<h2>جدول المراحل</h2><table><tr><th style="width:40%">المرحلة</th><th>تبدأ</th><th>تنتهي</th><th>الحالة</th></tr>${s.stages.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(fmtShort(x.start))}</td><td>${esc(fmtShort(x.end))}</td><td>${esc(stageState(x).label)}</td></tr>`).join('')}</table>` : ''}
+  ${s.plan.length ? `<h2>اعتماد الخطة البحثية</h2><table><tr><th style="width:38%">الخطوة</th><th>الموعد المتوقع</th><th>تمّت في</th><th>الحالة والملحوظات</th></tr>${s.plan.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(fmtShort(x.due))}</td><td>${x.done ? esc(fmtShort(x.doneDate)) : '—'}</td><td>${esc(pstepState(x).label)}${x.note ? '<br>' + esc(x.note) : ''}</td></tr>`).join('')}</table>` : ''}
+  ${!adv && s.stages.length ? `<h2>جدول المراحل</h2><table><tr><th style="width:40%">المرحلة</th><th>تبدأ</th><th>تنتهي</th><th>الحالة</th></tr>${s.stages.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(fmtShort(x.start))}</td><td>${esc(fmtShort(x.end))}</td><td>${esc(stageState(x).label)}</td></tr>`).join('')}</table>` : ''}
   ${itemsForStudent(s).length ? `<h2>المطلوبات</h2><table><tr><th style="width:15%">على</th><th>البند</th><th style="width:22%">الموعد</th><th style="width:18%">الحالة</th></tr>${sortItems(itemsForStudent(s)).map(x => `<tr><td>${esc(x.who)}</td><td>${esc(x.text)}</td><td>${esc(fmtShort(x.due))}</td><td>${esc(x.st.label)}</td></tr>`).join('')}</table>` : ''}
   ${s.obstacles.length ? `<h2>المعوقات والحلول</h2><table><tr><th style="width:35%">المعوق</th><th>الحل</th><th style="width:14%">على</th><th style="width:12%">الحالة</th></tr>${s.obstacles.map(o => `<tr><td>${esc(o.text)}</td><td>${esc(o.solution)}</td><td>${esc(o.owner)}</td><td>${esc(o.status)}</td></tr>`).join('')}</table>` : ''}
-  <h2>اللقاءات الإشرافية (${esc(cw(L.length, W.meeting))})</h2>
+  <h2>${adv ? 'اللقاءات الإرشادية' : 'اللقاءات الإشرافية'} (${esc(cw(L.length, W.meeting))})</h2>
   ${L.length ? `<table><tr><th style="width:18%">التاريخ</th><th style="width:30%">إفادة الطالب</th><th style="width:30%">توجيه المشرف</th><th>المطلوب التالي</th></tr>${L.map(l => `<tr><td>${esc(fmtShort(l.date))}</td><td>${esc(l.studentSubmission)}</td><td>${esc(l.supervisorDecision)}</td><td>${esc(l.nextAction)}${validIso(l.nextDue) ? '<br>' + esc(fmtShort(l.nextDue)) : ''}</td></tr>`).join('')}</table>` : '<p>لا لقاءات مسجّلة.</p>'}
-  <div class="sig"><div>المشرف: ........................</div><div>التوقيع: ........................</div><div>التاريخ: ........................</div></div>`;
+  <div class="sig"><div>${adv ? 'المرشد' : 'المشرف'}: ........................</div><div>التوقيع: ........................</div><div>التاريخ: ........................</div></div>`;
   setTimeout(() => window.print(), 60);
 }
 
@@ -1635,7 +1752,15 @@ function loadDemo() {
     a.stages = makeStages(addDays(t, -300), addDays(t, 120)); a.stages[0].done = true; a.stages[1].done = true; a.stages[2].end = addDays(t, -3);
     b.stages = makeStages(addDays(t, -60), addDays(t, 600)); b.stages[0].done = true;
     a.obstacles = [normObs({ text: 'تأخر وصول صورة المخطوط من المكتبة', solution: 'مخاطبة المكتبة عبر القسم، والبدء بالمبحث الثاني مؤقتًا', owner: 'القسم', status: 'قائم', stageId: a.stages[2].id, origin: 's' })];
-    state.students.push(a, b);
+    const c = normStudent({ rel: 'adv', studentName: 'خالد (مثال)', thesisTitle: 'منهج السلف في تقرير مسائل الإيمان', degree: 'ماجستير', registrationDate: addDays(t, -150), demo: true });
+    let cur = addDays(t, -110); c.plan = PLAN_STEPS.map(([name, days]) => { cur = addDays(cur, days); return normPStep({ name, due: cur }); });
+    [0, 1, 2].forEach(i => { c.plan[i].done = true; c.plan[i].doneDate = addDays(c.plan[i].due, -2); });
+    c.plan[3].due = addDays(t, 5); cur = c.plan[3].due; for (let i = 4; i < c.plan.length; i++) { cur = addDays(cur, PLAN_STEPS[i][1]); c.plan[i].due = cur; } c.plan[3].returned = true; c.plan[3].note = 'طلبت الحلقة ضبط حدود الدراسة وإضافة الدراسات السابقة.';
+    const e = normStudent({ rel: 'adv', studentName: 'سارة (مثال)', thesisTitle: '', degree: 'دكتوراه', registrationDate: addDays(t, -40), demo: true });
+    cur = addDays(t, -40); e.plan = PLAN_STEPS.map(([name, days]) => { cur = addDays(cur, days); return normPStep({ name, due: cur }); });
+    e.plan[0].due = addDays(t, -6);
+    state.students.push(a, b, c, e);
+    state.supervisionLogs.push(normLog({ studentId: c.id, studentName: c.studentName, date: addDays(t, -9), studentSubmission: 'عرض ملحوظات حلقة القسم على الخطة.', supervisorDecision: 'تعديل حدود الدراسة، وإضافة مبحث للدراسات السابقة.', nextAction: 'إعادة الخطة معدّلة', nextDue: addDays(t, 5), demo: true }));
     state.supervisionLogs.push(normLog({ studentId: a.id, studentName: a.studentName, date: addDays(t, -20), studentSubmission: 'سلّم مسودة المبحث الأول مع قائمة أولية بالمصادر.', supervisorDecision: 'اعتماد هيكل المبحث، وتعميق المناقشة في المسألة الثالثة.', nextAction: 'تسليم المسودة المنقحة', nextDue: addDays(t, -6), supTask: 'قراءة المبحث الأول وإعادة الملحوظات', supDue: addDays(t, -2), demo: true }));
     state.supervisionLogs.push(normLog({ studentId: b.id, studentName: b.studentName, date: addDays(t, -5), studentSubmission: 'عرضت خطة الجرد وحصر المصادر.', supervisorDecision: 'الموافقة، مع إضافة مصادر الأشاعرة المتأخرين.', nextAction: 'قائمة المصادر كاملة', nextDue: addDays(t, 25), demo: true }));
   } else {
@@ -1727,12 +1852,14 @@ function srcForm(s) {
   return f('sTitle', 'عنوان الكتاب', s.title, 'مثال: درء تعارض العقل والنقل') + `<div class="grid g2" style="gap:10px">${f('sAuthor', 'المؤلف', s.author)}${f('sEditor', 'المحقق', s.editor, 'اختياري')}${f('sPub', 'الناشر', s.publisher)}${f('sPlace', 'مكان النشر', s.place)}${f('sEd', 'الطبعة', s.edition, 'مثال: ط2')}${f('sYear', 'سنة النشر', s.year, 'مثال: 1411هـ')}</div>`;
 }
 function studentForm(s) {
-  s = s || { studentName: '', thesisTitle: '', degree: 'ماجستير', stage: STAGES[0], progress: 0, deadline: '', registrationDate: '', notes: '' };
-  return `<div class="field"><label for="sName">اسم الطالب</label><input class="input" id="sName" value="${esc(s.studentName)}" /></div>
-  <div class="field"><label for="sThesis">عنوان البحث أو الخطة</label><input class="input" id="sThesis" value="${esc(s.thesisTitle)}" /></div>
-  <div class="grid g2" style="gap:10px"><div class="field"><label for="sDeg">الدرجة</label>${selectHtml('sDeg', DEGREES, s.degree)}</div><div class="field"><label for="sStage">المرحلة</label>${selectHtml('sStage', STAGES, s.stage)}</div></div>
-  <div class="field"><label for="sProg">نسبة الإنجاز (٪)</label><input class="input" id="sProg" type="number" inputmode="numeric" min="0" max="100" value="${s.progress}" /></div>
-  <div class="field"><label>الموعد النهائي للمرحلة أو التسليم</label>${hField('sDl', s.deadline, { optional: true })}</div>
+  s = s || { studentName: '', thesisTitle: '', degree: 'ماجستير', stage: STAGES[0], progress: 0, deadline: '', registrationDate: '', notes: '', rel: state.ui.srel === 'adv' ? 'adv' : 'sup' };
+  const adv = s.rel === 'adv';
+  return `<div class="field"><span class="lbl">علاقتك بالطالب</span><div class="seg" id="sRel" role="group"><button type="button" data-act="pickRel" data-v="sup" aria-pressed="${!adv}">مشرف على بحثه</button><button type="button" data-act="pickRel" data-v="adv" aria-pressed="${adv}">مرشد أكاديمي</button></div></div>
+  <div class="field"><label for="sName">اسم الطالب</label><input class="input" id="sName" value="${esc(s.studentName)}" /></div>
+  <div class="field"><label for="sThesis" id="sThesisL">${adv ? 'الموضوع المقترح (إن وُجد)' : 'عنوان البحث أو الخطة'}</label><input class="input" id="sThesis" value="${esc(s.thesisTitle)}" /></div>
+  <div class="grid g2" style="gap:10px"><div class="field"><label for="sDeg">الدرجة</label>${selectHtml('sDeg', DEGREES, s.degree)}</div><div class="field sup-only" ${adv ? 'hidden' : ''}><label for="sStage">المرحلة</label>${selectHtml('sStage', STAGES, s.stage)}</div></div>
+  <div class="field sup-only" ${adv ? 'hidden' : ''}><label for="sProg">نسبة الإنجاز (٪)</label><input class="input" id="sProg" type="number" inputmode="numeric" min="0" max="100" value="${s.progress}" /></div>
+  <div class="field sup-only" ${adv ? 'hidden' : ''}><label>الموعد النهائي للمرحلة أو التسليم</label>${hField('sDl', s.deadline, { optional: true })}</div>
   <div class="field"><label>تاريخ تسجيل الطالب</label>${hField('sReg', s.registrationDate, { optional: true })}<div class="hint">يُستعمل لحساب ما مضى من المدة النظامية.</div></div>
   <div class="field"><label for="sNotes">ملاحظات</label><textarea class="input" id="sNotes" style="min-height:80px">${esc(s.notes)}</textarea></div>`;
 }
@@ -1904,13 +2031,47 @@ const A = {
   },
   reportFileBtn() { $('#fileReport').click(); },
   sfilter(d) { state.ui.sfilter = d.v; save(); render(); },
+  srel(d) { state.ui.srel = d.v; state.ui.sfilter = 'all'; save(); render(); },
+  pickRel(d, el) {
+    $$('#sRel button').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
+    const adv = d.v === 'adv';
+    $$('.sheet .sup-only').forEach(x => { x.hidden = adv; });
+    const l = $('#sThesisL'); if (l) l.textContent = adv ? 'الموضوع المقترح (إن وُجد)' : 'عنوان البحث أو الخطة';
+  },
+  pickSeg(d, el) { $$('button', el.parentElement).forEach(b => b.setAttribute('aria-pressed', String(b === el))); },
+  makePlan(d) {
+    const s = state.students.find(x => x.id === d.id); let cur = today();
+    withUndo('أُنشئت خطوات اعتماد الخطة بمواعيد مقترحة. عدّلها بحسب لائحة جامعتك.', () => { s.plan = PLAN_STEPS.map(([name, days]) => { cur = addDays(cur, days); return normPStep({ name, due: cur }); }); });
+  },
+  addPStep(d) { openSheet('خطوة جديدة', pstepForm(null), `<button class="btn primary" data-act="savePStep" data-id="${d.id}">إضافة</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
+  editPStep(d) {
+    const s = state.students.find(x => x.id === d.id), x = s.plan.find(p => p.id === d.pid);
+    openSheet('خطوة الاعتماد', pstepForm(x), `<button class="btn primary" data-act="savePStep" data-id="${d.id}" data-pid="${x.id}">حفظ</button><button class="btn ghost danger" data-act="delPStep" data-id="${d.id}" data-pid="${x.id}">${ic('trash', 'sm')} حذف الخطوة</button>`);
+  },
+  savePStep(d) {
+    const s = state.students.find(x => x.id === d.id), name = val('psName');
+    if (!name) { toast('اكتب اسم الخطوة'); return; }
+    const k = $('#psSt [aria-pressed="true"]')?.dataset.v || 'open', was = planInfo(s).approved;
+    const v = { name, due: readH('psDue'), done: k === 'done', returned: k === 'ret', doneDate: k === 'done' ? (readH('psDone') || today()) : '', note: val('psNote') };
+    if (d.pid) Object.assign(s.plan.find(x => x.id === d.pid), v); else s.plan.push(normPStep(v));
+    closeSheet(); afterPlanChange(s, was); if (!planInfo(s).approved || was) toast('حُفظت الخطوة');
+  },
+  delPStep(d) { const s = state.students.find(x => x.id === d.id); closeSheet(); withUndo('حُذفت الخطوة', () => { s.plan = s.plan.filter(x => x.id !== d.pid); }); },
+  toSup(d) {
+    const s = state.students.find(x => x.id === d.id);
+    withUndo(`نُقل «${s.studentName}» إلى طلاب الإشراف`, () => { s.rel = 'sup'; state.ui.srel = 'sup'; if (!s.stages.length) { s.stages = makeStages(today(), validIso(s.deadline) ? s.deadline : addDays(today(), 540)); s.stages[0].done = true; s.stage = currentStage(s.stages)?.name || s.stage; } });
+  },
   openStudent(d) { state.ui.studentId = d.id; save(); render(); window.scrollTo(0, 0); },
   backStudents() { state.ui.studentId = null; save(); render(); },
   newStudent() { openSheet('طالب جديد', studentForm(null), `<button class="btn primary" data-act="saveStudent">إضافة</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
   editStudent(d) { const s = state.students.find(x => x.id === d.id); openSheet('بيانات الطالب', studentForm(s), `<button class="btn primary" data-act="saveStudent" data-id="${s.id}">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
   saveStudent(d) {
-    const name = val('sName'), thesis = val('sThesis'); if (!name || !thesis) { toast('اكتب اسم الطالب وعنوان بحثه'); return; }
-    const o = { studentName: name, thesisTitle: thesis, degree: val('sDeg'), stage: val('sStage'), progress: clamp(num(val('sProg')), 0, 100), deadline: readH('sDl'), registrationDate: readH('sReg'), notes: val('sNotes') };
+    const rel = $('#sRel [aria-pressed="true"]')?.dataset.v === 'adv' ? 'adv' : 'sup';
+    const name = val('sName'), thesis = val('sThesis');
+    if (!name) { toast('اكتب اسم الطالب'); return; }
+    if (rel === 'sup' && !thesis) { toast('اكتب عنوان بحث الطالب'); return; }
+    const o = { rel, studentName: name, thesisTitle: thesis, degree: val('sDeg'), stage: val('sStage'), progress: clamp(num(val('sProg')), 0, 100), deadline: readH('sDl'), registrationDate: readH('sReg'), notes: val('sNotes') };
+    state.ui.srel = rel;
     if (d.id) { const s = state.students.find(x => x.id === d.id); Object.assign(s, o); state.supervisionLogs.forEach(l => { if (l.studentId === s.id) l.studentName = s.studentName; }); }
     else { const s = normStudent(o); state.students.push(s); state.ui.studentId = s.id; }
     save(); closeSheet(); render(); toast('حُفظت بيانات الطالب');
@@ -1922,7 +2083,7 @@ const A = {
     withUndo('حُذف الطالب', () => { state.students = state.students.filter(x => x.id !== s.id); state.supervisionLogs = state.supervisionLogs.filter(l => l.studentId !== s.id); state.ui.studentId = null; });
   },
   printStudent(d) { printStudent(state.students.find(x => x.id === d.id)); },
-  newLog(d) { if (!state.students.length) return; openSheet('محضر لقاء إشرافي', meetingForm(null, d.sid || state.ui.studentId || state.ui.mfilter), `<button class="btn primary" data-act="saveMeeting">حفظ المحضر</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
+  newLog(d) { if (!state.students.length) return; openSheet(state.students.find(x => x.id === (d.sid || state.ui.studentId))?.rel === 'adv' ? 'محضر لقاء إرشادي' : 'محضر لقاء', meetingForm(null, d.sid || state.ui.studentId || state.ui.mfilter), `<button class="btn primary" data-act="saveMeeting">حفظ المحضر</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
   editLog(d) { const l = state.supervisionLogs.find(x => x.id === d.id); openSheet('تعديل المحضر', meetingForm(l), `<button class="btn primary" data-act="saveMeeting" data-id="${l.id}">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
   saveMeeting(d) {
     const sup = val('gSup'), std = val('gStd'); if (!sup && !std) { toast('اكتب توجيه المشرف أو إفادة الطالب'); return; }
@@ -1988,7 +2149,7 @@ const A = {
   remindCal(d) { remindCal(d.text, d.due, d.who); },
   remindWa(d) { remindWa(d.to, d.text, d.due); },
   sview(d) { state.ui.sview = d.v; save(); render(); },
-  toggleDay() { state.ui.dayOpen = state.ui.dayOpen === false; save(); const el = $('.myday'); if (el) { el.dataset.open = String(state.ui.dayOpen); $('.myday-h', el).setAttribute('aria-expanded', String(state.ui.dayOpen)); } },
+  toggleMyDay() { state.ui.dayOpen = state.ui.dayOpen === false; save(); const el = $('.myday'); if (el) { el.dataset.open = String(state.ui.dayOpen); $('.myday-h', el).setAttribute('aria-expanded', String(state.ui.dayOpen)); } },
   dayAct(d) {
     if (d.a === 'log') return A.logSheet();
     if (d.a === 'timer') return A.timerToggle();
@@ -2034,6 +2195,11 @@ const C = {
     save(); render(); if (st.done) toast('اكتملت المرحلة. بارك الله في جهدك.');
   },
   toggleSupDone(d, el) { const l = state.supervisionLogs.find(x => x.id === d.id); l.supDone = el.checked; save(); render(); if (l.supDone) toast('سُجّل إنجازك', { label: 'أبلغ الطالب', fn: () => A.sendLog({ id: l.id }) }); },
+  togglePStep(d, el) {
+    const s = state.students.find(x => x.id === d.id), x = s.plan.find(p => p.id === d.pid), was = planInfo(s).approved;
+    x.done = el.checked; x.returned = false; x.doneDate = x.done ? (x.doneDate || today()) : '';
+    afterPlanChange(s, was);
+  },
   toggleStdDone(d, el) { const l = state.supervisionLogs.find(x => x.id === d.id); l.nextDone = el.checked; save(); render(); },
   async restoreFile(d, el) {
     readJsonFile(el, async j => {
