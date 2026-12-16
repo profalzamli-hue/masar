@@ -62,7 +62,9 @@ svg.i{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 svg.i.sm{width:17px;height:17px}
 a{color:var(--forest)}
 .hidden{display:none!important}
-@media (max-width:380px){.hide-xs{display:none!important}}
+.guide-btn{min-height:40px;padding:6px 12px;font-size:13.5px;white-space:nowrap}
+@media (max-width:560px){.hide-xs{display:none!important}}
+@media (max-width:360px){.guide-btn svg{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Top bar */
@@ -749,7 +751,7 @@ function renderChrome() {
   $('#navDesk').classList.toggle('hidden', !role);
   $('#navMob').classList.toggle('hidden', !role);
   document.documentElement.style.setProperty('--nav-h', role && window.matchMedia('(max-width:760px)').matches ? '64px' : '0px');
-  $('#topActions').innerHTML = (role ? `<span class="badge b-neutral hide-xs">${role === 'researcher' ? 'وضع الباحث' : 'وضع المشرف'}</span>` : '') + `<a class="btn icon ghost" href="guide.html" aria-label="دليل الاستخدام" title="دليل الاستخدام">${ic('help')}</a>` + (role ? `<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
+  $('#topActions').innerHTML = (role ? `<span class="badge b-neutral hide-xs">${role === 'researcher' ? 'وضع الباحث' : 'وضع المشرف'}</span>` : '') + `<a class="btn soft guide-btn" href="guide.html">${ic('help', 'sm')}<span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
 }
 function render() {
   applyTheme();
