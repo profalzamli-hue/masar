@@ -210,6 +210,55 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
   .tbl.st tr.cur{background:var(--forest-soft);border-radius:10px;padding-right:4px;padding-left:4px}
   .tbl.st tr.cur td{background:none}
 }
+
+/* الصفحة الرئيسية: يومي، والتحية، والفقاعة */
+.dayhero{text-align:center;padding-bottom:6px}
+.myday{background:var(--soft);border-radius:var(--r-md);text-align:right}
+.myday-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;padding:12px 16px;font-weight:700;font-size:15.5px;color:var(--ink);cursor:pointer;min-height:50px}
+.myday-h .cnt{font-size:13px;color:var(--muted);font-weight:600;margin-right:auto;margin-left:8px}
+.myday-h svg{transition:transform var(--t)}
+.myday[data-open="false"] .myday-h svg{transform:rotate(180deg)}
+.myday[data-open="false"] ul{display:none}
+.myday ul{list-style:none;padding:0 6px 6px}
+.myday li{display:flex;align-items:center;gap:2px;border-top:1px solid var(--border)}
+.md-main{flex:1;min-width:0;display:flex;align-items:center;gap:2px;background:none;border:0;padding:9px 8px;text-align:right;font-size:15px;color:var(--ink);cursor:pointer;min-height:46px;line-height:1.5}
+.md-main .t{overflow:hidden;text-overflow:ellipsis}
+.myday li.done .t{text-decoration:line-through;color:var(--muted)}
+.md-meta{font-size:12.5px;color:var(--muted);white-space:nowrap;padding:0 6px}
+.md-meta.red{color:var(--danger);font-weight:700}.md-meta.orange{color:var(--warn);font-weight:700}
+.greet{margin:36px 0 6px}
+.greet h1{font-size:30px;font-weight:700;line-height:1.3;color:var(--ink)}
+.greet .gdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:5px;animation:gpulse 2.6s ease-in-out infinite}
+.greet p{font-size:17px;color:var(--muted);margin:6px auto 0;max-width:30em}
+.orb-wrap{position:relative;margin:30px auto 8px;width:min(68vw,280px);aspect-ratio:1}
+.orb-wrap::before{content:'';position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(185,155,96,.26),rgba(185,155,96,0) 66%);animation:halo 7s ease-in-out infinite;pointer-events:none}
+.orb{position:relative;display:block;width:100%;height:100%;border:0;padding:0;cursor:pointer;border-radius:50%;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at 32% 26%,#4A9A7E 0%,#25664F 26%,#194B3C 52%,#0D2B22 100%);
+  box-shadow:0 28px 60px -12px rgba(25,75,60,.5),inset 0 -22px 44px rgba(0,0,0,.3),inset 0 12px 30px rgba(255,255,255,.08);
+  animation:orbBreathe 7s ease-in-out infinite,orbMorph 15s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.orb:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.orb .liquid{position:absolute;left:-50%;width:200%;height:200%;top:calc(100% - var(--lvl));border-radius:42%;background:linear-gradient(180deg,rgba(232,208,152,.9),rgba(185,155,96,.95));animation:wave 12s linear infinite;transition:top 1.4s cubic-bezier(.22,1,.36,1);z-index:0}
+.orb .liquid::after{content:'';position:absolute;inset:5% -2% 0 -2%;border-radius:45%;background:rgba(160,128,66,.45);animation:wave 19s linear infinite reverse}
+.orb .gloss{position:absolute;top:8%;left:17%;width:40%;height:27%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.34),rgba(255,255,255,0) 70%);transform:rotate(-24deg);pointer-events:none;z-index:1}
+.orb-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.3);z-index:2;pointer-events:none}
+.orb-in b{font-size:clamp(38px,11vw,50px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr}
+.orb-in small{font-size:14.5px;opacity:.92;margin-top:6px;font-weight:600}
+.orb.run{animation:orbBreathe 3.6s ease-in-out infinite,orbMorph 9s ease-in-out infinite}
+.orb-hint{font-size:13px;color:var(--muted);margin-top:8px}
+@keyframes orbBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes orbMorph{0%,100%{border-radius:50%}33%{border-radius:52% 48% 50% 50%/48% 52% 49% 51%}66%{border-radius:49% 51% 48% 52%/51% 49% 52% 48%}}
+@keyframes wave{to{transform:rotate(360deg)}}
+@keyframes halo{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes gpulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.orb,.orb .liquid,.orb .liquid::after,.orb-wrap::before,.greet .gdot{animation:none!important}}
+.quick{display:flex;gap:6px;align-items:center;max-width:520px;margin:22px auto 0;background:var(--paper);border:1px solid var(--border-strong);border-radius:var(--pill);padding:5px;box-shadow:0 8px 24px -12px rgba(28,36,32,.25)}
+.quick input{flex:1;min-width:0;border:0;background:transparent;padding:8px 14px;font-size:15.5px;min-height:44px;outline:none;color:var(--ink)}
+.quick:focus-within{border-color:var(--forest);box-shadow:0 0 0 3px var(--forest-soft)}
+.qchips{justify-content:center;margin-top:10px}
+.qchips .chip{min-height:36px;padding:5px 13px;font-size:13px;font-weight:600}
+.details-h{display:flex;align-items:center;gap:12px;margin:34px 0 14px;color:var(--muted);font-size:13px;font-weight:700}
+.details-h::before,.details-h::after{content:'';flex:1;height:1px;background:var(--border-strong)}
+
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:1px;flex-shrink:0}
 .d-green,.d-done{background:#2E8B57}.d-orange{background:#D98A1E}.d-red{background:var(--danger)}.d-upcoming,.d-none{background:var(--muted)}
 body.dark .d-green,body.dark .d-done{background:#6FB59A}
@@ -364,7 +413,7 @@ body.dark .welcome h1{color:var(--ink)}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '3.2';
+const APP_VERSION = '3.3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -480,6 +529,8 @@ const IC = {
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  chev: '<path d="m6 15 6-6 6 6"/>',
+  send: '<path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
   chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2-5.3A8.4 8.4 0 1 1 21 11.5z"/>',
   alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
@@ -952,6 +1003,71 @@ function obsForm(o, stages) {
 }
 
 
+
+/* ===================== الصفحة الرئيسية: يومي ===================== */
+function greeting() {
+  const h = new Date().getHours();
+  if (h >= 4 && h < 12) return 'صباح الخير';
+  if (h >= 12 && h < 16) return 'طاب نهارك';
+  if (h >= 16 && h < 20) return 'مساء الخير';
+  return 'طابت ليلتك';
+}
+function dayItems(p, c) {
+  const L = [];
+  if (c.isWorkday || c.tw) L.push({ text: c.quotaW ? `ورد الكتابة: ${cw(c.quotaW, W.page)}` : 'ورد الكتابة', meta: c.quotaW ? `${ar(c.tw)} من ${ar(c.quotaW)}` : 'أتممته', a: 'log', done: c.quotaW > 0 ? c.tw >= c.quotaW : true });
+  if (p.readingTarget > 0 && (c.isWorkday || c.tr)) L.push({ text: c.quotaR ? `ورد القراءة: ${cw(c.quotaR, W.page)}` : 'ورد القراءة', meta: c.quotaR ? `${ar(c.tr)} من ${ar(c.quotaR)}` : 'أتممته', a: 'log', done: c.quotaR > 0 ? c.tr >= c.quotaR : true });
+  sortItems(itemsForProject(p)).filter(x => !x.done && (x.st.k === 'red' || x.st.k === 'orange')).forEach(x => L.push({ text: x.kind === 'sup' ? 'ينتظر من مشرفك: ' + x.text : x.text, meta: x.st.label, k: x.st.k, a: x.kind === 'std' && x.msId ? 'ms' : 'sup', id: x.msId || '', due: x.due, who: x.kind === 'sup' ? 'المشرف' : 'الباحث' }));
+  p.milestones.filter(m => !m.noteId && !m.done && validIso(m.due) && dnum(m.due) - dnum(today()) <= warnDays()).forEach(m => { const st = dueState(m.due, false); L.push({ text: m.title, meta: st.label, k: st.k, a: 'ms', id: m.id, due: m.due }); });
+  const cur = currentStage(p.stages);
+  if (cur) { const st = stageState(cur); if (st.k === 'red' || st.k === 'orange') L.push({ text: 'المرحلة الحالية: ' + cur.name, meta: st.label, k: st.k, a: 'plan', due: cur.end }); }
+  const sessToday = p.sessions.some(x => x.date === today());
+  L.push({ text: 'جلسة عمل مركّز', meta: sessToday ? 'تمّت' : `${ar(state.timer.duration)} دقيقة`, a: 'timer', done: sessToday });
+  return L;
+}
+function dayHero(p, c) {
+  const items = dayItems(p, c), doneN = items.filter(x => x.done).length;
+  const open = state.ui.dayOpen !== false;
+  const li = items.map(x => `<li class="${x.done ? 'done' : ''}"><button class="md-main" data-act="dayAct" data-a="${x.a}" data-id="${x.id || ''}">${dotHtml(x.done ? 'done' : (x.k || 'none'))}<span class="t">${esc(x.text)}</span></button><span class="md-meta ${x.k === 'red' ? 'red' : x.k === 'orange' ? 'orange' : ''}">${esc(x.meta)}</span>${x.k === 'red' ? `<button class="btn icon ghost" data-act="remindCal" data-text="${esc(x.text)}" data-due="${x.due || ''}" data-who="${esc(x.who || '')}" aria-label="تذكير يومي في التقويم">${ic('bell', 'sm')}</button>` : ''}</li>`).join('');
+  const reds = redForProject(p).length, h = new Date().getHours();
+  let sub;
+  if (!c.isWorkday && !c.tw) sub = 'اليوم خارج أيام عملك. استرح، أو اقرأ قليلًا إن شئت.';
+  else if (c.quotaW > 0 && c.tw >= c.quotaW) sub = 'أتممت ورد الكتابة اليوم. بارك الله في وقتك.';
+  else if (reds) sub = `عندك ${cw(reds, { one: 'بند متأخر', two: 'بندان متأخران', few: 'بنود متأخرة', many: 'بندًا متأخرًا', sing: 'بند متأخر' })}، فابدأ به قبل غيره.`;
+  else if (c.tw > 0) sub = `أحسنت البداية. بقي من وردك ${cw(c.quotaW - c.tw, W.page)}.`;
+  else if (h >= 4 && h < 12) sub = 'أول الورد أيسره: ابدأ بصفحة واحدة.';
+  else sub = `وردك اليوم ${cw(c.quotaW, W.page)}، والقليل الدائم يصنع رسالة.`;
+  const parts = [c.quotaW ? clamp(c.tw / c.quotaW, 0, 1) : 1];
+  if (p.readingTarget > 0) parts.push(c.quotaR ? clamp(c.tr / c.quotaR, 0, 1) : 1);
+  const lvl = Math.round(sum(parts) / parts.length * 100);
+  const name = (state.profile.name || '').trim().split(/\s+/)[0];
+  return `<section class="dayhero">
+    <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleDay" aria-expanded="${open}"><span>يومي</span><span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}</ul></div>
+    <div class="greet"><h1>${greeting()}${name ? '، ' + esc(name) : ''}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p></div>
+    <div class="orb-wrap"><button class="orb ${state.timer.startedAt ? 'run' : ''}" id="orb" data-act="timerToggle" style="--lvl:${lvl}%" data-lvl="${lvl}" data-tw="${c.tw}" data-qw="${c.quotaW}" aria-label="ورد اليوم ${pct(lvl)}. اضغط لتبدأ جلسة عمل مركّز أو توقفها"><span class="liquid" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span><span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>
+    <div class="orb-hint" id="orbHint"></div>
+    <div class="quick"><input id="quickIn" type="text" enterkeyhint="send" autocomplete="off" placeholder="سجّل بسرعة: كتبت ٣ صفحات" aria-label="سجّل بسرعة" /><button class="btn primary icon" data-act="quick" aria-label="سجّل">${ic('send', 'sm')}</button></div>
+    <div class="chips qchips">${[['كتبت ', 'كتبت…'], ['قرأت ', 'قرأت…'], ['جذاذة: ', 'جذاذة…'], ['مهمة: ', 'مهمة…']].map(([v, l]) => `<button class="chip" data-act="quickFill" data-v="${v}">${l}</button>`).join('')}</div>
+  </section>
+  <div class="details-h">تفاصيل وردك</div>`;
+}
+function updateOrb() {
+  const orb = $('#orb'); if (!orb) return;
+  const T = state.timer, active = T.startedAt || T.elapsedMs;
+  orb.classList.toggle('run', !!T.startedAt);
+  const big = $('#orbBig'), subl = $('#orbSub'), hint = $('#orbHint');
+  if (active) {
+    const s = Math.ceil(timerRemaining() / 1000);
+    big.textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    big.style.direction = 'ltr'; subl.textContent = T.startedAt ? 'جلسة مركّزة' : 'متوقفة مؤقتًا';
+    hint.textContent = T.startedAt ? 'اضغط الفقاعة لإيقافها مؤقتًا' : 'اضغط الفقاعة لتستأنف';
+  } else {
+    const tw = num(orb.dataset.tw), qw = num(orb.dataset.qw);
+    big.textContent = qw ? `${ar(tw)} من ${ar(qw)}` : '✓'; big.style.direction = 'rtl';
+    subl.textContent = qw ? 'صفحة من ورد اليوم' : 'أتممت الورد';
+    hint.textContent = `اضغط الفقاعة لتبدأ جلسة مركّزة ${ar(T.duration)} دقيقة`;
+  }
+}
+
 /* ===================== التنقل والإطار ===================== */
 const TABS = {
   researcher: [['today', 'اليوم', 'today'], ['plan', 'الخطة', 'plan'], ['juth', 'الجذاذات', 'cards'], ['sources', 'المصادر', 'book'], ['sup', 'المشرف', 'notes']],
@@ -1040,8 +1156,8 @@ function viewToday() {
   const wkMin = minutesSince(p, addDays(t, -6));
   const reviewMsg = wkW >= c.quotaW * wkPlanned && wkW > 0 ? 'أسبوع على الخطة. استمر.' : wkW > 0 ? 'دون الورد المطلوب هذا الأسبوع. عدّل الخطة إن تغيّرت ظروفك، أو زد الورد قليلًا.' : 'لا إنجاز مسجّل هذا الأسبوع بعد.';
   return `${projectChips()}
-  <div class="page-head"><div><div class="card-k">${esc(p.type)}</div><div class="page-title">${esc(p.title)}</div></div><button class="btn primary" data-act="logSheet">${ic('plus')} سجّل إنجاز اليوم</button></div>
-  ${redBanner(redForProject(p), 'researcher')}
+  ${dayHero(p, c)}
+  <div class="page-head"><div><div class="card-k">${esc(p.type)}</div><div class="page-title" style="font-size:20px">${esc(p.title)}</div></div><button class="btn primary" data-act="logSheet">${ic('plus')} سجّل إنجاز اليوم</button></div>
   ${backupNudge}
   ${supTaskCard(p)}
   <div class="grid g2">
@@ -1276,6 +1392,7 @@ function timerRemaining() {
   return Math.max(0, dur - el);
 }
 function updateTimerUI() {
+  updateOrb();
   const txt = $('#timerText'), btn = $('#timerBtn');
   if (!txt) return;
   const ms = timerRemaining(), s = Math.ceil(ms / 1000);
@@ -1871,6 +1988,35 @@ const A = {
   remindCal(d) { remindCal(d.text, d.due, d.who); },
   remindWa(d) { remindWa(d.to, d.text, d.due); },
   sview(d) { state.ui.sview = d.v; save(); render(); },
+  toggleDay() { state.ui.dayOpen = state.ui.dayOpen === false; save(); const el = $('.myday'); if (el) { el.dataset.open = String(state.ui.dayOpen); $('.myday-h', el).setAttribute('aria-expanded', String(state.ui.dayOpen)); } },
+  dayAct(d) {
+    if (d.a === 'log') return A.logSheet();
+    if (d.a === 'timer') return A.timerToggle();
+    if (d.a === 'sup') return A.tab({ tab: 'sup' });
+    if (d.a === 'plan') return A.tab({ tab: 'plan' });
+    if (d.a === 'ms') { const p = activeProject(), m = p.milestones.find(x => x.id === d.id); if (m) withUndo('أحسنت. أُنجزت المهمة.', () => { m.done = true; }); }
+  },
+  quickFill(d) { const i = $('#quickIn'); if (!i) return; i.value = d.v; i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} },
+  quick() {
+    const p = activeProject(), raw = val('quickIn'); if (!p || !raw) return;
+    const t = raw.replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x));
+    const w = t.match(/(?:كتبت|كتابة|كتب)\D{0,8}?(\d+)/), r = t.match(/(?:قرأت|قراءة|قرات|قرأ)\D{0,8}?(\d+)/);
+    if (w || r) {
+      const wn = w ? +w[1] : 0, rn = r ? +r[1] : 0;
+      withUndo([wn ? 'كتابة ' + cw(wn, W.page) : '', rn ? 'قراءة ' + cw(rn, W.page) : ''].filter(Boolean).join('، ') + ': سُجّلت', () => { p.log.push({ id: uid('lg'), date: today(), written: wn, read: rn, chapterId: '' }); });
+      return;
+    }
+    const jm = raw.match(/^\s*(جذاذة|نقل حرفي|نقل|تلخيص|تعليق)\s*[:：]?\s*/);
+    if (jm) {
+      const cat = /تلخيص/.test(jm[1]) ? 'تلخيص' : /تعليق/.test(jm[1]) ? 'تعليق الباحث' : 'نقل حرفي';
+      A.newJ();
+      $('#jText').value = raw.slice(jm[0].length);
+      $$('#jCat button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === cat)));
+      return;
+    }
+    const title = raw.replace(/^\s*مهمة\s*[:：]?\s*/, '').trim(); if (!title) return;
+    withUndo('أُضيفت إلى مهامك المرحلية', () => { p.milestones.push({ id: uid('ms'), title, done: false, due: today(), noteId: '' }); });
+  },
   delLogS(d) { withUndo('حُذف المحضر', () => { state.supervisionLogs = state.supervisionLogs.filter(x => x.id !== d.id); }); },
   backup() { doBackup(); },
   snoozeBackup() { state.settings.backupNudgeAt = Date.now(); save(); render(); },
@@ -1918,7 +2064,7 @@ document.addEventListener('click', e => {
   if (el.tagName === 'A') e.preventDefault();
   fn(el.dataset, el, e);
 });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')) { e.preventDefault(); e.target.click(); } if (e.key === 'Enter' && e.target.id === 'quickIn' && !e.isComposing) { e.preventDefault(); A.quick(); } });
 document.addEventListener('change', e => { const el = e.target.closest('[data-change]'); if (el && C[el.dataset.change]) C[el.dataset.change](el.dataset, el, e); if (e.target.id === 'jSrc') $('#jSrcTxt')?.classList.toggle('hidden', !!e.target.value); });
 document.addEventListener('input', e => { const el = e.target.closest('[data-input]'); if (el && I[el.dataset.input]) I[el.dataset.input](el.dataset, el, e); });
 
