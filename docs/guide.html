@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>دليل استخدام مَسار</title>
+<meta name="description" content="دليل مصوّر لاستخدام مَسار: للباحث والمشرف، خطوة بخطوة." />
+<meta name="theme-color" content="#1F4E3D" />
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<style>
+@font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Amiri';font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Plex';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Plex';font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Plex';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Plex';font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{
+  --bg:#FAF8F4; --paper:#FFFFFF; --soft:#F3EFE8; --sand:#EDE6DA;
+  --ink:#1E1C1A; --ink2:#4F4943; --muted:#6B645B;
+  --forest:#1F4E3D; --forest-d:#15382B; --forest-s:rgba(31,78,61,.09);
+  --gold:#B8914A; --gold-ink:#7A5B1F; --gold-s:rgba(184,145,74,.15);
+  --warn:#8F5411; --warn-s:rgba(154,91,19,.12); --danger:#9E2A2B; --danger-s:rgba(158,42,43,.1);
+  --line:rgba(30,28,26,.12); --line2:rgba(30,28,26,.22);
+  --serif:'Amiri','Plex',serif; --sans:'Plex',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#121513; --paper:#1A1F1C; --soft:#222824; --sand:#2A312C;
+  --ink:#F2EFE9; --ink2:#CBC5BB; --muted:#9C958A;
+  --forest:#6DBB9B; --forest-d:#2C6B53; --forest-s:rgba(109,187,155,.13);
+  --gold:#D4AF63; --gold-ink:#E2C27F; --gold-s:rgba(212,175,99,.15);
+  --warn:#E5A952; --warn-s:rgba(229,169,82,.14); --danger:#E57B7D; --danger-s:rgba(229,123,125,.14);
+  --line:rgba(242,239,233,.11); --line2:rgba(242,239,233,.22);
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.85}
+a{color:var(--forest);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+b,strong{font-weight:700}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:36px;height:36px;border-radius:10px}
+.brand span{font-family:var(--serif);font-size:22px;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:600 14.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--forest-d);border-color:var(--forest-d);color:#fff}
+@media (prefers-color-scheme: dark){.btn.pri{background:#2E6E56;border-color:#2E6E56}}
+
+/* Hero */
+.hero{padding:44px 0 26px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-family:var(--serif);font-size:clamp(46px,8vw,84px);line-height:1.05;font-weight:700;letter-spacing:0}
+.hero h1 small{display:block;font-size:.42em;color:var(--gold-ink);font-weight:400;margin-top:10px;line-height:1.4}
+.hero p{font-size:18px;color:var(--ink2);margin-top:16px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fact{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--ink2)}
+.fact svg{width:18px;height:18px;color:var(--forest)}
+.hero-art svg{width:100%;height:auto;display:block}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:28px}.hero-art{max-width:420px}}
+
+/* Contents */
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 10px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;font-size:15.5px;line-height:1.45}
+.toc a span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.toc a:hover{border-color:var(--forest)}
+@media (max-width:820px){.toc{grid-template-columns:1fr 1fr}}
+
+/* Part headers */
+.part{padding:56px 0 8px}
+.part-head{display:flex;align-items:flex-end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:8px}
+.part-head .who{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--forest-d);color:#fff;flex-shrink:0}
+.part-head .who svg{width:30px;height:30px}
+.part-head h2{font-family:var(--serif);font-size:clamp(32px,5vw,46px);line-height:1.15}
+.part-head p{color:var(--muted);font-size:15px}
+.lead{font-size:18px;color:var(--ink2);max-width:42em;margin:18px 0 8px}
+
+/* Path with stations */
+.path{position:relative;margin-top:22px;padding-right:58px}
+.path::before{content:'';position:absolute;right:21px;top:10px;bottom:10px;width:4px;border-radius:4px;background:repeating-linear-gradient(to bottom,var(--gold) 0 14px,transparent 14px 22px)}
+.st{position:relative;padding:6px 0 46px}
+.st:last-child{padding-bottom:10px}
+.st-n{position:absolute;right:-58px;top:0;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:700 20px var(--sans);box-shadow:0 0 0 6px var(--bg)}
+.st h3{font-family:var(--serif);font-size:30px;line-height:1.3;margin-bottom:6px}
+.st-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:start}
+.st-grid.flip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:860px){.st-grid,.st-grid.flip{grid-template-columns:1fr}.path{padding-right:46px}.st-n{right:-46px;width:38px;height:38px;font-size:17px}.path::before{right:17px}.st h3{font-size:26px}}
+.st p{color:var(--ink2);margin-bottom:10px;max-width:40em}
+
+/* Steps list */
+ol.steps{list-style:none;counter-reset:s;margin:12px 0}
+ol.steps li{counter-increment:s;position:relative;padding:8px 44px 8px 0;border-bottom:1px dashed var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s,arabic-indic);position:absolute;right:0;top:9px;width:30px;height:30px;border-radius:9px;background:var(--forest-s);color:var(--forest);display:grid;place-items:center;font-weight:700;font-size:15px}
+.kbd{display:inline-block;background:var(--paper);border:1px solid var(--line2);border-bottom-width:2px;border-radius:8px;padding:0 9px;font-weight:600;font-size:.92em;white-space:nowrap;line-height:1.7}
+
+/* Field table */
+.fields{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);margin:12px 0}
+.fields div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:15px}
+.fields div:first-child{border-top:0}
+.fields b{color:var(--forest)}
+@media (max-width:520px){.fields div{grid-template-columns:1fr;gap:0}}
+
+/* Notes */
+.note{border-right:4px solid var(--gold);background:var(--gold-s);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:15px;color:var(--ink)}
+.note b{color:var(--gold-ink)}
+.note.green{border-right-color:var(--forest);background:var(--forest-s)}
+.note.green b{color:var(--forest)}
+
+/* Formula */
+.formula{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:14px 0}
+.formula .term{flex:1;min-width:120px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.formula .term b{display:block;font-family:var(--serif);font-size:34px;line-height:1.2;color:var(--forest)}
+.formula .term span{font-size:13.5px;color:var(--muted)}
+.formula .op{display:grid;place-items:center;font-size:30px;color:var(--gold);font-weight:700;padding:0 2px}
+.formula .term.res{background:var(--forest-d);border-color:var(--forest-d)}
+.formula .term.res b,.formula .term.res span{color:#fff}
+
+/* Legend chips */
+.legend{display:grid;gap:8px;margin:12px 0}
+.lg{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.badge{display:inline-flex;align-items:center;padding:2px 11px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.b-good{background:var(--forest-s);color:var(--forest)} .b-warn{background:var(--warn-s);color:var(--warn)} .b-danger{background:var(--danger-s);color:var(--danger)} .b-gold{background:var(--gold-s);color:var(--gold-ink)} .b-n{background:var(--soft);color:var(--ink2)}
+
+/* Phone mock */
+.phone{width:min(100%,300px);margin:0 auto;border:9px solid var(--ink);border-radius:36px;background:var(--bg);padding:14px 10px 18px;position:relative;font-size:12px;line-height:1.6;box-shadow:0 18px 40px rgba(30,28,26,.14)}
+@media (prefers-color-scheme: dark){.phone{border-color:#3a403c}}
+.phone::before{content:'';display:block;width:70px;height:6px;border-radius:6px;background:var(--line2);margin:0 auto 10px}
+.m-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:8px;position:relative}
+.m-k{font-size:10.5px;color:var(--muted)}
+.m-t{font-weight:700;font-size:12.5px}
+.m-big{font-weight:700;font-size:20px;color:var(--forest);line-height:1.3}
+.m-big.w{color:var(--warn)}
+.m-bar{height:6px;border-radius:6px;background:var(--soft);position:relative;margin:7px 0 4px}
+.m-bar i{position:absolute;inset:0 0 0 auto;border-radius:6px;background:linear-gradient(270deg,var(--forest),var(--gold))}
+.m-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.m-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.m-btn{display:inline-block;background:var(--forest-d);color:#fff;border-radius:999px;padding:2px 10px;font-weight:700;font-size:10.5px}
+.m-btn.s{background:var(--soft);color:var(--ink)}
+.m-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:36px;margin-top:6px}
+.m-week i{display:block;border-radius:3px 3px 1px 1px;background:var(--forest)}
+.m-week i.p{background:var(--gold)} .m-week i.o{background:var(--soft)}
+.m-nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:7px;margin-top:4px;font-size:10px;color:var(--muted);font-weight:600}
+.m-nav b{color:var(--forest)}
+.m-j{border-right:3px solid var(--forest)}
+.m-j.t{border-right-color:var(--gold)} .m-j.c{border-right-color:var(--ink2)}
+.m-q{font-family:var(--serif);font-size:13.5px;line-height:1.7;margin:3px 0}
+.m-cite{background:var(--soft);border-radius:6px;padding:2px 7px;font-size:10.5px;color:var(--ink2)}
+.pin{position:absolute;left:-14px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;box-shadow:0 0 0 3px var(--bg);z-index:2}
+.callouts{list-style:none;margin:12px 0;display:grid;gap:8px}
+.callouts li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px}
+.callouts li > span{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:2px}
+
+/* Tree */
+.tree{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px}
+.tree div{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.tree div:last-child{border-bottom:0}
+.tree .l1{padding-right:22px}.tree .l2{padding-right:44px}.tree .l3{padding-right:66px}
+.tree .l1::before,.tree .l2::before,.tree .l3::before{content:'';width:12px;height:12px;border-right:2px solid var(--line2);border-bottom:2px solid var(--line2);border-radius:0 0 4px 0;margin-left:2px;transform:translateY(-4px)}
+
+/* Three kinds */
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media (max-width:720px){.kinds{grid-template-columns:1fr}}
+.kind{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--forest);border-radius:14px;padding:14px}
+.kind.t{border-top-color:var(--gold)} .kind.c{border-top-color:var(--ink2)}
+.kind h4{font-size:17px;margin-bottom:4px}
+.kind .ex{font-family:var(--serif);font-size:17px;line-height:1.8;background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:8px}
+.kind small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+
+/* Word page mock */
+.page{background:#fff;color:#1E1C1A;border:1px solid var(--line2);border-radius:6px;padding:22px 22px 14px;font-size:12.5px;line-height:1.9;max-width:300px;margin:0 auto;box-shadow:0 10px 28px rgba(30,28,26,.12);position:relative}
+.page h5{font-family:var(--serif);font-size:17px;text-align:center;color:#1F4E3D}
+.page h6{font-size:13px;color:#1F4E3D;margin-top:8px}
+.page .lab{font-size:10px;color:#6B645B}
+.page sup{color:#1F4E3D;font-weight:700}
+.page .fn{border-top:1px solid #999;width:45%;margin-top:28px;padding-top:4px;font-size:10px;color:#444}
+.page .fn div{width:220%}
+.page .tag{position:absolute;left:-10px;top:-12px;background:#2B5797;color:#fff;border-radius:6px;padding:2px 8px;font:700 11px var(--sans)}
+
+/* Loop diagram */
+.loop{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;margin:18px 0}
+.loop svg{width:100%;height:auto;display:block}
+.loop text{font-family:var(--sans)}
+.loop-m{display:none;list-style:none}
+.loop-m li{border-radius:16px;padding:12px 16px;text-align:center}
+.loop-m li b{display:block;font-size:18px}
+.loop-m li span{font-size:14px}
+.loop-m .dk{background:var(--forest-d);color:#fff}
+.loop-m .lt{background:var(--paper);border:2px solid var(--forest);color:var(--ink)}
+.loop-m .lt b{color:var(--forest)}
+.loop-m .lk{background:none;padding:2px 0;position:relative;height:56px;display:grid;place-items:center}
+.loop-m .lk::before{content:'';position:absolute;top:0;bottom:0;right:50%;border-right:3px dashed var(--gold)}
+.loop-m .lk em{position:relative;font-style:normal;font-weight:700;font-size:14px;color:var(--gold-ink);background:var(--paper);border:2px solid var(--gold);border-radius:999px;padding:2px 14px}
+.loop-m .back{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
+@media (max-width:600px){.loop svg{display:none}.loop-m{display:block}}
+
+/* Install */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.panel h4{font-size:18px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.panel h4 svg{width:22px;height:22px;color:var(--forest)}
+
+/* Data cycle */
+.cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:16px 0;counter-reset:c}
+.cycle div{position:relative;background:var(--paper);border:1px solid var(--line);padding:14px 14px 14px 18px;font-size:14.5px}
+.cycle div:first-child{border-radius:0 14px 14px 0}
+.cycle div:last-child{border-radius:14px 0 0 14px}
+.cycle div+div{border-right:0}
+.cycle div b{display:block;font-size:15.5px;color:var(--forest);margin-bottom:2px}
+@media (max-width:820px){.cycle{grid-template-columns:1fr 1fr}.cycle div{border-radius:12px!important;border:1px solid var(--line)!important;margin:4px}}
+
+/* FAQ */
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;font-size:16.5px;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:22px;color:var(--gold);font-weight:400}
+.faq details[open] summary::after{content:'−'}
+.faq details p{padding:0 18px 16px;color:var(--ink2)}
+
+footer{margin-top:60px;background:var(--forest-d);color:#fff;padding:36px 0 calc(36px + env(safe-area-inset-bottom))}
+footer h2{font-family:var(--serif);font-size:32px;line-height:1.3}
+footer p{color:rgba(255,255,255,.82);margin:6px 0 16px}
+footer .btn{background:#fff;color:#15382B;border-color:#fff}
+footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+
+@media print{
+  .bar,footer .btn,.toc{display:none!important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .part{break-before:page;padding-top:10px}
+  .st{break-inside:avoid}
+  .phone{box-shadow:none}
+  .faq details{break-inside:avoid}
+  .faq details p{display:block}
+  footer{background:#fff;color:#000;border-top:2px solid #000}
+  footer p{color:#333}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></g></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M14 10.2A10 10 0 0 1 19 13M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5a15 15 0 0 1 11.3 3.8"/><circle cx="12" cy="20" r=".8" fill="currentColor"/></g></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></g></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.8c0-2.4 2-3.6 2.1-3.7a4.5 4.5 0 0 0-3.5-1.9c-1.5-.2-2.9.9-3.7.9s-1.9-.8-3.2-.8A4.7 4.7 0 0 0 4.2 9.7c-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4s1.7-.8 3.2-.8 1.9.8 3.2.8 2.1-1.2 2.9-2.4a10 10 0 0 0 1.3-2.7 4.2 4.2 0 0 1-2.6-3.9zM14 5.6A4.3 4.3 0 0 0 15 2.5a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3 3.6 3.6 0 0 0 2.9-1.4z"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 10h14v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM5 10a7 7 0 0 1 14 0M8 4 6.5 2M16 4l1.5-2M2.5 11v5M21.5 11v5M9 20v2.5M15 20v2.5"/><circle cx="9.5" cy="7" r=".6" fill="currentColor"/><circle cx="14.5" cy="7" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></g></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon-192.png" alt="" /><span>مَسار</span></a>
+    <div style="display:flex;gap:8px"><button class="btn" onclick="window.print()">احفظه PDF</button><a class="btn pri" href="./">افتح التطبيق</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>دليل مَسار<small>وردك البحثي، يومًا بيوم، حتى يوم المناقشة</small></h1>
+      <p>مَسار أداة للباحث في الدراسات العليا ولمشرفه. يحسب للباحث وردًا يوميًا من الصفحات حتى موعد التسليم، ويحفظ له جذاذاته ومصادره. ويرى المشرف طلابه في لوحة واحدة، ويكتب محاضر اللقاءات ويرسلها إليهم.</p>
+      <div class="facts">
+        <span class="fact"><svg><use href="#i-gift"/></svg>مجاني ودون تسجيل حساب</span>
+        <span class="fact"><svg><use href="#i-wifi"/></svg>يعمل دون إنترنت</span>
+        <span class="fact"><svg><use href="#i-shield"/></svg>بياناتك على جهازك وحده</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 300">
+        <path d="M380 40 C 300 40, 330 150, 240 150 S 130 260, 40 260" fill="none" stroke="var(--gold)" stroke-width="5" stroke-dasharray="14 9" stroke-linecap="round"/>
+        <g font-family="Plex, sans-serif" text-anchor="middle">
+          <circle cx="380" cy="40" r="22" fill="var(--forest-d)"/><text x="380" y="47" fill="#fff" font-size="19" font-weight="700">١</text>
+          <text x="380" y="88" fill="var(--ink)" font-size="16" font-weight="700">الخطة</text>
+          <circle cx="240" cy="150" r="22" fill="var(--forest-d)"/><text x="240" y="157" fill="#fff" font-size="19" font-weight="700">٢</text>
+          <text x="240" y="198" fill="var(--ink)" font-size="16" font-weight="700">الكتابة يومًا بيوم</text>
+          <circle cx="40" cy="260" r="26" fill="var(--gold)"/><text x="40" y="268" fill="#fff" font-size="20" font-weight="700">٣</text>
+          <text x="40" y="214" fill="var(--ink)" font-size="16" font-weight="700">المناقشة</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="محتويات الدليل">
+    <a href="#start">ابدأ هنا<span>التثبيت واختيار دورك</span></a>
+    <a href="#researcher">دليل الباحث<span>سبع محطات</span></a>
+    <a href="#supervisor">دليل المشرف<span>ست محطات</span></a>
+    <a href="#data">بياناتك<span>الحفظ والنسخ والخصوصية</span></a>
+  </nav>
+
+  <!-- ================= ابدأ ================= -->
+  <section class="part" id="start">
+    <div class="part-head"><div class="who"><svg><use href="#i-share"/></svg></div><div><h2>ابدأ هنا</h2><p>دقيقتان قبل أي شيء</p></div></div>
+    <p class="lead">مَسار موقع يُثبَّت على الجوال فيصير تطبيقًا. لا تحتاج متجر التطبيقات، ولا حسابًا، ولا كلمة مرور.</p>
+    <div class="two">
+      <div class="panel">
+        <h4><svg><use href="#i-apple"/></svg>على الآيفون والآيباد</h4>
+        <ol class="steps">
+          <li>افتح رابط مَسار في متصفح <b>Safari</b> تحديدًا.</li>
+          <li>اضغط زر المشاركة <svg width="18" height="18" style="vertical-align:-3px;color:var(--forest)"><use href="#i-share"/></svg> أسفل الشاشة.</li>
+          <li>اختر <span class="kbd">إضافة إلى الشاشة الرئيسية</span> ثم <span class="kbd">إضافة</span>.</li>
+        </ol>
+        <div class="note"><b>إذا فتحت الرابط من واتساب</b> فقد يفتح داخل واتساب. اضغط «فتح في Safari» أولًا.</div>
+      </div>
+      <div class="panel">
+        <h4><svg><use href="#i-android"/></svg>على أندرويد</h4>
+        <ol class="steps">
+          <li>افتح الرابط في متصفح <b>Chrome</b>.</li>
+          <li>يظهر لك أسفل الشاشة شريط «ثبّت مَسار على جوالك». اضغط <span class="kbd">تثبيت الآن</span>.</li>
+          <li>إن لم يظهر الشريط، فاضغط القائمة <span class="kbd">⋮</span> واختر <span class="kbd">تثبيت التطبيق</span>.</li>
+        </ol>
+        <div class="note green"><b>على الكمبيوتر</b> افتح الرابط في أي متصفح واستعمله مباشرة. ويمكن تثبيته من Chrome أو Edge أيضًا.</div>
+      </div>
+    </div>
+    <h3 style="font-family:var(--serif);font-size:28px;margin-top:26px">ثم اختر دورك</h3>
+    <p style="color:var(--ink2)">عند أول فتح يسألك مَسار سؤالًا واحدًا: <b>أنا باحث</b> أو <b>أنا مشرف</b>. يتغير بحسب جوابك ما تراه من أقسام. ويمكنك التبديل لاحقًا من <span class="kbd">الإعدادات</span>، ولا تضيع بيانات أيّ الوضعين.</p>
+    <div class="note">تريد أن ترى المنصة قبل أن تُدخل بياناتك؟ اضغط <span class="kbd">جرّب بمثال</span>، فتمتلئ المنصة ببيانات تجريبية. ثم احذفها بزر <span class="kbd">احذف البيانات التجريبية</span> أعلى الصفحة.</div>
+
+    <h3 style="font-family:var(--serif);font-size:28px;margin-top:30px">كيف يتصل الباحث بمشرفه</h3>
+    <p style="color:var(--ink2)">لا يمر شيء عبر خادم. البيانات تنتقل في <b>روابط</b> يرسلها كل طرف للآخر في واتساب أو البريد، وكل رابط يحمل محتواه في داخله.</p>
+    <div class="loop">
+      <svg viewBox="0 0 760 400" role="img" aria-label="حلقة التواصل بين الباحث والمشرف">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs>
+        <g fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round">
+          <path d="M520 92 H 250" marker-end="url(#ah)"/>
+          <path d="M150 140 V 262" marker-end="url(#ah)"/>
+          <path d="M250 310 H 510" marker-end="url(#ah)"/>
+          <path d="M612 262 V 140" marker-end="url(#ah)"/>
+        </g>
+        <g font-family="Plex, sans-serif" text-anchor="middle">
+          <rect x="520" y="40" width="200" height="100" rx="18" fill="var(--forest-d)"/>
+          <text x="620" y="80" fill="#fff" font-size="19" font-weight="700">الباحث</text>
+          <text x="620" y="108" fill="#fff" font-size="14" opacity=".9">يسجّل وِرده كل يوم</text>
+          <rect x="40" y="40" width="210" height="100" rx="18" fill="var(--paper)" stroke="var(--forest)" stroke-width="2"/>
+          <text x="145" y="80" fill="var(--forest)" font-size="19" font-weight="700">لوحة المشرف</text>
+          <text x="145" y="108" fill="var(--ink2)" font-size="14">يدخلها التقرير بضغطة</text>
+          <rect x="40" y="262" width="210" height="100" rx="18" fill="var(--forest-d)"/>
+          <text x="145" y="302" fill="#fff" font-size="19" font-weight="700">المشرف</text>
+          <text x="145" y="330" fill="#fff" font-size="14" opacity=".9">يكتب محضر اللقاء</text>
+          <rect x="510" y="262" width="210" height="100" rx="18" fill="var(--paper)" stroke="var(--forest)" stroke-width="2"/>
+          <text x="615" y="302" fill="var(--forest)" font-size="19" font-weight="700">ملاحظات المشرف</text>
+          <text x="615" y="330" fill="var(--ink2)" font-size="14">والمطلوب يصير مهمة</text>
+          <rect x="300" y="74" width="170" height="36" rx="18" fill="var(--paper)" stroke="var(--gold)" stroke-width="2"/><text x="385" y="98" fill="var(--gold-ink)" font-size="14.5" font-weight="700">رابط التقرير</text>
+          <rect x="300" y="292" width="170" height="36" rx="18" fill="var(--paper)" stroke="var(--gold)" stroke-width="2"/><text x="385" y="316" fill="var(--gold-ink)" font-size="14.5" font-weight="700">رابط المحضر</text>
+          <text x="380" y="190" fill="var(--ink)" font-size="17" font-weight="700">حلقة كل لقاء</text>
+          <text x="380" y="216" fill="var(--muted)" font-size="13.5">إذا أعدت إرسال الرابط نفسه</text>
+          <text x="380" y="236" fill="var(--muted)" font-size="13.5">يُحدَّث السجل ولا يتكرر</text>
+        </g>
+      </svg>
+      <ol class="loop-m" aria-label="حلقة التواصل بين الباحث والمشرف">
+        <li class="dk"><b>الباحث</b><span>يسجّل وِرده كل يوم</span></li>
+        <li class="lk"><em>رابط التقرير ↓</em></li>
+        <li class="lt"><b>لوحة المشرف</b><span>يدخلها التقرير بضغطة</span></li>
+        <li class="lk"><em>يلتقيان ↓</em></li>
+        <li class="dk"><b>المشرف</b><span>يكتب محضر اللقاء</span></li>
+        <li class="lk"><em>رابط المحضر ↓</em></li>
+        <li class="lt"><b>ملاحظات المشرف</b><span>والمطلوب يصير مهمة عند الباحث</span></li>
+        <li class="back">ثم يعود الباحث إلى وِرده، وتتكرر الحلقة مع كل لقاء. وإذا أعدت إرسال الرابط نفسه يُحدَّث السجل ولا يتكرر.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= الباحث ================= -->
+  <section class="part" id="researcher">
+    <div class="part-head"><div class="who"><svg><use href="#i-pen"/></svg></div><div><h2>دليل الباحث</h2><p>الأقسام في الشريط السفلي: اليوم، الخطة، الجذاذات، المصادر، المشرف</p></div></div>
+    <div class="path">
+
+      <article class="st" id="r1"><div class="st-n">١</div>
+        <h3>أنشئ مشروعك البحثي</h3>
+        <div class="st-grid">
+          <div>
+            <p>اضغط <span class="kbd">أنشئ مشروعك الأول</span> واملأ الحقول. منها يحسب مَسار كل شيء بعد ذلك.</p>
+            <div class="fields">
+              <div><b>العنوان</b><span>عنوان الرسالة أو البحث.</span></div>
+              <div><b>موعد التسليم</b><span>تختاره بالتاريخ الهجري (تقويم أم القرى)، ويظهر الميلادي تحته.</span></div>
+              <div><b>الصفحات المستهدفة</b><span>عدد صفحات الكتابة. وأضف صفحات القراءة إن أردت ورد قراءة أيضًا.</span></div>
+              <div><b>أيام العمل</b><span>الأيام التي تعمل فيها كل أسبوع. الجمعة غير محددة في البداية، ويُوزَّع الورد على هذه الأيام وحدها.</span></div>
+              <div><b>تاريخ البدء</b><span>إن بدأت قبل اليوم فاختر التاريخ الفعلي، ليُحسب الوقت المنقضي بدقة.</span></div>
+              <div><b>صفحات كتبتها</b><span>ما أنجزته قبل استعمال مَسار، فلا تبدأ من الصفر.</span></div>
+            </div>
+            <div class="note green">عندك أكثر من بحث؟ أنشئ مشروعًا لكل بحث، وتنقّل بينها من الأزرار أعلى الصفحة.</div>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <div class="m-card"><div class="m-t" style="font-size:14px;font-family:var(--serif)">مشروع بحثي جديد</div></div>
+            <div class="m-card"><div class="m-k">عنوان البحث</div><div style="border:1px solid var(--line2);border-radius:7px;padding:3px 7px;margin-top:3px">ضوابط الاستدلال في المسائل العقدية</div></div>
+            <div class="m-card"><div class="m-k">موعد التسليم</div><div style="display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:4px;margin-top:3px"><span style="border:1px solid var(--line2);border-radius:7px;padding:2px 6px">٨</span><span style="border:1px solid var(--line2);border-radius:7px;padding:2px 6px">ذو القعدة</span><span style="border:1px solid var(--line2);border-radius:7px;padding:2px 6px">١٤٤٨ هـ</span></div><div class="m-k" style="margin-top:2px">يوافق ١٥ أبريل ٢٠٢٧ م</div></div>
+            <div class="m-card"><div class="m-k">أيام العمل</div><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:3px">
+              <span class="badge b-good" style="font-size:9.5px">السبت</span><span class="badge b-good" style="font-size:9.5px">الأحد</span><span class="badge b-good" style="font-size:9.5px">الإثنين</span><span class="badge b-good" style="font-size:9.5px">الثلاثاء</span><span class="badge b-good" style="font-size:9.5px">الأربعاء</span><span class="badge b-good" style="font-size:9.5px">الخميس</span><span class="badge b-n" style="font-size:9.5px">الجمعة</span></div></div>
+            <div style="text-align:center"><span class="m-btn">أنشئ المشروع</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="st" id="r2"><div class="st-n">٢</div>
+        <h3>شاشة «اليوم»</h3>
+        <div class="st-grid">
+          <div>
+            <p>أول ما يفتح عليه التطبيق. تجيبك عن سؤالين: هل أنا على الخطة؟ وما المطلوب اليوم؟</p>
+            <ul class="callouts">
+              <li><span>أ</span><div><b>مطلوب من مشرفك:</b> يظهر إذا أرسل لك مشرفك مطلوبًا لم تنجزه، ومعه موعده. اضغط <span class="kbd">أنجزته</span> عند إتمامه.</div></li>
+              <li><span>ب</span><div><b>موعد التسليم:</b> الأيام الباقية. والشريط الملوّن ما أنجزته، و<b>العلامة السوداء</b> حيث ينبغي أن تكون اليوم. إن كان الشريط قبل العلامة فأنت متأخر عن الخطة.</div></li>
+              <li><span>ج</span><div><b>ورد اليوم:</b> عدد الصفحات المطلوبة اليوم، وتحتها أعمدة آخر سبعة أيام: الأخضر يوم أتممت فيه الورد، والذهبي يوم أنجزت فيه بعضه، والمخطط يوم خارج أيام عملك.</div></li>
+              <li><span>د</span><div><b>جلسة عمل مركّز:</b> مؤقت ٢٥ أو ٤٥ أو ٦٠ دقيقة. يستمر ولو أُغلقت الشاشة، وتُسجَّل الجلسة عند انتهائها.</div></li>
+              <li><span>هـ</span><div><b>مراجعة الأسبوع:</b> صفحات الكتابة والقراءة وأيام العمل في آخر سبعة أيام. تبرز يوم الخميس لتراجع أسبوعك.</div></li>
+            </ul>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <div class="m-card" style="border-right:3px solid var(--gold)"><span class="pin">أ</span><div class="m-k">مطلوب من مشرفك</div><div class="m-t">إعادة تبويب الفصل الثاني</div><div class="m-row" style="margin-top:3px"><span class="m-btn">أنجزته</span><span class="badge b-gold" style="font-size:9.5px">بقي ١٣ يومًا</span></div></div>
+            <div class="m-card"><span class="pin">ب</span><div class="m-row"><span class="m-k">موعد التسليم</span><span class="badge b-warn" style="font-size:9.5px">يحتاج تسريع الوتيرة</span></div><div class="m-big w">بقي ١٤٠ يومًا</div><div class="m-bar"><i style="width:22%"></i><u style="right:34%"></u></div><div class="m-k">أنجزت ٢٢٪ — المتوقع حتى اليوم ٣٤٪</div></div>
+            <div class="m-card"><span class="pin">ج</span><div class="m-k">ورد اليوم</div><div class="m-big">صفحتان <span style="font-size:11px;color:var(--muted)">كتابة</span></div><div class="m-week"><i style="height:60%"></i><i class="p" style="height:30%"></i><i style="height:80%"></i><i style="height:70%"></i><i class="o" style="height:12%"></i><i style="height:65%"></i><i class="p" style="height:25%"></i></div></div>
+            <div class="m-card"><span class="pin">د</span><div class="m-k">جلسة عمل مركّز</div><div style="text-align:center;font-weight:700;font-size:22px;color:var(--forest)">٢٥:٠٠</div></div>
+            <div class="m-card"><span class="pin">هـ</span><div class="m-k">مراجعة الأسبوع</div><div class="m-row"><span><b>٨</b> كتابة</span><span><b>١٠٠</b> قراءة</span><span><b>٥/٦</b> أيام</span></div></div>
+            <div class="m-nav"><b>اليوم</b><span>الخطة</span><span>الجذاذات</span><span>المصادر</span><span>المشرف</span></div>
+          </div>
+        </div>
+        <h4 style="font-size:19px;margin-top:18px">كيف يُحسب الورد؟</h4>
+        <div class="formula">
+          <div class="term"><b>١٢٠</b><span>صفحة باقية من الهدف</span></div>
+          <div class="op">÷</div>
+          <div class="term"><b>٦٠</b><span>يوم عمل باقٍ حتى الموعد</span></div>
+          <div class="op">=</div>
+          <div class="term res"><b>صفحتان</b><span>ورد اليوم</span></div>
+        </div>
+        <p style="color:var(--ink2)">يُعاد الحساب كل يوم. إن تأخرت يومًا زاد ورد ما بعده قليلًا، وإن سبقت نقص. ولا تُحسب في الأيام الباقية إلا أيام عملك.</p>
+        <div class="legend">
+          <div class="lg"><span class="badge b-good">وتيرة منضبطة</span><span>إنجازك قريب مما ينبغي أن تكون عليه اليوم أو أكثر منه.</span></div>
+          <div class="lg"><span class="badge b-warn">يحتاج تسريع الوتيرة</span><span>إنجازك أقل مما ينبغي بأكثر من عشر نقاط مئوية.</span></div>
+          <div class="lg"><span class="badge b-danger">تجاوز الموعد</span><span>مضى موعد التسليم ولم يكتمل الهدف. عدّل الموعد من الخطة إن مُدِّد لك.</span></div>
+        </div>
+      </article>
+
+      <article class="st" id="r3"><div class="st-n">٣</div>
+        <h3>سجّل إنجازك كل يوم</h3>
+        <div class="st-grid flip">
+          <div>
+            <ol class="steps">
+              <li>اضغط <span class="kbd">سجّل إنجاز اليوم</span>.</li>
+              <li>اختر اليوم: <b>اليوم</b> أو <b>أمس</b> أو <b>قبل يومين</b>، إن نسيت التسجيل.</li>
+              <li>اكتب عدد صفحات الكتابة، وعدد صفحات القراءة إن قرأت.</li>
+              <li>اختر المبحث الذي كتبت فيه، إن كانت عندك خطة بالفصول، فيُضاف الإنجاز إلى تقدّم ذلك المبحث.</li>
+            </ol>
+            <div class="note green"><b>أيام متتابعة:</b> إذا عملت أيامًا متتالية ظهر عددها في بطاقة الورد. الأيام التي ليست من أيام عملك لا تقطع التتابع.</div>
+          </div>
+          <div>
+            <div class="note"><b>سجّلت رقمًا خطأ؟</b> افتح <span class="kbd">الخطة</span>، وانزل إلى «سجل الإنجاز اليومي»، واحذف القيد ثم سجّله من جديد.</div>
+            <div class="note"><b>المجموع لا يطابق الواقع؟</b> من <span class="kbd">الخطة</span> اضغط <span class="kbd">تعديل</span>، واكتب المجموع الصحيح في «تصحيح مجموع ما كُتب». لا يُحذف شيء من سجلك.</div>
+            <div class="note green"><b>حذفت شيئًا بالخطأ؟</b> بعد كل حذف يظهر زر <span class="kbd">تراجع</span> لثوانٍ. اضغطه فيعود كل شيء.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="st" id="r4"><div class="st-n">٤</div>
+        <h3>الخطة: الأبواب والفصول والمهام</h3>
+        <div class="st-grid">
+          <div>
+            <p>قسم <span class="kbd">الخطة</span> فيه ثلاثة أجزاء:</p>
+            <p><b>١. أبواب الرسالة وفصولها:</b> أضف كل جزء بمستواه وعنوانه وعدد صفحاته المستهدفة وحالته: <span class="badge b-n">لم يبدأ</span> <span class="badge b-warn">قيد الكتابة</span> <span class="badge b-gold">قيد المراجعة</span> <span class="badge b-good">مكتمل</span>. ورتّبها بالسهمين.</p>
+            <p>إذا اختلف مجموع صفحات الخطة عن هدف المشروع، يظهر زر <span class="kbd">اعتمد مجموع الخطة هدفًا</span>. اضغطه ليُحسب الورد من خطتك التفصيلية.</p>
+            <p><b>٢. المهام المرحلية:</b> مثل «حصر المصادر» أو «تسليم الفصل الأول»، ولكل مهمة موعد اختياري. تُعلَّم المهمة المتأخرة بالأحمر. والمهام التي أرسلها مشرفك تحمل شارة <span class="badge b-gold">من المشرف</span>.</p>
+            <p><b>٣. سجل الإنجاز اليومي:</b> آخر ما سجّلته، مع إمكان الحذف.</p>
+          </div>
+          <div>
+            <div class="tree" aria-label="مثال لخطة رسالة">
+              <div><span class="badge b-n">مقدمة</span> المقدمة <span class="badge b-good" style="margin-right:auto">مكتمل</span></div>
+              <div><span class="badge b-n">تمهيد</span> التعريف بمصطلحات البحث</div>
+              <div><span class="badge b-n">باب</span> الباب الأول: الأصول</div>
+              <div class="l1"><span class="badge b-n">فصل</span> مصادر التلقي <span class="badge b-warn" style="margin-right:auto">قيد الكتابة</span></div>
+              <div class="l2"><span class="badge b-n">مبحث</span> حجية الوحي</div>
+              <div class="l3"><span class="badge b-n">مطلب</span> دلالة العقل</div>
+              <div><span class="badge b-n">خاتمة</span> النتائج والتوصيات</div>
+            </div>
+            <p style="font-size:14px;color:var(--muted)">تُزاح المستويات تلقائيًا: الفصل تحت الباب، والمبحث تحت الفصل، والمطلب تحت المبحث.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="st" id="r5"><div class="st-n">٥</div>
+        <h3>الجذاذات: مادتك العلمية مرتبة وموثّقة</h3>
+        <p>الجذاذة بطاقة تحفظ فيها ما تجمعه أثناء القراءة، ومعها مصدرها وموضعها والمبحث الذي ستخدمه. وعند الكتابة تجد مادة كل مبحث مجموعة وموثّقة. وفصل الأنواع الثلاثة يحميك من أن يختلط كلامك بكلام المصدر.</p>
+        <div class="kinds">
+          <div class="kind"><h4>نقل حرفي</h4><span>النص بلفظه كما في المصدر.</span><div class="ex">«إن الأدلة الشرعية لا تنافي قضايا العقول»</div><small>يُصدَّر بين علامتي التنصيص، وتوثيقه في الحاشية.</small></div>
+          <div class="kind t"><h4>تلخيص</h4><span>فكرة المؤلف بعبارتك.</span><div class="ex">يقرر أن الاستقراء المعنوي يفيد القطع إذا تضافرت أدلته.</div><small>يُصدَّر وفي حاشيته «ينظر:» ثم المصدر.</small></div>
+          <div class="kind c"><h4>تعليق الباحث</h4><span>رأيك أو ملاحظتك المنهجية.</span><div class="ex">هذا أصل يُبنى عليه الفصل الأول.</div><small>يُصدَّر دون حاشية، لأنه كلامك.</small></div>
+        </div>
+        <div class="st-grid flip">
+          <div>
+            <h4 style="font-size:19px">أضف جذاذة</h4>
+            <ol class="steps">
+              <li>من قسم <span class="kbd">الجذاذات</span> اضغط <span class="kbd">جذاذة جديدة</span>.</li>
+              <li>اختر نوعها، واكتب النص.</li>
+              <li>اختر المصدر من مكتبتك، أو اكتبه يدويًا، ثم اكتب الجزء والصفحة.</li>
+              <li>اختر المبحث الذي تخدمه، ثم <span class="kbd">حفظ الجذاذة</span>.</li>
+            </ol>
+            <h4 style="font-size:19px;margin-top:10px">ابحث وصفِّ وانسخ</h4>
+            <p>اكتب كلمة في مربع البحث فتظهر الجذاذات التي فيها، وصفِّ بالنوع أو المبحث أو المصدر. وزر النسخ بجانب كل جذاذة ينسخها مع توثيقها لتلصقها في بحثك.</p>
+            <h4 style="font-size:19px;margin-top:10px">صدّرها إلى Word</h4>
+            <p>زر <span class="kbd">تصدير إلى Word</span> يُخرج ملفًا مرتبًا بمباحث خطتك، والتوثيق في الحواشي السفلية. افتحه في Word أو Pages أو Google Docs.</p>
+          </div>
+          <div class="page" aria-label="مثال لملف Word المصدّر">
+            <span class="tag">Word</span>
+            <h5>جذاذات: ضوابط الاستدلال</h5>
+            <h6>مبحث: حجية الوحي</h6>
+            <div class="lab">نقل حرفي</div>
+            <div>«إن الأدلة الشرعية لا تنافي قضايا العقول»<sup>١</sup></div>
+            <div class="lab">تلخيص</div>
+            <div>يقرر أن الاستقراء المعنوي يفيد القطع إذا تضافرت أدلته.<sup>٢</sup></div>
+            <div class="fn"><div>١ الموافقات، الشاطبي، تحقيق: مشهور حسن، ط١، ج١، ص٧٩.</div><div>٢ ينظر: الموافقات، الشاطبي، ج٢، ص٥١.</div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="st" id="r6"><div class="st-n">٦</div>
+        <h3>المصادر: اكتب الكتاب مرة واحدة</h3>
+        <div class="st-grid flip">
+          <div>
+            <p>في قسم <span class="kbd">المصادر</span> سجّل كل كتاب ببيانات طبعته: <b>العنوان، المؤلف، المحقق، الناشر، مكان النشر، الطبعة، السنة</b>. ثم اختره في الجذاذات بدل إعادة كتابته.</p>
+            <p>وتُرتَّب المصادر هجائيًا كما تُرتّب في قائمة المصادر والمراجع. انسخ القائمة بزر <span class="kbd">نسخ القائمة</span>، أو صدّرها ملف Word.</p>
+          </div>
+          <div class="note green" style="align-self:center"><b>إذا حذفت مصدرًا</b> مستشهدًا به لا تُحذف جذاذاته، بل يُكتب اسمه فيها نصًا. ويسألك مَسار قبل الحذف.</div>
+        </div>
+      </article>
+
+      <article class="st" id="r7"><div class="st-n">٧</div>
+        <h3>تواصل مع مشرفك</h3>
+        <div class="st-grid flip">
+          <div>
+            <h4 style="font-size:19px">أرسل تقريرًا</h4>
+            <ol class="steps">
+              <li>اضغط <span class="kbd">أرسل تقريرًا لمشرفك</span> من «اليوم» أو من قسم «المشرف».</li>
+              <li>اكتب اسمك أول مرة كما يعرفه مشرفك.</li>
+              <li>اضغط <span class="kbd">أرسل الرابط</span> واختر واتساب أو البريد.</li>
+            </ol>
+            <p><b>يحمل التقرير:</b> العنوان والموعد ونسبة الإنجاز، وصفحات آخر سبعة أيام، وساعات العمل، والمهام المنجزة والتالية، وحالة كل فصل.</p>
+            <p><b>لا يحمل:</b> جذاذاتك ولا مصادرك ولا سجلك اليومي. هذه تبقى لك وحدك.</p>
+          </div>
+          <div>
+            <h4 style="font-size:19px">استقبل ملاحظات مشرفك</h4>
+            <ol class="steps">
+              <li>يرسل لك مشرفك بعد اللقاء رابط المحضر.</li>
+              <li>اضغطه، ثم <span class="kbd">أضفها</span>.</li>
+              <li>يحفظ المحضر في قسم <span class="kbd">المشرف</span>، ويصير «المطلوب التالي» مهمة في خطتك، ويظهر في «اليوم» حتى تنجزه.</li>
+            </ol>
+            <div class="note"><b>على الآيفون:</b> إذا فتح الرابط في Safari لا في التطبيق، فانسخه، ثم افتح مَسار من الشاشة الرئيسية واضغط <span class="kbd">الصق ملاحظة</span> في قسم «المشرف».</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= المشرف ================= -->
+  <section class="part" id="supervisor">
+    <div class="part-head"><div class="who"><svg><use href="#i-cap"/></svg></div><div><h2>دليل المشرف</h2><p>الأقسام: الطلاب، المحاضر</p></div></div>
+    <div class="path">
+
+      <article class="st" id="s1"><div class="st-n">١</div>
+        <h3>أضف طلابك</h3>
+        <div class="two" style="margin-top:6px">
+          <div class="panel"><h4>من تقرير الطالب</h4><p>إذا أرسل لك الطالب رابط تقريره فاضغطه، ثم <span class="kbd">أضفه إلى طلابي</span>. تُملأ بياناته وإنجازه تلقائيًا، وكل تقرير لاحق منه يحدّث سجله ولا يكرره.</p><p style="font-size:14.5px;color:var(--muted)">وصلك الرابط لكنه فُتح في Safari؟ انسخه، ثم اضغط <span class="kbd">الصق تقريرًا</span> داخل التطبيق.</p></div>
+          <div class="panel"><h4>يدويًا</h4><p>اضغط <span class="kbd">طالب</span> واكتب: الاسم، وعنوان البحث، والدرجة، والمرحلة، ونسبة الإنجاز، والموعد النهائي، و<b>تاريخ التسجيل</b> الذي تُحسب منه المدة النظامية.</p></div>
+        </div>
+      </article>
+
+      <article class="st" id="s2"><div class="st-n">٢</div>
+        <h3>لوحة الطلاب وتنبيهاتها</h3>
+        <div class="st-grid">
+          <div>
+            <p>في أعلى اللوحة ثلاثة أرقام: <b>قيد الإشراف</b>، و<b>يحتاجون متابعة</b>، و<b>متوسط الإنجاز</b>. وتحتها بطاقة لكل طالب، <b>مرتبة تلقائيًا</b>: المتأخرون أولًا، ثم من يحتاج متابعة، ثم المنتظمون بحسب أقرب موعد.</p>
+            <div class="legend">
+              <div class="lg"><span class="badge b-danger">تجاوز الموعد</span><span>مضى الموعد النهائي ولم يبلغ الإنجاز ١٠٠٪.</span></div>
+              <div class="lg"><span class="badge b-danger">تجاوز المدة النظامية</span><span>انقضت المدة المحددة في الإعدادات من تاريخ تسجيله.</span></div>
+              <div class="lg"><span class="badge b-warn">حلّ موعد المطلوب التالي</span><span>مضى موعد ما طلبته في آخر محضر.</span></div>
+              <div class="lg"><span class="badge b-warn">اقتراب الموعد مع بطء الإنجاز</span><span>بقي ١٤ يومًا أو أقل وإنجازه دون ٧٥٪. والرقمان تغيّرهما من الإعدادات.</span></div>
+              <div class="lg"><span class="badge b-warn">اقتربت نهاية المدة النظامية</span><span>مضى ٨٥٪ من مدته النظامية أو أكثر.</span></div>
+              <div class="lg"><span class="badge b-good">منتظم</span><span>لا شيء مما سبق.</span></div>
+            </div>
+            <p>استعمل أزرار التصفية: <span class="kbd">الكل</span> <span class="kbd">يحتاج متابعة</span> <span class="kbd">منتظم</span> <span class="kbd">المؤرشفون</span>.</p>
+          </div>
+          <div class="phone" aria-hidden="true">
+            <div class="m-row" style="margin-bottom:6px"><span class="m-t" style="font-family:var(--serif);font-size:16px">طلابي</span><span class="m-btn">+ طالب</span></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px">
+              <div class="m-card" style="margin:0;padding:6px"><div class="m-big" style="font-size:16px">٦</div><div class="m-k">قيد الإشراف</div></div>
+              <div class="m-card" style="margin:0;padding:6px"><div class="m-big w" style="font-size:16px">٢</div><div class="m-k">يحتاجون متابعة</div></div>
+              <div class="m-card" style="margin:0;padding:6px"><div class="m-big" style="font-size:16px">٤١٪</div><div class="m-k">متوسط الإنجاز</div></div>
+            </div>
+            <div class="m-card"><div class="m-row"><span class="m-t">عبدالله</span><span class="badge b-danger" style="font-size:9px">تجاوز الموعد</span></div><div class="m-k">ضوابط الاستدلال في المسائل العقدية</div><div class="m-bar"><i style="width:40%"></i></div></div>
+            <div class="m-card"><div class="m-row"><span class="m-t">مريم</span><span class="badge b-warn" style="font-size:9px">حلّ موعد المطلوب التالي</span></div><div class="m-k">المصطلح العقدي عند المتكلمين</div><div class="m-bar"><i style="width:25%"></i></div><div class="m-k"><b>المطلوب التالي:</b> قائمة المصادر</div></div>
+            <div class="m-card"><div class="m-row"><span class="m-t">خالد</span><span class="badge b-good" style="font-size:9px">منتظم</span></div><div class="m-k">مناهج التأليف في الفرق</div><div class="m-bar"><i style="width:65%"></i></div></div>
+            <div class="m-nav"><b>الطلاب</b><span>المحاضر</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="st" id="s3"><div class="st-n">٣</div>
+        <h3>صفحة الطالب</h3>
+        <p>اضغط بطاقة الطالب لتفتح صفحته، وفيها:</p>
+        <div class="fields">
+          <div><b>المرحلة والإنجاز</b><span>غيّر المرحلة من القائمة، والنسبة بتحريك الشريط، فتُحفظ مباشرة.</span></div>
+          <div><b>المدة النظامية</b><span>شريط يبين ما مضى منها وتاريخ انتهائها، بعد أن تحددها في الإعدادات.</span></div>
+          <div><b>آخر تقرير من الباحث</b><span>آخر ما أرسله الطالب من مَسار، بتاريخ وصوله.</span></div>
+          <div><b>اللقاءات الإشرافية</b><span>خط زمني لكل محاضره، الأحدث أولًا.</span></div>
+          <div><b>أرشفة</b><span>لمن تخرّج أو انسحب: تخفيه من اللوحة وتحفظ سجله كاملًا. وتعيده من «المؤرشفون».</span></div>
+          <div><b>حذف</b><span>يحذف الطالب ومحاضره نهائيًا، ويسألك قبل ذلك. والأرشفة أنسب في أغلب الأحوال.</span></div>
+        </div>
+      </article>
+
+      <article class="st" id="s4"><div class="st-n">٤</div>
+        <h3>محضر اللقاء وإرساله</h3>
+        <div class="st-grid flip">
+          <div>
+            <ol class="steps">
+              <li>من صفحة الطالب أو من قسم <span class="kbd">المحاضر</span> اضغط <span class="kbd">محضر جديد</span>.</li>
+              <li>اكتب <b>توجيهك وقرارك</b>، ثم <b>إفادة الطالب وتسليمه</b>. يُحفظان منفصلين لتعرف لاحقًا من قال ماذا.</li>
+              <li>اكتب <b>المطلوب التالي</b> وموعده.</li>
+              <li>بعد الحفظ اضغط <span class="kbd">أرسله للطالب</span>، أو زر المشاركة بجانب أي محضر لاحقًا.</li>
+            </ol>
+          </div>
+          <div>
+            <div class="note green"><b>ماذا يحدث عند الطالب؟</b> يصل المحضر إلى قسم «المشرف» في تطبيقه، ويصير المطلوب مهمة في خطته بموعدها، ويظهر له في شاشة «اليوم» حتى ينجزه. وإذا أنجزه ثم أرسل تقريره، تراه منجزًا وقبله علامة ✓.</div>
+            <div class="note"><b>عدّلت المحضر بعد إرساله؟</b> أرسله مرة أخرى، فيُحدَّث عند الطالب ولا يتكرر.</div>
+            <div class="note"><b>إذا حلّ موعد المطلوب</b> ولم تسجّل لقاءً جديدًا، يظهر الطالب في «يحتاج متابعة».</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="st" id="s5"><div class="st-n">٥</div>
+        <h3>التقرير الإشرافي للطباعة</h3>
+        <p>في صفحة الطالب اضغط <span class="kbd">تقرير للطباعة</span>. يخرج تقرير فيه بيانات الطالب ومرحلته وإنجازه والمدة النظامية، وآخر تقرير منه، وجدول بكل اللقاءات، ثم أسطر للتوقيع. اختر <b>الطباعة</b> أو <b>الحفظ PDF</b> لترفعه إلى القسم أو لجنة الدراسات العليا.</p>
+      </article>
+
+      <article class="st" id="s6"><div class="st-n">٦</div>
+        <h3>إعدادات المشرف</h3>
+        <div class="fields">
+          <div><b>اسمك</b><span>يظهر في المحاضر المرسلة وفي التقرير المطبوع.</span></div>
+          <div><b>التنبيه قبل الموعد</b><span>عدد الأيام (١٤ في البداية) ونسبة الإنجاز (٧٥٪ في البداية) التي يُنبَّه دونها.</span></div>
+          <div><b>المدد النظامية</b><span>مدة الماجستير ومدة الدكتوراه بالسنوات بحسب لائحة جامعتك. تبقى فارغة حتى تحددها، فلا يحسب مَسار مددًا من عنده.</span></div>
+          <div><b>تقرير من ملف</b><span>لاستيراد تقارير بصيغة الملف من الإصدار القديم.</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= البيانات ================= -->
+  <section class="part" id="data">
+    <div class="part-head"><div class="who"><svg><use href="#i-shield"/></svg></div><div><h2>بياناتك</h2><p>أين تُحفظ، وكيف تحميها</p></div></div>
+    <p class="lead">كل ما تكتبه يُحفظ في ذاكرة المتصفح <b>على جهازك وحده</b>. لا يُرسَل إلى خادم، ولا يراه أحد، ولا يخرج منه إلا ما ترسله أنت برابط. وهذا يعني أيضًا أن <b>النسخة الاحتياطية مسؤوليتك</b>.</p>
+    <h3 style="font-family:var(--serif);font-size:28px;margin-top:12px">احفظ نسخة كل أسبوع</h3>
+    <div class="cycle">
+      <div><b>افتح الإعدادات</b>من زر الترس أعلى الصفحة.</div>
+      <div><b>احفظ نسخة احتياطية</b>على الجوال تختار أين تحفظها.</div>
+      <div><b>اختر مكانًا آمنًا</b>تطبيق الملفات، أو iCloud، أو Google Drive.</div>
+      <div><b>كرّر كل أسبوع</b>يذكّرك مَسار إذا مضى أسبوع دون نسخة.</div>
+    </div>
+    <div class="two">
+      <div class="panel"><h4>انتقلت إلى جوال جديد؟</h4><ol class="steps"><li>احفظ نسخة احتياطية من الجوال القديم وأرسلها إلى نفسك.</li><li>ثبّت مَسار على الجوال الجديد.</li><li>من <span class="kbd">الإعدادات</span> اضغط <span class="kbd">استعد نسخة</span> واختر الملف.</li></ol><p style="font-size:14.5px;color:var(--muted)">قبل الاستعادة يعرض لك مَسار مقارنة بين ما على جهازك وما في النسخة، ثم يطلب تأكيدك.</p></div>
+      <div class="panel"><h4>تنبيهات مهمة</h4><p>• إذا مسحت بيانات المتصفح أو حذفت التطبيق، تضيع بياناتك إلا من نسخة احتياطية.</p><p>• على الآيفون، التطبيق المثبّت على الشاشة الرئيسية وموقع Safari <b>لكل منهما بياناته</b>. استعمل التطبيق المثبّت دائمًا.</p><p>• لا تستعمل التصفح الخاص، لأنه يمسح كل شيء عند الإغلاق.</p></div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-size:28px;margin-top:30px">أسئلة شائعة</h3>
+    <div class="faq" style="margin-top:12px">
+      <details><summary>هل يحتاج مَسار إلى إنترنت؟</summary><p>لا. بعد أول فتح يعمل دون إنترنت. يحتاجه فقط لإرسال الروابط واستقبالها، ولتصلك التحديثات.</p></details>
+      <details><summary>هل يرى مشرفي جذاذاتي أو مسوداتي؟</summary><p>لا. لا يرى المشرف إلا التقرير الذي ترسله أنت، وهو ملخص للإنجاز والخطة، بلا جذاذات ولا مصادر.</p></details>
+      <details><summary>هل يمكن أن أكون باحثًا ومشرفًا معًا؟</summary><p>نعم. بدّل الوضع من <b>الإعدادات</b> ← <b>الوضع</b>. بيانات الوضعين محفوظة معًا، ولا يضيع شيء عند التبديل.</p></details>
+      <details><summary>لم تظهر لي التحديثات الجديدة</summary><p>أغلق التطبيق تمامًا وافتحه وأنت متصل بالإنترنت. يصل التحديث تلقائيًا، وتبقى بياناتك كما هي.</p></details>
+      <details><summary>الرابط فتح في واتساب ولم يصل إلى التطبيق</summary><p>انسخ الرابط، ثم افتح مَسار واضغط <b>الصق تقريرًا</b> (للمشرف في قسم الطلاب) أو <b>الصق ملاحظة</b> (للباحث في قسم المشرف).</p></details>
+      <details><summary>بأي تقويم تُحسب التواريخ الهجرية؟</summary><p>بتقويم أم القرى. وتختار التواريخ بالهجري، ويظهر الميلادي المقابل تحت كل تاريخ.</p></details>
+      <details><summary>كيف أحذف البيانات التجريبية؟</summary><p>اضغط <b>احذف البيانات التجريبية</b> في الشريط الذهبي أعلى الصفحة. يُحذف المثال وحده، وتبقى بياناتك.</p></details>
+      <details><summary>هل يمكن استعماله على الكمبيوتر؟</summary><p>نعم، افتح الرابط في أي متصفح. ولاحظ أن بيانات الكمبيوتر منفصلة عن بيانات الجوال. وللانتقال بينهما استعمل النسخة الاحتياطية.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>ابدأ وردك اليوم</h2>
+    <p>صفحة واحدة كل يوم، على مدى أشهر، تصنع رسالة.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="./">افتح مَسار</a><button class="btn o" onclick="window.print()">احفظ الدليل PDF</button></div>
+  </div>
+</footer>
+</body>
+</html>

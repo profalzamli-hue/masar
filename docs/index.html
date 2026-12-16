@@ -62,6 +62,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 svg.i.sm{width:17px;height:17px}
 a{color:var(--forest)}
 .hidden{display:none!important}
+@media (max-width:380px){.hide-xs{display:none!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Top bar */
@@ -230,7 +231,7 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
 @media (min-width:761px){.overlay{align-items:center;padding:20px}.sheet{border-radius:var(--r-lg);padding-bottom:20px}.sheet .grab{display:none}}
 
 /* Toast */
-.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:130;background:var(--forest-dark);color:#fff;padding:10px 12px 10px 18px;border-radius:var(--pill);font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .22s ease;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:130;background:var(--forest-dark);color:#fff;padding:10px 12px 10px 18px;border-radius:var(--pill);font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .22s ease;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:var(--pill);padding:7px 14px;font-weight:700;cursor:pointer;min-height:36px}
 body.has-install .toast{bottom:calc(var(--nav-h) + 190px + env(safe-area-inset-bottom))}
@@ -444,7 +445,9 @@ const IC = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   flag: '<path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v12s-1 1-4 1-5-2-8-2-4 1-4 1"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
-  x: '<path d="M18 6 6 18M6 6l12 12"/>'
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/>',
+  inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>'
 };
 const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
 
@@ -481,7 +484,8 @@ function normProject(p) {
     workDays: Array.isArray(p.workDays) && p.workDays.length ? p.workDays.filter(d => d >= 0 && d <= 6) : DEFAULT_WORKDAYS.slice(),
     log: Array.isArray(p.log) ? p.log.filter(e => validIso(e.date)).map(e => ({ id: e.id || uid('lg'), date: e.date, written: num(e.written), read: num(e.read), chapterId: e.chapterId || '' })) : [],
     sessions: Array.isArray(p.sessions) ? p.sessions.map(s => ({ id: s.id || uid('ss'), date: validIso(s.date) ? s.date : t, minutes: num(s.minutes), manual: !!s.manual })) : [],
-    milestones: (p.milestones || []).map(m => ({ id: m.id || uid('ms'), title: String(m.title || ''), done: !!m.done, due: validIso(m.due) ? m.due : '' })),
+    milestones: (p.milestones || []).map(m => ({ id: m.id || uid('ms'), title: String(m.title || ''), done: !!m.done, due: validIso(m.due) ? m.due : '', noteId: m.noteId || '' })),
+    supNotes: (p.supNotes || []).map(n => ({ id: n.id || uid('sn'), date: validIso(n.date) ? n.date : today(), supervisor: String(n.supervisor || ''), sup: String(n.sup || ''), std: String(n.std || ''), nx: String(n.nx || ''), nd: validIso(n.nd) ? n.nd : '', receivedAt: validIso(n.receivedAt) ? n.receivedAt : today() })),
     chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ' })),
     juthadat: (p.juthadat || []).map(j => ({ id: j.id || uid('j'), category: CATS.includes(j.category) ? j.category : 'نقل حرفي', text: String(j.text || ''), source: String(j.source || ''), sourceId: j.sourceId || '', location: String(j.location || ''), chapterId: j.chapterId || '', createdAt: j.createdAt || Date.now() })),
     demo: !!p.demo
@@ -664,9 +668,69 @@ function sortedStudents(list) {
   return list.slice().sort((a, b) => { const A = studentStatus(a), B = studentStatus(b); if (A.rank !== B.rank) return A.rank - B.rank; return (validIso(a.deadline) ? dnum(a.deadline) : 1e9) - (validIso(b.deadline) ? dnum(b.deadline) : 1e9); });
 }
 
+/* ===================== ملاحظات المشرف ===================== */
+function noteMs(p, n) { return p.milestones.find(m => m.noteId === n.id); }
+function supTaskCard(p) {
+  const open = p.supNotes.filter(n => n.nx && noteMs(p, n) && !noteMs(p, n).done).sort((a, b) => (validIso(a.nd) ? dnum(a.nd) : 1e9) - (validIso(b.nd) ? dnum(b.nd) : 1e9));
+  if (!open.length) return '';
+  const n = open[0], m = noteMs(p, n), late = validIso(n.nd) && dnum(n.nd) < dnum(today());
+  const left = validIso(n.nd) ? dnum(n.nd) - dnum(today()) : null;
+  return `<div class="card" style="margin-bottom:14px;border-right:4px solid var(--gold)"><div class="between"><div class="card-k">${ic('inbox', 'sm')} مطلوب من مشرفك${n.supervisor ? ' ' + esc(n.supervisor) : ''}</div>${validIso(n.nd) ? `<span class="badge ${late ? 'b-danger' : 'b-gold'}">${late ? 'تأخّر ' + cw(-left, W.day) : left === 0 ? 'موعده اليوم' : 'بقي ' + cw(left, W.day)}</span>` : ''}</div><div class="card-t" style="margin-top:6px">${esc(n.nx)}</div>${validIso(n.nd) ? `<div class="xs muted">${fmtDual(n.nd)}</div>` : ''}<div class="row" style="margin-top:10px"><button class="btn primary" data-act="doneSupTask" data-id="${m.id}">${ic('check', 'sm')} أنجزته</button><button class="btn soft" data-act="tab" data-tab="sup">ملاحظات المشرف</button>${open.length > 1 ? `<span class="xs muted">و${cw(open.length - 1, { one: 'مطلوب آخر', two: 'مطلوبان آخران', few: 'مطالب أخرى', many: 'مطلبًا آخر', sing: 'مطلب آخر' })}</span>` : ''}</div></div>`;
+}
+function viewSupNotes() {
+  const p = activeProject();
+  if (!p) return noProject();
+  const N = p.supNotes.slice().sort((a, b) => dnum(b.date) - dnum(a.date));
+  const list = N.length ? `<div class="tl">${N.map(n => { const m = noteMs(p, n); return `<div class="tl-item"><div class="between"><div><div class="card-t" style="font-size:15px">${fmtShort(n.date)}</div>${n.supervisor ? `<div class="xs muted">${esc(n.supervisor)}</div>` : ''}</div><button class="btn icon ghost danger" data-act="delNote" data-id="${n.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div>
+  <div class="box sup" style="margin-top:8px"><b>توجيه المشرف وقراره</b>${esc(n.sup) || '<span class="muted">—</span>'}</div>
+  ${n.std ? `<div class="box" style="margin-top:8px"><b>ما سلّمتَه أو أفدتَ به</b>${esc(n.std)}</div>` : ''}
+  ${n.nx ? `<label class="check" style="margin-top:6px">${m ? `<input type="checkbox" data-change="toggleMs" data-id="${m.id}" ${m.done ? 'checked' : ''} />` : ''}<span class="small"><span class="badge ${m && m.done ? 'b-good' : 'b-gold'}">${m && m.done ? 'أُنجز' : 'المطلوب التالي'}</span> ${esc(n.nx)}${validIso(n.nd) ? ' — ' + fmtShort(n.nd) : ''}</span></label>` : ''}</div>`; }).join('')}</div>` : `<div class="empty"><div class="card-t" style="color:var(--ink)">لا ملاحظات من مشرفك بعد</div><div class="small">بعد كل لقاء يرسل لك مشرفك المحضر رابطًا. اضغطه فيصل إلى هنا، ويصير «المطلوب التالي» مهمة في خطتك بموعدها.</div></div>`;
+  return `${projectChips()}
+  <div class="page-head"><div class="page-title">ملاحظات المشرف</div><div class="row"><button class="btn soft" data-act="pasteNote">${ic('link', 'sm')} الصق ملاحظة</button><button class="btn primary" data-act="reportSheet">${ic('share', 'sm')} أرسل تقريرًا لمشرفك</button></div></div>
+  <div class="card">${list}</div>`;
+}
+function buildNote(l) {
+  const s = state.students.find(x => x.id === l.studentId) || {};
+  return { v: 1, type: 'm', id: l.id, sk: s.key || '', sn: state.profile.name || '', st: s.studentName || l.studentName, t: s.thesisTitle || '', d: l.date, sup: l.supervisorDecision, std: l.studentSubmission, nx: l.nextAction, nd: l.nextDue };
+}
+function noteLink(n) { return location.origin + location.pathname + '#m=' + b64u(JSON.stringify(n)); }
+function noteText(n) { return [n.sn ? `المشرف: ${n.sn}` : '', `تاريخ اللقاء: ${fmtDual(n.d)}`, n.sup ? `التوجيه والقرار: ${n.sup}` : '', n.std ? `إفادة الطالب: ${n.std}` : '', n.nx ? `المطلوب التالي: ${n.nx}${validIso(n.nd) ? ' — ' + fmtDual(n.nd) : ''}` : ''].filter(Boolean).join('\n'); }
+function projectForNote(n) {
+  if (n.sk && n.sk.startsWith(state.deviceId + ':')) { const p = state.projects.find(x => x.id === n.sk.slice(state.deviceId.length + 1)); if (p) return p; }
+  return null;
+}
+function applyNote(p, n) {
+  let note = p.supNotes.find(x => x.id === n.id), isNew = !note;
+  const o = { id: n.id, date: validIso(n.d) ? n.d : today(), supervisor: n.sn || '', sup: n.sup || '', std: n.std || '', nx: n.nx || '', nd: validIso(n.nd) ? n.nd : '', receivedAt: today() };
+  if (note) Object.assign(note, o); else { note = o; p.supNotes.push(note); }
+  let m = p.milestones.find(x => x.noteId === note.id);
+  if (note.nx) {
+    if (m) { m.title = note.nx; m.due = note.nd; }
+    else p.milestones.push({ id: uid('ms'), title: note.nx, done: false, due: note.nd, noteId: note.id });
+  } else if (m) p.milestones = p.milestones.filter(x => x !== m);
+  return isNew;
+}
+function importNoteFlow(n) {
+  const known = projectForNote(n);
+  const choose = !known && state.projects.length > 1;
+  const body = `<div class="box sup" style="white-space:pre-line;line-height:1.9">${esc(noteText(n))}</div>${choose ? `<div class="field" style="margin-top:12px"><label for="nProj">أضفها إلى أي مشروع؟</label>${selectHtml('nProj', state.projects.map(p => [p.id, p.title]), state.activeProjectId)}</div>` : ''}<p class="small" style="margin-top:12px;color:var(--ink2)">${state.projects.length ? 'تُحفظ في «ملاحظات المشرف»، ويصير المطلوب التالي مهمة في خطتك.' : 'أنشئ مشروعك البحثي أولًا، ثم افتح الرابط مرة أخرى.'}</p>`;
+  const ov = openSheet('ملاحظة من مشرفك', body, state.projects.length ? `<button class="btn primary" data-ok>أضفها</button><button class="btn soft" data-no>إلغاء</button>` : `<button class="btn primary" data-new>أنشئ مشروعًا</button>`);
+  $('[data-new]', ov)?.addEventListener('click', () => { closeSheet(); state.role = 'researcher'; state.onboarded = true; save(); render(); A.newProject(); });
+  $('[data-no]', ov)?.addEventListener('click', closeSheet);
+  $('[data-ok]', ov)?.addEventListener('click', () => {
+    const p = known || state.projects.find(x => x.id === val('nProj')) || activeProject();
+    closeSheet();
+    const snap = JSON.stringify(state);
+    state.role = 'researcher'; state.onboarded = true; state.activeProjectId = p.id; state.ui.tab = 'sup';
+    const isNew = applyNote(p, n);
+    save(); render();
+    toast(isNew ? 'وصلت ملاحظة مشرفك، وأُضيف المطلوب إلى خطتك' : 'حُدّثت ملاحظة مشرفك', { label: 'تراجع', fn: () => { state = migrate(JSON.parse(snap)); save(); render(); } });
+  });
+}
+
 /* ===================== التنقل والإطار ===================== */
 const TABS = {
-  researcher: [['today', 'اليوم', 'today'], ['plan', 'الخطة', 'plan'], ['juth', 'الجذاذات', 'cards'], ['sources', 'المصادر', 'book']],
+  researcher: [['today', 'اليوم', 'today'], ['plan', 'الخطة', 'plan'], ['juth', 'الجذاذات', 'cards'], ['sources', 'المصادر', 'book'], ['sup', 'المشرف', 'notes']],
   supervisor: [['students', 'الطلاب', 'users'], ['meetings', 'المحاضر', 'notes']]
 };
 function applyTheme() {
@@ -685,7 +749,7 @@ function renderChrome() {
   $('#navDesk').classList.toggle('hidden', !role);
   $('#navMob').classList.toggle('hidden', !role);
   document.documentElement.style.setProperty('--nav-h', role && window.matchMedia('(max-width:760px)').matches ? '64px' : '0px');
-  $('#topActions').innerHTML = role ? `<span class="badge b-neutral">${role === 'researcher' ? 'وضع الباحث' : 'وضع المشرف'}</span><button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '';
+  $('#topActions').innerHTML = (role ? `<span class="badge b-neutral hide-xs">${role === 'researcher' ? 'وضع الباحث' : 'وضع المشرف'}</span>` : '') + `<a class="btn icon ghost" href="guide.html" aria-label="دليل الاستخدام" title="دليل الاستخدام">${ic('help')}</a>` + (role ? `<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
 }
 function render() {
   applyTheme();
@@ -693,7 +757,7 @@ function render() {
   const app = $('#app');
   let html = '';
   if (!state.onboarded) html = viewWelcome();
-  else if (state.role === 'researcher') html = ({ today: viewToday, plan: viewPlan, juth: viewJuth, sources: viewSources })[state.ui.tab]();
+  else if (state.role === 'researcher') html = ({ today: viewToday, plan: viewPlan, juth: viewJuth, sources: viewSources, sup: viewSupNotes })[state.ui.tab]();
   else html = state.ui.studentId ? viewStudent() : ({ students: viewStudents, meetings: viewMeetings })[state.ui.tab]();
   app.innerHTML = demoBanner() + html;
   updateTimerUI();
@@ -721,6 +785,7 @@ function viewWelcome() {
       <button class="role" data-act="chooseRole" data-role="supervisor">${ic('cap')}أنا مشرف<small>أتابع طلابي</small></button>
     </div>
     <p class="hint" style="text-align:center;margin-top:12px">يمكنك التبديل بين الوضعين لاحقًا من الإعدادات.</p>
+    <p style="text-align:center;margin-top:10px"><a class="btn soft" href="guide.html">${ic('help', 'sm')} اقرأ دليل الاستخدام</a></p>
   </section>`;
 }
 
@@ -753,6 +818,7 @@ function viewToday() {
   return `${projectChips()}
   <div class="page-head"><div><div class="card-k">${esc(p.type)}</div><div class="page-title">${esc(p.title)}</div></div><button class="btn primary" data-act="logSheet">${ic('plus')} سجّل إنجاز اليوم</button></div>
   ${backupNudge}
+  ${supTaskCard(p)}
   <div class="grid g2">
     <div class="card">
       <div class="between"><div class="card-k">موعد التسليم</div>${paceBadge}</div>
@@ -811,7 +877,7 @@ function viewPlan() {
   }).join('') : `<div class="empty small">قسّم رسالتك إلى أبواب وفصول ومباحث، وحدّد لكل منها عدد صفحاته.</div>`;
   const ms = p.milestones.length ? p.milestones.map((m, i) => {
     const late = !m.done && validIso(m.due) && dnum(m.due) < dnum(today());
-    return `<div class="item ${m.done ? 'done' : ''}"><label class="check" style="min-height:auto"><input type="checkbox" data-change="toggleMs" data-id="${m.id}" ${m.done ? 'checked' : ''} aria-label="إنجاز المرحلة" /></label><div class="item-main"><div class="item-t">${esc(m.title)}</div>${validIso(m.due) ? `<div class="xs ${late ? '' : 'muted'}" style="${late ? 'color:var(--danger);font-weight:600' : ''}">${late ? 'متأخرة: ' : 'الموعد: '}${fmtShort(m.due)}</div>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="moveMs" data-id="${m.id}" data-d="-1" aria-label="تقديم" ${i === 0 ? 'disabled' : ''}>${ic('up', 'sm')}</button><button class="btn icon ghost" data-act="editMs" data-id="${m.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delMs" data-id="${m.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div>`;
+    return `<div class="item ${m.done ? 'done' : ''}"><label class="check" style="min-height:auto"><input type="checkbox" data-change="toggleMs" data-id="${m.id}" ${m.done ? 'checked' : ''} aria-label="إنجاز المرحلة" /></label><div class="item-main"><div class="item-t">${m.noteId ? '<span class="badge b-gold" style="margin-left:6px">من المشرف</span>' : ''}${esc(m.title)}</div>${validIso(m.due) ? `<div class="xs ${late ? '' : 'muted'}" style="${late ? 'color:var(--danger);font-weight:600' : ''}">${late ? 'متأخرة: ' : 'الموعد: '}${fmtShort(m.due)}</div>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="moveMs" data-id="${m.id}" data-d="-1" aria-label="تقديم" ${i === 0 ? 'disabled' : ''}>${ic('up', 'sm')}</button><button class="btn icon ghost" data-act="editMs" data-id="${m.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delMs" data-id="${m.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div>`;
   }).join('') : `<div class="empty small">أضف المهام المرحلية: حصر المصادر، تحرير الباب الأول، المراجعة اللغوية...</div>`;
   const logs = p.log.slice().sort((a, b) => dnum(b.date) - dnum(a.date) || 0).slice(0, 30);
   const logHtml = logs.length ? logs.map(e => { const ch = p.chapters.find(x => x.id === e.chapterId); return `<div class="item"><div class="item-main"><div class="item-t small">${fmtShort(e.date)}</div><div class="xs muted">${e.written ? 'كتابة ' + cw(e.written, W.page) : ''}${e.written && e.read ? ' · ' : ''}${e.read ? 'قراءة ' + cw(e.read, W.page) : ''}${ch ? ' · ' + esc(ch.title) : ''}</div></div><button class="btn icon ghost danger" data-act="delLog" data-id="${e.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div>`; }).join('') : `<div class="small muted">لم تسجّل إنجازًا بعد.</div>`;
@@ -934,7 +1000,7 @@ function viewStudent() {
 }
 function logItem(l) {
   const late = validIso(l.nextDue) && dnum(l.nextDue) < dnum(today());
-  return `<div class="tl-item"><div class="between"><div><div class="card-t" style="font-size:15px">${fmtShort(l.date)}</div>${state.ui.tab === 'meetings' && !state.ui.studentId ? `<div class="xs muted">${esc(l.studentName)}</div>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="editLog" data-id="${l.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delLogS" data-id="${l.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div>
+  return `<div class="tl-item"><div class="between"><div><div class="card-t" style="font-size:15px">${fmtShort(l.date)}</div>${state.ui.tab === 'meetings' && !state.ui.studentId ? `<div class="xs muted">${esc(l.studentName)}</div>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="sendLog" data-id="${l.id}" aria-label="أرسل المحضر للطالب" title="أرسل المحضر للطالب">${ic('share', 'sm')}</button><button class="btn icon ghost" data-act="editLog" data-id="${l.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delLogS" data-id="${l.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div>
   <div class="split"><div class="box"><b>إفادة الطالب وتسليمه</b>${esc(l.studentSubmission) || '<span class="muted">—</span>'}</div><div class="box sup"><b>توجيه المشرف وقراره</b>${esc(l.supervisorDecision) || '<span class="muted">—</span>'}</div></div>
   ${l.nextAction ? `<div class="xs" style="margin-top:6px"><span class="badge ${late ? 'b-warn' : 'b-gold'}">المطلوب التالي</span> ${esc(l.nextAction)}${validIso(l.nextDue) ? ' — ' + fmtShort(l.nextDue) : ''}</div>` : ''}</div>`;
 }
@@ -987,7 +1053,7 @@ function buildReport(p) {
   return {
     v: 1, k: state.deviceId + ':' + p.id, n: state.profile.name || 'باحث', t: p.title, ty: p.type, s: p.startDate, d: p.deadline,
     pr: Math.round(c.donePct), w: c.written, tp: c.target, h: Math.round(minutesTotal(p)),
-    ms: p.milestones.filter(m => m.done).map(m => m.title).slice(0, 12),
+    ms: p.milestones.filter(m => m.done).map(m => (m.noteId ? '✓ ' : '') + m.title).slice(0, 12),
     nx: p.milestones.filter(m => !m.done).map(m => m.title).slice(0, 5),
     ch: p.chapters.slice(0, 30).map(ch => [ch.level, ch.title, ch.status, ch.target, chapterWritten(p, ch)]),
     wk: [sum(wk, d => d.w), sum(wk, d => d.r), wk.filter(d => d.w + d.r > 0).length], at: today()
@@ -996,6 +1062,11 @@ function buildReport(p) {
 function reportLink(r) { return location.origin + location.pathname + '#r=' + b64u(JSON.stringify(r)); }
 function reportText(r) {
   return [`الباحث: ${r.n}`, `البحث: ${r.t} (${r.ty || ''})`, `الموعد النهائي: ${fmtDual(r.d)}`, `الإنجاز: ${pct(r.pr)}${r.tp ? ` (${cw(r.w, W.page)} من ${cw(r.tp, W.page)})` : ''}`, r.tp ? `آخر سبعة أيام: كتابة ${cw(r.wk?.[0] || 0, W.page)}، قراءة ${cw(r.wk?.[1] || 0, W.page)}، في ${cw(r.wk?.[2] || 0, W.day)}` : '', r.h ? `ساعات العمل المركّز: ${hours(r.h)}` : '', r.ms?.length ? `المنجز: ${r.ms.join('؛ ')}` : '', r.nx?.length ? `التالي: ${r.nx.join('؛ ')}` : '', r.ch?.length ? 'الخطة:\n' + r.ch.map(x => `• ${x[0]}: ${x[1]} — ${x[2]}${x[3] ? ` (${ar(x[4])}/${ar(x[3])})` : ''}`).join('\n') : ''].filter(Boolean).join('\n');
+}
+function parseNoteInput(txt) {
+  const m = String(txt || '').trim().match(/#m=([A-Za-z0-9_-]+)/);
+  if (m) { try { const n = JSON.parse(unb64u(m[1])); if (n && n.type === 'm') return n; } catch (e) {} }
+  return null;
 }
 function parseReportInput(txt) {
   txt = String(txt || '').trim();
@@ -1041,6 +1112,21 @@ function importReportFlow(r) {
   $('[data-no]', ov).onclick = closeSheet;
 }
 function handleHash() {
+  const mn = location.hash.match(/^#m=([A-Za-z0-9_-]+)/);
+  if (mn) {
+    history.replaceState(null, '', location.pathname + location.search);
+    let n = null; try { n = JSON.parse(unb64u(mn[1])); } catch (e) {}
+    if (!n || n.type !== 'm') { toast('رابط الملاحظة غير مكتمل'); return; }
+    const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && !isStandalone() && !state.projects.length) {
+      const link = noteLink(n);
+      const ov = openSheet('ملاحظة من مشرفك', `<div class="box sup" style="white-space:pre-line;line-height:1.9">${esc(noteText(n))}</div><p class="small" style="color:var(--ink2);margin-top:12px">إذا كنت تستخدم مَسار من الشاشة الرئيسية على الآيفون، فبياناته منفصلة عن Safari. انسخ الرابط، ثم افتح التطبيق واضغط «الصق ملاحظة» في قسم «المشرف».</p>`, `<button class="btn primary" data-copy>${ic('copy', 'sm')} انسخ الرابط</button>`);
+      $('[data-copy]', ov).onclick = () => { copyText(link, 'نُسخ الرابط. الصقه داخل التطبيق.'); closeSheet(); };
+      return;
+    }
+    importNoteFlow(n);
+    return;
+  }
   const m = location.hash.match(/^#r=([A-Za-z0-9_-]+)/);
   if (!m) return;
   history.replaceState(null, '', location.pathname + location.search);
@@ -1281,7 +1367,7 @@ function settingsBody() {
   <div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div>
   <div class="card flat" style="background:var(--soft)"><div class="sec-title" style="font-size:18px">النسخ الاحتياطي</div><div class="small muted" style="margin:4px 0 10px">${st.lastBackupAt ? 'آخر نسخة: ' + fmtShort(isoOf(new Date(st.lastBackupAt))) : 'لم تحفظ نسخة بعد.'} احفظها في «الملفات» أو iCloud أو Google Drive.</div><div class="row"><button class="btn primary" data-act="backup">${ic('copy', 'sm')} احفظ نسخة احتياطية</button><button class="btn soft" data-act="restore">استعد نسخة</button></div></div>
   ${state.role === 'supervisor' ? `<div><div class="sec-title" style="font-size:18px">التنبيهات والمدد</div><div class="grid g2" style="gap:10px;margin-top:8px"><div class="field"><label for="aDays">نبّهني قبل الموعد بـ (أيام)</label><input class="input" id="aDays" type="number" inputmode="numeric" min="1" value="${st.alertDays}" /></div><div class="field"><label for="aPct">إذا كان الإنجاز دون (٪)</label><input class="input" id="aPct" type="number" inputmode="numeric" min="1" max="100" value="${st.alertPct}" /></div><div class="field"><label for="dM">المدة النظامية للماجستير (سنوات)</label><input class="input" id="dM" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.master ?? ''}" placeholder="حسب لائحة جامعتك" /></div><div class="field"><label for="dP">المدة النظامية للدكتوراه (سنوات)</label><input class="input" id="dP" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.phd ?? ''}" placeholder="حسب لائحة جامعتك" /></div></div><button class="btn soft" data-act="reportFileBtn">استيراد تقرير طالب من ملف</button></div>` : ''}
-  <div class="row"><button class="btn soft" data-act="loadDemo">جرّب بمثال</button></div>
+  <div class="row"><a class="btn soft" href="guide.html">${ic('help', 'sm')} دليل الاستخدام</a><button class="btn soft" data-act="loadDemo">جرّب بمثال</button></div>
   <div class="box"><b>${ic('shield', 'sm')} خصوصيتك</b>بياناتك على هذا الجهاز وحده، ولا تُرسل إلى أي خادم، ولا يراها أحد. احفظ نسخة احتياطية كل أسبوع.</div>
   <div class="xs muted">مَسار — الإصدار ${APP_VERSION}</div></div>`;
 }
@@ -1452,9 +1538,30 @@ const A = {
     const sup = val('gSup'), std = val('gStd'); if (!sup && !std) { toast('اكتب توجيه المشرف أو إفادة الطالب'); return; }
     const s = state.students.find(x => x.id === val('gStu'));
     const o = { studentId: s.id, studentName: s.studentName, date: readH('gDate') || today(), supervisorDecision: sup, studentSubmission: std, nextAction: val('gNext'), nextDue: readH('gDue') };
-    if (d.id) Object.assign(state.supervisionLogs.find(x => x.id === d.id), o); else state.supervisionLogs.push(normLog(o));
-    save(); closeSheet(); render(); toast('حُفظ المحضر');
+    let lid = d.id;
+    if (d.id) Object.assign(state.supervisionLogs.find(x => x.id === d.id), o); else { const nl = normLog(o); state.supervisionLogs.push(nl); lid = nl.id; }
+    save(); closeSheet(); render(); toast('حُفظ المحضر', { label: 'أرسله للطالب', fn: () => A.sendLog({ id: lid }) });
   },
+  sendLog(d) {
+    const l = state.supervisionLogs.find(x => x.id === d.id); if (!l) return;
+    if (!state.profile.name) {
+      const ov = openSheet('اسمك في الملاحظة', `<div class="field"><label for="rName">اكتب اسمك كما يعرفه طلابك</label><input class="input" id="rName" placeholder="مثال: د. أحمد" /></div>`, `<button class="btn primary" data-ok>متابعة</button>`);
+      $('[data-ok]', ov).onclick = () => { const n = val('rName'); if (!n) return; state.profile.name = n; save(); closeSheet(); A.sendLog(d); };
+      return;
+    }
+    const n = buildNote(l), link = noteLink(n), text = noteText(n);
+    const ov = openSheet('أرسل المحضر للطالب', `<p class="small" style="color:var(--ink2);margin-bottom:10px">يصل الرابط إلى «ملاحظات المشرف» في تطبيق الطالب، ويصير المطلوب التالي مهمة في خطته بموعدها. وإن عدّلت المحضر وأرسلته مرة أخرى، يُحدَّث عنده ولا يتكرر.</p><div class="box sup" style="white-space:pre-line;line-height:1.9">${esc(text)}</div>`, `<button class="btn primary" data-share>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-copy>${ic('link', 'sm')} نسخ الرابط</button><button class="btn soft" data-text>${ic('copy', 'sm')} نسخ النص</button>`);
+    $('[data-share]', ov).onclick = async () => { const msg = `ملاحظات لقاء ${fmtShort(l.date)} من مَسار:`; if (navigator.share) { try { await navigator.share({ title: 'ملاحظات المشرف', text: msg, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } } copyText(msg + '\n' + link, 'نُسخ الرابط. الصقه في محادثة الطالب.'); };
+    $('[data-copy]', ov).onclick = () => copyText(link, 'نُسخ رابط المحضر');
+    $('[data-text]', ov).onclick = () => copyText(text, 'نُسخ نص المحضر');
+  },
+  pasteNote() {
+    const ov = openSheet('الصق ملاحظة من مشرفك', `<div class="field"><label for="pnIn">الصق الرابط الذي أرسله مشرفك</label><textarea class="input" id="pnIn" style="min-height:90px" placeholder="https://...#m=..."></textarea></div>`, `<button class="btn primary" data-ok>متابعة</button><button class="btn soft" data-paste>${ic('copy', 'sm')} لصق من الحافظة</button>`);
+    $('[data-paste]', ov).onclick = async () => { try { $('#pnIn').value = await navigator.clipboard.readText(); } catch (e) { toast('اضغط مطولًا في الحقل واختر «لصق»'); } };
+    $('[data-ok]', ov).onclick = () => { const n = parseNoteInput(val('pnIn')); if (!n) { toast('لم أتعرّف على الرابط. تأكد من نسخه كاملًا.'); return; } closeSheet(); importNoteFlow(n); };
+  },
+  doneSupTask(d) { const p = activeProject(), m = p.milestones.find(x => x.id === d.id); if (!m) return; withUndo('أحسنت. سُجّل إنجاز المطلوب.', () => { m.done = true; }); },
+  delNote(d) { const p = activeProject(); withUndo('حُذفت الملاحظة', () => { p.supNotes = p.supNotes.filter(n => n.id !== d.id); p.milestones = p.milestones.filter(m => m.noteId !== d.id); }); },
   delLogS(d) { withUndo('حُذف المحضر', () => { state.supervisionLogs = state.supervisionLogs.filter(x => x.id !== d.id); }); },
   backup() { doBackup(); },
   snoozeBackup() { state.settings.backupNudgeAt = Date.now(); save(); render(); },
