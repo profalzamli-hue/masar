@@ -463,7 +463,7 @@ body.dark .welcome h1{color:var(--ink)}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '4.0';
+const APP_VERSION = '4.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1946,7 +1946,7 @@ function settingsBody() {
   ${state.role === 'researcher' ? `<div class="card flat" style="background:var(--soft)"><div class="sec-title" style="font-size:18px">المشرف المساعد</div><div class="small muted" style="margin:4px 0 10px">${aiCfg().provider ? 'مربوط بمفتاحك في ' + aiProviders[aiCfg().provider] + '، والمفتاح على هذا الجهاز وحده.' : 'غير مربوط بمفتاح. يمكنك نسخ طلب التقييم إلى مساعدك بحسابك.'}</div><button class="btn soft" data-act="aiSetup">${ic('spark', 'sm')} ${aiCfg().provider ? 'إدارة المفتاح' : 'اربط مفتاحك'}</button></div>` : ''}
   ${state.role === 'supervisor' ? `<div><div class="sec-title" style="font-size:18px">التنبيهات والمدد</div><div class="grid g2" style="gap:10px;margin-top:8px"><div class="field"><label for="aDays">نبّهني قبل الموعد بـ (أيام)</label><input class="input" id="aDays" type="number" inputmode="numeric" min="1" value="${st.alertDays}" /></div><div class="field"><label for="aPct">إذا كان الإنجاز دون (٪)</label><input class="input" id="aPct" type="number" inputmode="numeric" min="1" max="100" value="${st.alertPct}" /></div><div class="field"><label for="dM">المدة النظامية للماجستير (سنوات)</label><input class="input" id="dM" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.master ?? ''}" placeholder="حسب لائحة جامعتك" /></div><div class="field"><label for="dP">المدة النظامية للدكتوراه (سنوات)</label><input class="input" id="dP" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.phd ?? ''}" placeholder="حسب لائحة جامعتك" /></div></div><div class="row"><button class="btn soft" data-act="reportFileBtn">استيراد تقرير طالب من ملف</button><button class="btn soft" data-act="deptView">مؤشرات القسم</button></div></div>` : ''}
   <div class="row"><a class="btn soft" href="guide.html">${ic('help', 'sm')} دليل الاستخدام</a><button class="btn soft" data-act="loadDemo">جرّب بمثال</button></div>
-  <div class="xs muted">مَسار — الإصدار ${APP_VERSION}</div></div>`;
+  <div class="xs muted">مَسار — الإصدار ${APP_VERSION} · <a href="privacy.html" style="color:inherit">سياسة الخصوصية</a></div></div>`;
 }
 
 
@@ -2358,7 +2358,7 @@ function aiSetupBody() {
 }
 
 /* ===================== Google Drive الخاص بالمستخدم ===================== */
-const GOOGLE = { clientId: '', apiKey: '', appId: '' };
+const GOOGLE = { clientId: '1034052812948-i6k5h57jcbl2csijb2cu4fn2elh3195l.apps.googleusercontent.com', apiKey: 'AIzaSyAh3Z8LxL3-Tz5zsmNoeBIusKU8zSNT9bc', appId: '1034052812948' };
 const DRV = { token: '', exp: 0, folderId: '' };
 const driveReady = () => !!GOOGLE.clientId;
 async function driveAuth(interactive) {
