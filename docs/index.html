@@ -467,6 +467,7 @@ html.fs-l body{zoom:1.14}
 .role svg{width:30px;height:30px;color:var(--forest)}
 .role small{font-weight:500;font-size:12.5px;color:var(--muted)}
 
+.pv-bar{position:sticky;top:0;z-index:60;background:var(--gold);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 12px;line-height:1.6}.pv-bar a{color:#fff;text-decoration:underline;margin-inline-start:6px}
 .demo-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--gold-soft);color:var(--gold-ink);border-radius:var(--r-md);padding:10px 14px;font-size:13.5px;font-weight:600;margin-bottom:14px}
 .nudge{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--border);background:var(--soft);border-radius:var(--r-md);padding:12px 14px}
 
@@ -527,7 +528,7 @@ html.fs-l body{zoom:1.14}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '4.3';
+const APP_VERSION = '4.3.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -774,8 +775,10 @@ function loadState() {
   if (raw && !raw.version) { try { localStorage.setItem(STORAGE_KEY + '_before_v3', JSON.stringify(raw)); } catch (e) {} }
   return migrate(raw);
 }
-let state = loadState();
+const PREVIEW = /^#start\b/.test(location.hash);
+let state = PREVIEW ? migrate(null) : loadState();
 function save() {
+  if (PREVIEW) return;
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   catch (e) { toast('تعذّر الحفظ: مساحة المتصفح ممتلئة. احفظ نسخة احتياطية الآن.'); }
   if (window.__v4) scheduleAutoBackup();
@@ -2063,6 +2066,7 @@ function settingsBody() {
   <div class="grid g2" style="gap:10px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div>
   <div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div></div>
   <div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div>
+  <div><a class="linkbtn" href="#start" data-act="previewStart">اعرض شاشة البداية كما يراها مستخدم جديد</a></div>
   <div class="accs">
   ${sup ? '' : acc(`${ic('spark', 'sm')} المشرف المساعد`, c.provider ? 'مربوط بمفتاحك في ' + aiProviders[c.provider] : 'بلا مفتاح: يُنسخ الطلب إلى مساعدك', `<div class="small muted" style="margin-bottom:10px">المفتاح على هذا الجهاز وحده، ولا يدخل في النسخ الاحتياطية.</div><button class="btn soft" data-act="aiSetup">${c.provider ? 'إدارة المفتاح' : 'اربط مفتاحك'}</button>`)}
   ${acc(`${ic('bell', 'sm')} الألوان والتنبيهات`, 'متى يصير البند برتقاليًا' + (sup ? '، والمدد النظامية' : ''), `<div class="field"><label for="wDays">يتحوّل البند إلى البرتقالي قبل موعده بـ (أيام)</label><input class="input" id="wDays" type="number" inputmode="numeric" min="1" max="60" value="${st.warnDays || 7}" /><div class="hint">الأخضر في الموعد، والبرتقالي اقترب موعده، والأحمر تجاوزه.</div></div>
@@ -2094,7 +2098,7 @@ async function refreshStorage() {
   try { STOR.folder = (await IDB.get('dir')) || null; STOR.folderOk = STOR.folder ? (await STOR.folder.queryPermission({ mode: 'readwrite' })) === 'granted' : false; } catch (e) { STOR.folderOk = false; }
 }
 async function snapshotDaily() {
-  if (!hasUserData()) return;
+  if (PREVIEW || !hasUserData()) return;
   try {
     let snaps = (await IDB.get('snaps')) || [];
     if (snaps.length && snaps[0].day === today()) snaps[0] = { day: today(), at: Date.now(), data: JSON.stringify(state) };
@@ -2126,7 +2130,7 @@ function scheduleAutoBackup() {
     if (driveReady() && DRV.token && Date.now() - (state.settings.drive?.at || 0) > 10 * 60e3) driveSync(false);
   }, 20000);
 }
-function saveQuiet() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+function saveQuiet() { if (PREVIEW) return; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 function lastAnyBackup() { return Math.max(state.settings.lastBackupAt || 0, state.settings.folderBackupAt || 0, state.settings.drive?.at || 0); }
 function trustRows() {
   const st = state.settings, fs = folderSupported(), last = lastAnyBackup();
@@ -2631,6 +2635,7 @@ const A = {
     const ov = openSheet('استعد بياناتك', `<div class="pick"><button data-k="file">${ic('archive')}<span><b>من ملف نسخة احتياطية</b><small>حفظته من مَسار في «الملفات» أو iCloud أو غيرها</small></span></button><button data-k="drive">${ic('cloud')}<span><b>من Google Drive الخاص بك</b><small>إن كنت زامنت بياناتك من قبل</small></span></button></div>`, '');
     $$('.pick button', ov).forEach(b => b.onclick = () => { closeSheet(); b.dataset.k === 'file' ? A.restore() : driveRestore(); });
   },
+  previewStart(d, el, e) { e?.preventDefault(); location.hash = 'start'; location.reload(); },
   tipDone() { state.ui.firstTip = false; save(); render(); },
   chooseRole(d) { state.role = d.role; state.onboarded = true; state.ui.tab = d.role === 'researcher' ? 'today' : 'students'; save(); render(); },
   settings() {
@@ -3138,6 +3143,7 @@ window.addEventListener('resize', () => renderChrome());
 window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
 render();
 timerLoop();
+if (PREVIEW) document.body.insertAdjacentHTML('afterbegin', `<div class="pv-bar">معاينة لما يراه المستخدم الجديد، ولن يُحفظ فيها شيء. <a href="${location.pathname}">عُد إلى بياناتك</a></div>`);
 handleHash();
 window.addEventListener('hashchange', handleHash);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -3145,7 +3151,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 refreshStorage().then(snapshotDaily);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { snapshotDaily(); if (STOR.folder && STOR.folderOk) writeFolderBackup(false); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && !PREVIEW) { snapshotDaily(); if (STOR.folder && STOR.folderOk) writeFolderBackup(false); } });
 </script>
 </body>
 </html>
