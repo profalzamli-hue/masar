@@ -25,3 +25,7 @@ Third-party components bundled in docs/:
 - qrcode-generator (docs/vendor/qrcode.min.js), Copyright (c) 2009 Kazuhiko Arase, MIT License.
 - jsQR (docs/vendor/jsQR.min.js), Apache License 2.0, see docs/vendor/jsQR-LICENSE.txt.
 - IBM Plex Sans Arabic and Amiri fonts (docs/fonts/), SIL Open Font License 1.1.
+- KFGQPC HAFS Uthmanic Script v2.2 (docs/fonts/UthmanicHafs_V22.ttf), (c) King Fahd Glorious Quran
+  Printing Complex, Madinah. Free to use, copy and distribute; may not be sold, modified or altered.
+  Included unmodified; its licence is embedded in the font. Not covered by the MIT licence above.
+  خط الآيات: خط الرسم العثماني – حفص، من إصدار مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة.
