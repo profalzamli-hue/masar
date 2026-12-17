@@ -1,7 +1,7 @@
 {
   "name": "مَسار: رفيق رحلتك البحثية",
   "short_name": "مَسار",
-  "description": "رفيق رحلتك البحثية: ورد يومي حتى التسليم، وجذاذات ومصادر، ولوحة إشراف للمشرف.",
+  "description": "رفيق رحلتك البحثية: ورد يومي محسوب حتى موعد التسليم، وخطة وجذاذات، ومشرف مساعد بالذكاء الاصطناعي، ولوحة متابعة للمشرف. بياناتك على جهازك وحدك.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -28,6 +28,95 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "shortcuts": [
+    {
+      "name": "سجّل إنجازك",
+      "short_name": "سجّل",
+      "url": "./?do=log",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "ابدأ جلسة تركيز",
+      "short_name": "تركيز",
+      "url": "./?do=focus",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "جذاذة جديدة",
+      "short_name": "جذاذة",
+      "url": "./?do=juth",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "استقبل تقرير طالب",
+      "short_name": "تقرير",
+      "url": "./?do=report",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screens/today.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "يومك: وردك وجلسة التركيز"
+    },
+    {
+      "src": "screens/plan.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "خطة البحث بالأبواب والفصول"
+    },
+    {
+      "src": "screens/students.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "لوحة المشرف وطلابه"
+    },
+    {
+      "src": "screens/wide.jpg",
+      "sizes": "1366x900",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "مَسار على الكمبيوتر"
     }
   ]
 }

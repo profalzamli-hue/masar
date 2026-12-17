@@ -90,7 +90,9 @@ body.dark .brand-name{color:var(--ink)}
   .nav-desk{display:none}
   .nav-mob{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:45;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:2px 4px calc(4px + env(safe-area-inset-bottom));justify-content:space-around}
   .nav-mob button{flex-direction:column;gap:3px;font-size:11.5px;padding:8px 2px 6px;flex:1;min-height:58px}
-  .nav-mob button[aria-current="page"]::before{content:'';position:absolute;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+  .nav-mob button svg{box-sizing:content-box;padding:4px 16px;border-radius:16px;transition:background .2s,color .2s}
+  .nav-mob button[aria-current="page"] svg{background:var(--forest-soft)}
+  .nav-mob button[aria-current="page"] span{font-weight:700}
   body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
 }
 
@@ -363,6 +365,8 @@ body.dark .d-green,body.dark .d-done{background:#6FB59A}
 
 .empty{text-align:center;padding:28px 16px;color:var(--muted);background:var(--soft);border-radius:var(--r-md);border:1px dashed var(--border-strong)}
 .empty .btn{margin-top:12px}
+.empty::before{content:'';display:block;width:112px;height:78px;margin:0 auto 10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cellipse cx='60' cy='76' rx='48' ry='6' fill='%23194B3C' opacity='.07'/%3E%3Cpath d='M106 70C80 70 90 50 62 50S40 30 18 27' fill='none' stroke='%23B99B60' stroke-width='3.2' stroke-linecap='round' stroke-dasharray='.5 7.5'/%3E%3Ccircle cx='106' cy='70' r='5.5' fill='%23194B3C'/%3E%3Cpath d='M16 29V6' stroke='%23194B3C' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 7L2 12.5 16 18Z' fill='%23B99B60'/%3E%3C/svg%3E") center/contain no-repeat}
+body.dark .empty::before{opacity:.85;filter:brightness(1.6)}
 
 /* Juthadat */
 .jcard{border:1px solid var(--border);border-right:3px solid var(--forest);border-radius:var(--r-sm);background:var(--paper);padding:14px 16px}
@@ -467,6 +471,31 @@ html.fs-l body{zoom:1.14}
 .role svg{width:30px;height:30px;color:var(--forest)}
 .role small{font-weight:500;font-size:12.5px;color:var(--muted)}
 
+button,a,[data-act],.chip,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nav button,.btn,.chip,.role,.pick button,.seg button{-webkit-user-select:none;user-select:none}
+@media (hover:none){.btn:active,.role:active,.pick button:active,.chip:active,.nav button:active,.md-main:active,.scard:active,.seg button:active,.durseg button:active{transform:scale(.96);transition:transform .08s}}
+@media (display-mode:standalone){html,body{overscroll-behavior-y:none}}
+.topbar.scrolled{box-shadow:0 2px 14px rgba(0,0,0,.06)}
+#app{view-transition-name:page}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(page){animation:vtOut .14s ease-in both}
+::view-transition-new(page){animation:vtIn .24s cubic-bezier(.22,1,.36,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
+#splash{display:none}
+@media (display-mode:standalone){#splash{display:grid;position:fixed;inset:0;z-index:300;place-items:center;background:var(--bg,#FAF8F4);transition:opacity .3s}#splash img{width:96px;height:96px;animation:splashIn .5s cubic-bezier(.22,1,.36,1) both}}
+#splash.out{opacity:0;pointer-events:none}
+@keyframes splashIn{from{opacity:0;transform:scale(.86)}}
+.sheet .grab{cursor:grab}
+.streak{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px 5px 14px;border-radius:99px;background:var(--gold-soft);color:var(--gold-ink);font-size:14px;font-weight:600}
+.streak svg{width:18px;height:18px}
+.streak b{font-size:16px}
+#fx{position:fixed;inset:0;z-index:250;pointer-events:none}
+#cheer{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;z-index:260;transform:translate(-50%,-20px);opacity:0;background:var(--forest);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;font-size:15.5px;box-shadow:var(--shadow-lg);max-width:calc(100% - 32px);text-align:center;transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1);pointer-events:none}
+#cheer.on{opacity:1;transform:translate(-50%,0)}
+body.dark #cheer{background:var(--primary)}
+.tipcard .row{margin-top:8px}
+@media (prefers-reduced-motion:reduce){::view-transition-old(page),::view-transition-new(page){animation:none}#splash img{animation:none}.btn:active{transform:none}}
 .pv-bar{position:sticky;top:0;z-index:60;background:var(--gold);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 12px;line-height:1.6}.pv-bar a{color:#fff;text-decoration:underline;margin-inline-start:6px}
 .demo-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--gold-soft);color:var(--gold-ink);border-radius:var(--r-md);padding:10px 14px;font-size:13.5px;font-weight:600;margin-bottom:14px}
 .nudge{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--border);background:var(--soft);border-radius:var(--r-md);padding:12px 14px}
@@ -489,6 +518,7 @@ html.fs-l body{zoom:1.14}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="mark.svg" alt="" /></div>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./" aria-label="مَسار: الصفحة الرئيسية">
@@ -528,7 +558,7 @@ html.fs-l body{zoom:1.14}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '4.3.1';
+const APP_VERSION = '4.4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -813,6 +843,7 @@ function openSheet(title, body, foot = '') {
   document.body.appendChild(ov);
   sheetStack.push(ov);
   requestAnimationFrame(() => ov.classList.add('open'));
+  sheetSwipe(ov);
   const f = $('input:not([type=hidden]):not([type=checkbox]),textarea', ov);
   if (f && window.matchMedia('(min-width:761px)').matches) setTimeout(() => f.focus(), 80);
   return ov;
@@ -822,6 +853,92 @@ function closeSheet() {
   if (!ov) return;
   ov.classList.remove('open');
   setTimeout(() => ov.remove(), 200);
+}
+function haptic(k) {
+  try { if (navigator.vibrate && /Android/i.test(navigator.userAgent)) { navigator.vibrate(k === 'success' ? [12, 70, 20] : 8); return; } } catch (e) {}
+  try { // iOS 18+: مفتاح النظام يصدر اهتزازًا خفيفًا عند تبديله
+    if (!/iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+    let l = $('#hapSw');
+    if (!l) { l = document.createElement('label'); l.id = 'hapSw'; l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none'; l.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(l); }
+    l.click();
+  } catch (e) {}
+}
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function vt(fn) { if (document.startViewTransition && !reduceMotion() && !sheetStack.length) { try { document.startViewTransition(fn); return; } catch (e) {} } fn(); }
+function sheetSwipe(ov) {
+  const sh = $('.sheet', ov);
+  if (!sh || !window.matchMedia('(pointer:coarse) and (max-width:760px)').matches) return;
+  let y0 = null, dy = 0, t0 = 0, drag = false;
+  sh.addEventListener('touchstart', e => { if (e.touches.length > 1 || (sh.scrollTop > 2 && !e.target.closest('.grab,.sheet-head'))) return; y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); drag = false; }, { passive: true });
+  sh.addEventListener('touchmove', e => {
+    if (y0 == null) return;
+    dy = e.touches[0].clientY - y0;
+    if (!drag && dy > 6 && sh.scrollTop <= 0) { drag = true; sh.style.transition = 'none'; }
+    if (!drag) { if (dy < -6) y0 = null; return; }
+    if (e.cancelable) e.preventDefault();
+    sh.style.transform = `translateY(${Math.max(0, dy)}px)`;
+  }, { passive: false });
+  const end = () => {
+    if (y0 == null) return; y0 = null; if (!drag) return; drag = false;
+    sh.style.transition = '';
+    const v = dy / Math.max(1, Date.now() - t0);
+    if (dy > 120 || (dy > 45 && v > .55)) { sh.style.transform = 'translateY(110%)'; haptic(); if (sheetStack[sheetStack.length - 1] === ov) closeSheet(); }
+    else sh.style.transform = '';
+  };
+  sh.addEventListener('touchend', end); sh.addEventListener('touchcancel', end);
+}
+function confetti() {
+  if (reduceMotion()) return;
+  const cv = document.createElement('canvas'); cv.id = 'fx'; document.body.appendChild(cv);
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W0 = innerWidth, H0 = innerHeight;
+  cv.width = W0 * dpr; cv.height = H0 * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const cols = ['#194B3C', '#B99B60', '#D9BE88', '#2E7A62', '#E8DCC0'];
+  const P = Array.from({ length: 110 }, () => ({ x: W0 / 2 + (Math.random() - .5) * 60, y: H0 * .38, vx: (Math.random() - .5) * 11, vy: -Math.random() * 12 - 4, r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[Math.random() * cols.length | 0] }));
+  const t0 = performance.now();
+  (function f(t) {
+    const k = (t - t0) / 1600; g.clearRect(0, 0, W0, H0);
+    if (k >= 1) { cv.remove(); return; }
+    g.globalAlpha = 1 - Math.max(0, k - .7) / .3;
+    for (const q of P) { q.vy += .32; q.vx *= .985; q.x += q.vx; q.y += q.vy; q.a += q.va; g.save(); g.translate(q.x, q.y); g.rotate(q.a); g.fillStyle = q.c; g.fillRect(-q.r / 2, -q.r / 4, q.r, q.r / 2); g.restore(); }
+    requestAnimationFrame(f);
+  })(t0);
+}
+function celebrate(msg) {
+  haptic('success'); confetti();
+  $('#cheer')?.remove();
+  const el = document.createElement('div'); el.id = 'cheer'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('on'));
+  setTimeout(() => { el.classList.remove('on'); setTimeout(() => el.remove(), 400); }, 3200);
+}
+function checkWins() {
+  if (!state.onboarded || state.role !== 'researcher' || PREVIEW) return;
+  const p = activeProject(); if (!p || p.demo) return;
+  const W0 = state.ui.wins || (state.ui.wins = {}), c = calc(p), t = today();
+  const chDone = p.chapters.filter(x => x.status === 'مكتمل').length, miles = [25, 50, 75, 100].filter(m => c.donePct >= m);
+  const r = W0[p.id];
+  W0[p.id] = { day: c.quotaW > 0 && c.tw >= c.quotaW ? t : (r?.day || ''), miles, ch: chDone };
+  saveQuiet();
+  if (!r) return; // أول مرة: نحفظ الحال ولا نحتفل بما سبق
+  const newMile = miles.filter(m => !r.miles.includes(m)).pop();
+  if (newMile) return celebrate(newMile === 100 ? 'بلغت هدف رسالتك كاملًا. مبارك، وبقيت المراجعة.' : `بلغت ${pct(newMile)} من رسالتك. واصل، فالطريق يقصر.`);
+  if (chDone > (r.ch || 0)) return celebrate('أتممت فصلًا. أحسنت، فهذه لبنة تامة.');
+  if (W0[p.id].day === t && r.day !== t) return celebrate('أتممت وردك اليوم. بارك الله في وقتك.');
+}
+function dailyRemind() {
+  const p = activeProject(); if (!p) return;
+  const ov = openSheet('ذكّرني بوردي', `<p class="small" style="color:var(--ink2);margin-bottom:12px">يُضاف تذكير إلى تقويم جوالك في أيام عملك حتى موعد التسليم، فيصلك تنبيه حتى لو كان مَسار مغلقًا. لا يمر شيء عبر خادم.</p><div class="field"><label for="remT">وقت التذكير</label><input class="input" id="remT" type="time" value="${state.ui.remT || '20:00'}" /></div>`, `<button class="btn primary" data-ok>أضف إلى التقويم</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+  $('[data-ok]', ov).onclick = () => {
+    const tm = (val('remT') || '20:00').replace(':', ''), d0 = today().replace(/-/g, ''), end = (validIso(p.deadline) ? p.deadline : addDays(today(), 365)).replace(/-/g, '');
+    state.ui.remT = val('remT') || '20:00'; save();
+    const days = (p.workDays.length ? p.workDays : DEFAULT_WORKDAYS).map(i => ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][i]).join(',');
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), url = location.origin + location.pathname;
+    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Masar//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:${uid('day')}@masar`, `DTSTAMP:${stamp}`,
+      `DTSTART:${d0}T${tm}00`, `DTEND:${d0}T${tm}00`, `RRULE:FREQ=WEEKLY;BYDAY=${days};UNTIL=${end}T235959`, `SUMMARY:${icsEsc('مَسار: وردك اليوم')}`,
+      `DESCRIPTION:${icsEsc('افتح مَسار وسجّل ما كتبت، ولو صفحة واحدة. ' + url)}`, `URL:${url}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', `DESCRIPTION:${icsEsc('مَسار: وردك اليوم')}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+    const blob = new Blob([L.map(icsFold).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'masar-daily.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+    closeSheet(); toast('افتح الملف واختر «إضافة إلى التقويم»');
+  };
 }
 function closeAllSheets() { while (sheetStack.length) closeSheet(); }
 function confirmBox(title, body, okLabel = 'تأكيد', danger = false) {
@@ -1229,10 +1346,10 @@ function dayHero(p, c) {
   const parts = [c.quotaW ? clamp(c.tw / c.quotaW, 0, 1) : 1];
   if (p.readingTarget > 0) parts.push(c.quotaR ? clamp(c.tr / c.quotaR, 0, 1) : 1);
   const lvl = Math.round(sum(parts) / parts.length * 100);
-  const name = (state.profile.name || '').trim().split(/\s+/)[0];
+  const name = (state.profile.name || '').trim().split(/\s+/)[0], stk = streak(p);
   return `<section class="dayhero">
     <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span><span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div>
-    <div class="greet"><h1>${greeting()}${name ? '، ' + esc(name) : ''}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p></div>
+    <div class="greet"><h1>${greeting()}${name ? '، ' + esc(name) : ''}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p>${stk > 0 ? `<div class="streak" title="أيام عمل متتابعة سجّلت فيها إنجازًا. أيام الراحة لا تقطعها."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="currentColor"/></svg><span>${cw(stk, W.day)} من الإنجاز المتواصل</span></div>` : ''}</div>
     <div class="orb-wrap"><button class="orb ${state.timer.startedAt ? 'run' : ''}" id="orb" data-act="timerToggle" style="--lvl:${lvl}%" data-lvl="${lvl}" data-tw="${c.tw}" data-qw="${c.quotaW}" aria-label="ورد اليوم ${pct(lvl)}. اضغط لتبدأ جلسة عمل مركّز أو توقفها"><span class="liquid" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span><span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>
     <div class="orb-hint" id="orbHint"></div>
     <div class="durseg" id="timerDur" aria-label="مدة الجلسة">${[25, 45, 60].map(m => `<button data-act="timerDur" data-m="${m}" aria-pressed="${state.timer.duration === m}">${ar(m)} د</button>`).join('')}${state.timer.startedAt || state.timer.elapsedMs ? `<button data-act="timerReset" class="rst">إعادة</button>` : ''}</div>
@@ -1293,6 +1410,7 @@ function render() {
   else html = state.ui.studentId ? viewStudent() : ({ students: viewStudents, meetings: viewMeetings, dept: viewDept })[state.ui.tab]();
   app.innerHTML = demoBanner() + html;
   updateTimerUI();
+  if (state.onboarded && state.role === 'researcher' && state.ui.tab === 'today') setTimeout(checkWins, 120);
 }
 function demoBanner() {
   if (!state.onboarded) return '';
@@ -1365,7 +1483,7 @@ function obSupervisor() {
 }
 function firstTip() {
   if (!state.ui.firstTip) return '';
-  return `<div class="tipcard"><div><b>أول مرة؟ ثلاثة أشياء تكفيك</b><ul><li>اضغط الفقاعة لتبدأ جلسة عمل مركّز.</li><li>اكتب «كتبت ٢» في «سجّل بسرعة» ليُحسب إنجازك.</li><li>أضف فصول رسالتك من «الخطة».</li></ul></div><button class="btn soft sm" data-act="tipDone">فهمت</button></div>`;
+  return `<div class="tipcard"><div><b>أول مرة؟ ثلاثة أشياء تكفيك</b><ul><li>اضغط الفقاعة لتبدأ جلسة عمل مركّز.</li><li>اكتب «كتبت ٢» في «سجّل بسرعة» ليُحسب إنجازك.</li><li>أضف فصول رسالتك من «الخطة».</li></ul></div><div class="row"><button class="btn soft sm" data-act="dailyRemind">${ic('bell', 'sm')} ذكّرني يوميًا</button></div></div><button class="btn soft sm" data-act="tipDone">فهمت</button></div>`;
 }
 
 /* ===================== الباحث: اليوم ===================== */
@@ -1410,7 +1528,7 @@ function viewToday() {
       <div class="small muted" style="margin-top:6px">كتبتَ ${cw(c.written, W.page)} من ${cw(c.target, W.page)}${p.targetFromPlan ? ' (هدف الخطة)' : ''}، وبقي ${cw(c.remainW, W.page)} في ${cw(c.wdLeft, W.day)} من أيام العمل.</div>
     </div>
     <div class="card" ${isThu ? 'style="border-color:var(--gold)"' : ''}>
-      <div class="between"><div class="card-k">أسبوعك</div>${isThu ? '<span class="badge b-gold">الخميس: وقت المراجعة</span>' : st > 1 ? `<span class="badge b-gold">${cw(st, W.day)} متتابعة</span>` : ''}</div>
+      <div class="between"><div class="card-k">أسبوعك</div>${isThu ? '<span class="badge b-gold">الخميس: وقت المراجعة</span>' : ''}</div>
       <div class="week" aria-label="إنجاز آخر سبعة أيام">${week}</div>
       <div class="grid" style="margin-top:10px;gap:8px;grid-template-columns:repeat(3,1fr)">
         <div><div class="card-t">${ar(wkW)}</div><div class="xs muted">صفحة كتابة</div></div>
@@ -2066,6 +2184,7 @@ function settingsBody() {
   <div class="grid g2" style="gap:10px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div>
   <div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div></div>
   <div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div>
+  ${!sup && activeProject() ? `<div><button type="button" class="btn soft sm" data-act="dailyRemind">${ic('bell', 'sm')} ذكّرني بوردي في أيام عملي</button></div>` : ''}
   <div><a class="linkbtn" href="#start" data-act="previewStart">اعرض شاشة البداية كما يراها مستخدم جديد</a></div>
   <div class="accs">
   ${sup ? '' : acc(`${ic('spark', 'sm')} المشرف المساعد`, c.provider ? 'مربوط بمفتاحك في ' + aiProviders[c.provider] : 'بلا مفتاح: يُنسخ الطلب إلى مساعدك', `<div class="small muted" style="margin-bottom:10px">المفتاح على هذا الجهاز وحده، ولا يدخل في النسخ الاحتياطية.</div><button class="btn soft" data-act="aiSetup">${c.provider ? 'إدارة المفتاح' : 'اربط مفتاحك'}</button>`)}
@@ -2610,9 +2729,12 @@ async function copyText(t, msg = 'نُسخ') {
   catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(msg); } catch (er) { toast('تعذّر النسخ'); } ta.remove(); }
 }
 const A = {
-  tab(d) { state.ui.tab = d.tab; state.ui.studentId = null; save(); render(); window.scrollTo(0, 0); },
-  obRole(d) { state.ui.ob = d.role; state.role = d.role; save(); render(); window.scrollTo(0, 0); setTimeout(() => $('#qsTitle')?.focus(), 80); },
-  obBack() { state.ui.ob = ''; save(); render(); },
+  tab(d) {
+    if (state.ui.tab === d.tab && !state.ui.studentId) { window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); return; }
+    haptic(); vt(() => { state.ui.tab = d.tab; state.ui.studentId = null; save(); render(); window.scrollTo(0, 0); });
+  },
+  obRole(d) { haptic(); state.ui.ob = d.role; state.role = d.role; save(); vt(render); window.scrollTo(0, 0); setTimeout(() => $('#qsTitle')?.focus(), 80); },
+  obBack() { state.ui.ob = ''; save(); vt(render); },
   obTheme(d) { state.theme = d.v; save(); render(); },
   obFont(d) { state.font = d.v; save(); render(); },
   obStart() {
@@ -2636,6 +2758,7 @@ const A = {
     $$('.pick button', ov).forEach(b => b.onclick = () => { closeSheet(); b.dataset.k === 'file' ? A.restore() : driveRestore(); });
   },
   previewStart(d, el, e) { e?.preventDefault(); location.hash = 'start'; location.reload(); },
+  dailyRemind() { dailyRemind(); },
   tipDone() { state.ui.firstTip = false; save(); render(); },
   chooseRole(d) { state.role = d.role; state.onboarded = true; state.ui.tab = d.role === 'researcher' ? 'today' : 'students'; save(); render(); },
   settings() {
@@ -2919,7 +3042,7 @@ const A = {
     const s = state.students.find(x => x.id === d.id);
     withUndo(`نُقل «${s.studentName}» إلى طلاب الإشراف`, () => { s.rel = 'sup'; state.ui.srel = 'sup'; if (!s.stages.length) { s.stages = makeStages(today(), validIso(s.deadline) ? s.deadline : addDays(today(), 540)); s.stages[0].done = true; s.stage = currentStage(s.stages)?.name || s.stage; } });
   },
-  openStudent(d) { state.ui.studentId = d.id; save(); render(); window.scrollTo(0, 0); },
+  openStudent(d) { vt(() => { state.ui.studentId = d.id; save(); render(); window.scrollTo(0, 0); }); },
   backStudents() { state.ui.studentId = null; save(); render(); },
   newStudent() { openSheet('طالب جديد', studentForm(null), `<button class="btn primary" data-act="saveStudent">إضافة</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
   editStudent(d) { const s = state.students.find(x => x.id === d.id); openSheet('بيانات الطالب', studentForm(s), `<button class="btn primary" data-act="saveStudent" data-id="${s.id}">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
@@ -3143,6 +3266,17 @@ window.addEventListener('resize', () => renderChrome());
 window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
 render();
 timerLoop();
+(function () { const sp = $('#splash'); if (sp) { setTimeout(() => sp.classList.add('out'), 260); setTimeout(() => sp.remove(), 700); } })();
+window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled', scrollY > 4), { passive: true });
+(function () {
+  const q = new URLSearchParams(location.search).get('do'); if (!q) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (!state.onboarded) return;
+  if (state.role === 'supervisor') { if (q === 'report') setTimeout(() => A.receiveSheet(), 80); return; }
+  if (!activeProject()) return;
+  state.ui.tab = q === 'juth' ? 'juth' : 'today'; state.ui.studentId = null; render();
+  setTimeout(() => { if (q === 'log') A.logSheet(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
+})();
 if (PREVIEW) document.body.insertAdjacentHTML('afterbegin', `<div class="pv-bar">معاينة لما يراه المستخدم الجديد، ولن يُحفظ فيها شيء. <a href="${location.pathname}">عُد إلى بياناتك</a></div>`);
 handleHash();
 window.addEventListener('hashchange', handleHash);
