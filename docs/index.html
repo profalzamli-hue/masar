@@ -490,6 +490,7 @@ button,a,[data-act],.chip,label{touch-action:manipulation;-webkit-tap-highlight-
 .streak{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px 5px 14px;border-radius:99px;background:var(--gold-soft);color:var(--gold-ink);font-size:14px;font-weight:600}
 .streak svg{width:18px;height:18px}
 .streak b{font-size:16px}
+.wn-list{display:grid;gap:14px;margin:4px 0 6px}.wn{display:flex;gap:14px;align-items:flex-start}.wn>svg{flex:none;width:26px;height:26px;padding:9px;border-radius:14px;background:var(--forest-soft);color:var(--forest);box-sizing:content-box}.wn b{font-size:16px}
 #fx{position:fixed;inset:0;z-index:250;pointer-events:none}
 #cheer{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;z-index:260;transform:translate(-50%,-20px);opacity:0;background:var(--forest);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;font-size:15.5px;box-shadow:var(--shadow-lg);max-width:calc(100% - 32px);text-align:center;transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1);pointer-events:none}
 #cheer.on{opacity:1;transform:translate(-50%,0)}
@@ -558,7 +559,7 @@ body.dark #cheer{background:var(--primary)}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '4.4';
+const APP_VERSION = '4.4.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -771,6 +772,7 @@ function migrate(raw) {
   const legacy = !raw.version;
   s.theme = ['light', 'dark', 'auto'].includes(raw.theme) ? raw.theme : 'auto';
   s.font = raw.font === 'l' ? 'l' : 'n';
+  s.seenVer = typeof raw.seenVer === 'string' ? raw.seenVer : '';
   s.deviceId = raw.deviceId || s.deviceId;
   s.profile = { name: raw.profile?.name && raw.profile.name !== 'باحث / عضو هيئة تدريس' ? raw.profile.name : '', role: raw.profile?.role && !/حفظ محلي|صلاحية محلية/.test(raw.profile.role) ? raw.profile.role : '' };
   Object.assign(s.settings, raw.settings || {});
@@ -3277,11 +3279,39 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   state.ui.tab = q === 'juth' ? 'juth' : 'today'; state.ui.studentId = null; render();
   setTimeout(() => { if (q === 'log') A.logSheet(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
+(function () {
+  const V = '4.4';
+  if (PREVIEW || state.seenVer === V) return;
+  if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
+  setTimeout(() => {
+    if (sheetStack.length) return;
+    state.seenVer = V; saveQuiet();
+    const r = state.role === 'researcher' && activeProject();
+    const li = [
+      ['spark', 'مظهر أنعم', 'تنقّل سلس بين الأقسام، والنوافذ تُغلق بسحبها إلى الأسفل.'],
+      r ? ['today', 'سلسلة إنجازك', 'عدّاد لأيام إنجازك المتتابعة، واحتفال حين تُتم وردك أو فصلًا من رسالتك.'] : ['users', 'متابعة أوضح', 'لوحة طلابك بتصميم جديد، واختصار «استقبل تقرير طالب» من أيقونة التطبيق.'],
+      r ? ['bell', 'تذكير يومي', 'يضاف إلى تقويم جوالك في أيام عملك، فيصلك ولو كان مَسار مغلقًا.'] : ['bell', 'تذكير بالمواعيد', 'أضف أي بند متأخر إلى تقويمك بضغطة.'],
+      ['gear', 'على راحتك', 'اختر المظهر (نهاري أو ليلي) وحجم الخط من الإعدادات.']
+    ].map(([i, t, d]) => `<div class="wn">${ic(i)}<div><b>${t}</b><div class="small muted">${d}</div></div></div>`).join('');
+    const ov = openSheet('الجديد في مَسار', `<div class="wn-list">${li}</div>`, `${r ? `<button class="btn soft" data-rem>${ic('bell', 'sm')} ذكّرني يوميًا</button>` : ''}<button class="btn primary" data-act="closeSheet">ابدأ</button>`);
+    $('[data-rem]', ov)?.addEventListener('click', () => { closeSheet(); dailyRemind(); });
+  }, 700);
+})();
 if (PREVIEW) document.body.insertAdjacentHTML('afterbegin', `<div class="pv-bar">معاينة لما يراه المستخدم الجديد، ولن يُحفظ فيها شيء. <a href="${location.pathname}">عُد إلى بياناتك</a></div>`);
 handleHash();
 window.addEventListener('hashchange', handleHash);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  // حين تصل نسخة جديدة: تُحمَّل فورًا إن كان التطبيق في الخلفية، وإلا يُعرض زر «حدّث الآن»
+  let hadCtrl = !!navigator.serviceWorker.controller, reloading = false;
+  const reloadNow = () => { if (reloading) return; reloading = true; saveQuiet(); location.reload(); };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadCtrl) { hadCtrl = true; return; }
+    if (document.hidden || !state.onboarded) return reloadNow();
+    toast('وصلت نسخة جديدة من مَسار', { label: 'حدّث الآن', fn: reloadNow });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) reloadNow(); }, { once: true });
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 refreshStorage().then(snapshotDaily);
