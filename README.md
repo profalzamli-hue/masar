@@ -91,3 +91,15 @@ cd docs && python3 -m http.server 8765
 ## English summary
 
 Masar is a privacy-first, offline-capable PWA that helps graduate researchers and their supervisors in Arabic and Islamic studies keep a daily writing pace, structured research notes, dated supervision minutes with obligations on both sides, research-proposal approval tracking, and an AI "assistant supervisor" that scores chapter drafts. There is no server: data lives in the user's browser, backups go to a folder or Google Drive the user owns, and everything exchanged between devices travels in URL fragments. Single-file app in `docs/index.html`, no build step, MIT licensed.
+
+## ميثاق البساطة
+
+قيمة مَسار أنه أداة متابعة وانضباط، لا محرر نصوص ولا مكتبة شاملة. وكل تطوير يلتزم بما يلي:
+
+1. **سؤال واحد لكل شاشة.** «اليوم»: ماذا أفعل الآن؟ «الخطة»: أين أنا من بحثي؟ «الجذاذات»: أين مادتي؟ «المساعد»: هل مبحثي جيد؟ «المشرف»: ما المطلوب بيننا؟ وما لا يجيب عن سؤال الشاشة ينتقل إلى غيرها.
+2. **مستويان لا ثالث لهما (الإفصاح التدريجي، نيلسن).** ما يُحتاج كل يوم ظاهر، وما سواه تحت قسم مطوي أو شاشة ثانية. لا طيّ داخل طيّ.
+3. **قسم واحد ظاهر.** الصفحات الطويلة تُقسم بشريط أقسام (`secTabs`)، ويُعرض منها قسم واحد كل مرة.
+4. **يحسب التطبيق ولا يسأل (قانون تِسلر).** الورد والألوان والمواعيد المقترحة تُحسب تلقائيًا، والإعدادات للاستثناء.
+5. **ميزانية ثابتة.** خمسة أقسام للباحث وقسمان للمشرف. الصفحة الرئيسية لا تزيد على شاشة ونصف على الجوال. زر أساسي واحد في كل شاشة، والأفعال النادرة (الترتيب والحذف) داخل نافذة التعديل.
+6. **بوابة الإضافة («قل لا أولًا»، Basecamp).** لا تدخل ميزة إلا إذا خدمت المتابعة والانضباط، واحتاجها أكثر المستخدمين، ولم يُغنِ عنها التكامل مع أداة أخرى. ومثاله: بيانات الطبعات وصيغ التوثيق تُؤخذ من [مسند](https://masnad.org) بدل بناء مكتبة. وكل إضافة تقابلها إزالة أو إخفاء.
+7. **قِس قبل أن تحكم.** عدد العناصر القابلة للضغط وطول كل شاشة يُقاسان بعد كل إصدار؛ وهما في الإصدار ٤٫٢: «اليوم» ٢١ عنصرًا في شاشة ونصف، و«الخطة» ٩ عناصر.
