@@ -219,6 +219,45 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
 .tbl.st tr.cur .pnum{background:var(--forest);color:#fff}
 .approved{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--forest-soft);color:var(--forest);font-weight:700;border-radius:var(--r-sm,10px);padding:10px 12px;margin-bottom:8px}
 .approved .btn{margin-right:auto}
+
+/* الثقة والخصوصية */
+.trust{border:1px solid color-mix(in srgb,var(--forest) 30%,transparent);background:var(--forest-soft);border-radius:var(--r-md);padding:14px 16px}
+.trust-h{display:flex;gap:12px;align-items:flex-start}
+.trust-h>svg{width:28px;height:28px;flex:none;color:var(--forest);margin-top:2px}
+.trust-h b{display:block;font-size:16.5px;color:var(--forest);margin-bottom:2px}
+.trust-h span{font-size:14.5px;color:var(--ink2);line-height:1.75}
+.trow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--forest) 16%,transparent);margin-top:10px}
+.trow+.trow{margin-top:0}
+.trow .tic{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--paper);color:var(--muted);flex:none}
+.trow.ok .tic{color:var(--good);background:var(--good-soft)}
+.trow.warn .tic{color:var(--warn);background:var(--warn-soft)}
+.trow .tbody{flex:1;min-width:0}.trow .tbody b{display:block;font-size:14.5px}.trow .tbody span{font-size:13px;color:var(--ink2);line-height:1.6}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+.linkbtn{background:none;border:0;color:var(--forest);font-weight:600;text-decoration:underline;cursor:pointer;padding:4px;font-size:13.5px}
+.qrbox{background:#fff;border-radius:var(--r-md);padding:14px;max-width:340px;margin:0 auto}.qrbox svg{width:100%;height:auto;display:block}
+.scanbox{position:relative;max-width:420px;margin:0 auto;border-radius:var(--r-md);overflow:hidden;background:#000;aspect-ratio:3/4}
+.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.scanframe{position:absolute;inset:18%;border:3px solid var(--gold);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.mono-lines{line-height:1.9}
+/* المشرف المساعد */
+.qc{display:grid;gap:2px}
+.qc-r{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border)}
+.qc-r:first-child{border-top:0}.qc-r .dot{margin-top:8px}
+.qc-r b{display:block;font-size:14.5px}.qc-r span{font-size:13.5px;color:var(--ink2);line-height:1.6}
+.ev-head{display:flex;gap:14px;align-items:flex-start}
+.ev-score{flex:none;width:76px;height:76px;border-radius:50%;background:var(--forest);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px var(--gold)}
+.ev-score b{font-size:24px;line-height:1}.ev-score span{font-size:11.5px;opacity:.9}
+.crit{display:grid;gap:8px;margin-top:14px}
+.cr{display:grid;grid-template-columns:minmax(120px,1.3fr) 2fr 22px;gap:10px;align-items:center;font-size:13.5px}
+.cr-t{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.cr-t i{display:block;height:100%;border-radius:99px}
+.cr b{text-align:center}
+.ev-raw{white-space:pre-wrap;line-height:1.85;color:var(--ink2);margin-top:8px;max-height:60vh;overflow:auto}
+.ev-mini{display:flex;flex-direction:column;align-items:center;min-width:52px}.ev-mini b{font-size:18px;color:var(--forest)}.ev-mini span{font-size:11.5px}.ev-mini .up{color:var(--good)}.ev-mini .down{color:var(--danger)}
+/* المؤشرات */
+.hb{display:grid;grid-template-columns:minmax(90px,1.2fr) 2fr auto;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}
+.hb-t{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.hb-t i{display:block;height:100%;border-radius:99px}
+.hb-n{font-weight:700;min-width:28px;text-align:left}.hb-n small{display:block;font-weight:600;color:var(--danger);font-size:11px}
+@media (max-width:600px){.cr{grid-template-columns:1fr 70px 18px}}
 /* الصفحة الرئيسية: يومي، والتحية، والفقاعة */
 .dayhero{text-align:center;padding-bottom:6px}
 .myday{background:var(--soft);border-radius:var(--r-md);text-align:right}
@@ -415,13 +454,16 @@ body.dark .welcome h1{color:var(--ink)}
 </div>
 <input type="file" id="fileRestore" accept=".json,application/json" class="hidden" data-change="restoreFile" />
 <input type="file" id="fileReport" accept=".json,application/json" class="hidden" data-change="reportFile" />
+<input type="file" id="fileDocx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" data-change="docxFile" />
+<input type="file" id="fileTpl" accept=".json,application/json" class="hidden" data-change="tplFile" />
+<input type="file" id="fileAgg" accept=".json,application/json" class="hidden" data-change="aggFile" />
 <div id="printArea" class="pr"></div>
 
 <script>
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '3.4';
+const APP_VERSION = '4.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -537,6 +579,10 @@ const IC = {
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+  cloud: '<path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.34 9.5 4.75 4.75 0 0 0 6.5 19z"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3M17.5 17.5h.01"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
   chev: '<path d="m6 15 6-6 6 6"/>',
   send: '<path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
   chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2-5.3A8.4 8.4 0 1 1 21 11.5z"/>',
@@ -583,8 +629,8 @@ function freshState() {
     version: 3, theme: 'auto', role: null, onboarded: false,
     deviceId: uid('dev'),
     profile: { name: '', role: '' },
-    settings: { alertDays: 14, alertPct: 75, warnDays: 7, durations: { master: null, phd: null }, lastBackupAt: null, backupNudgeAt: null },
-    activeProjectId: null,
+    settings: { alertDays: 14, alertPct: 75, warnDays: 7, durations: { master: null, phd: null }, lastBackupAt: null, backupNudgeAt: null, folderBackupAt: null, tpl: null, drive: {} },
+    activeProjectId: null, dept: [],
     projects: [], sources: [], students: [], supervisionLogs: [],
     timer: { projectId: null, duration: 25, startedAt: null, elapsedMs: 0 },
     ui: { tab: 'today', srel: 'sup', studentId: null, jq: '', jcat: 'الكل', jch: '', jsrc: '', sfilter: 'all', mfilter: '', sview: 'cards' }
@@ -607,6 +653,7 @@ function normProject(p) {
     obstacles: (p.obstacles || []).map(normObs),
     chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ' })),
     juthadat: (p.juthadat || []).map(j => ({ id: j.id || uid('j'), category: CATS.includes(j.category) ? j.category : 'نقل حرفي', text: String(j.text || ''), source: String(j.source || ''), sourceId: j.sourceId || '', location: String(j.location || ''), chapterId: j.chapterId || '', createdAt: j.createdAt || Date.now() })),
+    evals: Array.isArray(p.evals) ? p.evals.slice(-60) : [], share: p.share && p.share.fileId ? p.share : null,
     demo: !!p.demo
   };
 }
@@ -649,6 +696,10 @@ function migrate(raw) {
   s.activeProjectId = s.projects.some(p => p.id === raw.activeProjectId) ? raw.activeProjectId : (s.projects[0]?.id || null);
   if (raw.timer && !legacy) s.timer = Object.assign(s.timer, raw.timer);
   if (raw.ui && !legacy) s.ui = Object.assign(s.ui, raw.ui, { studentId: null });
+  s.settings.tpl = normTpl(raw.settings?.tpl);
+  s.settings.drive = Object.assign({}, raw.settings?.drive || {});
+  s.dept = Array.isArray(raw.dept) ? raw.dept.filter(x => x && normAgg(x.data)) : [];
+  if (s.ui.tab === 'sources') s.ui.tab = 'juth';
   if (!s.role) s.ui.tab = 'today';
   return s;
 }
@@ -662,6 +713,7 @@ let state = loadState();
 function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   catch (e) { toast('تعذّر الحفظ: مساحة المتصفح ممتلئة. احفظ نسخة احتياطية الآن.'); }
+  if (window.__v4) scheduleAutoBackup();
 }
 save();
 
@@ -810,7 +862,7 @@ function viewSupNotes() {
   ${n.nx ? `<label class="check" style="margin-top:6px">${m ? `<input type="checkbox" data-change="toggleMs" data-id="${m.id}" ${m.done ? 'checked' : ''} />` : ''}<span class="small"><span class="badge b-neutral">عليّ</span> ${esc(n.nx)}${validIso(n.nd) ? ' — ' + fmtShort(n.nd) : ''} ${stBadge(dueState(n.nd, m && m.done))}</span></label>` : ''}
   ${n.sx ? `<div class="small" style="margin-top:6px"><span class="badge b-gold">على المشرف</span> ${esc(n.sx)}${validIso(n.sd) ? ' — ' + fmtShort(n.sd) : ''} ${stBadge(dueState(n.sd, n.sdn))}</div>` : ''}</div>`; }).join('')}</div>` : `<div class="empty"><div class="card-t" style="color:var(--ink)">لا ملاحظات من مشرفك بعد</div><div class="small">بعد كل لقاء يرسل لك مشرفك المحضر رابطًا. اضغطه فيصل إلى هنا، ويصير «المطلوب التالي» مهمة في خطتك بموعدها.</div></div>`;
   return `${projectChips()}
-  <div class="page-head"><div class="page-title">ملاحظات المشرف</div><div class="row"><button class="btn soft" data-act="pasteNote">${ic('link', 'sm')} الصق ملاحظة</button><button class="btn primary" data-act="reportSheet">${ic('share', 'sm')} أرسل تقريرًا لمشرفك</button></div></div>
+  <div class="page-head"><div class="page-title">ملاحظات المشرف</div><div class="row"><button class="btn soft" data-act="scanNote">${ic('camera', 'sm')} امسح رمزًا</button><button class="btn soft" data-act="pasteNote">${ic('link', 'sm')} الصق ملاحظة</button><button class="btn primary" data-act="reportSheet">${ic('share', 'sm')} أرسل تقريرًا لمشرفك</button></div></div>
   <div class="card" style="margin-bottom:14px"><div class="sec-title">المطلوبات</div><div class="xs muted" style="margin-bottom:4px">ما عليك وما على مشرفك، من محاضر اللقاءات.</div>${itemsTable(itemsForProject(p), 'res')}</div>
   <div class="card"><div class="sec-title" style="margin-bottom:8px">محاضر اللقاءات</div>${list}</div>`;
 }
@@ -872,12 +924,13 @@ function normStage(x) { return { id: x.id || uid('stg'), name: String(x.name || 
 function normObs(o) { return { id: o.id || uid('ob'), text: String(o.text || ''), solution: String(o.solution || ''), owner: OWNERS.includes(o.owner) ? o.owner : 'الباحث', status: o.status === 'حُلّ' ? 'حُلّ' : 'قائم', stageId: o.stageId || '', origin: o.origin || '', createdAt: validIso(o.createdAt) ? o.createdAt : today() }; }
 function makeStages(from, to) {
   if (!validIso(from)) from = today();
-  if (!validIso(to) || dnum(to) <= dnum(from) + STAGES.length) to = addDays(from, 365);
+  const T = TPL().stages, wsum = sum(T, x => x[1]) || 1;
+  if (!validIso(to) || dnum(to) <= dnum(from) + T.length) to = addDays(from, 365);
   const total = dnum(to) - dnum(from) + 1;
   let cur = dnum(from);
-  return STAGES.map((name, i) => {
-    const last = i === STAGES.length - 1;
-    const len = last ? dnum(to) - cur + 1 : Math.max(1, Math.round(total * STAGE_WEIGHTS[i]));
+  return T.map(([name, w], i) => {
+    const last = i === T.length - 1;
+    const len = last ? Math.max(1, dnum(to) - cur + 1) : Math.max(1, Math.round(total * w / wsum));
     const st = normStage({ name, start: isoFromNum(cur), end: isoFromNum(cur + len - 1) });
     cur += len;
     return st;
@@ -1132,7 +1185,7 @@ function updateOrb() {
 
 /* ===================== التنقل والإطار ===================== */
 const TABS = {
-  researcher: [['today', 'اليوم', 'today'], ['plan', 'الخطة', 'plan'], ['juth', 'الجذاذات', 'cards'], ['sources', 'المصادر', 'book'], ['sup', 'المشرف', 'notes']],
+  researcher: [['today', 'اليوم', 'today'], ['plan', 'الخطة', 'plan'], ['juth', 'الجذاذات', 'cards'], ['ai', 'المساعد', 'spark'], ['sup', 'المشرف', 'notes']],
   supervisor: [['students', 'الطلاب', 'users'], ['meetings', 'المحاضر', 'notes']]
 };
 function applyTheme() {
@@ -1144,7 +1197,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (
 function renderChrome() {
   const role = state.onboarded ? state.role : null;
   const tabs = role ? TABS[role] : [];
-  if (role && !tabs.some(t => t[0] === state.ui.tab)) state.ui.tab = tabs[0][0];
+  if (role && !tabs.some(t => t[0] === state.ui.tab) && !(role === 'supervisor' && state.ui.tab === 'dept')) state.ui.tab = tabs[0][0];
   const navHtml = tabs.map(([k, label, icon]) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''}>${ic(icon)}<span>${label}</span></button>`).join('');
   $('#navDesk').innerHTML = navHtml;
   $('#navMob').innerHTML = navHtml;
@@ -1159,8 +1212,8 @@ function render() {
   const app = $('#app');
   let html = '';
   if (!state.onboarded) html = viewWelcome();
-  else if (state.role === 'researcher') html = ({ today: viewToday, plan: viewPlan, juth: viewJuth, sources: viewSources, sup: viewSupNotes })[state.ui.tab]();
-  else html = state.ui.studentId ? viewStudent() : ({ students: viewStudents, meetings: viewMeetings })[state.ui.tab]();
+  else if (state.role === 'researcher') html = ({ today: viewToday, plan: viewPlan, juth: viewJuth, ai: viewAI, sup: viewSupNotes })[state.ui.tab]();
+  else html = state.ui.studentId ? viewStudent() : ({ students: viewStudents, meetings: viewMeetings, dept: viewDept })[state.ui.tab]();
   app.innerHTML = demoBanner() + html;
   updateTimerUI();
 }
@@ -1179,7 +1232,7 @@ function viewWelcome() {
     <ul>
       <li>${ic('today')}<div><b>للباحث:</b> ورد يومي محسوب حتى موعد التسليم، وخطة بالأبواب والفصول، وجذاذات تفصل النقل عن التلخيص وعن تعليقك.</div></li>
       <li>${ic('users')}<div><b>للمشرف:</b> كل طلابك في لوحة واحدة، وتنبيه لمن تأخّر، ومحاضر لقاءات مؤرّخة تُطبع للقسم.</div></li>
-      <li>${ic('shield')}<div><b>خصوصيتك:</b> بياناتك على جهازك وحده، ولا يراها أحد، ويعمل التطبيق دون إنترنت.</div></li>
+      <li>${ic('shield')}<div><b>بياناتك ملكك وحدك:</b> لا خادم لمَسار ولا حسابات. تبقى بياناتك على جهازك، ونسخك الاحتياطية في مكان تختاره أنت: مجلد على جهازك، أو Google Drive أو iCloud الخاص بك. ويعمل التطبيق دون إنترنت.</div></li>
     </ul>
     <div class="sec-title" style="margin-bottom:4px">من أنت؟</div>
     <div class="roles">
@@ -1261,7 +1314,7 @@ function viewToday() {
 function needsBackupNudge() {
   const hasData = state.projects.some(p => !p.demo && (p.juthadat.length || p.log.length)) || state.students.some(s => !s.demo);
   if (!hasData) return '';
-  const last = state.settings.lastBackupAt, snoozed = state.settings.backupNudgeAt;
+  const last = lastAnyBackup(), snoozed = state.settings.backupNudgeAt;
   const old = !last || Date.now() - last > 7 * 864e5;
   const quiet = snoozed && Date.now() - snoozed < 3 * 864e5;
   if (!old || quiet) return '';
@@ -1335,7 +1388,7 @@ function viewJuth() {
   const srcOpts = `<option value="">كل المصادر</option>` + state.sources.map(s => `<option value="${s.id}" ${u.jsrc === s.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('');
   const list = items.length ? items.map(j => { const ch = p.chapters.find(c => c.id === j.chapterId); return `<div class="jcard" data-cat="${esc(j.category)}"><div class="between"><div class="row" style="gap:6px"><span class="badge ${j.category === 'نقل حرفي' ? 'b-good' : j.category === 'تلخيص' ? 'b-gold' : 'b-neutral'}">${j.category}</span>${ch ? `<span class="xs muted">${esc(ch.title)}</span>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="copyJ" data-id="${j.id}" aria-label="نسخ مع التوثيق">${ic('copy', 'sm')}</button><button class="btn icon ghost" data-act="editJ" data-id="${j.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delJ" data-id="${j.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div><div class="jtext">${j.category === 'نقل حرفي' ? '«' + esc(j.text) + '»' : esc(j.text)}</div>${j.category !== 'تعليق الباحث' || j.source || j.sourceId ? `<div class="jcite"><b>المصدر:</b> ${esc(citeOf(j))}</div>` : ''}</div>`; }).join('<div style="height:10px"></div>') : `<div class="empty">${p.juthadat.length ? 'لا جذاذات تطابق البحث.' : 'لا جذاذات بعد. احفظ هنا ما تنقله وما تلخصه وما تعلّق به، مفصولًا بعضه عن بعض.'}</div>`;
   return `${projectChips()}
-  <div class="page-head"><div class="page-title">حقيبة الجذاذات</div><div class="row"><button class="btn soft" data-act="exportJ" ${p.juthadat.length ? '' : 'disabled'}>${ic('word', 'sm')} تصدير إلى Word</button><button class="btn primary" data-act="newJ">${ic('plus')} جذاذة جديدة</button></div></div>
+  <div class="page-head"><div class="page-title">حقيبة الجذاذات</div><div class="row"><button class="btn soft" data-act="srcList">${ic('book', 'sm')} المصادر${state.sources.length ? ' (' + ar(state.sources.length) + ')' : ''}</button><button class="btn soft" data-act="exportJ" ${p.juthadat.length ? '' : 'disabled'}>${ic('word', 'sm')} Word</button><button class="btn primary" data-act="newJ">${ic('plus')} جذاذة جديدة</button></div></div>
   <div class="card flat" style="margin-bottom:14px">
     <div class="row" style="flex-wrap:nowrap"><span class="muted">${ic('search')}</span><input class="input" type="search" placeholder="ابحث في نص الجذاذات ومصادرها" value="${esc(u.jq)}" data-input="jq" aria-label="بحث" /></div>
     <div class="chips" style="margin-top:10px">${['الكل', ...CATS].map(c => `<button class="chip" data-act="jcat" data-v="${c}" aria-pressed="${u.jcat === c}">${c}</button>`).join('')}</div>
@@ -1347,12 +1400,12 @@ function viewJuth() {
 
 /* ===================== الباحث: المصادر ===================== */
 function bibOf(s) { return [s.title, s.author, s.editor ? 'تحقيق: ' + s.editor : '', s.publisher, s.place, s.edition, s.year].filter(Boolean).join('، ') + '.'; }
-function viewSources() {
+function sourcesBody() {
   const srcs = state.sources.slice().sort((a, b) => a.title.localeCompare(b.title, 'ar'));
   const uses = id => sum(state.projects, p => p.juthadat.filter(j => j.sourceId === id).length);
-  const list = srcs.length ? srcs.map(s => `<div class="item"><div class="item-main"><div class="item-t">${esc(s.title)}</div><div class="small muted">${esc([s.author, s.editor ? 'تحقيق: ' + s.editor : '', s.publisher, s.edition, s.year].filter(Boolean).join('، '))}</div>${uses(s.id) ? `<div class="xs" style="color:var(--forest);font-weight:600;margin-top:2px">${cw(uses(s.id), W.juth)}</div>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="editSrc" data-id="${s.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delSrc" data-id="${s.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div>`).join('') : `<div class="empty">سجّل كل كتاب مرة واحدة ببيانات طبعته، ثم اختره في الجذاذات بدل إعادة كتابته.</div>`;
-  return `<div class="page-head"><div class="page-title">مكتبة المصادر</div><div class="row"><button class="btn soft" data-act="copyBib" ${srcs.length ? '' : 'disabled'}>${ic('copy', 'sm')} نسخ القائمة</button><button class="btn soft" data-act="exportBib" ${srcs.length ? '' : 'disabled'}>${ic('word', 'sm')} Word</button><button class="btn primary" data-act="newSrc">${ic('plus')} مصدر جديد</button></div></div>
-  <div class="card"><div class="xs muted">${cw(srcs.length, W.source)}، مرتبة هجائيًا كما تُرتّب في قائمة المصادر والمراجع.</div><div class="list" style="margin-top:6px">${list}</div></div>`;
+  const list = srcs.length ? srcs.map(s => `<div class="item"><div class="item-main"><div class="item-t">${esc(s.title)}</div><div class="small muted">${esc([s.author, s.editor ? 'تحقيق: ' + s.editor : '', s.publisher, s.edition, s.year].filter(Boolean).join('، '))}</div>${uses(s.id) ? `<div class="xs" style="color:var(--forest);font-weight:600;margin-top:2px">${cw(uses(s.id), W.juth)}</div>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="editSrc" data-id="${s.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delSrc" data-id="${s.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div>`).join('') : `<div class="empty small">تُضاف الكتب من نموذج الجذاذة: اختر «أضف كتابًا إلى مصادري» واكتب بيانات طبعته مرة واحدة.</div>`;
+  return `<div class="row" style="margin-bottom:10px"><button class="btn soft" data-act="copyBib" ${srcs.length ? '' : 'disabled'}>${ic('copy', 'sm')} نسخ القائمة</button><button class="btn soft" data-act="exportBib" ${srcs.length ? '' : 'disabled'}>${ic('word', 'sm')} قائمة المصادر في Word</button></div>
+  <div class="xs muted">${cw(srcs.length, W.source)}، مرتبة هجائيًا كما تُرتّب في قائمة المصادر والمراجع.</div><div class="list" style="margin-top:6px">${list}</div>`;
 }
 
 /* ===================== المشرف: الطلاب ===================== */
@@ -1377,10 +1430,11 @@ function viewStudents() {
   const kpis = adv
     ? `<div class="kpi"><b>${ar(active.length)}</b><span>طلاب الإرشاد</span></div><div class="kpi"><b>${ar(pending)}</b><span>خطط قيد الاعتماد</span></div><div class="kpi ${planLate ? 'warn' : ''}"><b>${ar(planLate)}</b><span>تأخّر في الاعتماد</span></div><div class="kpi"><b>${ar(approvedN)}</b><span>خطط معتمدة</span></div>`
     : `<div class="kpi"><b>${ar(active.length)}</b><span>قيد الإشراف</span></div><div class="kpi ${need ? 'warn' : ''}"><b>${ar(need)}</b><span>يحتاجون متابعة</span></div><div class="kpi ${mineLate ? 'warn' : ''}"><b>${ar(mineLate)}</b><span>تأخّر ردّي</span></div><div class="kpi"><b>${pct(avg)}</b><span>متوسط الإنجاز</span></div>`;
-  return `<div class="page-head"><div class="page-title">طلابي</div><div class="row">${adv ? '' : `<button class="btn soft" data-act="pasteReport">${ic('link', 'sm')} الصق تقريرًا</button>`}<button class="btn primary" data-act="newStudent">${ic('plus')} ${adv ? 'طالب إرشاد' : 'طالب'}</button></div></div>
+  return `<div class="page-head"><div class="page-title">طلابي</div><div class="row">${adv ? '' : `<button class="btn soft" data-act="scanReport">${ic('camera', 'sm')} امسح رمزًا</button><button class="btn soft" data-act="pasteReport">${ic('link', 'sm')} الصق تقريرًا</button>${driveReady() ? `<button class="btn soft" data-act="${(state.settings.drive?.files || []).length ? 'drivePull' : 'driveSheet'}">${ic('cloud', 'sm')} من Drive</button>` : ''}`}<button class="btn primary" data-act="newStudent">${ic('plus')} ${adv ? 'طالب إرشاد' : 'طالب'}</button></div></div>
   <div class="seg relseg" role="group" aria-label="نوع الطلاب"><button data-act="srel" data-v="sup" aria-pressed="${!adv}">طلاب الإشراف<span class="n">${ar(nSup)}</span></button><button data-act="srel" data-v="adv" aria-pressed="${adv}">طلاب الإرشاد<span class="n">${ar(nAdv)}</span></button></div>
   ${redBanner(reds, 'supervisor')}
-  <div class="kpis k4" style="margin-bottom:14px">${kpis}</div>
+  <div class="kpis k4" style="margin-bottom:6px">${kpis}</div>
+  <div style="margin-bottom:12px;text-align:left"><button class="linkbtn" data-act="deptView">مؤشرات القسم بلا أسماء</button></div>
   <div class="between" style="margin-bottom:14px;flex-wrap:wrap"><div class="chips">${[['all', 'الكل'], ['follow', 'يحتاج متابعة'], ['ok', 'منتظم'], ['archived', 'المؤرشفون']].map(([k, l]) => `<button class="chip" data-act="sfilter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div><div class="seg mini" role="group" aria-label="طريقة العرض"><button data-act="sview" data-v="cards" aria-pressed="${state.ui.sview !== 'table'}">بطاقات</button><button data-act="sview" data-v="table" aria-pressed="${state.ui.sview === 'table'}">جدول</button></div></div>
   ${cards}`;
 }
@@ -1544,12 +1598,13 @@ function buildReport(p) {
     ch: p.chapters.slice(0, 30).map(ch => [ch.level, ch.title, ch.status, ch.target, chapterWritten(p, ch)]),
     wk: [sum(wk, d => d.w), sum(wk, d => d.r), wk.filter(d => d.w + d.r > 0).length], at: today(),
     st: p.stages.map(x => [x.name, x.start, x.end, x.done ? 1 : 0]),
-    ob: p.obstacles.map(o => [o.text, o.solution, o.owner, o.status === 'حُلّ' ? 1 : 0, (p.stages.find(x => x.id === o.stageId) || {}).name || ''])
+    ob: p.obstacles.map(o => [o.text, o.solution, o.owner, o.status === 'حُلّ' ? 1 : 0, (p.stages.find(x => x.id === o.stageId) || {}).name || '']),
+    ev: (() => { const by = {}; p.evals.slice().sort((a, b) => a.at - b.at).forEach(e => { by[e.chapterId || e.chTitle] = e; }); return Object.values(by).slice(-10).map(e => [e.chTitle || 'مبحث', e.date, Math.round(evAvg(e) * 10) / 10]); })()
   };
 }
 function reportLink(r) { return location.origin + location.pathname + '#r=' + b64u(JSON.stringify(r)); }
 function reportText(r) {
-  return [`الباحث: ${r.n}`, `البحث: ${r.t} (${r.ty || ''})`, `الموعد النهائي: ${fmtDual(r.d)}`, `الإنجاز: ${pct(r.pr)}${r.tp ? ` (${cw(r.w, W.page)} من ${cw(r.tp, W.page)})` : ''}`, r.tp ? `آخر سبعة أيام: كتابة ${cw(r.wk?.[0] || 0, W.page)}، قراءة ${cw(r.wk?.[1] || 0, W.page)}، في ${cw(r.wk?.[2] || 0, W.day)}` : '', r.h ? `ساعات العمل المركّز: ${hours(r.h)}` : '', r.ms?.length ? `المنجز: ${r.ms.join('؛ ')}` : '', r.nx?.length ? `التالي: ${r.nx.join('؛ ')}` : '', r.st?.length ? 'المراحل:\n' + r.st.map(x => `• ${x[0]}: ${x[3] ? 'مكتملة' : stageState({ start: x[1], end: x[2], done: false }).label} (حتى ${fmtShort(x[2])})`).join('\n') : '', r.ob?.filter(o => !o[3]).length ? 'المعوقات القائمة:\n' + r.ob.filter(o => !o[3]).map(o => `• ${o[0]}${o[1] ? ' — الحل: ' + o[1] : ''} (على ${o[2]})`).join('\n') : '', r.ch?.length ? 'الخطة:\n' + r.ch.map(x => `• ${x[0]}: ${x[1]} — ${x[2]}${x[3] ? ` (${ar(x[4])}/${ar(x[3])})` : ''}`).join('\n') : ''].filter(Boolean).join('\n');
+  return [`الباحث: ${r.n}`, `البحث: ${r.t} (${r.ty || ''})`, `الموعد النهائي: ${fmtDual(r.d)}`, `الإنجاز: ${pct(r.pr)}${r.tp ? ` (${cw(r.w, W.page)} من ${cw(r.tp, W.page)})` : ''}`, r.tp ? `آخر سبعة أيام: كتابة ${cw(r.wk?.[0] || 0, W.page)}، قراءة ${cw(r.wk?.[1] || 0, W.page)}، في ${cw(r.wk?.[2] || 0, W.day)}` : '', r.h ? `ساعات العمل المركّز: ${hours(r.h)}` : '', r.ms?.length ? `المنجز: ${r.ms.join('؛ ')}` : '', r.nx?.length ? `التالي: ${r.nx.join('؛ ')}` : '', r.st?.length ? 'المراحل:\n' + r.st.map(x => `• ${x[0]}: ${x[3] ? 'مكتملة' : stageState({ start: x[1], end: x[2], done: false }).label} (حتى ${fmtShort(x[2])})`).join('\n') : '', r.ob?.filter(o => !o[3]).length ? 'المعوقات القائمة:\n' + r.ob.filter(o => !o[3]).map(o => `• ${o[0]}${o[1] ? ' — الحل: ' + o[1] : ''} (على ${o[2]})`).join('\n') : '', r.ch?.length ? 'الخطة:\n' + r.ch.map(x => `• ${x[0]}: ${x[1]} — ${x[2]}${x[3] ? ` (${ar(x[4])}/${ar(x[3])})` : ''}`).join('\n') : '', r.ev?.length ? 'تقييم المشرف المساعد:\n' + r.ev.map(x => `• ${x[0]}: ${fmt1(x[2])} من ٥ (${fmtShort(x[1])})`).join('\n') : ''].filter(Boolean).join('\n');
 }
 function parseNoteInput(txt) {
   const m = String(txt || '').trim().match(/#m=([A-Za-z0-9_-]+)/);
@@ -1602,6 +1657,10 @@ function importReportFlow(r) {
   $('[data-no]', ov).onclick = closeSheet;
 }
 function handleHash() {
+  if (/^#(?:[rmkt]z=|[kt]=)/.test(location.hash)) {
+    const h = location.hash; history.replaceState(null, '', location.pathname + location.search);
+    decodeAnyLink(h).then(routeLink); return;
+  }
   const mn = location.hash.match(/^#m=([A-Za-z0-9_-]+)/);
   if (mn) {
     history.replaceState(null, '', location.pathname + location.search);
@@ -1674,7 +1733,8 @@ function buildDocx(bodyXml, footnotes) {
 }
 function juthDocx(p) {
   let body = wPara(wRun('جذاذات: ' + p.title), 'Title', 'center') + wPara(wRun(`صُدّرت من مَسار في ${fmtDual(today())}`), 'Meta', 'center');
-  const notes = [];
+  const notes = [], seen = new Set(), full = TPL().cite === 'full';
+  const cite = j => { const src = state.sources.find(s => s.id === j.sourceId); if (!full || !src) return citeOf(j); if (seen.has(src.id)) return [src.title, j.location].filter(Boolean).join('، '); seen.add(src.id); return bibOf(src).replace(/\.$/, '') + (j.location ? '، ' + j.location : ''); };
   const groups = p.chapters.map(c => ({ title: `${c.level}: ${c.title}`, items: p.juthadat.filter(j => j.chapterId === c.id) })).filter(g => g.items.length);
   const loose = p.juthadat.filter(j => !p.chapters.some(c => c.id === j.chapterId));
   if (loose.length) groups.push({ title: groups.length ? 'جذاذات غير مسندة إلى مبحث' : 'الجذاذات', items: loose });
@@ -1683,7 +1743,7 @@ function juthDocx(p) {
     for (const j of g.items.slice().sort((a, b) => a.createdAt - b.createdAt)) {
       body += wPara(wRun(j.category), 'Meta', 'both');
       if (j.category === 'تعليق الباحث') { body += wPara(wRun(j.text)); continue; }
-      notes.push((j.category === 'تلخيص' ? 'ينظر: ' : '') + citeOf(j) + '.');
+      notes.push((j.category === 'تلخيص' ? 'ينظر: ' : '') + cite(j) + '.');
       const ref = `<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr><w:footnoteReference w:id="${notes.length}"/></w:r>`;
       body += wPara(wRun(j.category === 'نقل حرفي' ? '«' + j.text + '»' : j.text) + ref);
     }
@@ -1839,10 +1899,10 @@ function chForm(c) {
 function msForm(m) { m = m || { title: '', due: '' }; return `<div class="field"><label for="mTitle">المهمة أو المرحلة</label><input class="input" id="mTitle" value="${esc(m.title)}" placeholder="مثال: تحرير المبحث الأول وتخريج النقول" /></div><div class="field"><label>موعدها</label>${hField('mDue', m.due, { optional: true })}</div>`; }
 function juthForm(p, j) {
   j = j || { category: 'نقل حرفي', text: '', source: '', sourceId: '', location: '', chapterId: '' };
-  const srcOpts = [['', state.sources.length ? '— اكتب المصدر يدويًا —' : '— لا مصادر في المكتبة بعد —'], ...state.sources.map(s => [s.id, s.title + (s.author ? '، ' + s.author : '')])];
+  const srcOpts = [['', '— اكتب المصدر يدويًا —'], ...state.sources.map(s => [s.id, s.title + (s.author ? '، ' + s.author : '')]), ['__new', '＋ أضف كتابًا إلى مصادري']];
   return `<div class="field"><span class="lbl">التصنيف</span><div class="seg" id="jCat">${CATS.map(c => `<button type="button" data-act="segPick" data-v="${c}" aria-pressed="${j.category === c}">${c}</button>`).join('')}</div></div>
   <div class="field"><label for="jText">النص أو الفكرة</label><textarea class="input" id="jText" placeholder="اكتب النقل بحروفه، أو خلاصتك، أو تعليقك المنهجي">${esc(j.text)}</textarea></div>
-  <div class="field"><label for="jSrc">المصدر</label>${selectHtml('jSrc', srcOpts, j.sourceId)}<input class="input ${j.sourceId ? 'hidden' : ''}" style="margin-top:8px" id="jSrcTxt" value="${esc(j.source)}" placeholder="اسم الكتاب ومؤلفه" /><div class="hint">أضف الكتب إلى «المصادر» مرة واحدة ثم اخترها هنا.</div></div>
+  <div class="field"><label for="jSrc">المصدر</label>${selectHtml('jSrc', srcOpts, j.sourceId)}<input class="input ${j.sourceId ? 'hidden' : ''}" style="margin-top:8px" id="jSrcTxt" value="${esc(j.source)}" placeholder="اسم الكتاب ومؤلفه" /><div id="jNew" class="hidden" style="margin-top:8px"><div class="grid g2" style="gap:8px"><input class="input" id="jnTitle" placeholder="عنوان الكتاب" /><input class="input" id="jnAuthor" placeholder="المؤلف" /><input class="input" id="jnEditor" placeholder="المحقق (اختياري)" /><input class="input" id="jnPub" placeholder="الناشر" /><input class="input" id="jnEd" placeholder="الطبعة" /><input class="input" id="jnYear" placeholder="سنة النشر" /></div></div><div class="hint">تكتب بيانات الكتاب مرة واحدة، ثم تختاره في كل جذاذة.</div></div>
   <div class="field"><label for="jLoc">الجزء والصفحة</label><input class="input" id="jLoc" value="${esc(j.location)}" placeholder="مثال: ج2، ص145" /></div>
   ${p.chapters.length ? `<div class="field"><label for="jCh">يخدم أي مبحث؟</label>${selectHtml('jCh', [['', '— بلا تحديد —'], ...p.chapters.map(c => [c.id, c.level + ': ' + c.title])], j.chapterId)}</div>` : ''}`;
 }
@@ -1857,7 +1917,7 @@ function studentForm(s) {
   return `<div class="field"><span class="lbl">علاقتك بالطالب</span><div class="seg" id="sRel" role="group"><button type="button" data-act="pickRel" data-v="sup" aria-pressed="${!adv}">مشرف على بحثه</button><button type="button" data-act="pickRel" data-v="adv" aria-pressed="${adv}">مرشد أكاديمي</button></div></div>
   <div class="field"><label for="sName">اسم الطالب</label><input class="input" id="sName" value="${esc(s.studentName)}" /></div>
   <div class="field"><label for="sThesis" id="sThesisL">${adv ? 'الموضوع المقترح (إن وُجد)' : 'عنوان البحث أو الخطة'}</label><input class="input" id="sThesis" value="${esc(s.thesisTitle)}" /></div>
-  <div class="grid g2" style="gap:10px"><div class="field"><label for="sDeg">الدرجة</label>${selectHtml('sDeg', DEGREES, s.degree)}</div><div class="field sup-only" ${adv ? 'hidden' : ''}><label for="sStage">المرحلة</label>${selectHtml('sStage', STAGES, s.stage)}</div></div>
+  <div class="grid g2" style="gap:10px"><div class="field"><label for="sDeg">الدرجة</label>${selectHtml('sDeg', DEGREES, s.degree)}</div><div class="field sup-only" ${adv ? 'hidden' : ''}><label for="sStage">المرحلة</label>${selectHtml('sStage', stageNames().includes(s.stage) ? stageNames() : stageNames().concat([s.stage]), s.stage)}</div></div>
   <div class="field sup-only" ${adv ? 'hidden' : ''}><label for="sProg">نسبة الإنجاز (٪)</label><input class="input" id="sProg" type="number" inputmode="numeric" min="0" max="100" value="${s.progress}" /></div>
   <div class="field sup-only" ${adv ? 'hidden' : ''}><label>الموعد النهائي للمرحلة أو التسليم</label>${hField('sDl', s.deadline, { optional: true })}</div>
   <div class="field"><label>تاريخ تسجيل الطالب</label>${hField('sReg', s.registrationDate, { optional: true })}<div class="hint">يُستعمل لحساب ما مضى من المدة النظامية.</div></div>
@@ -1877,16 +1937,544 @@ function meetingForm(l, sid) {
 function settingsBody() {
   const st = state.settings;
   return `<div class="stack">
+  <div id="trustWrap">${trustCard()}</div>
   <div><div class="sec-title" style="font-size:18px">ملفك</div><div class="grid g2" style="gap:10px;margin-top:8px"><div class="field"><label for="pName">الاسم</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field"><label for="pRole">الصفة</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div></div>
   <div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${state.role === 'supervisor'}">مشرف</button></div></div>
   <div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div>
   <div class="field" style="margin:0"><label for="wDays">يتحوّل البند إلى البرتقالي قبل موعده بـ (أيام)</label><input class="input" id="wDays" type="number" inputmode="numeric" min="1" max="60" value="${st.warnDays || 7}" /><div class="hint">الأخضر في الموعد، والبرتقالي اقترب موعده، والأحمر تجاوزه.</div></div>
-  <div class="card flat" style="background:var(--soft)"><div class="sec-title" style="font-size:18px">النسخ الاحتياطي</div><div class="small muted" style="margin:4px 0 10px">${st.lastBackupAt ? 'آخر نسخة: ' + fmtShort(isoOf(new Date(st.lastBackupAt))) : 'لم تحفظ نسخة بعد.'} احفظها في «الملفات» أو iCloud أو Google Drive.</div><div class="row"><button class="btn primary" data-act="backup">${ic('copy', 'sm')} احفظ نسخة احتياطية</button><button class="btn soft" data-act="restore">استعد نسخة</button></div></div>
-  ${state.role === 'supervisor' ? `<div><div class="sec-title" style="font-size:18px">التنبيهات والمدد</div><div class="grid g2" style="gap:10px;margin-top:8px"><div class="field"><label for="aDays">نبّهني قبل الموعد بـ (أيام)</label><input class="input" id="aDays" type="number" inputmode="numeric" min="1" value="${st.alertDays}" /></div><div class="field"><label for="aPct">إذا كان الإنجاز دون (٪)</label><input class="input" id="aPct" type="number" inputmode="numeric" min="1" max="100" value="${st.alertPct}" /></div><div class="field"><label for="dM">المدة النظامية للماجستير (سنوات)</label><input class="input" id="dM" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.master ?? ''}" placeholder="حسب لائحة جامعتك" /></div><div class="field"><label for="dP">المدة النظامية للدكتوراه (سنوات)</label><input class="input" id="dP" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.phd ?? ''}" placeholder="حسب لائحة جامعتك" /></div></div><button class="btn soft" data-act="reportFileBtn">استيراد تقرير طالب من ملف</button></div>` : ''}
+  ${tplCard()}
+  ${state.role === 'researcher' ? `<div class="card flat" style="background:var(--soft)"><div class="sec-title" style="font-size:18px">المشرف المساعد</div><div class="small muted" style="margin:4px 0 10px">${aiCfg().provider ? 'مربوط بمفتاحك في ' + aiProviders[aiCfg().provider] + '، والمفتاح على هذا الجهاز وحده.' : 'غير مربوط بمفتاح. يمكنك نسخ طلب التقييم إلى مساعدك بحسابك.'}</div><button class="btn soft" data-act="aiSetup">${ic('spark', 'sm')} ${aiCfg().provider ? 'إدارة المفتاح' : 'اربط مفتاحك'}</button></div>` : ''}
+  ${state.role === 'supervisor' ? `<div><div class="sec-title" style="font-size:18px">التنبيهات والمدد</div><div class="grid g2" style="gap:10px;margin-top:8px"><div class="field"><label for="aDays">نبّهني قبل الموعد بـ (أيام)</label><input class="input" id="aDays" type="number" inputmode="numeric" min="1" value="${st.alertDays}" /></div><div class="field"><label for="aPct">إذا كان الإنجاز دون (٪)</label><input class="input" id="aPct" type="number" inputmode="numeric" min="1" max="100" value="${st.alertPct}" /></div><div class="field"><label for="dM">المدة النظامية للماجستير (سنوات)</label><input class="input" id="dM" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.master ?? ''}" placeholder="حسب لائحة جامعتك" /></div><div class="field"><label for="dP">المدة النظامية للدكتوراه (سنوات)</label><input class="input" id="dP" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.phd ?? ''}" placeholder="حسب لائحة جامعتك" /></div></div><div class="row"><button class="btn soft" data-act="reportFileBtn">استيراد تقرير طالب من ملف</button><button class="btn soft" data-act="deptView">مؤشرات القسم</button></div></div>` : ''}
   <div class="row"><a class="btn soft" href="guide.html">${ic('help', 'sm')} دليل الاستخدام</a><button class="btn soft" data-act="loadDemo">جرّب بمثال</button></div>
-  <div class="box"><b>${ic('shield', 'sm')} خصوصيتك</b>بياناتك على هذا الجهاز وحده، ولا تُرسل إلى أي خادم، ولا يراها أحد. احفظ نسخة احتياطية كل أسبوع.</div>
   <div class="xs muted">مَسار — الإصدار ${APP_VERSION}</div></div>`;
 }
+
+
+/* ===================== حماية البيانات ===================== */
+const IDB = {
+  _db: null,
+  open() {
+    if (this._db) return Promise.resolve(this._db);
+    return new Promise((res, rej) => { try { const r = indexedDB.open('masar', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { this._db = r.result; res(r.result); }; r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
+  },
+  async get(k) { const db = await this.open(); return new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  async set(k, v) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); },
+  async del(k) { const db = await this.open(); return new Promise(res => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = () => res(); t.onerror = () => res(); }); }
+};
+const STOR = { persisted: null, usage: 0, folder: null, folderOk: false, snaps: [] };
+const hasUserData = () => state.projects.some(p => !p.demo && (p.juthadat.length || p.log.length || p.chapters.length)) || state.students.some(s => !s.demo);
+function backupJson() { return JSON.stringify(Object.assign({}, state, { exportedAt: new Date().toISOString(), app: 'masar', appVersion: APP_VERSION }), null, 1); }
+async function refreshStorage() {
+  try { if (navigator.storage?.persisted) STOR.persisted = await navigator.storage.persisted(); } catch (e) {}
+  try { if (navigator.storage?.estimate) STOR.usage = (await navigator.storage.estimate()).usage || 0; } catch (e) {}
+  try { STOR.snaps = (await IDB.get('snaps')) || []; } catch (e) { STOR.snaps = []; }
+  try { STOR.folder = (await IDB.get('dir')) || null; STOR.folderOk = STOR.folder ? (await STOR.folder.queryPermission({ mode: 'readwrite' })) === 'granted' : false; } catch (e) { STOR.folderOk = false; }
+}
+async function snapshotDaily() {
+  if (!hasUserData()) return;
+  try {
+    let snaps = (await IDB.get('snaps')) || [];
+    if (snaps.length && snaps[0].day === today()) snaps[0] = { day: today(), at: Date.now(), data: JSON.stringify(state) };
+    else snaps.unshift({ day: today(), at: Date.now(), data: JSON.stringify(state) });
+    snaps = snaps.slice(0, 3); await IDB.set('snaps', snaps); STOR.snaps = snaps;
+  } catch (e) {}
+}
+const folderSupported = () => typeof window.showDirectoryPicker === 'function';
+async function writeFolderBackup(interactive) {
+  const h = STOR.folder; if (!h) return false;
+  try {
+    let perm = await h.queryPermission({ mode: 'readwrite' });
+    if (perm !== 'granted' && interactive) perm = await h.requestPermission({ mode: 'readwrite' });
+    STOR.folderOk = perm === 'granted';
+    if (!STOR.folderOk) return false;
+    const data = backupJson();
+    for (const name of ['masar-latest.json', `masar-${today()}.json`]) { const f = await h.getFileHandle(name, { create: true }); const w = await f.createWritable(); await w.write(data); await w.close(); }
+    const old = []; for await (const [name] of h.entries()) { if (/^masar-\d{4}-\d{2}-\d{2}\.json$/.test(name)) old.push(name); }
+    old.sort().reverse().slice(7).forEach(n => h.removeEntry(n).catch(() => {}));
+    state.settings.folderBackupAt = Date.now(); saveQuiet();
+    return true;
+  } catch (e) { return false; }
+}
+let autoTimer = null;
+function scheduleAutoBackup() {
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(async () => {
+    if (STOR.folder && STOR.folderOk && Date.now() - (state.settings.folderBackupAt || 0) > 10 * 60e3) await writeFolderBackup(false);
+    if (driveReady() && DRV.token && Date.now() - (state.settings.drive?.at || 0) > 10 * 60e3) driveSync(false);
+  }, 20000);
+}
+function saveQuiet() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+function lastAnyBackup() { return Math.max(state.settings.lastBackupAt || 0, state.settings.folderBackupAt || 0, state.settings.drive?.at || 0); }
+function trustRows() {
+  const st = state.settings, fs = folderSupported(), last = lastAnyBackup();
+  const row = (ok, icon, title, text, btn) => `<div class="trow ${ok === true ? 'ok' : ok === false ? 'warn' : ''}"><span class="tic">${ic(icon, 'sm')}</span><div class="tbody"><b>${title}</b><span>${text}</span></div>${btn || ''}</div>`;
+  const rows = [
+    row(STOR.persisted === true, 'shield', 'على هذا الجهاز', STOR.persisted ? 'محمية: لا يحذفها المتصفح من تلقاء نفسه.' : 'قد يحذفها المتصفح إذا لم تفتح التطبيق مدة طويلة، ولا سيما على iPhone.', STOR.persisted ? '' : `<button class="btn soft sm" data-act="persistNow">احمها</button>`),
+    fs ? row(STOR.folder ? STOR.folderOk : null, 'archive', 'نسخ تلقائي إلى مجلد تملكه', STOR.folder ? (STOR.folderOk ? `يُنسخ تلقائيًا إلى مجلد «${esc(STOR.folder.name)}»${st.folderBackupAt ? '، آخرها ' + fmtShort(isoOf(new Date(st.folderBackupAt))) : ''}. اختر مجلدًا في OneDrive أو Google Drive أو iCloud ليُحفظ خارج جهازك أيضًا.` : `اختير مجلد «${esc(STOR.folder.name)}»، ويحتاج إذنك من جديد.`) : 'اختر مجلدًا مرة واحدة، فيحفظ مَسار فيه نسخة تلقائيًا كلما عملت.', STOR.folder && STOR.folderOk ? `<button class="btn ghost sm" data-act="unsetFolder">إلغاء</button>` : `<button class="btn soft sm" data-act="${STOR.folder ? 'regrantFolder' : 'chooseFolder'}">${STOR.folder ? 'اسمح' : 'اختر مجلدًا'}</button>`)
+       : row(last && Date.now() - last < 8 * 864e5, 'archive', 'نسخة أسبوعية بضغطة', `${last ? 'آخر نسخة ' + fmtShort(isoOf(new Date(last))) + '.' : 'لم تحفظ نسخة بعد.'} يذكّرك مَسار كل أسبوع، فتحفظها بضغطة في «الملفات» أو iCloud أو Google Drive.`, ''),
+    driveReady() ? row(st.drive?.at ? true : null, 'cloud', 'Google Drive الخاص بك', st.drive?.at ? `آخر مزامنة ${fmtShort(isoOf(new Date(st.drive.at)))}. في مجلد «مَسار» في حسابك، ولا يرى مَسار غير ملفاته.` : 'احفظ نسخك في حسابك أنت على Google Drive، في مجلد لا يرى مَسار غيره.', `<button class="btn soft sm" data-act="driveSheet">${st.drive?.at ? 'إدارة' : 'اربط'}</button>`) : '',
+    row(STOR.snaps.length ? true : null, 'clock', 'نسخ داخلية للاستعادة', STOR.snaps.length ? `يحتفظ مَسار بنسخة يومية لآخر ${cw(STOR.snaps.length, W.day)}، لتتراجع عن خطأ وقع.` : 'تُحفظ نسخة يومية داخلية بعد أن تبدأ العمل.', STOR.snaps.length ? `<button class="btn ghost sm" data-act="snapSheet">استعد</button>` : '')
+  ].join('');
+  return rows;
+}
+function trustCard() {
+  return `<div class="trust"><div class="trust-h">${ic('shield')}<div><b>بياناتك ملكك وحدك</b><span>لا يملك مَسار خادمًا، ولا حسابات، ولا يرى بياناتك أحد. تبقى على جهازك وفي المكان الذي تختاره أنت.</span></div></div>${trustRows()}
+  <div class="row" style="margin-top:10px"><button class="btn primary" data-act="backup">${ic('copy', 'sm')} احفظ نسخة الآن</button><button class="btn soft" data-act="restore">استعد نسخة من ملف</button></div></div>`;
+}
+
+/* ===================== روابط مضغوطة ورموز QR ===================== */
+async function deflateB64(str) {
+  if (typeof CompressionStream !== 'function') return null;
+  const cs = new Blob([new TextEncoder().encode(str)]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  const buf = new Uint8Array(await new Response(cs).arrayBuffer());
+  let s = ''; buf.forEach(x => s += String.fromCharCode(x));
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function inflateB64(b) {
+  b = b.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+  const bytes = Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  const ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new TextDecoder().decode(await new Response(ds).arrayBuffer());
+}
+const BASE_URL = () => location.origin + location.pathname;
+async function shortLink(kind, obj) {
+  const z = await deflateB64(JSON.stringify(obj)).catch(() => null);
+  return z ? `${BASE_URL()}#${kind}z=${z}` : `${BASE_URL()}#${kind}=${b64u(JSON.stringify(obj))}`;
+}
+async function decodeAnyLink(txt) {
+  txt = String(txt || '').trim();
+  const m = txt.match(/#([rmkt])z=([A-Za-z0-9_-]+)/) || txt.match(/#([rmkt])=([A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  try { const raw = /#[rmkt]z=/.test(m[0]) ? await inflateB64(m[2]) : unb64u(m[2]); return { kind: m[1], data: JSON.parse(raw) }; } catch (e) { return null; }
+}
+const scripts = {};
+function loadScript(src) { return scripts[src] || (scripts[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = () => { delete scripts[src]; rej(new Error('load ' + src)); }; document.head.appendChild(s); })); }
+async function showQR(link, title, hint) {
+  try { await loadScript('vendor/qrcode.min.js'); } catch (e) { toast('تعذّر تحميل مولّد الرمز. تحقق من الاتصال.'); return; }
+  let svg = '';
+  try { const q = qrcode(0, 'L'); q.addData(link); q.make(); svg = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+  catch (e) { toast('المحتوى أطول من أن يُعرض رمزًا. أرسله رابطًا.'); return; }
+  openSheet(title, `<div class="qrbox">${svg}</div><p class="small" style="text-align:center;color:var(--ink2);margin-top:10px">${hint}</p>`, `<button class="btn soft" data-act="closeSheet">تم</button>`);
+}
+let scanStop = null;
+async function scanQR(title) {
+  const ov = openSheet(title, `<div class="scanbox"><video id="scanV" playsinline muted></video><div class="scanframe"></div></div><p class="small" id="scanMsg" style="text-align:center;color:var(--ink2);margin-top:10px">وجّه الكاميرا إلى الرمز على شاشة الطرف الآخر.</p>`, `<button class="btn soft" data-act="stopScan">إغلاق</button>`);
+  let stream;
+  try { await loadScript('vendor/jsQR.min.js'); stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
+  catch (e) { const m = $('#scanMsg'); if (m) m.textContent = 'تعذّر فتح الكاميرا. اسمح للتطبيق باستعمالها، أو الصق الرابط بدلًا من ذلك.'; return; }
+  const v = $('#scanV', ov); v.srcObject = stream; await v.play().catch(() => {});
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  let alive = true;
+  scanStop = () => { alive = false; stream.getTracks().forEach(t => t.stop()); scanStop = null; };
+  const tick = async () => {
+    if (!alive || !document.body.contains(v)) { if (scanStop) scanStop(); return; }
+    if (v.readyState >= 2) {
+      const w = v.videoWidth, h = v.videoHeight, s = Math.min(1, 720 / Math.max(w, h)); cv.width = w * s; cv.height = h * s;
+      cx.drawImage(v, 0, 0, cv.width, cv.height);
+      const code = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: 'dontInvert' });
+      if (code && code.data) { const got = await decodeAnyLink(code.data); if (got) { scanStop(); closeSheet(); routeLink(got); return; } }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function routeLink(got) {
+  if (!got) { toast('الرابط غير مكتمل'); return; }
+  if (got.kind === 'r') { if (!got.data?.t) return toast('رابط التقرير غير مكتمل'); importReportFlow(got.data); }
+  else if (got.kind === 'm') { if (got.data?.type !== 'm') return toast('رابط الملاحظة غير مكتمل'); importNoteFlow(got.data); }
+  else if (got.kind === 'k') importAggFlow(got.data);
+  else if (got.kind === 't') importTplFlow(got.data);
+}
+
+/* ===================== قوالب الجامعات والأقسام ===================== */
+function defaultTpl() { return { name: 'القالب العام', uni: '', stages: STAGES.map((n, i) => [n, Math.round(STAGE_WEIGHTS[i] * 100)]), plan: PLAN_STEPS.map(x => x.slice()), durations: { master: null, phd: null }, cite: 'short' }; }
+function normTpl(t) {
+  if (!t || typeof t !== 'object') return null;
+  const stages = (t.stages || []).map(x => [String(x[0] || '').trim(), Math.max(1, num(x[1]))]).filter(x => x[0]).slice(0, 15);
+  const plan = (t.plan || []).map(x => [String(x[0] || '').trim(), Math.max(1, Math.round(num(x[1])))]).filter(x => x[0]).slice(0, 20);
+  if (!stages.length && !plan.length) return null;
+  return { name: String(t.name || 'قالب').slice(0, 80), uni: String(t.uni || '').slice(0, 120), stages: stages.length ? stages : defaultTpl().stages, plan: plan.length ? plan : defaultTpl().plan, durations: { master: num(t.durations?.master) || null, phd: num(t.durations?.phd) || null }, cite: t.cite === 'full' ? 'full' : 'short' };
+}
+const TPL = () => state.settings.tpl || defaultTpl();
+const stageNames = () => TPL().stages.map(x => x[0]);
+function tplSummary() { const t = TPL(); return `${esc(t.name)}${t.uni ? '، ' + esc(t.uni) : ''}: ${cw(t.stages.length, { one: 'مرحلة واحدة', two: 'مرحلتان', few: 'مراحل', many: 'مرحلة', sing: 'مرحلة' })}، و${cw(t.plan.length, { one: 'خطوة اعتماد واحدة', two: 'خطوتا اعتماد', few: 'خطوات اعتماد', many: 'خطوة اعتماد', sing: 'خطوة' })}، وحواشٍ ${t.cite === 'full' ? 'كاملة أول مرة' : 'مختصرة'}.`; }
+function tplCard() {
+  return `<div class="card flat" style="background:var(--soft)"><div class="sec-title" style="font-size:18px">قالب الجامعة أو القسم</div><div class="small muted" style="margin:4px 0 10px">${tplSummary()} يحدّد مراحل الرسالة ومددها، وخطوات اعتماد الخطة، ونمط الحواشي في التصدير.</div>
+  <div class="row"><button class="btn soft" data-act="editTpl">${ic('edit', 'sm')} عدّل القالب</button><button class="btn soft" data-act="shareTpl">${ic('share', 'sm')} شارك القالب</button><button class="btn soft" data-act="tplFileBtn">استورد قالبًا</button>${state.settings.tpl ? `<button class="btn ghost" data-act="resetTpl">عُد إلى القالب العام</button>` : ''}</div></div>`;
+}
+function tplForm(t) {
+  return `<div class="field"><label for="tName">اسم القالب</label><input class="input" id="tName" value="${esc(t.name)}" placeholder="مثال: قسم العقيدة" /></div>
+  <div class="field"><label for="tUni">الجامعة أو الكلية</label><input class="input" id="tUni" value="${esc(t.uni)}" /></div>
+  <div class="field"><label for="tSt">مراحل الرسالة ونصيب كل مرحلة من المدة (٪)</label><textarea class="input mono-lines" id="tSt" style="min-height:130px">${esc(t.stages.map(x => `${x[0]} | ${x[1]}`).join('\n'))}</textarea><div class="hint">سطر لكل مرحلة: الاسم ثم | ثم النسبة. تُوزَّع المدة بين البداية والموعد النهائي بحسبها.</div></div>
+  <div class="field"><label for="tPl">خطوات اعتماد الخطة ومدة كل خطوة (أيام)</label><textarea class="input mono-lines" id="tPl" style="min-height:150px">${esc(t.plan.map(x => `${x[0]} | ${x[1]}`).join('\n'))}</textarea></div>
+  <div class="grid g2" style="gap:10px"><div class="field"><label for="tDM">المدة النظامية للماجستير (سنوات)</label><input class="input" id="tDM" type="number" step="0.5" min="0" value="${t.durations.master ?? ''}" /></div><div class="field"><label for="tDP">المدة النظامية للدكتوراه (سنوات)</label><input class="input" id="tDP" type="number" step="0.5" min="0" value="${t.durations.phd ?? ''}" /></div></div>
+  <div class="field"><span class="lbl">نمط الحواشي في تصدير Word</span><div class="seg" id="tCite"><button type="button" data-act="segPick" data-v="short" aria-pressed="${t.cite !== 'full'}">مختصر دائمًا</button><button type="button" data-act="segPick" data-v="full" aria-pressed="${t.cite === 'full'}">كامل أول مرة ثم مختصر</button></div></div>`;
+}
+const linesToPairs = s => String(s || '').split('\n').map(l => l.split(/[|،,]\s*(?=[\d٠-٩]+\s*$)|\|/)).map(a => [String(a[0] || '').trim(), num(String(a[1] || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)))]).filter(a => a[0]);
+function applyTpl(t) {
+  state.settings.tpl = t;
+  if (t.durations.master) state.settings.durations.master = t.durations.master;
+  if (t.durations.phd) state.settings.durations.phd = t.durations.phd;
+}
+function importTplFlow(raw) {
+  const t = normTpl(raw); if (!t) { toast('هذا ليس قالبًا من مَسار'); return; }
+  const ov = openSheet('قالب جديد', `<div class="box"><b>${esc(t.name)}${t.uni ? '، ' + esc(t.uni) : ''}</b>المراحل: ${esc(t.stages.map(x => x[0]).join('، '))}<br>خطوات الاعتماد: ${esc(t.plan.map(x => x[0]).join('، '))}</div><p class="small" style="margin-top:10px;color:var(--ink2)">يُستعمل القالب لما تنشئه من مراحل وخطوات بعد الآن، ولا يغيّر ما أنشأته من قبل.</p>`, `<button class="btn primary" data-ok>اعتمد القالب</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+  $('[data-ok]', ov).onclick = () => { closeSheet(); withUndo(`اعتُمد «${t.name}»`, () => { applyTpl(t); state.onboarded = state.onboarded || false; }); };
+}
+
+/* ===================== مؤشرات القسم بلا أسماء ===================== */
+function aggregate() {
+  const A0 = state.students.filter(s => !s.archived && !s.demo), sup = A0.filter(s => s.rel === 'sup'), adv = A0.filter(s => s.rel === 'adv');
+  const status = { late: 0, follow: 0, ok: 0 }, stage = {}, owners = {};
+  A0.forEach(s => { status[studentStatus(s).k === 'late' ? 'late' : studentStatus(s).k === 'ok' ? 'ok' : 'follow']++; });
+  sup.forEach(s => { const c = currentStage(s.stages), n = c ? c.name : s.stage; if (!stage[n]) stage[n] = [0, 0]; stage[n][0]++; if (c && stageState(c).k === 'red') stage[n][1]++; });
+  A0.forEach(s => s.obstacles.filter(o => o.status === 'قائم').forEach(o => { owners[o.owner || 'غير محدد'] = (owners[o.owner || 'غير محدد'] || 0) + 1; }));
+  return {
+    v: 1, kind: 'masar-agg', at: today(), id: state.deviceId.slice(-6),
+    n: { sup: sup.length, adv: adv.length }, deg: { master: A0.filter(s => s.degree === 'ماجستير').length, phd: A0.filter(s => s.degree === 'دكتوراه').length },
+    status, stage, owners,
+    overReg: A0.filter(s => { const r = regInfo(s); return r && r.pct >= 100; }).length,
+    plan: { pending: A0.filter(s => planInfo(s).total && !planInfo(s).approved).length, late: A0.filter(s => s.plan.some(x => pstepState(x).k === 'red')).length, approved: A0.filter(s => planInfo(s).approved).length },
+    supLate: A0.reduce((n, s) => n + itemsForStudent(s).filter(x => x.kind === 'sup' && dueState(x.due, x.done).k === 'red').length, 0),
+    avg: sup.length ? Math.round(sum(sup, s => s.progress) / sup.length) : 0
+  };
+}
+function normAgg(a) { return a && a.kind === 'masar-agg' && a.n && a.status ? a : null; }
+function mergeAggs(list) {
+  const m = { n: { sup: 0, adv: 0 }, deg: { master: 0, phd: 0 }, status: { late: 0, follow: 0, ok: 0 }, stage: {}, owners: {}, overReg: 0, plan: { pending: 0, late: 0, approved: 0 }, supLate: 0, avgW: 0 };
+  list.forEach(a => {
+    ['sup', 'adv'].forEach(k => m.n[k] += num(a.n[k])); ['master', 'phd'].forEach(k => m.deg[k] += num(a.deg?.[k]));
+    ['late', 'follow', 'ok'].forEach(k => m.status[k] += num(a.status[k])); ['pending', 'late', 'approved'].forEach(k => m.plan[k] += num(a.plan?.[k]));
+    Object.entries(a.stage || {}).forEach(([k, v]) => { m.stage[k] = m.stage[k] || [0, 0]; m.stage[k][0] += num(v[0]); m.stage[k][1] += num(v[1]); });
+    Object.entries(a.owners || {}).forEach(([k, v]) => { m.owners[k] = (m.owners[k] || 0) + num(v); });
+    m.overReg += num(a.overReg); m.supLate += num(a.supLate); m.avgW += num(a.avg) * num(a.n.sup);
+  });
+  m.avg = m.n.sup ? Math.round(m.avgW / m.n.sup) : 0;
+  return m;
+}
+function hbars(rows, color) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return rows.length ? rows.map(([l, v, extra, c]) => `<div class="hb"><div class="hb-l">${esc(l)}</div><div class="hb-t"><i style="width:${v ? Math.max(3, v / max * 100) : 0}%;background:${c || color}"></i></div><div class="hb-n">${ar(v)}${extra ? `<small>${extra}</small>` : ''}</div></div>`).join('') : '<div class="small muted">لا بيانات.</div>';
+}
+function viewDept() {
+  const mine = aggregate(), others = (state.dept || []).map(x => x.data);
+  const all = [mine].concat(others), m = mergeAggs(all), total = m.n.sup + m.n.adv;
+  const late = m.status.late, rate = total ? Math.round(late / total * 100) : 0;
+  const stRows = Object.entries(m.stage).sort((a, b) => stageNames().indexOf(a[0]) - stageNames().indexOf(b[0])).map(([k, v]) => [k, v[0], v[1] ? `${ar(v[1])} متأخرة` : '', '']);
+  const src = (state.dept || []).map((x, i) => `<div class="item"><div class="item-main"><div class="item-t">${esc(x.label)}</div><div class="xs muted">${cw(num(x.data.n.sup) + num(x.data.n.adv), W.student)}، بتاريخ ${fmtShort(x.data.at)}</div></div><div class="item-acts"><button class="btn icon ghost danger" data-act="delAgg" data-i="${i}" aria-label="إزالة">${ic('trash', 'sm')}</button></div></div>`).join('');
+  return `<div class="page-head"><button class="btn ghost" data-act="tab" data-tab="students">${ic('back')} الطلاب</button><div class="row"><button class="btn soft" data-act="shareAgg">${ic('share', 'sm')} أرسل مؤشراتي</button><button class="btn primary" data-act="addAgg">${ic('plus', 'sm')} أضف مؤشرات مشرف</button></div></div>
+  <div class="page-title" style="margin-bottom:6px">مؤشرات القسم</div>
+  <div class="trust" style="margin-bottom:14px"><div class="trust-h">${ic('shield')}<div><b>أرقام بلا أسماء</b><span>يرسل كل مشرف أعدادًا مجمّعة فقط: كم طالبًا في كل مرحلة، وكم متعثرًا، وكم خطة متأخرة. لا أسماء ولا عناوين ولا نصوص، ولا تمر بأي خادم. ويجمعها رئيس القسم أو وكالة الدراسات العليا هنا.</span></div></div></div>
+  <div class="kpis k4" style="margin-bottom:14px"><div class="kpi"><b>${ar(total)}</b><span>طالبًا في ${cw(all.length, { one: 'ملف واحد', two: 'ملفين', few: 'ملفات', many: 'ملفًا', sing: 'ملف' })}</span></div><div class="kpi ${rate >= 20 ? 'warn' : ''}"><b>${pct(rate)}</b><span>نسبة المتعثرين</span></div><div class="kpi"><b>${pct(m.avg)}</b><span>متوسط الإنجاز</span></div><div class="kpi ${m.plan.late ? 'warn' : ''}"><b>${ar(m.plan.late)}</b><span>خطط متأخرة الاعتماد</span></div></div>
+  <div class="grid g2">
+    <div class="card"><div class="sec-title">حالة الطلاب</div>${hbars([['متأخرون', m.status.late, '', 'var(--danger)'], ['يحتاجون متابعة', m.status.follow, '', 'var(--warn)'], ['منتظمون', m.status.ok, '', 'var(--good)']])}</div>
+    <div class="card"><div class="sec-title">أين يتوقف الطلاب؟</div><div class="xs muted" style="margin-bottom:6px">عدد طلاب الإشراف في كل مرحلة، ومن تجاوز مدتها.</div>${hbars(stRows, 'var(--forest)')}</div>
+    <div class="card"><div class="sec-title">اعتماد الخطط</div>${hbars([['قيد الاعتماد', m.plan.pending, '', 'var(--gold)'], ['متأخرة', m.plan.late, '', 'var(--danger)'], ['معتمدة', m.plan.approved, '', 'var(--good)']])}</div>
+    <div class="card"><div class="sec-title">المعوقات القائمة بحسب المسؤول</div>${hbars(Object.entries(m.owners).map(([k, v]) => [k, v, '', '']), 'var(--gold)')}<div class="xs muted" style="margin-top:8px">مطلوبات متأخرة على المشرفين: ${ar(m.supLate)}. وتجاوز المدة النظامية: ${cw(m.overReg, W.student)}.</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="sec-title">الملفات المجمّعة</div><div class="list"><div class="item"><div class="item-main"><div class="item-t">مؤشراتي</div><div class="xs muted">${cw(mine.n.sup + mine.n.adv, W.student)}، تُحسب الآن من لوحتك</div></div></div>${src}</div></div>`;
+}
+function importAggFlow(raw) {
+  const a = normAgg(raw); if (!a) { toast('هذا ليس ملف مؤشرات من مَسار'); return; }
+  if (a.id === state.deviceId.slice(-6)) { toast('هذه مؤشراتك أنت، وهي محسوبة في اللوحة.'); return; }
+  const ov = openSheet('مؤشرات مشرف', `<p class="small" style="color:var(--ink2)">${cw(num(a.n.sup) + num(a.n.adv), W.student)}، بتاريخ ${fmtShort(a.at)}. أعداد فقط بلا أسماء.</p><div class="field" style="margin-top:10px"><label for="agLbl">سمّه لتعرفه (اختياري)</label><input class="input" id="agLbl" placeholder="مثال: المشرف ٣" /></div>`, `<button class="btn primary" data-ok>أضفه إلى مؤشرات القسم</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+  $('[data-ok]', ov).onclick = () => {
+    const label = val('agLbl') || 'مشرف ' + ar((state.dept || []).length + 1);
+    state.dept = (state.dept || []).filter(x => x.data.id !== a.id).concat([{ label, data: a }]);
+    if (state.role !== 'supervisor') state.role = 'supervisor';
+    state.onboarded = true; state.ui.tab = 'dept'; state.ui.studentId = null;
+    closeSheet(); save(); render(); toast('أُضيفت المؤشرات');
+  };
+}
+
+/* ===================== المشرف المساعد ===================== */
+const AI_KEY = 'masar_ai_private';
+function aiCfg() { try { return JSON.parse(localStorage.getItem(AI_KEY) || '{}'); } catch (e) { return {}; } }
+function setAiCfg(c) { try { if (c) localStorage.setItem(AI_KEY, JSON.stringify(c)); else localStorage.removeItem(AI_KEY); } catch (e) {} }
+const CRIT = [
+  ['c1', 'مطابقة المبحث لعنوانه وخطته', 'هل يجيب المبحث عن عنوانه، ويلتزم حدوده، ولا يخرج إلى غيره؟'],
+  ['c2', 'البناء والتماسك', 'تمهيد يمهّد، وتقسيم منطقي، وانتقال واضح بين الأفكار، وخلاصة تجمعها.'],
+  ['c3', 'تحرير المسائل ودقة المصطلح', 'تحرير محل البحث، وضبط المصطلحات وتعريفها، والدقة العلمية في العبارة.'],
+  ['c4', 'الاستدلال والتوثيق', 'عزو الأقوال إلى أصحابها من مصادرها الأصلية، وتوثيق النصوص وتخريجها، والأمانة في النقل.'],
+  ['c5', 'المناقشة والترجيح وشخصية الباحث', 'عرض الأقوال بإنصاف، ومناقشتها، والترجيح بالدليل، وظهور رأي الباحث لا مجرد الجمع.'],
+  ['c6', 'سلامة اللغة والأسلوب', 'السلامة النحوية والإملائية، وعلامات الترقيم، ووضوح العبارة.'],
+  ['c7', 'الإيجاز والبعد عن الحشو', 'خلو المبحث من التكرار والاستطراد وما لا يخدم مسألته.']
+];
+let AID = { text: '', chId: '', fname: '', foot: 0, busy: false, last: null };
+function aiPrompt(p, ch, text) {
+  return `أنت مشرف مساعد خبير في الإشراف على الرسائل العلمية في الدراسات الشرعية والعربية. أمامك مبحث من ${p.type || 'بحث'} بعنوان «${p.title}»${ch ? `، والمبحث بعنوان «${ch.title}»` : ''}.
+قيّم جودة كتابته تقييمًا علميًا منصفًا كما يفعل المشرف المتمرس، وفق المعايير السبعة الآتية، ولكل معيار درجة من ١ إلى ٥ (١ ضعيف، ٣ مقبول، ٥ ممتاز):
+${CRIT.map((c, i) => `${i + 1}. ${c[1]}: ${c[2]}`).join('\n')}
+
+قواعد التقييم:
+- لا تُعِد كتابة المبحث. بيّن مواضع الضعف بشواهد قصيرة منقولة منه بين علامتي التنصيص، ثم اقترح التعديل.
+- لا تخترع مراجع ولا أرقام صفحات ولا أحكامًا على الأحاديث. وإن شككت في صحة عزو أو تخريج فاكتب: «يُتحقق منه» ولا تجزم.
+- كن محددًا وعمليًا، وقدّم الأهم فالأهم.
+- خاطب الباحث بلطف واحترام، فغايتك أن يتحسن مبحثه.
+
+أخرج الجواب على هذا الترتيب:
+أولًا: خلاصة عامة في ثلاثة أسطر.
+ثانيًا: المعايير السبعة، لكل معيار: الدرجة، والشاهد من المبحث، والتوجيه.
+ثالثًا: أهم ثلاث أولويات للتعديل.
+ثم اختم بكتلة JSON وحدها بهذا الشكل تمامًا، والدرجات أعداد صحيحة من ١ إلى ٥:
+\`\`\`json
+{"summary":"","scores":{"c1":0,"c2":0,"c3":0,"c4":0,"c5":0,"c6":0,"c7":0},"priorities":["","",""]}
+\`\`\`
+
+نص المبحث:
+<<<
+${text}
+>>>`;
+}
+function parseAiReply(t) {
+  t = String(t || '');
+  const blocks = [...t.matchAll(/```(?:json)?\s*([\s\S]*?)```/g)].map(m => m[1]);
+  const cands = blocks.concat((t.match(/\{[\s\S]*"scores"[\s\S]*\}/) || []));
+  for (const c of cands.reverse()) {
+    try {
+      const j = JSON.parse(c.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+      if (j && j.scores) { const sc = {}; CRIT.forEach(([id]) => { sc[id] = clamp(Math.round(num(j.scores[id])), 0, 5); }); if (Object.values(sc).some(v => v > 0)) return { scores: sc, summary: String(j.summary || ''), priorities: (j.priorities || []).map(String).filter(Boolean).slice(0, 5) }; }
+    } catch (e) {}
+  }
+  return null;
+}
+const evAvg = e => { const v = Object.values(e.scores).filter(x => x > 0); return v.length ? sum(v, x => x) / v.length : 0; };
+const fmt1 = n => String(Math.round(n * 10) / 10).replace('.', '٫').replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const WX = { word: { one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمةً', sing: 'كلمة' }, ref: { one: 'إحالة واحدة', two: 'إحالتان', few: 'إحالات', many: 'إحالةً', sing: 'إحالة' }, times: { one: 'مرة واحدة', two: 'مرتين', few: 'مرات', many: 'مرةً', sing: 'مرة' }, place: { one: 'موضع واحد', two: 'موضعان', few: 'مواضع', many: 'موضعًا', sing: 'موضع' }, sent: { one: 'جملة واحدة', two: 'جملتان', few: 'جمل', many: 'جملةً', sing: 'جملة' }, para: { one: 'فقرة واحدة', two: 'فقرتان', few: 'فقرات', many: 'فقرةً', sing: 'فقرة' } };
+function quickChecks(text, foot, ch) {
+  const clean = text.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+  const words = clean.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w));
+  const W0 = words.length; if (!W0) return [];
+  const quoted = (clean.match(/«[^»]*»|"[^"]*"|“[^”]*”/g) || []).join(' ').split(/\s+/).filter(Boolean).length;
+  const qr = Math.round(quoted / W0 * 100);
+  const sents = clean.split(/[.!؟?؛\n]+/).map(s => s.trim().split(/\s+/).filter(Boolean).length).filter(n => n > 2);
+  const avgS = sents.length ? Math.round(sum(sents, x => x) / sents.length) : 0, longS = sents.filter(n => n > 50).length;
+  const refs = foot || (clean.match(/\(\s*[\d٠-٩]{1,3}\s*\)|\[\s*[\d٠-٩]{1,3}\s*\]/g) || []).length + (clean.match(/ينظر[:\s]/g) || []).length;
+  const per = W0 / 250, refRate = per ? refs / per : 0;
+  const voice = (clean.match(/الراجح|يترجح|والصواب|والأقرب|يظهر لي|الذي يظهر|يتبين|وأرى|والحاصل|خلاصة|ويناقش|نوقش|ويجاب|يُجاب|أجيب|الجواب عن|والمختار/g) || []).length;
+  const haith = (clean.match(/(^|\s)(و)?حيث(\s|$)/g) || []).length, haithK = Math.round(haith / W0 * 1000);
+  const paras = text.split(/\n\s*\n|\n/).map(p => p.split(/\s+/).filter(Boolean).length).filter(n => n > 0), longP = paras.filter(n => n > 220).length;
+  const pages = W0 / 250, tgt = ch && ch.target ? ch.target : 0;
+  const R = [];
+  R.push(['الحجم', `${cw(W0, WX.word)}، نحو ${pages < 1 ? 'أقل من صفحة' : fmt1(pages) + ' صفحة'}`, tgt ? (pages >= tgt * 0.8 ? 'green' : 'orange') : 'none', tgt ? `المستهدف لهذا المبحث ${cw(tgt, W.page)}.` : 'الصفحة هنا نحو ٢٥٠ كلمة.']);
+  R.push(['نسبة النقل الحرفي', pct(qr), qr > 50 ? 'red' : qr > 30 ? 'orange' : 'green', qr > 50 ? 'النقل يغلب على المبحث. اختصر النقول، وزد من تحليلك وربطك.' : qr > 30 ? 'النقل كثير نسبيًا. تأكد أن لكل نقل تعليقًا يخدم المسألة.' : 'النقل في حدود مناسبة. (يُحسب ما بين علامات التنصيص)']);
+  R.push(['التوثيق', refs ? `${cw(refs, WX.ref)}، نحو ${fmt1(refRate)} في الصفحة` : 'لا إحالات ظاهرة', !refs ? 'red' : refRate < 1.5 ? 'orange' : 'green', foot ? 'عُدّت الحواشي من ملف Word.' : 'عُدّت الأرقام بين القوسين وعبارة «ينظر». وارفع ملف Word لعدّ الحواشي بدقة.']);
+  R.push(['صوت الباحث', voice ? `${cw(voice, WX.place)} للمناقشة أو الترجيح` : 'لم يظهر ترجيح ولا مناقشة', voice ? 'green' : 'orange', voice ? 'تظهر عبارات الترجيح والمناقشة. تأكد أنها مبنية على الدليل.' : 'المبحث يجمع ولا يرجّح. أضف مناقشة الأقوال وبيان الراجح بدليله.']);
+  R.push(['طول الجمل', `متوسطها ${cw(avgS, WX.word)}${longS ? `، ومنها ${cw(longS, WX.sent)} طويلة جدًا` : ''}`, avgS > 40 || longS > 3 ? 'orange' : 'green', longS ? 'قسّم الجمل التي تزيد على خمسين كلمة، وأحسن استعمال علامات الترقيم.' : 'الجمل متوسطة الطول.']);
+  if (longP) R.push(['الفقرات', `${cw(longP, WX.para)} طويلة جدًا`, 'orange', 'الفقرة التي تزيد على ٢٢٠ كلمة تُتعب القارئ. قسّمها بحسب الأفكار.']);
+  if (haithK > 6) R.push(['كلمة «حيث»', `وردت ${cw(haith, WX.times)}`, 'orange', 'تكثر «حيث» في غير موضعها الظرفي. راجع مواضعها.']);
+  return R;
+}
+const aiProviders = { gemini: 'Gemini', claude: 'Claude' };
+async function aiCall(prompt) {
+  const c = aiCfg();
+  if (c.provider === 'gemini') {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.model || 'gemini-flash-latest')}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': c.key }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error?.message || ('HTTP ' + r.status));
+    return (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('');
+  }
+  if (c.provider === 'claude') {
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: c.model || 'claude-sonnet-5-5', max_tokens: 4096, messages: [{ role: 'user', content: prompt }] }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error?.message || ('HTTP ' + r.status));
+    return (j.content || []).map(x => x.text || '').join('');
+  }
+  throw new Error('no provider');
+}
+async function aiPickModel(provider, key) {
+  try {
+    if (provider === 'gemini') {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': key } });
+      if (!r.ok) return { ok: false, model: '' };
+      const j = await r.json(), names = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', ''));
+      const ver = n => num((n.match(/gemini-(\d+(?:\.\d+)?)/) || [])[1]);
+      const flash = names.filter(n => /^gemini-[\d.]+-flash$/.test(n)).sort((a, b) => ver(b) - ver(a));
+      return { ok: true, model: flash[0] || (names.includes('gemini-flash-latest') ? 'gemini-flash-latest' : names[0] || '') };
+    }
+    const r = await fetch('https://api.anthropic.com/v1/models?limit=100', { headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
+    if (!r.ok) return { ok: false, model: '' };
+    const j = await r.json(), ids = (j.data || []).map(m => m.id);
+    return { ok: true, model: ids.find(i => /sonnet/.test(i)) || ids[0] || '' };
+  } catch (e) { return { ok: false, model: '', net: true }; }
+}
+async function readDocx(file) {
+  const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer);
+  let eocd = -1; for (let i = buf.length - 22; i >= Math.max(0, buf.length - 70000); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+  if (eocd < 0) throw new Error('zip');
+  const cnt = dv.getUint16(eocd + 10, true); let off = dv.getUint32(eocd + 16, true); const files = {};
+  for (let k = 0; k < cnt; k++) {
+    const method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true), nlen = dv.getUint16(off + 28, true), xlen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true), loc = dv.getUint32(off + 42, true);
+    const name = new TextDecoder().decode(buf.slice(off + 46, off + 46 + nlen)); files[name] = { method, csize, loc }; off += 46 + nlen + xlen + clen;
+  }
+  const get = async n => { const f = files[n]; if (!f) return ''; const l = f.loc, st = l + 30 + dv.getUint16(l + 26, true) + dv.getUint16(l + 28, true), data = buf.slice(st, st + f.csize); if (f.method === 0) return new TextDecoder().decode(data); const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return new TextDecoder().decode(await new Response(ds).arrayBuffer()); };
+  const docXml = await get('word/document.xml'); if (!docXml) throw new Error('docx');
+  const fnXml = await get('word/footnotes.xml');
+  const ent = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  let n = 0;
+  const paras = (docXml.match(/<w:p[ >][\s\S]*?<\/w:p>/g) || []).map(p => p.replace(/<w:footnoteReference [^>]*\/>/g, () => `<w:t>(${++n})</w:t>`).replace(/<w:tab\/>/g, '<w:t> </w:t>')).map(p => ent((p.match(/<w:t[^>]*>[^<]*<\/w:t>/g) || []).map(t => t.replace(/<[^>]+>/g, '')).join(''))).filter(t => t.trim());
+  const foot = (fnXml.match(/<w:footnote (?![^>]*w:type="(?:separator|continuationSeparator)")[^>]*>/g) || []).length;
+  return { text: paras.join('\n'), foot };
+}
+function aiResultHtml(e) {
+  const avg = evAvg(e);
+  return `<div class="ev-head"><div class="ev-score"><b>${fmt1(avg)}</b><span>من ٥</span></div><div><div class="card-t">${esc(e.chTitle || 'مبحث بلا عنوان')}</div><div class="xs muted">${fmtShort(e.date)}، ${cw(e.words, WX.word)}${e.via !== 'paste' ? '، عبر ' + (aiProviders[e.via] || e.via) : ''}</div>${e.summary ? `<p class="small" style="margin-top:6px;color:var(--ink2)">${esc(e.summary)}</p>` : ''}</div></div>
+  <div class="crit">${CRIT.map(([id, name]) => { const v = e.scores[id] || 0; return `<div class="cr"><span>${name}</span><div class="cr-t"><i style="width:${v / 5 * 100}%;background:${v >= 4 ? 'var(--good)' : v >= 3 ? 'var(--gold)' : 'var(--danger)'}"></i></div><b>${v ? ar(v) : '—'}</b></div>`; }).join('')}</div>
+  ${e.priorities?.length ? `<div class="box" style="margin-top:10px"><b>أولويات التعديل</b>${e.priorities.map((x, i) => `<div style="margin-top:4px">${ar(i + 1)}. ${esc(x)}</div>`).join('')}</div>` : ''}
+  ${e.raw ? `<details style="margin-top:10px"><summary class="small" style="cursor:pointer;color:var(--forest);font-weight:600">التقرير المفصّل</summary><div class="small ev-raw">${esc(e.raw.replace(/```json[\s\S]*?```/g, '').trim())}</div></details>` : ''}`;
+}
+function viewAI() {
+  const p = activeProject(); if (!p) return noProject();
+  const c = aiCfg(), ch = p.chapters.find(x => x.id === AID.chId);
+  const checks = AID.text ? quickChecks(AID.text, AID.foot, ch) : [];
+  const colorOf = k => k === 'red' ? 'red' : k === 'orange' ? 'orange' : k === 'green' ? 'green' : 'none';
+  const qc = checks.length ? `<div class="card" style="margin-top:14px"><div class="sec-title">فحص سريع على جهازك</div><div class="xs muted" style="margin-bottom:6px">مؤشرات آلية تجري هنا دون إنترنت، ولا يخرج نصك من جهازك.</div><div class="qc">${checks.map(r => `<div class="qc-r">${dotHtml(colorOf(r[2]))}<div><b>${r[0]}: <span style="font-weight:600">${esc(r[1])}</span></b><span>${esc(r[3])}</span></div></div>`).join('')}</div></div>` : '';
+  const ask = AID.text ? `<div class="card" style="margin-top:14px"><div class="sec-title">تقييم المشرف المساعد</div>
+    <div class="xs muted" style="margin-bottom:10px">يقيّم المبحث في سبعة معايير، لكل معيار درجة وشاهد وتوجيه.</div>
+    ${c.provider && c.key ? `<button class="btn primary" data-act="aiRun" ${AID.busy ? 'disabled' : ''}>${ic('spark', 'sm')} ${AID.busy ? 'يقيّم الآن…' : 'قيّم بـ ' + aiProviders[c.provider]}</button><div class="xs muted" style="margin-top:8px">يُرسل النص من جهازك إلى ${aiProviders[c.provider]} مباشرة بمفتاحك. <button class="linkbtn" data-act="aiSetup">غيّر</button></div>`
+      : `<div class="small" style="color:var(--ink2);margin-bottom:8px">انسخ طلب التقييم، ثم الصقه في مساعدك بحسابك أنت:</div><div class="row"><button class="btn soft" data-act="aiCopy" data-to="claude">Claude</button><button class="btn soft" data-act="aiCopy" data-to="chatgpt">ChatGPT</button><button class="btn soft" data-act="aiCopy" data-to="gemini">Gemini</button></div>
+      <div class="field" style="margin-top:12px"><label for="aiPaste">ثم الصق رده هنا ليُحفظ التقييم وتتابع تحسّنك</label><textarea class="input" id="aiPaste" style="min-height:90px" placeholder="الصق رد المساعد كاملًا"></textarea></div><div class="row"><button class="btn primary" data-act="aiSavePaste">احفظ التقييم</button><button class="linkbtn" data-act="aiSetup">أو اربط مفتاحك ليقيّم داخل التطبيق</button></div>`}
+    ${AID.last ? `<div class="evbox" style="margin-top:14px">${aiResultHtml(AID.last)}</div>` : ''}</div>` : '';
+  const hist = p.evals.slice().sort((a, b) => b.at - a.at);
+  const byCh = {}; hist.forEach(e => { (byCh[e.chapterId || '_'] = byCh[e.chapterId || '_'] || []).push(e); });
+  const histHtml = hist.length ? `<div class="card" style="margin-top:14px"><div class="sec-title">سجل التقييمات</div><div class="list">${hist.slice(0, 20).map(e => { const prev = byCh[e.chapterId || '_'], idx = prev.indexOf(e), older = prev[idx + 1], d = older ? evAvg(e) - evAvg(older) : 0; return `<div class="item" data-act="openEval" data-id="${e.id}" role="button" tabindex="0" style="cursor:pointer"><div class="item-main"><div class="item-t">${esc(e.chTitle || 'مبحث بلا عنوان')}</div><div class="xs muted">${fmtShort(e.date)}، ${cw(e.words, WX.word)}</div></div><div class="ev-mini"><b>${fmt1(evAvg(e))}</b>${older ? `<span class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${fmt1(Math.abs(d))}</span>` : ''}</div><button class="btn icon ghost danger" data-act="delEval" data-id="${e.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div>`; }).join('')}</div></div>` : '';
+  return `${projectChips()}
+  <div class="page-head"><div class="page-title">المشرف المساعد</div></div>
+  <div class="trust" style="margin-bottom:14px"><div class="trust-h">${ic('shield')}<div><b>نصك يبقى معك</b><span>الفحص السريع يجري على جهازك. وإن طلبت التقييم، يذهب النص إلى المساعد الذي تختاره أنت، بحسابك أو مفتاحك أنت، ولا يمر بأي خادم لمَسار ولا يُحفظ فيه. وهو مساعد لا يغني عن مشرفك، وقد يخطئ، فتحقق من كل عزو وتخريج.</span></div></div></div>
+  <div class="card">
+    ${p.chapters.length ? `<div class="field"><label for="aiCh">أي مبحث تقيّم؟</label><select class="input" id="aiCh" data-change="aiCh"><option value="">— بلا تحديد —</option>${p.chapters.map(x => `<option value="${x.id}" ${AID.chId === x.id ? 'selected' : ''}>${esc(x.level + ': ' + x.title)}</option>`).join('')}</select></div>` : ''}
+    <div class="field"><label for="aiText">نص المبحث</label><textarea class="input" id="aiText" data-input="aiText" style="min-height:160px" placeholder="الصق نص المبحث هنا، أو اختر ملف Word">${esc(AID.text)}</textarea>${AID.fname ? `<div class="hint">من ملف «${esc(AID.fname)}»${AID.foot ? `، وفيه ${ar(AID.foot)} حاشية` : ''}.</div>` : ''}</div>
+    <div class="row"><button class="btn soft" data-act="aiFile">${ic('word', 'sm')} اختر ملف Word</button><button class="btn primary" data-act="aiCheck">افحص المبحث</button>${AID.text ? `<button class="btn ghost" data-act="aiClear">امسح</button>` : ''}</div>
+  </div>
+  ${qc}${ask}${histHtml}
+  <details class="card" style="margin-top:14px"><summary class="sec-title" style="cursor:pointer">على أي أساس يقيّم؟</summary><div class="list" style="margin-top:8px">${CRIT.map((c, i) => `<div class="item"><div class="item-main"><div class="item-t">${ar(i + 1)}. ${c[1]}</div><div class="small muted">${c[2]}</div></div></div>`).join('')}</div></details>`;
+}
+function aiSetupBody() {
+  const c = aiCfg();
+  return `<div class="trust" style="margin-bottom:12px"><div class="trust-h">${ic('shield')}<div><b>مفتاحك على هذا الجهاز وحده</b><span>لا يُحفظ في النسخ الاحتياطية ولا يُرسل إلى أحد. وحين تقيّم، يذهب النص من جهازك إلى المزوّد مباشرة. في الخطط المجانية قد يستعمل المزوّد النصوص لتحسين خدماته، فراجع شروطه قبل أن ترسل ما لا تريد مشاركته.</span></div></div></div>
+  <div class="field"><span class="lbl">المزوّد</span><div class="seg" id="aiProv"><button type="button" data-act="segPick" data-v="gemini" aria-pressed="${c.provider !== 'claude'}">Gemini من Google</button><button type="button" data-act="segPick" data-v="claude" aria-pressed="${c.provider === 'claude'}">Claude من Anthropic</button></div><div class="hint">Gemini له مفتاح مجاني من aistudio.google.com. وClaude مفتاحه من console.anthropic.com وهو مدفوع.</div></div>
+  <div class="field"><label for="aiK">المفتاح</label><input class="input" id="aiK" type="password" autocomplete="off" value="${esc(c.key || '')}" placeholder="الصق المفتاح هنا" /></div>
+  <div class="field"><label for="aiM">النموذج (اختياري)</label><input class="input" id="aiM" dir="ltr" value="${esc(c.model || '')}" placeholder="يُختار أحدث نموذج تلقائيًا" /></div>`;
+}
+
+/* ===================== Google Drive الخاص بالمستخدم ===================== */
+const GOOGLE = { clientId: '', apiKey: '', appId: '' };
+const DRV = { token: '', exp: 0, folderId: '' };
+const driveReady = () => !!GOOGLE.clientId;
+async function driveAuth(interactive) {
+  if (DRV.token && Date.now() < DRV.exp - 60e3) return DRV.token;
+  if (!interactive) return '';
+  await loadScript('https://accounts.google.com/gsi/client');
+  return new Promise((res, rej) => {
+    const tc = google.accounts.oauth2.initTokenClient({ client_id: GOOGLE.clientId, scope: 'https://www.googleapis.com/auth/drive.file', callback: r => { if (r.error) return rej(new Error(r.error)); DRV.token = r.access_token; DRV.exp = Date.now() + (r.expires_in || 3600) * 1000; res(DRV.token); }, error_callback: e => rej(new Error(e?.type || 'auth')) });
+    tc.requestAccessToken({ prompt: state.settings.drive?.linked ? '' : 'consent' });
+  });
+}
+async function gapiFetch(url, opt = {}) {
+  const r = await fetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + DRV.token }, opt.headers || {}) }));
+  if (r.status === 401) { DRV.token = ''; throw new Error('auth'); }
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r;
+}
+async function driveFolder() {
+  if (DRV.folderId) return DRV.folderId;
+  const q = encodeURIComponent("name='مَسار' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+  const j = await (await gapiFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&spaces=drive`)).json();
+  if (j.files?.length) return (DRV.folderId = j.files[0].id);
+  const c = await (await gapiFetch('https://www.googleapis.com/drive/v3/files?fields=id', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'مَسار', mimeType: 'application/vnd.google-apps.folder' }) })).json();
+  return (DRV.folderId = c.id);
+}
+async function driveFind(name) {
+  const fid = await driveFolder(), q = encodeURIComponent(`name='${name.replace(/'/g, "\\'")}' and '${fid}' in parents and trashed=false`);
+  const j = await (await gapiFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,modifiedTime)`)).json();
+  return j.files?.[0] || null;
+}
+async function driveWrite(name, content, id) {
+  const meta = id ? {} : { name, parents: [await driveFolder()], mimeType: 'application/json' };
+  const b = 'masar' + Date.now(), body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${content}\r\n--${b}--`;
+  const url = id ? `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=multipart&fields=id` : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id';
+  return (await (await gapiFetch(url, { method: id ? 'PATCH' : 'POST', headers: { 'content-type': 'multipart/related; boundary=' + b }, body })).json()).id;
+}
+const DRIVE_BACKUP = 'مَسار - نسخة احتياطية.json';
+async function driveSync(interactive) {
+  try {
+    if (!await driveAuth(interactive)) return false;
+    const d = state.settings.drive = Object.assign({}, state.settings.drive);
+    if (!d.fileId) { const f = await driveFind(DRIVE_BACKUP); d.fileId = f ? f.id : ''; }
+    d.fileId = await driveWrite(DRIVE_BACKUP, backupJson(), d.fileId);
+    for (const p of state.projects) {
+      if (!p.share?.fileId) continue;
+      const r = Object.assign(buildReport(p), { src: 'drive' });
+      await driveWrite('', JSON.stringify(r), p.share.fileId).catch(() => {});
+    }
+    d.at = Date.now(); d.linked = true; saveQuiet();
+    return true;
+  } catch (e) { if (interactive) toast('تعذّرت المزامنة مع Drive. حاول مرة أخرى.'); return false; }
+}
+async function driveRestore() {
+  try {
+    await driveAuth(true);
+    const f = await driveFind(DRIVE_BACKUP); if (!f) { toast('لا نسخة لمَسار في Drive هذا الحساب.'); return; }
+    const j = await (await gapiFetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`)).json();
+    restoreFromObject(j, 'من Google Drive');
+  } catch (e) { toast('تعذّرت القراءة من Drive.'); }
+}
+async function driveShareReport(email) {
+  const p = activeProject();
+  await driveAuth(true);
+  const name = `مَسار - تقرير ${state.profile.name || 'باحث'} - ${p.title}`.slice(0, 120) + '.json';
+  const id = await driveWrite(name, JSON.stringify(Object.assign(buildReport(p), { src: 'drive' })), p.share?.fileId);
+  await gapiFetch(`https://www.googleapis.com/drive/v3/files/${id}/permissions?sendNotificationEmail=true&emailMessage=${encodeURIComponent('شاركك الباحث ملخص تقدمه من مَسار. افتح مَسار واضغط «من Drive» في قسم الطلاب لتربطه بلوحتك.')}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ role: 'reader', type: 'user', emailAddress: email }) });
+  p.share = { fileId: id, email }; save(); render();
+  toast('شاركتَ ملخصك مع مشرفك، ويتحدّث مع كل مزامنة.');
+}
+async function drivePickReports() {
+  try {
+    await driveAuth(true);
+    await loadScript('https://apis.google.com/js/api.js');
+    await new Promise(res => gapi.load('picker', res));
+    const view = new google.picker.DocsView(google.picker.ViewId.DOCS).setOwnedByMe(false).setMimeTypes('application/json').setQuery('مَسار - تقرير');
+    new google.picker.PickerBuilder().addView(view).enableFeature(google.picker.Feature.MULTISELECT_ENABLED).setOAuthToken(DRV.token).setDeveloperKey(GOOGLE.apiKey).setAppId(GOOGLE.appId).setLocale('ar').setTitle('اختر تقارير طلابك المشتركة معك')
+      .setCallback(async d => { if (d.action !== google.picker.Action.PICKED) return; const L = state.settings.drive = Object.assign({ files: [] }, state.settings.drive); d.docs.forEach(x => { if (!L.files.some(f => f.id === x.id)) L.files.push({ id: x.id, name: x.name }); }); save(); await drivePull(true); }).build().setVisible(true);
+  } catch (e) { toast('تعذّر فتح Drive.'); }
+}
+async function drivePull(interactive) {
+  const files = state.settings.drive?.files || []; if (!files.length) return;
+  try {
+    if (!await driveAuth(interactive)) return;
+    let n = 0;
+    for (const f of files) { try { const r = await (await gapiFetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`)).json(); if (r && r.t) { applyReport(r); n++; } } catch (e) {} }
+    state.settings.drive.pulledAt = Date.now(); save(); render();
+    toast(n ? `حُدّثت تقارير ${cw(n, W.student)} من Drive` : 'لم يُعثر على تقارير جديدة');
+  } catch (e) { toast('تعذّر التحديث من Drive.'); }
+}
+function driveSheetBody() {
+  const d = state.settings.drive || {}, p = activeProject(), sup = state.role === 'supervisor';
+  return `<div class="trust" style="margin-bottom:12px"><div class="trust-h">${ic('shield')}<div><b>في حسابك أنت، لا عندنا</b><span>يحفظ مَسار ملفاته في مجلد «مَسار» في Google Drive الخاص بك. ولا يستطيع أن يرى أي ملف آخر في حسابك، لأنه يطلب صلاحية ملفاته هو فقط. ولا تمر بياناتك بأي خادم لمَسار.</span></div></div></div>
+  <div class="stack">
+    <div><div class="sec-title" style="font-size:17px">نسختك الاحتياطية</div><div class="small muted" style="margin:4px 0 8px">${d.at ? 'آخر مزامنة ' + fmtShort(isoOf(new Date(d.at))) + '. وتتجدد تلقائيًا ما دام التطبيق مفتوحًا.' : 'لم تُزامن بعد.'}</div><div class="row"><button class="btn primary" data-act="driveNow">${ic('cloud', 'sm')} زامن الآن</button><button class="btn soft" data-act="driveRestore">استعد من Drive</button></div></div>
+    ${!sup && p ? `<div><div class="sec-title" style="font-size:17px">شارك ملخصك مع مشرفك</div><div class="small muted" style="margin:4px 0 8px">يُشارك ملف الملخص وحده مع بريد مشرفك: نسبة الإنجاز، والمراحل، والمطلوبات، والمعوقات. لا نصوص بحثك ولا جذاذاتك. ويتحدّث مع كل مزامنة، فيرى مشرفك تقدمك أولًا بأول.</div>${p.share?.email ? `<div class="box">مُشارك مع <b>${esc(p.share.email)}</b></div>` : `<div class="field"><label for="dEmail">بريد مشرفك في Google</label><input class="input" id="dEmail" type="email" dir="ltr" placeholder="name@gmail.com" /></div><button class="btn soft" data-act="driveShare">${ic('share', 'sm')} شارك الملخص</button>`}</div>` : ''}
+    ${sup ? `<div><div class="sec-title" style="font-size:17px">تقارير طلابك المشتركة معك</div><div class="small muted" style="margin:4px 0 8px">إذا شاركك طالب ملخصه من Drive، اختره مرة واحدة، ثم يتحدّث في لوحتك متى ضغطت «حدّث».</div><div class="row"><button class="btn soft" data-act="drivePick">اختر تقارير من Drive</button>${(d.files || []).length ? `<button class="btn soft" data-act="drivePull">حدّث ${cw(d.files.length, W.student)}</button>` : ''}</div></div>` : ''}
+  </div>`;
+}
+function saveEval(p, r, raw, via) {
+  const ch = p.chapters.find(x => x.id === AID.chId);
+  const e = { id: uid('ev'), at: Date.now(), date: today(), chapterId: ch ? ch.id : '', chTitle: ch ? ch.title : (AID.fname ? AID.fname.replace(/\.docx$/i, '') : ''), words: AID.text.split(/\s+/).filter(Boolean).length, scores: r.scores, summary: r.summary, priorities: r.priorities, raw: String(raw || '').slice(0, 30000), via };
+  p.evals.push(e); p.evals = p.evals.slice(-60); AID.last = e; save(); render();
+  toast(`حُفظ التقييم: ${fmt1(evAvg(e))} من ٥`);
+  setTimeout(() => $('.evbox')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+}
+function restoreFromObject(j, from) {
+  if (!j || !(Array.isArray(j.projects) || Array.isArray(j.students))) { toast('هذه ليست نسخة احتياطية من مَسار'); return; }
+  const incoming = migrate(j), a = counts(state), b = counts(incoming);
+  const tbl = `<table style="width:100%;font-size:14px;border-collapse:collapse"><tr><th></th><th style="text-align:right">الآن على جهازك</th><th style="text-align:right">في النسخة</th></tr>${[['المشاريع', 'p'], ['الجذاذات', 'j'], ['المصادر', 'src'], ['الطلاب', 'st'], ['المحاضر', 'l']].map(([l, k]) => `<tr><td style="padding:6px 0">${l}</td><td>${ar(a[k])}</td><td>${ar(b[k])}</td></tr>`).join('')}</table>`;
+  confirmBox('استعادة نسخة ' + from, `ستحلّ بيانات النسخة محل بياناتك الحالية كلها.<br><br>${tbl}`, 'استبدل بياناتي', true).then(ok => {
+    if (!ok) return;
+    withUndo('استُعيدت النسخة', () => { const keepDev = state.deviceId; state = incoming; state.onboarded = true; if (!state.role) state.role = 'researcher'; state.deviceId = j.deviceId || keepDev; closeAllSheets(); });
+  });
+}
+
+window.__v4 = true;
 
 /* ===================== الأفعال ===================== */
 const segVal = id => $(`#${id} [aria-pressed="true"]`)?.dataset.v;
@@ -1899,6 +2487,7 @@ const A = {
   chooseRole(d) { state.role = d.role; state.onboarded = true; state.ui.tab = d.role === 'researcher' ? 'today' : 'students'; save(); render(); },
   settings() {
     const ov = openSheet('الإعدادات', settingsBody(), `<button class="btn primary" data-act="saveSettings">حفظ</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    refreshStorage().then(() => { const w = $('#trustWrap', ov); if (w) w.innerHTML = trustCard(); });
   },
   saveSettings() {
     state.profile.name = val('pName'); state.profile.role = val('pRole');
@@ -1976,7 +2565,9 @@ const A = {
   editJ(d) { const p = activeProject(), j = p.juthadat.find(x => x.id === d.id); openSheet('تعديل الجذاذة', juthForm(p, j), `<button class="btn primary" data-act="saveJ" data-id="${j.id}">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
   saveJ(d) {
     const p = activeProject(), text = val('jText'); if (!text) { toast('اكتب نص الجذاذة'); return; }
-    const o = { category: segVal('jCat') || 'نقل حرفي', text, sourceId: val('jSrc'), source: val('jSrc') ? '' : val('jSrcTxt'), location: val('jLoc'), chapterId: val('jCh') || '' };
+    let sid = val('jSrc');
+    if (sid === '__new') { const t = val('jnTitle'); if (!t) { toast('اكتب عنوان الكتاب'); return; } const ns = { id: uid('src'), title: t, author: val('jnAuthor'), editor: val('jnEditor'), publisher: val('jnPub'), place: '', edition: val('jnEd'), year: val('jnYear') }; state.sources.push(ns); sid = ns.id; }
+    const o = { category: segVal('jCat') || 'نقل حرفي', text, sourceId: sid, source: sid ? '' : val('jSrcTxt'), location: val('jLoc'), chapterId: val('jCh') || '' };
     if (d.id) Object.assign(p.juthadat.find(x => x.id === d.id), o); else p.juthadat.push(Object.assign({ id: uid('j'), createdAt: Date.now() }, o));
     save(); closeSheet(); render(); toast(d.id ? 'حُدّثت الجذاذة' : 'حُفظت الجذاذة');
   },
@@ -1990,7 +2581,7 @@ const A = {
     const title = val('sTitle'); if (!title) { toast('اكتب عنوان الكتاب'); return; }
     const o = { title, author: val('sAuthor'), editor: val('sEditor'), publisher: val('sPub'), place: val('sPlace'), edition: val('sEd'), year: val('sYear') };
     if (d.id) Object.assign(state.sources.find(x => x.id === d.id), o); else state.sources.push(Object.assign({ id: uid('src') }, o));
-    save(); closeSheet(); render();
+    save(); closeSheet(); render(); A.srcList();
   },
   async delSrc(d) {
     const s = state.sources.find(x => x.id === d.id), n = sum(state.projects, p => p.juthadat.filter(j => j.sourceId === s.id).length);
@@ -2019,7 +2610,8 @@ const A = {
       return;
     }
     const r = buildReport(p), link = reportLink(r), text = reportText(r);
-    const ov = openSheet('تقرير لمشرفك', `<p class="small" style="color:var(--ink2);margin-bottom:10px">أرسل الرابط لمشرفك في واتساب أو البريد. إذا كان يستخدم مَسار، يضغطه فيدخل تقريرك إلى لوحته مباشرة.</p><div class="box" style="white-space:pre-line;line-height:1.9;max-height:40vh;overflow:auto">${esc(text)}</div>`, `<button class="btn primary" data-share>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-copy>${ic('link', 'sm')} نسخ الرابط</button><button class="btn soft" data-text>${ic('copy', 'sm')} نسخ النص</button>`);
+    const ov = openSheet('تقرير لمشرفك', `<p class="small" style="color:var(--ink2);margin-bottom:10px">أرسل الرابط لمشرفك في واتساب أو البريد. إذا كان يستخدم مَسار، يضغطه فيدخل تقريرك إلى لوحته مباشرة.</p><div class="box" style="white-space:pre-line;line-height:1.9;max-height:40vh;overflow:auto">${esc(text)}</div>`, `<button class="btn primary" data-share>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-qr>${ic('qr', 'sm')} اعرضه رمزًا</button><button class="btn soft" data-copy>${ic('link', 'sm')} نسخ الرابط</button><button class="btn soft" data-text>${ic('copy', 'sm')} نسخ النص</button>${driveReady() ? `<button class="btn soft" data-act="driveSheet">${ic('cloud', 'sm')} عبر Drive</button>` : ''}`);
+    $('[data-qr]', ov).onclick = async () => showQR(await shortLink('r', r), 'رمز تقريرك', 'يمسحه مشرفك من تطبيق مَسار بزر «امسح رمزًا» في قسم الطلاب، فيدخل تقريرك إلى لوحته.');
     $('[data-share]', ov).onclick = async () => { const msg = `تقريري المرحلي في «${p.title}» من مَسار:`; if (navigator.share) { try { await navigator.share({ title: 'تقرير من مَسار', text: msg, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } } copyText(msg + '\n' + link, 'نُسخ الرابط. الصقه في محادثة مشرفك.'); };
     $('[data-copy]', ov).onclick = () => copyText(link, 'نُسخ رابط التقرير');
     $('[data-text]', ov).onclick = () => copyText('تقرير مرحلي — مَسار\n' + text, 'نُسخ نص التقرير');
@@ -2027,9 +2619,105 @@ const A = {
   pasteReport() {
     const ov = openSheet('الصق تقرير طالب', `<div class="field"><label for="prIn">الصق رابط التقرير الذي وصلك من الباحث</label><textarea class="input" id="prIn" style="min-height:90px" placeholder="https://...#r=..."></textarea></div>`, `<button class="btn primary" data-ok>متابعة</button><button class="btn soft" data-paste>${ic('copy', 'sm')} لصق من الحافظة</button>`);
     $('[data-paste]', ov).onclick = async () => { try { $('#prIn').value = await navigator.clipboard.readText(); } catch (e) { toast('اضغط مطولًا في الحقل واختر «لصق»'); } };
-    $('[data-ok]', ov).onclick = () => { const r = parseReportInput(val('prIn')); if (!r) { toast('لم أتعرّف على التقرير. تأكد من نسخ الرابط كاملًا.'); return; } closeSheet(); importReportFlow(r); };
+    $('[data-ok]', ov).onclick = async () => { if (/#[rkt]z?=/.test(val('prIn')) && !/#r=/.test(val('prIn'))) { const g = await decodeAnyLink(val('prIn')); if (g) { closeSheet(); routeLink(g); return; } } const r = parseReportInput(val('prIn')); if (!r) { toast('لم أتعرّف على التقرير. تأكد من نسخ الرابط كاملًا.'); return; } closeSheet(); importReportFlow(r); };
   },
   reportFileBtn() { $('#fileReport').click(); },
+
+  persistNow: async () => { let ok = false; try { ok = await navigator.storage.persist(); } catch (e) {} await refreshStorage(); const w = $('#trustWrap'); if (w) w.innerHTML = trustCard(); toast(ok ? 'صارت بياناتك محمية من الحذف التلقائي' : 'لم يوافق المتصفح بعد. ثبّت التطبيق على الشاشة الرئيسية، واحفظ نسخة احتياطية.'); },
+  async chooseFolder() {
+    try { const h = await window.showDirectoryPicker({ id: 'masar', mode: 'readwrite' }); await IDB.set('dir', h); STOR.folder = h; STOR.folderOk = true; const ok = await writeFolderBackup(true); toast(ok ? `يُنسخ مَسار تلقائيًا إلى «${h.name}»` : 'تعذّرت الكتابة في المجلد'); } catch (e) { if (e.name !== 'AbortError') toast('تعذّر اختيار المجلد'); }
+    const w = $('#trustWrap'); if (w) w.innerHTML = trustCard();
+  },
+  async regrantFolder() { const ok = await writeFolderBackup(true); toast(ok ? 'استؤنف النسخ التلقائي' : 'لم يُمنح الإذن'); const w = $('#trustWrap'); if (w) w.innerHTML = trustCard(); },
+  async unsetFolder() { await IDB.del('dir'); STOR.folder = null; STOR.folderOk = false; const w = $('#trustWrap'); if (w) w.innerHTML = trustCard(); toast('أُلغي النسخ التلقائي إلى المجلد'); },
+  snapSheet() {
+    const L = STOR.snaps.map((x, i) => { let n = null; try { n = counts(migrate(JSON.parse(x.data))); } catch (e) {} return `<div class="item"><div class="item-main"><div class="item-t">${fmtDual(x.day)}</div><div class="xs muted">${n ? `${cw(n.p, { one: 'مشروع', two: 'مشروعان', few: 'مشاريع', many: 'مشروعًا', sing: 'مشروع' })}، ${cw(n.j, W.juth)}، ${cw(n.st, W.student)}` : ''}</div></div><button class="btn soft" data-act="restoreSnap" data-i="${i}">استعدها</button></div>`; }).join('');
+    openSheet('النسخ الداخلية', `<p class="small" style="color:var(--ink2);margin-bottom:8px">نسخة لكل يوم عملت فيه، آخر ثلاثة أيام. تنفعك إن حذفت شيئًا خطأً. ولا تغني عن نسخة خارج الجهاز.</p><div class="list">${L}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+  },
+  restoreSnap(d) { const x = STOR.snaps[num(d.i)]; if (!x) return; closeSheet(); restoreFromObject(JSON.parse(x.data), 'داخلية'); },
+  driveSheet() { if (!driveReady()) return; openSheet('Google Drive الخاص بك', driveSheetBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
+  async driveNow() { const ok = await driveSync(true); if (ok) { toast('زُومنت بياناتك مع Drive'); closeSheet(); render(); } },
+  driveRestore() { closeSheet(); driveRestore(); },
+  async driveShare() { const e = val('dEmail'); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { toast('اكتب بريد مشرفك صحيحًا'); return; } try { await driveShareReport(e); closeSheet(); } catch (er) { toast('تعذّرت المشاركة عبر Drive'); } },
+  drivePick() { closeSheet(); drivePickReports(); },
+  drivePull() { closeSheet(); drivePull(true); },
+  editTpl() { openSheet('قالب الجامعة أو القسم', tplForm(TPL()), `<button class="btn primary" data-act="saveTpl">حفظ القالب</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
+  saveTpl() {
+    const t = normTpl({ name: val('tName') || 'قالب القسم', uni: val('tUni'), stages: linesToPairs(val('tSt')), plan: linesToPairs(val('tPl')), durations: { master: num(val('tDM')) || null, phd: num(val('tDP')) || null }, cite: segVal('tCite') });
+    if (!t) { toast('اكتب مرحلة واحدة على الأقل'); return; }
+    closeSheet(); withUndo('حُفظ القالب، ويُستعمل لما تنشئه بعد الآن', () => applyTpl(t));
+  },
+  async shareTpl() {
+    const t = TPL(), link = await shortLink('t', t), json = JSON.stringify(Object.assign({ app: 'masar-template' }, t), null, 1);
+    const ov = openSheet('شارك القالب', `<p class="small" style="color:var(--ink2)">أرسل القالب إلى زملائك أو طلاب القسم. من يفتح الرابط يُعرض عليه اعتماده.</p><div class="box" style="margin-top:8px">${tplSummary()}</div>`, `<button class="btn primary" data-l>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-f>${ic('copy', 'sm')} احفظه ملفًا</button>`);
+    $('[data-l]', ov).onclick = async () => { if (navigator.share) { try { await navigator.share({ title: 'قالب مَسار', text: `قالب «${t.name}» لمَسار:`, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } } copyText(link, 'نُسخ رابط القالب'); };
+    $('[data-f]', ov).onclick = () => deliverFile(new Blob([json], { type: 'application/json' }), `قالب مسار - ${safeName(t.name)}.json`);
+  },
+  tplFileBtn() { $('#fileTpl').click(); },
+  resetTpl() { withUndo('عُدت إلى القالب العام', () => { state.settings.tpl = null; }); },
+  deptView() { closeSheet(); state.ui.tab = 'dept'; state.ui.studentId = null; save(); render(); window.scrollTo(0, 0); },
+  async shareAgg() {
+    const a = aggregate(), link = await shortLink('k', a);
+    const ov = openSheet('أرسل مؤشراتك', `<p class="small" style="color:var(--ink2)">هذه أعداد فقط، بلا أسماء ولا عناوين ولا نصوص. أرسلها إلى رئيس القسم أو وكالة الدراسات العليا.</p><div class="box" style="margin-top:8px">${cw(a.n.sup + a.n.adv, W.student)}: متأخرون ${ar(a.status.late)}، ويحتاجون متابعة ${ar(a.status.follow)}، ومنتظمون ${ar(a.status.ok)}. خطط متأخرة الاعتماد ${ar(a.plan.late)}.</div>`, `<button class="btn primary" data-l>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-q>${ic('qr', 'sm')} رمز</button><button class="btn soft" data-f>${ic('copy', 'sm')} ملف</button>`);
+    $('[data-l]', ov).onclick = async () => { if (navigator.share) { try { await navigator.share({ title: 'مؤشرات مَسار', text: 'مؤشرات طلابي بلا أسماء من مَسار:', url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } } copyText(link, 'نُسخ الرابط'); };
+    $('[data-q]', ov).onclick = () => showQR(link, 'رمز المؤشرات', 'يمسحه رئيس القسم من صفحة «مؤشرات القسم».');
+    $('[data-f]', ov).onclick = () => deliverFile(new Blob([JSON.stringify(a)], { type: 'application/json' }), `مؤشرات مسار ${today()}.json`);
+  },
+  addAgg() {
+    const ov = openSheet('أضف مؤشرات مشرف', `<div class="field"><label for="agIn">الصق الرابط الذي أرسله المشرف</label><textarea class="input" id="agIn" style="min-height:80px"></textarea></div>`, `<button class="btn primary" data-ok>متابعة</button><button class="btn soft" data-s>${ic('camera', 'sm')} امسح رمزًا</button><button class="btn soft" data-f>من ملف</button>`);
+    $('[data-ok]', ov).onclick = async () => { const g = await decodeAnyLink(val('agIn')); if (!g || g.kind !== 'k') { toast('لم أتعرّف على الرابط'); return; } closeSheet(); importAggFlow(g.data); };
+    $('[data-s]', ov).onclick = () => { closeSheet(); scanQR('امسح رمز المؤشرات'); };
+    $('[data-f]', ov).onclick = () => $('#fileAgg').click();
+  },
+  delAgg(d) { withUndo('أُزيلت المؤشرات', () => { state.dept.splice(num(d.i), 1); }); },
+  scanReport() { scanQR('امسح رمز التقرير'); },
+  scanNote() { scanQR('امسح رمز المحضر'); },
+  stopScan() { if (scanStop) scanStop(); closeSheet(); },
+  srcList() { openSheet('مصادري', sourcesBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
+  aiFile() { $('#fileDocx').click(); },
+  aiCheck() { AID.text = ($('#aiText')?.value || '').trim(); if (!AID.text) { toast('الصق نص المبحث أو اختر ملف Word'); return; } AID.last = null; render(); setTimeout(() => $('.qc')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); },
+  aiClear() { AID = { text: '', chId: AID.chId, fname: '', foot: 0, busy: false, last: null }; render(); },
+  aiCopy(d) {
+    const p = activeProject(), ch = p.chapters.find(x => x.id === AID.chId);
+    if (AID.text.length > 150000) { toast('النص طويل جدًا. قيّم مبحثًا واحدًا في كل مرة.'); return; }
+    const prompt = aiPrompt(p, ch, AID.text), url = { claude: 'https://claude.ai/new', chatgpt: 'https://chatgpt.com/', gemini: 'https://gemini.google.com/app' }[d.to];
+    let copied = false;
+    try { navigator.clipboard.writeText(prompt).then(() => { copied = true; toast('نُسخ طلب التقييم. الصقه في المحادثة الجديدة، ثم انسخ الرد والصقه هنا.'); }).catch(() => copyText(prompt, 'نُسخ طلب التقييم')); } catch (e) { copyText(prompt, 'نُسخ طلب التقييم'); }
+    window.open(url, '_blank', 'noopener');
+  },
+  aiSavePaste() {
+    const p = activeProject(), raw = val('aiPaste'), r = parseAiReply(raw);
+    if (!r) { toast('لم أجد الدرجات في الرد. تأكد أنك نسخت الرد كاملًا مع كتلة JSON في آخره.'); return; }
+    saveEval(p, r, raw, 'paste');
+  },
+  async aiRun() {
+    const p = activeProject(), ch = p.chapters.find(x => x.id === AID.chId);
+    if (AID.text.length > 150000) { toast('النص طويل جدًا. قيّم مبحثًا واحدًا في كل مرة.'); return; }
+    AID.busy = true; render();
+    try {
+      const raw = await aiCall(aiPrompt(p, ch, AID.text)), r = parseAiReply(raw);
+      AID.busy = false;
+      if (!r) { AID.last = null; render(); openSheet('رد المساعد', `<p class="small" style="color:var(--ink2)">لم يرجع المساعد الدرجات بالشكل المطلوب، وهذا رده:</p><div class="small ev-raw">${esc(raw)}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); return; }
+      saveEval(p, r, raw, aiCfg().provider);
+    } catch (e) { AID.busy = false; render(); toast('تعذّر التقييم: ' + String(e.message || e).slice(0, 120)); }
+  },
+  aiSetup() {
+    openSheet('اربط مفتاحك', aiSetupBody(), `<button class="btn primary" data-act="aiSaveKey">حفظ</button>${aiCfg().key ? `<button class="btn ghost danger" data-act="aiForget">احذف المفتاح</button>` : ''}<button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+  },
+  async aiSaveKey() {
+    const provider = segVal('aiProv') || 'gemini', key = val('aiK').trim(); let model = val('aiM').trim();
+    if (!key) { toast('الصق المفتاح'); return; }
+    const btn = $('.sheet [data-act="aiSaveKey"]'); if (btn) { btn.disabled = true; btn.textContent = 'يتحقق…'; }
+    const chk = await aiPickModel(provider, key);
+    if (btn) { btn.disabled = false; btn.textContent = 'حفظ'; }
+    if (!chk.ok && !chk.net) { toast('المفتاح غير صحيح أو لا يعمل. تحقق منه.'); return; }
+    if (!model) model = chk.model;
+    setAiCfg({ provider, key, model }); closeSheet(); render();
+    toast(chk.net ? 'حُفظ المفتاح، ولم أتحقق منه لانقطاع الاتصال.' : `رُبط مفتاحك${model ? ' (' + model + ')' : ''}`);
+  },
+  aiForget() { setAiCfg(null); closeSheet(); render(); toast('حُذف المفتاح من هذا الجهاز'); },
+  openEval(d, el, e) { if (e && e.target.closest('[data-act="delEval"]')) return; const ev = activeProject().evals.find(x => x.id === d.id); if (!ev) return; openSheet('تقييم المشرف المساعد', `<div class="evbox">${aiResultHtml(ev)}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
+  delEval(d) { const p = activeProject(); withUndo('حُذف التقييم', () => { p.evals = p.evals.filter(x => x.id !== d.id); if (AID.last?.id === d.id) AID.last = null; }); },
   sfilter(d) { state.ui.sfilter = d.v; save(); render(); },
   srel(d) { state.ui.srel = d.v; state.ui.sfilter = 'all'; save(); render(); },
   pickRel(d, el) {
@@ -2041,7 +2729,7 @@ const A = {
   pickSeg(d, el) { $$('button', el.parentElement).forEach(b => b.setAttribute('aria-pressed', String(b === el))); },
   makePlan(d) {
     const s = state.students.find(x => x.id === d.id); let cur = today();
-    withUndo('أُنشئت خطوات اعتماد الخطة بمواعيد مقترحة. عدّلها بحسب لائحة جامعتك.', () => { s.plan = PLAN_STEPS.map(([name, days]) => { cur = addDays(cur, days); return normPStep({ name, due: cur }); }); });
+    withUndo('أُنشئت خطوات اعتماد الخطة بمواعيد مقترحة. عدّلها بحسب لائحة جامعتك.', () => { s.plan = TPL().plan.map(([name, days]) => { cur = addDays(cur, days); return normPStep({ name, due: cur }); }); });
   },
   addPStep(d) { openSheet('خطوة جديدة', pstepForm(null), `<button class="btn primary" data-act="savePStep" data-id="${d.id}">إضافة</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
   editPStep(d) {
@@ -2101,7 +2789,8 @@ const A = {
       return;
     }
     const n = buildNote(l), link = noteLink(n), text = noteText(n);
-    const ov = openSheet('أرسل المحضر للطالب', `<p class="small" style="color:var(--ink2);margin-bottom:10px">يصل الرابط إلى «ملاحظات المشرف» في تطبيق الطالب، ويصير المطلوب التالي مهمة في خطته بموعدها. وإن عدّلت المحضر وأرسلته مرة أخرى، يُحدَّث عنده ولا يتكرر.</p><div class="box sup" style="white-space:pre-line;line-height:1.9">${esc(text)}</div>`, `<button class="btn primary" data-share>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-copy>${ic('link', 'sm')} نسخ الرابط</button><button class="btn soft" data-text>${ic('copy', 'sm')} نسخ النص</button>`);
+    const ov = openSheet('أرسل المحضر للطالب', `<p class="small" style="color:var(--ink2);margin-bottom:10px">يصل الرابط إلى «ملاحظات المشرف» في تطبيق الطالب، ويصير المطلوب التالي مهمة في خطته بموعدها. وإن عدّلت المحضر وأرسلته مرة أخرى، يُحدَّث عنده ولا يتكرر.</p><div class="box sup" style="white-space:pre-line;line-height:1.9">${esc(text)}</div>`, `<button class="btn primary" data-share>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-qr>${ic('qr', 'sm')} اعرضه رمزًا</button><button class="btn soft" data-copy>${ic('link', 'sm')} نسخ الرابط</button><button class="btn soft" data-text>${ic('copy', 'sm')} نسخ النص</button>`);
+    $('[data-qr]', ov) && ($('[data-qr]', ov).onclick = async () => showQR(await shortLink('m', n), 'رمز المحضر', 'يمسحه الطالب من مَسار بزر «امسح رمزًا» في قسم «المشرف»، فيصل المحضر إلى تطبيقه.'));
     $('[data-share]', ov).onclick = async () => { const msg = `ملاحظات لقاء ${fmtShort(l.date)} من مَسار:`; if (navigator.share) { try { await navigator.share({ title: 'ملاحظات المشرف', text: msg, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } } copyText(msg + '\n' + link, 'نُسخ الرابط. الصقه في محادثة الطالب.'); };
     $('[data-copy]', ov).onclick = () => copyText(link, 'نُسخ رابط المحضر');
     $('[data-text]', ov).onclick = () => copyText(text, 'نُسخ نص المحضر');
@@ -2109,7 +2798,7 @@ const A = {
   pasteNote() {
     const ov = openSheet('الصق ملاحظة من مشرفك', `<div class="field"><label for="pnIn">الصق الرابط الذي أرسله مشرفك</label><textarea class="input" id="pnIn" style="min-height:90px" placeholder="https://...#m=..."></textarea></div>`, `<button class="btn primary" data-ok>متابعة</button><button class="btn soft" data-paste>${ic('copy', 'sm')} لصق من الحافظة</button>`);
     $('[data-paste]', ov).onclick = async () => { try { $('#pnIn').value = await navigator.clipboard.readText(); } catch (e) { toast('اضغط مطولًا في الحقل واختر «لصق»'); } };
-    $('[data-ok]', ov).onclick = () => { const n = parseNoteInput(val('pnIn')); if (!n) { toast('لم أتعرّف على الرابط. تأكد من نسخه كاملًا.'); return; } closeSheet(); importNoteFlow(n); };
+    $('[data-ok]', ov).onclick = async () => { if (/#mz=/.test(val('pnIn'))) { const g = await decodeAnyLink(val('pnIn')); if (g) { closeSheet(); routeLink(g); return; } } const n = parseNoteInput(val('pnIn')); if (!n) { toast('لم أتعرّف على الرابط. تأكد من نسخه كاملًا.'); return; } closeSheet(); importNoteFlow(n); };
   },
   doneSupTask(d) { const p = activeProject(), m = p.milestones.find(x => x.id === d.id); if (!m) return; withUndo('أحسنت. سُجّل إنجاز المطلوب.', () => { m.done = true; }); },
   delNote(d) { const p = activeProject(); withUndo('حُذفت الملاحظة', () => { p.supNotes = p.supNotes.filter(n => n.id !== d.id); p.milestones = p.milestones.filter(m => m.noteId !== d.id); }); },
@@ -2188,6 +2877,14 @@ const A = {
   dismissInstall() { dismissInstall(); }
 };
 const C = {
+  aiCh(d, el) { AID.chId = el.value; AID.text = ($('#aiText')?.value || AID.text); },
+  async docxFile(d, el) {
+    const f = el.files && el.files[0]; el.value = ''; if (!f) return;
+    try { const r = await readDocx(f); AID.text = r.text; AID.foot = r.foot; AID.fname = f.name; AID.last = null; render(); toast(`قُرئ الملف: ${cw(r.text.split(/\s+/).filter(Boolean).length, WX.word)}`); }
+    catch (e) { toast('تعذّرت قراءة الملف. احفظه بصيغة .docx ثم حاول.'); }
+  },
+  tplFile(d, el) { readJsonFile(el, j => { closeAllSheets(); importTplFlow(j); }); },
+  aggFile(d, el) { readJsonFile(el, j => { closeAllSheets(); importAggFlow(j); }); },
   toggleStage(d, el) {
     const o = ownerOf(d.kind, d.id), st = o.stages.find(x => x.id === d.sid);
     st.done = el.checked;
@@ -2220,6 +2917,7 @@ const C = {
 };
 const I = {
   jq(d, el) { state.ui.jq = el.value; clearTimeout(I._t); I._t = setTimeout(() => { save(); const pos = el.selectionStart; render(); const n = $('[data-input="jq"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 250); },
+  aiText(d, el) { AID.text = el.value; },
   progPreview(d, el) { const v = $('#stProgVal'); if (v) v.textContent = pct(num(el.value)); }
 };
 document.addEventListener('click', e => {
@@ -2231,7 +2929,7 @@ document.addEventListener('click', e => {
   fn(el.dataset, el, e);
 });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')) { e.preventDefault(); e.target.click(); } if (e.key === 'Enter' && e.target.id === 'quickIn' && !e.isComposing) { e.preventDefault(); A.quick(); } });
-document.addEventListener('change', e => { const el = e.target.closest('[data-change]'); if (el && C[el.dataset.change]) C[el.dataset.change](el.dataset, el, e); if (e.target.id === 'jSrc') $('#jSrcTxt')?.classList.toggle('hidden', !!e.target.value); });
+document.addEventListener('change', e => { const el = e.target.closest('[data-change]'); if (el && C[el.dataset.change]) C[el.dataset.change](el.dataset, el, e); if (e.target.id === 'jSrc') { $('#jSrcTxt')?.classList.toggle('hidden', !!e.target.value); $('#jNew')?.classList.toggle('hidden', e.target.value !== '__new'); } });
 document.addEventListener('input', e => { const el = e.target.closest('[data-input]'); if (el && I[el.dataset.input]) I[el.dataset.input](el.dataset, el, e); });
 
 /* ===================== التثبيت ===================== */
@@ -2276,6 +2974,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+refreshStorage().then(snapshotDaily);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { snapshotDaily(); if (STOR.folder && STOR.folderOk) writeFolderBackup(false); } });
 </script>
 </body>
 </html>
