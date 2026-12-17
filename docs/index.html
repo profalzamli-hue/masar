@@ -436,6 +436,28 @@ body.has-install .toast{bottom:calc(var(--nav-h) + 190px + env(safe-area-inset-b
 body.dark .welcome h1{color:var(--ink)}
 .welcome .tag{font-size:17px;color:var(--muted);margin-top:6px;display:flex;align-items:center;justify-content:center;gap:12px}
 .welcome .tag::before,.welcome .tag::after{content:'';width:28px;height:1.5px;background:var(--gold)}
+.welcome .w-lead{font-size:17.5px;color:var(--ink2);line-height:1.8;margin:14px auto 0;max-width:30em}
+.welcome .w-q{font-size:21px;font-weight:700;margin:26px 0 10px}
+.welcome .w-h{font-size:28px;font-weight:700;color:var(--forest);margin-top:6px}
+body.dark .welcome .w-h{color:var(--ink)}
+.role b{font-size:17px}
+.role small{line-height:1.5}
+.w-pref{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:22px;text-align:right}
+.w-pref .lbl{font-size:13px}
+.w-trust{display:flex;gap:10px;align-items:flex-start;text-align:right;background:var(--forest-soft);color:var(--forest);border-radius:var(--r-md);padding:12px 14px;margin-top:18px;font-size:14.5px;line-height:1.7;font-weight:600}
+body.dark .w-trust{color:var(--ink)}
+.w-trust svg{flex:none;margin-top:3px}
+.w-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px}
+.ob-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ob-steps{display:flex;gap:6px}.ob-steps span{width:26px;height:5px;border-radius:9px;background:var(--border-strong)}.ob-steps span.on{background:var(--forest)}
+.ob-form{text-align:right;margin-top:18px}
+.ob-preview{background:var(--gold-soft);color:var(--gold-ink);border-radius:var(--r-md);padding:14px 16px;font-size:16px;line-height:1.7;margin:6px 0 14px;text-align:center}
+.ob-preview b{font-size:19px}
+.ob-go{width:100%;min-height:54px;font-size:17px}
+.tipcard{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px dashed var(--gold);background:var(--gold-soft);border-radius:var(--r-md);padding:12px 14px;margin-top:18px;font-size:14.5px}
+.tipcard ul{margin:6px 18px 0 0;padding:0;line-height:1.8}
+html.fs-l body{zoom:1.14}
+@media (max-width:420px){.w-pref{grid-template-columns:1fr 1fr;gap:8px}.w-pref .seg.mini button{padding-inline:8px}}
 .welcome ul{list-style:none;text-align:right;margin:22px 0;display:grid;gap:10px}
 .welcome li{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px}
 .welcome li svg{color:var(--forest);margin-top:3px}
@@ -505,7 +527,7 @@ body.dark .welcome h1{color:var(--ink)}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '4.2';
+const APP_VERSION = '4.3';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -668,7 +690,7 @@ const STAGE_WEIGHTS = [0.15, 0.2, 0.4, 0.15, 0.1];
 
 function freshState() {
   return {
-    version: 3, theme: 'auto', role: null, onboarded: false,
+    version: 3, theme: 'auto', font: 'n', role: null, onboarded: false,
     deviceId: uid('dev'),
     profile: { name: '', role: '' },
     settings: { alertDays: 14, alertPct: 75, warnDays: 7, durations: { master: null, phd: null }, lastBackupAt: null, backupNudgeAt: null, folderBackupAt: null, tpl: null, drive: {} },
@@ -717,6 +739,7 @@ function migrate(raw) {
   if (!raw || typeof raw !== 'object') return s;
   const legacy = !raw.version;
   s.theme = ['light', 'dark', 'auto'].includes(raw.theme) ? raw.theme : 'auto';
+  s.font = raw.font === 'l' ? 'l' : 'n';
   s.deviceId = raw.deviceId || s.deviceId;
   s.profile = { name: raw.profile?.name && raw.profile.name !== 'باحث / عضو هيئة تدريس' ? raw.profile.name : '', role: raw.profile?.role && !/حفظ محلي|صلاحية محلية/.test(raw.profile.role) ? raw.profile.role : '' };
   Object.assign(s.settings, raw.settings || {});
@@ -1241,6 +1264,7 @@ const TABS = {
 function applyTheme() {
   const dark = state.theme === 'dark' || (state.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('fs-l', state.font === 'l');
   $('meta[name=theme-color]').setAttribute('content', dark ? '#111613' : '#FAF8F4');
 }
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (state.theme === 'auto') applyTheme(); });
@@ -1274,24 +1298,71 @@ function demoBanner() {
 }
 
 /* ===================== شاشة الترحيب ===================== */
+function obPrefs() {
+  return `<div class="w-pref">
+    <div><span class="lbl">المظهر</span><div class="seg mini" role="group" aria-label="المظهر">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button data-act="obTheme" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div>
+    <div><span class="lbl">حجم الخط</span><div class="seg mini" role="group" aria-label="حجم الخط">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button data-act="obFont" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div>
+  </div>`;
+}
+function obSteps(n) { return `<div class="ob-top"><button class="btn ghost" data-act="obBack">${ic('back', 'sm')} رجوع</button><div class="ob-steps" aria-label="الخطوة ${ar(n)} من ٢"><span class="on"></span><span class="${n > 1 ? 'on' : ''}"></span></div></div>`; }
 function viewWelcome() {
+  const step = state.ui.ob;
+  if (step === 'researcher') return obResearcher();
+  if (step === 'supervisor') return obSupervisor();
   return `<section class="welcome">
     ${MARK_HTML}
     <h1>مَسار</h1>
     <div class="tag">رفيق رحلتك البحثية</div>
-    <ul>
-      <li>${ic('today')}<div><b>للباحث:</b> ورد يومي محسوب حتى موعد التسليم، وخطة بالأبواب والفصول، وجذاذات تفصل النقل عن التلخيص وعن تعليقك.</div></li>
-      <li>${ic('users')}<div><b>للمشرف:</b> كل طلابك في لوحة واحدة، وتنبيه لمن تأخّر، ومحاضر لقاءات مؤرّخة تُطبع للقسم.</div></li>
-      <li>${ic('shield')}<div><b>بياناتك ملكك وحدك:</b> لا خادم لمَسار ولا حسابات. تبقى بياناتك على جهازك، ونسخك الاحتياطية في مكان تختاره أنت: مجلد على جهازك، أو Google Drive أو iCloud الخاص بك. ويعمل التطبيق دون إنترنت.</div></li>
-    </ul>
-    <div class="sec-title" style="margin-bottom:4px">من أنت؟</div>
+    <p class="w-lead">وردك البحثي يومًا بيوم حتى المناقشة، ومتابعة واضحة بينك وبين مشرفك.</p>
+    <h2 class="w-q">من أنت؟</h2>
     <div class="roles">
-      <button class="role" data-act="chooseRole" data-role="researcher">${ic('pen')}أنا باحث<small>أكتب رسالة أو بحثًا</small></button>
-      <button class="role" data-act="chooseRole" data-role="supervisor">${ic('cap')}أنا مشرف<small>أتابع طلابي</small></button>
+      <button class="role" data-act="obRole" data-role="researcher">${ic('pen')}<b>أنا باحث</b><small>أكتب رسالة أو بحثًا</small></button>
+      <button class="role" data-act="obRole" data-role="supervisor">${ic('cap')}<b>أنا مشرف أو مرشد</b><small>أتابع طلابي ولقاءاتي</small></button>
     </div>
-    <p class="hint" style="text-align:center;margin-top:12px">يمكنك التبديل بين الوضعين لاحقًا من الإعدادات.</p>
-    <p style="text-align:center;margin-top:10px"><a class="btn soft" href="guide.html">${ic('help', 'sm')} اقرأ دليل الاستخدام</a></p>
+    ${obPrefs()}
+    <div class="w-trust">${ic('shield', 'sm')}<span>لا حساب ولا خادم. بياناتك على جهازك، ونسخها في المكان الذي تختاره أنت.</span></div>
+    <div class="w-links"><button class="linkbtn" data-act="obRestore">عندك بيانات من جهاز آخر؟ استعدها</button></div>
   </section>`;
+}
+function obResearcher() {
+  return `<section class="welcome ob2">
+    ${obSteps(2)}
+    <h2 class="w-h">ابدأ في دقيقة</h2>
+    <p class="w-lead">ثلاثة أسئلة، ثم يحسب مَسار وردك اليومي حتى موعد التسليم.</p>
+    <div class="ob-form">
+      <div class="field"><label for="qsTitle">عنوان بحثك</label><input class="input" id="qsTitle" placeholder="يكفي عنوان مختصر، وتعدّله لاحقًا" /></div>
+      <div class="field"><label>موعد التسليم</label>${hField('qsDl', addDays(today(), 180))}</div>
+      <div class="field"><label for="qsPages">كم صفحة بقي أن تكتب؟</label><input class="input" id="qsPages" type="number" inputmode="numeric" min="1" value="150" /></div>
+      <div class="field"><label for="qsName">اسمك (اختياري)</label><input class="input" id="qsName" value="${esc(state.profile.name)}" placeholder="يظهر في التحية وفي تقاريرك لمشرفك" /></div>
+    </div>
+    <div class="ob-preview" id="obPrev" aria-live="polite">${obPreviewHtml()}</div>
+    <button class="btn primary ob-go" data-act="obStart">احسب وردي وابدأ</button>
+    <div class="w-links"><button class="linkbtn" data-act="obDemo">جرّب بمثال أولًا</button><button class="linkbtn" data-act="obSkip">لاحقًا</button></div>
+  </section>`;
+}
+function obPreviewHtml() {
+  const dl = $('#qsDl') ? readH('qsDl') : addDays(today(), 180), pages = $('#qsPages') ? num(val('qsPages')) : 150;
+  if (!validIso(dl) || dnum(dl) <= dnum(today()) || pages <= 0) return '<span class="muted">اختر موعدًا بعد اليوم وعددًا من الصفحات.</span>';
+  const p = normProject({ title: 'x', startDate: today(), deadline: dl, totalPages: pages, workDays: DEFAULT_WORKDAYS.slice() }), c = calc(p);
+  return `وردك المقترح: <b>${c.quotaW ? cw(c.quotaW, W.page) : 'أقل من صفحة'}</b> في كل يوم عمل، على مدى ${cw(c.wdLeft, W.day)} من أيام العمل.`;
+}
+function obSupervisor() {
+  return `<section class="welcome ob2">
+    ${obSteps(2)}
+    <h2 class="w-h">أهلًا بك</h2>
+    <p class="w-lead">كيف تبدأ؟ اختر ما يناسبك الآن، وتصل إلى الباقي لاحقًا.</p>
+    <div class="ob-form"><div class="field"><label for="qsName">اسمك كما يعرفه طلابك</label><input class="input" id="qsName" value="${esc(state.profile.name)}" placeholder="مثال: د. أحمد" /></div></div>
+    <div class="pick" style="margin-top:6px">
+      <button data-act="obSup" data-k="add">${ic('plus')}<span><b>أضف أول طالب</b><small>طالب إشراف أو طالب إرشاد</small></span></button>
+      <button data-act="obSup" data-k="receive">${ic('inbox')}<span><b>استقبل تقرير طالب</b><small>برمز أو رابط أرسله لك من مَسار</small></span></button>
+      <button data-act="obDemo">${ic('spark')}<span><b>جرّب بمثال</b><small>طلاب تجريبيون تحذفهم بضغطة</small></span></button>
+    </div>
+    <div class="w-links"><button class="linkbtn" data-act="obSkip">لاحقًا</button></div>
+  </section>`;
+}
+function firstTip() {
+  if (!state.ui.firstTip) return '';
+  return `<div class="tipcard"><div><b>أول مرة؟ ثلاثة أشياء تكفيك</b><ul><li>اضغط الفقاعة لتبدأ جلسة عمل مركّز.</li><li>اكتب «كتبت ٢» في «سجّل بسرعة» ليُحسب إنجازك.</li><li>أضف فصول رسالتك من «الخطة».</li></ul></div><button class="btn soft sm" data-act="tipDone">فهمت</button></div>`;
 }
 
 /* ===================== الباحث: اليوم ===================== */
@@ -1322,6 +1393,7 @@ function viewToday() {
   const reviewMsg = wkW >= c.quotaW * wkPlanned && wkW > 0 ? 'أسبوع على الخطة. استمر.' : wkW > 0 ? 'دون الورد المطلوب هذا الأسبوع. عدّل الخطة إن تغيّرت ظروفك، أو زد الورد قليلًا.' : 'لا إنجاز مسجّل هذا الأسبوع بعد.';
   return `${projectChips()}
   ${dayHero(p, c)}
+  ${firstTip()}
   ${backupNudge}
   <details class="acc-card" data-keep="todayDetails" ${state.ui.todayDetails ? 'open' : ''}>
     <summary><span>تفاصيل وردك</span><small>موعد التسليم ومراجعة الأسبوع</small></summary>
@@ -1990,6 +2062,7 @@ function settingsBody() {
   <div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div>
   <div class="grid g2" style="gap:10px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div>
   <div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div></div>
+  <div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div>
   <div class="accs">
   ${sup ? '' : acc(`${ic('spark', 'sm')} المشرف المساعد`, c.provider ? 'مربوط بمفتاحك في ' + aiProviders[c.provider] : 'بلا مفتاح: يُنسخ الطلب إلى مساعدك', `<div class="small muted" style="margin-bottom:10px">المفتاح على هذا الجهاز وحده، ولا يدخل في النسخ الاحتياطية.</div><button class="btn soft" data-act="aiSetup">${c.provider ? 'إدارة المفتاح' : 'اربط مفتاحك'}</button>`)}
   ${acc(`${ic('bell', 'sm')} الألوان والتنبيهات`, 'متى يصير البند برتقاليًا' + (sup ? '، والمدد النظامية' : ''), `<div class="field"><label for="wDays">يتحوّل البند إلى البرتقالي قبل موعده بـ (أيام)</label><input class="input" id="wDays" type="number" inputmode="numeric" min="1" max="60" value="${st.warnDays || 7}" /><div class="hint">الأخضر في الموعد، والبرتقالي اقترب موعده، والأحمر تجاوزه.</div></div>
@@ -2534,6 +2607,31 @@ async function copyText(t, msg = 'نُسخ') {
 }
 const A = {
   tab(d) { state.ui.tab = d.tab; state.ui.studentId = null; save(); render(); window.scrollTo(0, 0); },
+  obRole(d) { state.ui.ob = d.role; state.role = d.role; save(); render(); window.scrollTo(0, 0); setTimeout(() => $('#qsTitle')?.focus(), 80); },
+  obBack() { state.ui.ob = ''; save(); render(); },
+  obTheme(d) { state.theme = d.v; save(); render(); },
+  obFont(d) { state.font = d.v; save(); render(); },
+  obStart() {
+    const title = val('qsTitle'), dl = readH('qsDl'), pages = Math.round(num(val('qsPages')));
+    if (!title) { toast('اكتب عنوان بحثك، ولو مختصرًا'); $('#qsTitle')?.focus(); return; }
+    if (!validIso(dl) || dnum(dl) <= dnum(today())) { toast('اختر موعد تسليم بعد اليوم'); return; }
+    if (!(pages > 0)) { toast('اكتب عدد الصفحات'); return; }
+    if (val('qsName')) state.profile.name = val('qsName');
+    const p = normProject({ title, type: 'رسالة علمية', startDate: today(), deadline: dl, totalPages: pages, workDays: DEFAULT_WORKDAYS.slice() });
+    state.projects.push(p); state.activeProjectId = p.id;
+    Object.assign(state, { role: 'researcher', onboarded: true }); Object.assign(state.ui, { ob: '', tab: 'today', firstTip: true });
+    save(); render(); window.scrollTo(0, 0);
+    const c = calc(p); toast(c.quotaW ? `وردك اليوم ${cw(c.quotaW, W.page)}. بالتوفيق.` : 'أُنشئ مشروعك');
+  },
+  obDemo() { if (val('qsName')) state.profile.name = val('qsName'); Object.assign(state, { onboarded: true }); state.ui.ob = ''; state.ui.tab = state.role === 'supervisor' ? 'students' : 'today'; save(); loadDemo(); },
+  obSkip() { if (val('qsName')) state.profile.name = val('qsName'); state.onboarded = true; state.ui.ob = ''; state.ui.tab = state.role === 'supervisor' ? 'students' : 'today'; save(); render(); },
+  obSup(d) { if (val('qsName')) state.profile.name = val('qsName'); Object.assign(state, { role: 'supervisor', onboarded: true }); Object.assign(state.ui, { ob: '', tab: 'students' }); save(); render(); if (d.k === 'add') A.newStudent(); else A.receiveSheet(); },
+  obRestore() {
+    if (!driveReady()) return A.restore();
+    const ov = openSheet('استعد بياناتك', `<div class="pick"><button data-k="file">${ic('archive')}<span><b>من ملف نسخة احتياطية</b><small>حفظته من مَسار في «الملفات» أو iCloud أو غيرها</small></span></button><button data-k="drive">${ic('cloud')}<span><b>من Google Drive الخاص بك</b><small>إن كنت زامنت بياناتك من قبل</small></span></button></div>`, '');
+    $$('.pick button', ov).forEach(b => b.onclick = () => { closeSheet(); b.dataset.k === 'file' ? A.restore() : driveRestore(); });
+  },
+  tipDone() { state.ui.firstTip = false; save(); render(); },
   chooseRole(d) { state.role = d.role; state.onboarded = true; state.ui.tab = d.role === 'researcher' ? 'today' : 'students'; save(); render(); },
   settings() {
     const ov = openSheet('الإعدادات', settingsBody(), `<button class="btn primary" data-act="saveSettings">حفظ</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
@@ -2542,8 +2640,9 @@ const A = {
   saveSettings() {
     state.profile.name = val('pName'); state.profile.role = val('pRole');
     state.settings.warnDays = clamp(Math.round(num(val('wDays'))) || 7, 1, 60);
-    const role = segVal('setRole'), theme = segVal('setTheme');
+    const role = segVal('setRole'), theme = segVal('setTheme'), font = segVal('setFont');
     if (theme) state.theme = theme;
+    if (font) state.font = font;
     if ($('#aDays')) { state.settings.alertDays = Math.max(1, num(val('aDays')) || 14); state.settings.alertPct = clamp(num(val('aPct')) || 75, 1, 100); state.settings.durations.master = num(val('dM')) || null; state.settings.durations.phd = num(val('dP')) || null; }
     if (role && role !== state.role) { state.role = role; state.ui.tab = role === 'researcher' ? 'today' : 'students'; state.ui.studentId = null; }
     save(); closeSheet(); render(); toast('حُفظت الإعدادات');
@@ -2996,6 +3095,9 @@ document.addEventListener('click', e => {
   fn(el.dataset, el, e);
 });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')) { e.preventDefault(); e.target.click(); } if (e.key === 'Enter' && e.target.id === 'quickIn' && !e.isComposing) { e.preventDefault(); A.quick(); } });
+const obLive = e => { if (e.target.closest && e.target.closest('.ob2') && $('#obPrev')) $('#obPrev').innerHTML = obPreviewHtml(); };
+document.addEventListener('input', obLive);
+document.addEventListener('change', obLive);
 document.addEventListener('toggle', e => { const k = e.target?.dataset?.keep; if (k) { state.ui[k] = e.target.open; saveQuiet(); } }, true);
 document.addEventListener('change', e => { const el = e.target.closest('[data-change]'); if (el && C[el.dataset.change]) C[el.dataset.change](el.dataset, el, e); if (e.target.id === 'jSrc') { $('#jSrcTxt')?.classList.toggle('hidden', !!e.target.value); $('#jNew')?.classList.toggle('hidden', e.target.value !== '__new'); } });
 document.addEventListener('input', e => { const el = e.target.closest('[data-input]'); if (el && I[el.dataset.input]) I[el.dataset.input](el.dataset, el, e); });
