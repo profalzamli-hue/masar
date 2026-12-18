@@ -62,9 +62,14 @@ svg.i{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 svg.i.sm{width:17px;height:17px}
 a{color:var(--forest)}
 .hidden{display:none!important}
-.btn.guide-btn{min-height:40px;padding:6px 12px;font-size:13.5px;white-space:nowrap;background:transparent;color:var(--ink2);border-color:var(--border)}
+.btn.guide-btn{position:relative;min-height:38px;padding:6px 16px;font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--forest);border:1px solid rgba(185,154,97,.55);border-radius:99px;background:linear-gradient(180deg,#FCF8EE,#F2E7CC);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 10px -5px rgba(140,113,67,.55);transition:transform .15s,box-shadow .2s}
+.btn.guide-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -6px rgba(140,113,67,.6)}
+body.dark .btn.guide-btn{color:#EAD9AA;background:rgba(216,195,142,.12);border-color:rgba(216,195,142,.38);box-shadow:none}
+.guide-btn.fresh::after{content:'';position:absolute;top:-3px;left:-3px;width:11px;height:11px;border-radius:50%;background:#B99A61;box-shadow:0 0 0 2px var(--bg);animation:gdot 1.8s ease-out 4}
+@keyframes gdot{0%{box-shadow:0 0 0 2px var(--bg),0 0 0 2px rgba(185,154,97,.55)}100%{box-shadow:0 0 0 2px var(--bg),0 0 0 12px rgba(185,154,97,0)}}
+@media (prefers-reduced-motion:reduce){.guide-btn.fresh::after{animation:none}}
 @media (max-width:560px){.hide-xs{display:none!important}}
-@media (max-width:360px){.guide-btn svg{display:none}}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Top bar */
@@ -760,7 +765,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '5.2';
+const APP_VERSION = '5.2.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1798,7 +1803,8 @@ function renderChrome() {
   $('#navMob').classList.toggle('hidden', !role);
   document.documentElement.style.setProperty('--nav-h', role && window.matchMedia('(max-width:760px)').matches ? '64px' : '0px');
   $('#brandSub').textContent = brandLine(role);
-  $('#topActions').innerHTML = `<a class="btn soft guide-btn" href="guide.html" aria-label="دليل الاستخدام">${ic('help', 'sm')}<span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
+  let gSeen = false; try { gSeen = !!localStorage.getItem('masar_guide_seen'); } catch (e) {}
+  $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
 }
 function render() {
   applyTheme();
