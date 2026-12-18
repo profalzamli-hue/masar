@@ -253,8 +253,9 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
 /* ميثاق البساطة: أقسام، وطيّ، واختيار */
 .secseg{display:flex;gap:4px;background:var(--soft);border-radius:var(--pill);padding:4px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
 .secseg::-webkit-scrollbar{display:none}
-@media (max-width:480px){.secseg button{padding:8px 8px;font-size:13.5px}.secseg .n{margin-right:4px}}
 .secseg button{flex:1 1 auto;border:0;background:none;border-radius:var(--pill);padding:8px 14px;min-height:42px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap}
+@media (max-width:480px){.secseg button{padding:8px 6px;font-size:13.5px;flex:1 1 0;min-width:max-content}.secseg .n{margin-right:3px;min-width:18px;height:18px;font-size:11px}}
+@media (max-width:370px){.secseg button{font-size:13px;padding:8px 3px}}
 .secseg button[aria-selected="true"]{background:var(--paper);color:var(--forest);box-shadow:0 1px 3px rgba(28,36,32,.12)}
 .secseg .n{display:inline-block;min-width:20px;margin-right:6px;padding:0 6px;border-radius:var(--pill);background:var(--border);font-size:11.5px;line-height:19px;color:var(--ink2)}
 .secseg button[aria-selected="true"] .n{background:var(--forest);color:#fff}
@@ -441,6 +442,26 @@ body.dark mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(216,195
 .jtools .t-x{color:var(--muted)}
 .jprev{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;line-height:1.9;min-height:1em;white-space:pre-wrap}
 .jprev:empty{display:none}
+/* ===== بوصلة مَسار ===== */
+.compass{display:flex;align-items:center;gap:12px;width:100%;max-width:420px;margin:14px auto 0;padding:11px 14px;border:1px solid rgba(185,154,97,.45);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(245,240,228,.6));text-align:right;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(28,36,32,.05);transition:transform .15s,box-shadow .2s}
+.compass:active{transform:scale(.985)}
+.compass>svg:first-child{flex:none;width:24px;height:24px;color:var(--gold-ink);stroke-width:1.5}
+.compass .cp-t{flex:1;min-width:0}
+.compass small{display:block;font-size:12px;color:var(--gold-ink);font-weight:600}
+.compass b{display:block;font-size:15px;font-weight:600;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.compass>svg:last-child{flex:none;transform:rotate(-90deg);color:var(--muted)}
+body.dark .compass{background:rgba(255,255,255,.04);border-color:rgba(185,154,97,.35)}
+.bead-cap{font-size:13.5px;color:var(--muted);margin-top:2px}.bead-cap b{color:var(--forest)}
+/* ضوء الوقت: تبدّل خفيف في خلفية رأس الصفحة، دون مساس بألوان المؤشرات */
+.greet{position:relative;isolation:isolate}
+.greet::before{content:'';position:absolute;inset:-34px 0 -10px;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:radial-gradient(60% 70% at 50% 35%,var(--tod,transparent),transparent 70%)}
+body[data-tod=dawn]{--tod:rgba(236,200,160,.30)}
+body[data-tod=dusk]{--tod:rgba(214,178,112,.24)}
+body[data-tod=night]{--tod:rgba(27,89,72,.10)}
+body.dark[data-tod=dawn],body.dark[data-tod=dusk]{--tod:rgba(185,154,97,.10)}
+body.dark[data-tod=night]{--tod:rgba(120,170,150,.07)}
+body[data-tod] .greet::before{opacity:1}
+@media (prefers-reduced-motion:reduce){.greet::before{transition:none}}
 /* ===== مسارك الإشرافي ===== */
 .suph{max-width:560px;margin:0 auto;text-align:center;padding-bottom:110px}
 .suph .greet{margin-top:14px}
@@ -808,7 +829,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '5.3.1';
+const APP_VERSION = '5.4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -839,13 +860,13 @@ const W = {
 };
 function cw(n, w) {
   n = Math.round(Math.abs(n || 0));
-  if (n === 0) return `${ar(0)} ${w.sing}`;
+  if (n === 0) return `${ar(0)}\u00A0${w.sing}`;
   if (n === 1) return w.one;
   if (n === 2) return w.two;
   const m = n % 100;
-  if (m >= 3 && m <= 10) return `${ar(n)} ${w.few}`;
-  if (m >= 11 && m <= 99) return `${ar(n)} ${w.many}`;
-  return `${ar(n)} ${w.sing}`;
+  if (m >= 3 && m <= 10) return `${ar(n)}\u00A0${w.few}`;
+  if (m >= 11 && m <= 99) return `${ar(n)}\u00A0${w.many}`;
+  return `${ar(n)}\u00A0${w.sing}`;
 }
 const hours = mins => { const h = Math.round((mins || 0) / 6) / 10; return Number.isInteger(h) ? cw(h, { one: 'ساعة واحدة', two: 'ساعتان', few: 'ساعات', many: 'ساعةً', sing: 'ساعة' }) : `${ar(h, 1)} ساعة`; };
 
@@ -881,8 +902,9 @@ function fmtH(iso) {
   if (!/هـ/.test(s)) s += ' هـ';
   return s;
 }
-function fmtDual(iso) { if (!validIso(iso)) return 'غير محدد'; const h = fmtH(iso); return h ? `${h} (${fmtG(iso)})` : fmtG(iso); }
-function fmtShort(iso) { if (!validIso(iso)) return '—'; return fmtH(iso) || fmtG(iso); }
+const nbs = t => String(t).replace(/ /g, '\u00A0').replace(/\u00A0(?=[٠-٩0-9]{4})/g, ' ');
+function fmtDual(iso) { if (!validIso(iso)) return 'غير محدد'; const h = fmtH(iso); return h ? `${nbs(h)} (${nbs(fmtG(iso))})` : nbs(fmtG(iso)); }
+function fmtShort(iso) { if (!validIso(iso)) return '—'; return nbs(fmtH(iso) || fmtG(iso)); }
 
 function hField(name, iso, opt = {}) {
   if (!HIJRI_OK) return `<input type="date" class="input" data-hf="${name}" value="${validIso(iso) ? iso : ''}" />`;
@@ -915,6 +937,7 @@ document.addEventListener('change', e => {
 
 /* ===================== أيقونات ===================== */
 const IC = {
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.3 4.9-4.9 2.3 2.3-4.9z"/>',
   cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
   more: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
@@ -999,6 +1022,7 @@ function normProject(p) {
     milestones: (p.milestones || []).map(m => ({ id: m.id || uid('ms'), title: String(m.title || ''), done: !!m.done, due: validIso(m.due) ? m.due : '', noteId: m.noteId || '' })),
     supNotes: (p.supNotes || []).map(n => ({ id: n.id || uid('sn'), date: validIso(n.date) ? n.date : today(), supervisor: String(n.supervisor || ''), sup: String(n.sup || ''), std: String(n.std || ''), nx: String(n.nx || ''), nd: validIso(n.nd) ? n.nd : '', sx: String(n.sx || ''), sd: validIso(n.sd) ? n.sd : '', sdn: !!n.sdn, receivedAt: validIso(n.receivedAt) ? n.receivedAt : today() })),
     stages: (p.stages || []).map(normStage),
+    reportAt: validIso(p.reportAt) ? p.reportAt : '',
     obstacles: (p.obstacles || []).map(normObs),
     chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ' })),
     juthadat: (p.juthadat || []).map(j => ({ id: j.id || uid('j'), category: CATS.includes(j.category) ? j.category : 'نقل حرفي', text: String(j.text || ''), source: String(j.source || ''), sourceId: j.sourceId || '', location: String(j.location || ''), chapterId: j.chapterId || '', createdAt: j.createdAt || Date.now() })),
@@ -1120,7 +1144,7 @@ function haptic(k) {
   } catch (e) {}
 }
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function vt(fn) { if (document.startViewTransition && !reduceMotion() && !sheetStack.length) { try { document.startViewTransition(fn); return; } catch (e) {} } fn(); }
+function vt(fn) { if (document.startViewTransition && !reduceMotion() && !sheetStack.length) { try { const t = document.startViewTransition(fn); t.ready.catch(() => {}); t.finished.catch(() => {}); return; } catch (e) {} } fn(); }
 function sheetSwipe(ov) {
   const sh = $('.sheet', ov);
   if (!sh || !window.matchMedia('(pointer:coarse) and (max-width:760px)').matches) return;
@@ -1552,6 +1576,133 @@ function secTabs(key, opts, cur) {
 const secOf = (key, opts, def) => { const v = state.ui[key]; return opts.some(o => o[0] === v) ? v : def; };
 
 /* ===================== الصفحة الرئيسية: يومي ===================== */
+/* ===================== بوصلة مَسار (MASAR Compass) =====================
+   محرك سياق محلي: يختار التحية والرسالة والخطوة التالية من بيانات المستخدم الفعلية،
+   دون اتصال بأي خادم، ودون اختلاق مهام. العبارات كلها في مكتبة واحدة قابلة للتحرير. */
+const PERIODS = [['fajr', 4, 6], ['sabah', 6, 9], ['duha', 9, 12], ['dhuhr', 12, 15], ['asr', 15, 18], ['masa', 18, 21], ['layl', 21, 28]];
+const TOD = { fajr: 'dawn', sabah: 'day', duha: 'day', dhuhr: 'day', asr: 'dusk', masa: 'dusk', layl: 'night' };
+// مكتبة العبارات الأكاديمية: [الدور، النوع، الفترة أو الحالة، العبارات]
+// الدور: res باحث، sup مشرف. النوع: greet تحية، ask سؤال الفترة، st رسالة حالة. {n} يُستبدل بالعدد.
+const PHRASE_BANK = [
+  ['res', 'greet', 'fajr', ['صباح البدايات المباركة', 'بورك لك في بكورك', 'فجرٌ جديد وصفحة جديدة', 'أول النهار أبركه']],
+  ['res', 'greet', 'sabah', ['صباح المعرفة', 'صباح العلم والسداد', 'صباح الخير والتوفيق', 'صباحٌ يتسع لصفحة جديدة']],
+  ['res', 'greet', 'duha', ['صباح الإنجاز', 'ضحى مبارك', 'وقت الذهن الصافي', 'ضحى الهمّة']],
+  ['res', 'greet', 'dhuhr', ['في منتصف الرحلة اليومية', 'طاب نهارك', 'نصف اليوم بين يديك', 'وقفة منتصف النهار']],
+  ['res', 'greet', 'asr', ['لا يزال في اليوم متسع', 'عصرٌ طيب', 'ساعات العصر ثمينة', 'بقية النهار لك']],
+  ['res', 'greet', 'masa', ['مساء الحصاد العلمي', 'مساء الخير', 'مساء الهدوء والتأمل', 'مساءٌ لمراجعة ما كتبت']],
+  ['res', 'greet', 'layl', ['لكل رحلة وقت للسكينة', 'طابت ليلتك', 'ليلٌ هادئ', 'سكينة الليل']],
+  ['res', 'ask', 'fajr', ['ما الخطوة التي تبدأ بها رحلتك اليوم؟', 'صفحة في البكور تعدل صفحات في غيره.', 'ابدأ بأيسر ما في وردك، والبركة في البكور.']],
+  ['res', 'ask', 'sabah', ['ماذا ستضيف إلى بحثك اليوم؟', 'ما أهم ما ينبغي أن يُكتب اليوم؟', 'ذهنك في أصفى أوقاته، فاجعل له صفحة.']],
+  ['res', 'ask', 'duha', ['هل نبدأ بأهم جزء من وردك البحثي؟', 'ساعة مركّزة الآن تختصر يومًا من التردد.', 'هذا وقت الكتابة العميقة.']],
+  ['res', 'ask', 'dhuhr', ['كيف يسير تقدمك اليوم؟', 'ما الذي أنجزته، وما الذي بقي؟', 'خطوة صغيرة الآن تحفظ إيقاع يومك.']],
+  ['res', 'ask', 'asr', ['ما الجزء الذي يمكنك استكماله؟', 'ما زال في الوقت متسع لصفحة.', 'أتمم ما بدأته قبل أن ينقضي النهار.']],
+  ['res', 'ask', 'masa', ['ماذا أضفت إلى بحثك اليوم؟', 'سجّل ما أنجزت، فالتسجيل نصف المتابعة.', 'راجع ما كتبت، فالمراجعة كتابة ثانية.']],
+  ['res', 'ask', 'layl', ['ما الخطوة التي ستبدأ بها غدًا؟', 'حدّد خطوة الغد، ثم أرح ذهنك.', 'النوم المبكر بداية صباح منتج.']],
+  ['res', 'st', 'new', ['كل بحث متميز بدأ بسؤال جيد.', 'البداية صفحة واحدة، فسجّلها.']],
+  ['res', 'st', 'return', ['مرحبًا بعودتك. استكمل رحلتك من حيث توقفت.', 'عودٌ حميد. خطوة صغيرة تعيد الإيقاع.']],
+  ['res', 'st', 'quota', ['أنجزت وردك البحثي اليوم. أحسنت المحافظة على إيقاعك.', 'أتممت ورد اليوم. بارك الله في وقتك.']],
+  ['res', 'st', 'started', ['أحسنت البداية. بقي من وردك {n}.', 'بدأت، والبقية أيسر. بقي {n}.']],
+  ['res', 'st', 'late', ['أمامك فرصة لإعادة تنظيم خطواتك البحثية.', 'تجاوزت الموعد المحدد، فلنرتّب المتبقي بهدوء.']],
+  ['res', 'st', 'deadline', ['اقتربت من نهاية المدة المحددة. لنرتّب المتبقي.', 'بقي على موعد التسليم {n}، والتركيز الآن أنفع من الكثرة.']],
+  ['res', 'st', 'supnote', ['لديك ملاحظات علمية من مشرفك تستحق المراجعة.', 'ملاحظات مشرفك بانتظارك، والعمل بها أول خطوة.']],
+  ['res', 'st', 'overdue', ['عندك {n}، فابدأ بما تأخر قبل غيره.', 'ما تأخر أولى بالبداية، وعندك {n}.']],
+  ['res', 'st', 'final', ['أنت في المرحلة الأخيرة من رحلتك البحثية.', 'تجاوزت تسعة أعشار بحثك، والخاتمة قريبة.']],
+  ['res', 'st', 'done', ['اكتملت الرحلة، وبقي أثرها العلمي.', 'أتممت بحثك. بارك الله في علمك ونفع به.']],
+  ['res', 'st', 'report', ['مضى وقت على آخر تقرير أرسلته لمشرفك.', 'أطلع مشرفك على تقدمك، فالتواصل جزء من الإنجاز.']],
+  ['res', 'st', 'offday', ['اليوم خارج أيام عملك. استرح، أو اقرأ قليلًا إن شئت.', 'يوم راحة، والراحة جزء من الخطة.']],
+  ['res', 'st', 'weekstart', ['أسبوع جديد لبناء بحثك.', 'بداية الأسبوع فرصة لترتيب أولوياته.']],
+  ['res', 'st', 'weekend', ['آخر أيام الأسبوع، فراجع حصاده.', 'أسبوع يوشك أن يكتمل، فماذا أضاف إلى بحثك؟']],
+  ['sup', 'greet', 'fajr', ['صباح البركة والعطاء', 'بورك لك في بكورك', 'فجرٌ يحمل أثرًا جديدًا', 'صباح النيّة الصالحة']],
+  ['sup', 'greet', 'sabah', ['صباح الأثر العلمي', 'صباح الخير', 'صباح التوجيه الرشيد', 'صباح العلم وأهله']],
+  ['sup', 'greet', 'duha', ['صباح البناء العلمي', 'ضحى مبارك', 'وقت القراءة المتأنية', 'ضحى العطاء']],
+  ['sup', 'greet', 'dhuhr', ['لكل باحث مسيرته', 'طاب نهارك', 'منتصف النهار', 'وقفة إشرافية']],
+  ['sup', 'greet', 'asr', ['توجيهك يصنع الفرق', 'عصرٌ طيب', 'كلمة منك تختصر طريقًا', 'بقية النهار لطلابك']],
+  ['sup', 'greet', 'masa', ['مساء الحصاد الأكاديمي', 'مساء الخير', 'مساء التأمل', 'مساء الأثر']],
+  ['sup', 'greet', 'layl', ['مساء السكينة', 'طابت ليلتك', 'ليلٌ هادئ', 'سكينة الليل']],
+  ['sup', 'ask', 'fajr', ['ما الأثر العلمي الذي تصنعه اليوم؟', 'نيّة صالحة في أول النهار تبارك ما بعده.', 'الدالّ على الخير كفاعله.']],
+  ['sup', 'ask', 'sabah', ['من يحتاج إلى توجيهك اليوم؟', 'كلمة توجيه في وقتها تختصر على الباحث أسابيع.', 'ابدأ بمن طال انتظاره.']],
+  ['sup', 'ask', 'duha', ['هل توجد أعمال بحثية تنتظر مراجعتك؟', 'وقت مناسب لقراءة فصل بتأنٍّ.', 'القراءة المتأنية أنفع للباحث من الملاحظة العاجلة.']],
+  ['sup', 'ask', 'dhuhr', ['كيف تسير المسارات البحثية تحت إشرافك؟', 'نظرة سريعة تكفي لمعرفة من يحتاجك.', 'لكل باحث إيقاعه، ولكل إيقاع متابعة.']],
+  ['sup', 'ask', 'asr', ['من يحتاج إلى متابعتك؟', 'رسالة قصيرة قد تعيد باحثًا إلى مساره.', 'ما بقي من النهار يتسع لكلمة تشجيع.']],
+  ['sup', 'ask', 'masa', ['ما التقدم الذي حققه باحثوك اليوم؟', 'دوّن ما دار في لقاءاتك قبل أن يغيب.', 'مساءٌ مناسب لقراءة التقارير.']],
+  ['sup', 'ask', 'layl', ['ما الأولويات الإشرافية للغد؟', 'أرح ذهنك، فالإشراف رحلة طويلة.', 'غدًا يومٌ آخر لطلابك.']],
+  ['sup', 'st', 'regdeadline', ['توجد مدة بحثية تقترب من نهايتها.', 'أحد باحثيك يقترب من نهاية مدته النظامية.']],
+  ['sup', 'st', 'review', ['لديك عمل بحثي ينتظر ملاحظاتك.', 'وصل تقرير جديد ينتظر قراءتك.']],
+  ['sup', 'st', 'mine', ['ما وعدت به أحد باحثيك ينتظر منك.', 'عليك بند لأحد باحثيك حان وقته.']],
+  ['sup', 'st', 'struggle', ['أحد المسارات البحثية يحتاج إلى اهتمامك.', 'باحثٌ يحتاج إلى كلمة منك.']],
+  ['sup', 'st', 'silence', ['طال الانقطاع مع أحد باحثيك.', 'لقاء قصير يعيد التواصل.']],
+  ['sup', 'st', 'progress', ['حقق أحد باحثيك محطة بحثية جديدة.', 'ثمرة جديدة من غرسك.']],
+  ['sup', 'st', 'allgood', ['تسير المسارات البحثية وفق إيقاعها.', 'باحثوك جميعًا على تواصل معك.']],
+  ['sup', 'st', 'quiet', ['لا توجد أولويات إشرافية عاجلة الآن.', 'لا شيء عاجل اليوم، فأنت على المسار.']],
+  ['sup', 'st', 'weekstart', ['أسبوع جديد لبناء المعرفة ومتابعة الباحثين.', 'بداية الأسبوع وقت مناسب لتحديد لقاءاته.']],
+  ['sup', 'st', 'weekend', ['حان وقت قراءة الحصاد البحثي الأسبوعي.', 'آخر الأسبوع، فمن تقدّم من باحثيك؟']],
+  ['sup', 'st', 'empty', ['مسارك الإشرافي يبدأ بطالب واحد.', 'أضف طالبك الأول لتبدأ المتابعة.']]
+];
+const cpHash = t => { let h = 7; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+function phrase(role, kind, key, n) {
+  const row = PHRASE_BANK.find(r => r[0] === role && r[1] === kind && r[2] === key); if (!row) return '';
+  const L = row[3], i = (dnum(today()) + cpHash(role + kind + key)) % L.length; // تتغير يوميًا، وتثبت طوال اليوم
+  return L[i].replace('{n}', n == null ? '' : n);
+}
+let cpPeriod = null;
+function periodNow() {
+  // تُحسب الفترة عند بدء الجلسة، ولا تتغير مع كل تحديث للشاشة إلا إذا مضت ساعتان
+  if (cpPeriod && Date.now() - cpPeriod.at < 2 * 36e5) return cpPeriod.p;
+  const h = new Date().getHours(), hh = h < 4 ? h + 24 : h;
+  cpPeriod = { p: (PERIODS.find(([, a, b]) => hh >= a && hh < b) || PERIODS[1])[0], at: Date.now() };
+  return cpPeriod.p;
+}
+function cpGreet(role) {
+  const g = phrase(role, 'greet', periodNow()), name = (state.profile.name || '').trim().split(/\s+/)[0];
+  return name && g.length <= 17 ? `${g}، ${esc(name)}` : g;
+}
+const weekPhase = () => { const w = weekday(today()); return w === 0 ? 'weekstart' : w === 4 ? 'weekend' : ''; };
+// محدد الأولويات للباحث: التنبيه الحرج، ثم ما يحتاج تدخلًا، ثم المتوقف، ثم الموعد القريب، ثم المحطات، ثم التحية العامة
+function researchContext(p, c) {
+  const its = sortItems(itemsForProject(p)).filter(x => !x.done);
+  const supOpen = p.milestones.filter(m => m.noteId && !m.done);
+  const curS = currentStage(p.stages), stRed = curS && stageState(curS).k === 'red';
+  const reds = its.filter(x => x.kind === 'std' && x.st.k === 'red').length + (stRed ? 1 : 0);
+  const days = p.log.filter(e => e.written > 0 || e.read > 0).map(e => e.date).filter(validIso).sort((a, b) => dnum(b) - dnum(a));
+  const gap = days.length ? dnum(today()) - dnum(days[0]) : Infinity;
+  let k, n;
+  if (c.donePct >= 100) k = 'done';
+  else if (c.daysLeft < 0) k = 'late';
+  else if (supOpen.length) k = 'supnote';
+  else if (reds) { k = 'overdue'; n = cw(reds, { one: 'بند متأخر', two: 'بندان متأخران', few: 'بنود متأخرة', many: 'بندًا متأخرًا', sing: 'بند متأخر' }); }
+  else if (c.daysLeft <= 30) { k = 'deadline'; n = cw(c.daysLeft, W.day); }
+  else if (!days.length) k = 'new';
+  else if (!c.isWorkday && !c.tw) k = 'offday';
+  else if (c.quotaW > 0 && c.tw >= c.quotaW) k = 'quota';
+  else if (gap >= 3) k = 'return';
+  else if (c.tw > 0) { k = 'started'; n = cw(c.quotaW - c.tw, W.page); }
+  else if (c.donePct >= 90) k = 'final';
+  else if (days.length >= 5 && (!validIso(p.reportAt) || dnum(today()) - dnum(p.reportAt) >= 21)) k = 'report';
+  else k = weekPhase();
+  const msg = k ? phrase('res', 'st', k, n) : phrase('res', 'ask', periodNow());
+  return { k, msg, act: nextResearchAction(p, c, k, its, supOpen) };
+}
+// الخطوة البحثية التالية: إجراء واحد من البيانات الفعلية، أو لا شيء
+function nextResearchAction(p, c, k, its, supOpen) {
+  if (k === 'done') return null;
+  if (supOpen.length) return { a: 'sup', lbl: 'من مشرفك', t: supOpen.sort((x, y) => (validIso(x.due) ? dnum(x.due) : 1e9) - (validIso(y.due) ? dnum(y.due) : 1e9))[0].title };
+  const red = its.find(x => x.kind === 'std' && x.st.k === 'red');
+  if (red) return { a: 'ms', lbl: 'متأخر', t: red.text };
+  if (k === 'late') return { a: 'edit', lbl: 'أعد ضبط الخطة', t: 'حدّد موعدًا جديدًا ووردًا يناسبه' };
+  const cur = currentStage(p.stages);
+  if (cur && stageState(cur).k === 'red') return { a: 'stages', lbl: 'مرحلة متأخرة', t: cur.name };
+  if (k === 'report') return { a: 'report', lbl: 'تقرير لمشرفك', t: 'أرسل له تقدمك برابط أو رمز' };
+  if (k === 'offday' || k === 'quota') return null;
+  if (k === 'return') return { a: 'focus', lbl: 'عودة هادئة', t: `ابدأ جلسة مركّزة ${ar(state.timer.duration)} دقيقة` };
+  const units = p.chapters.filter(x => x.level !== 'باب');
+  const ch = units.find(x => x.status === 'قيد الكتابة') || units.find(x => x.status === 'لم يبدأ');
+  if (ch) return { a: 'log', lbl: 'خطوتك التالية', t: (ch.status === 'لم يبدأ' ? 'ابدأ ' : 'استكمل ') + ch.title };
+  return null;
+}
+function compassCard(x) {
+  if (!x) return '';
+  return `<button class="compass" data-act="compassGo" data-a="${x.a}">${ic('compass')}<span class="cp-t"><small>${esc(x.lbl)}</small><b>${esc(x.t)}</b></span>${ic('chev', 'sm')}</button>`;
+}
 function greeting() {
   const h = new Date().getHours();
   if (h >= 4 && h < 12) return 'صباح الخير';
@@ -1576,20 +1727,13 @@ function dayHero(p, c) {
   const open = state.ui.dayOpen !== false;
   const ordered = items.filter(x => !x.done).concat(items.filter(x => x.done)), all = state.ui.dayAll, shown = all ? ordered : ordered.slice(0, 3);
   const li = shown.map(x => `<li class="${x.done ? 'done' : ''}"><button class="md-main" data-act="dayAct" data-a="${x.a}" data-id="${x.id || ''}">${dotHtml(x.done ? 'done' : (x.k || 'none'))}<span class="t">${esc(x.text)}</span></button><span class="md-meta ${x.k === 'red' ? 'red' : x.k === 'orange' ? 'orange' : ''}">${esc(x.meta)}</span>${x.k === 'red' ? `<button class="btn icon ghost" data-act="remindCal" data-text="${esc(x.text)}" data-due="${x.due || ''}" data-who="${esc(x.who || '')}" aria-label="تذكير يومي في التقويم">${ic('bell', 'sm')}</button>` : ''}</li>`).join('');
-  const reds = redForProject(p).length, h = new Date().getHours();
-  let sub;
-  if (!c.isWorkday && !c.tw) sub = 'اليوم خارج أيام عملك. استرح، أو اقرأ قليلًا إن شئت.';
-  else if (c.quotaW > 0 && c.tw >= c.quotaW) sub = 'أتممت ورد الكتابة اليوم. بارك الله في وقتك.';
-  else if (reds) sub = `عندك ${cw(reds, { one: 'بند متأخر', two: 'بندان متأخران', few: 'بنود متأخرة', many: 'بندًا متأخرًا', sing: 'بند متأخر' })}، فابدأ به قبل غيره.`;
-  else if (c.tw > 0) sub = `أحسنت البداية. بقي من وردك ${cw(c.quotaW - c.tw, W.page)}.`;
-  else if (h >= 4 && h < 12) sub = 'أول الورد أيسره: ابدأ بصفحة واحدة.';
-  else sub = `وردك اليوم ${cw(c.quotaW, W.page)}، والقليل الدائم يصنع رسالة.`;
+  const cx = researchContext(p, c), sub = cx.msg;
   const parts = [c.quotaW ? clamp(c.tw / c.quotaW, 0, 1) : 1]; const over = c.quotaW && c.tw > c.quotaW ? c.tw - c.quotaW : 0;
   const lvl = Math.round(sum(parts) / parts.length * 100);
   const name = (state.profile.name || '').trim().split(/\s+/)[0], stk = streak(p);
   return `<section class="dayhero">
     <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span><span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div>
-    <div class="greet"><h1>${greeting()}${name ? '، ' + esc(name) : ''}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p></div>
+    <div class="greet"><h1>${cpGreet('res')}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p>${compassCard(cx.act)}</div>
     <div class="orb-wrap core-${state.core || 'glass'}">${(state.core || 'glass') === 'glass' ? '<span class="g-amb" aria-hidden="true"><i></i><i></i></span>' : ''}<svg class="t-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6" pathLength="100"/></svg><button class="orb ${state.core === 'orb' ? '' : state.core || 'glass'} ${state.timer.startedAt ? 'run' : ''}" id="orb" data-act="logOpen" style="--lvl:${lvl}%" data-lvl="${lvl}" data-tw="${c.tw}" data-qw="${c.quotaW}" aria-label="ورد الكتابة اليوم ${pct(lvl)}. المس لتسجّل صفحاتك">${state.core === 'gem' ? gemSvg(lvl, stk) : '<span class="liquid" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span>' + ((state.core || 'glass') === 'glass' ? '<span class="g-rim" aria-hidden="true"></span><span class="g-shine" aria-hidden="true"></span>' : '')}<span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>
     <div class="orb-hint" id="orbHint"></div>
     ${over ? `<div class="over">+${cw(over, W.page)} فوق وردك</div>` : ''}
@@ -1832,7 +1976,7 @@ function brandLine(role) {
   if (role === 'supervisor') {
     const act = state.students.filter(s => !s.archived), red = sum(act, s => redForStudent(s).length);
     const mt = state.supervisionLogs.filter(l => daysSince(l.date) <= 30).length;
-    if (act.length) return mt ? `${cw(mt, W.meeting)} في آخر ٣٠ يومًا` : 'مسارك الإشرافي';
+    if (act.length) return mt ? `${cw(mt, W.meeting)} هذا الشهر` : 'مسارك الإشرافي';
   }
   return 'رفيق رحلتك البحثية';
 }
@@ -1852,6 +1996,7 @@ function renderChrome() {
 }
 function render() {
   applyTheme();
+  document.body.dataset.tod = TOD[periodNow()];
   renderChrome();
   const app = $('#app');
   let html = '';
@@ -2140,22 +2285,24 @@ const sinceTxt = n => n === 1 ? 'منذ يوم' : n === 2 ? 'منذ يومين' 
 const daysSince = iso => validIso(iso) ? dnum(today()) - dnum(iso) : Infinity;
 function needOf(s) {
   // ما ينتظر كلمة المشرف، بأولوية: تقرير جديد، ثم ما عليه هو، ثم تأخر الطالب، ثم انقطاع التواصل
+  const st0 = studentStatus(s);
+  if (/المدة النظامية|الموعد/.test(st0.label)) return { w: -1, k: 'regdeadline', why: st0.label, act: 'open', lbl: 'افتح' };
   const r = s.lastReport;
-  if (r && validIso(r.receivedAt) && (!validIso(s.reportSeen) || dnum(r.receivedAt) > dnum(s.reportSeen))) return { w: 0, why: `وصل تقريره ${dueLabel(r.receivedAt) === 'اليوم' ? 'اليوم' : sinceTxt(daysSince(r.receivedAt))}، وينتظر قراءتك`, act: 'read', lbl: 'اقرأ التقرير' };
+  if (r && validIso(r.receivedAt) && (!validIso(s.reportSeen) || dnum(r.receivedAt) > dnum(s.reportSeen))) return { w: 0, why: `وصل تقريره ${dueLabel(r.receivedAt) === 'اليوم' ? 'اليوم' : sinceTxt(daysSince(r.receivedAt))}، وينتظر قراءتك`, k: 'review', act: 'read', lbl: 'اقرأ التقرير' };
   const mine = sortItems(itemsForStudent(s).filter(x => x.kind === 'sup' && !x.done && dueState(x.due, x.done).k === 'red'))[0];
-  if (mine) return { w: 1, why: `«${mine.text}» ينتظر منك${validIso(mine.due) ? ' ' + sinceTxt(daysSince(mine.due)) : ''}`, act: 'open', lbl: 'افتح' };
+  if (mine) return { w: 1, why: `«${mine.text}» ينتظر منك${validIso(mine.due) ? ' ' + sinceTxt(daysSince(mine.due)) : ''}`, k: 'mine', act: 'open', lbl: 'افتح' };
   const st = studentStatus(s);
-  if (st.k === 'late') return { w: 2, why: st.label, act: 'nudge', lbl: 'رسالة لطيفة' };
+  if (st.k === 'late') return { w: 2, k: 'struggle', why: st.label, act: 'nudge', lbl: 'رسالة لطيفة' };
   const d = daysSince(lastContact(s));
-  if (d > rhythm()) return { w: 3, why: d === Infinity ? 'لم يُسجَّل بينكما لقاء ولا تقرير بعد' : `لم تلتقيا ${sinceTxt(d)}`, act: 'meet', lbl: 'سجّل لقاءً' };
-  if (st.k === 'follow') return { w: 4, why: st.label, act: 'open', lbl: 'افتح' };
+  if (d > rhythm()) return { w: 3, why: d === Infinity ? 'لم يُسجَّل بينكما لقاء ولا تقرير بعد' : `لم تلتقيا ${sinceTxt(d)}`, k: 'silence', act: 'meet', lbl: 'سجّل لقاءً' };
+  if (st.k === 'follow') return { w: 4, k: 'struggle', why: st.label, act: 'open', lbl: 'افتح' };
   return null;
 }
 function viewSupHome() {
   const act = sortedStudents(state.students.filter(x => !x.archived)), t = today(), snz = state.ui.snooze || {};
-  const name = (state.profile.name || '').trim();
+  const name = (state.profile.name || '').trim().split(/\s+/)[0];
   if (!act.length) return `<section class="suph">
-    <div class="greet"><h1>${greeting()}${name ? '، ' + esc(name) : ''}</h1><p>مسارك الإشرافي يبدأ بطالب واحد.</p></div>
+    <div class="greet"><h1>${cpGreet('sup')}</h1><p>${phrase('sup', 'st', 'empty')}</p></div>
     <div class="bead-line bl-empty" aria-hidden="true"><span class="bead ghost"></span></div>
     <ol class="sup-start"><li>أضف طالبك، إشرافًا أو إرشادًا.</li><li>استقبل تقريره برمز أو رابط يرسله لك من مَسار.</li><li>اكتب محضر اللقاء، فتصله المطلوبات مهامَّ.</li></ol>
     <div class="core-acts"><button class="tpill" data-act="newStudent">${ic('plus', 'sm')} أضف طالبك الأول</button><button class="tpill soft" data-act="receiveSheet">${ic('inbox', 'sm')} استقبل تقريرًا</button></div></section>`;
@@ -2170,9 +2317,14 @@ function viewSupHome() {
     : `<div class="ncalm"><b>لا أحد ينتظرك اليوم. جزاك الله خيرًا.</b><span>«من دلّ على خيرٍ فله مثلُ أجرِ فاعله» — رواه مسلم</span></div>`;
   const seen = state.ui.supSeenAt || '';
   const fruits = act.filter(x => x.lastReport && validIso(x.lastReport.receivedAt) && (!seen || dnum(x.lastReport.receivedAt) >= dnum(seen))).map(x => { const H = x.reportHistory || [], a = H[H.length - 1], b = H[H.length - 2], dl = a && b ? Math.round(a.pr - b.pr) : 0; return dl > 0 ? { x, dl } : null; }).filter(Boolean).slice(0, 2);
+  const allNeeds = act.map(x => needOf(x)).filter(Boolean).sort((a, b) => a.w - b.w);
+  const top = needs[0]?.n || null;
+  const sk = top ? top.k : fruits.length ? 'progress' : weekPhase() || (inR === act.length ? 'allgood' : allNeeds.length ? '' : 'quiet');
+  const supMsg = sk ? phrase('sup', 'st', sk) : phrase('sup', 'ask', periodNow());
   return `<section class="suph">
-    <div class="greet"><h1>${greeting()}${name ? '، ' + esc(name) : ''}</h1><p>تواصلت مع <b>${ar(inR)} من ${ar(act.length)}</b> من طلابك في آخر ${cw(rhythm(), W.day)}</p></div>
+    <div class="greet"><h1>${cpGreet('sup')}</h1><p>${supMsg}</p></div>
     <div class="bead-wrap">${beads}<div class="bead-tip" id="beadTip" aria-live="polite"></div>
+      <div class="bead-cap">تواصلت مع <b>${ar(inR)} من ${ar(act.length)}</b> من طلابك في آخر ${cw(rhythm(), W.day)}</div>
       <div class="bead-key"><span><i class="k on"></i>على تواصل</span><span><i class="k fade"></i>طال الانقطاع</span><span><i class="k ember"></i>يحتاج عناية</span></div></div>
     <div class="core-acts"><button class="tpill" data-act="receiveSheet">${ic('inbox', 'sm')} استقبل تقريرًا</button><button class="tpill soft" data-act="allStudents">كل الطلاب <span class="n">${ar(act.length)}</span></button></div>
     <h2 class="nh">بانتظار كلمتك</h2>
@@ -2605,7 +2757,7 @@ function loadDemo() {
     const s1 = { id: uid('src'), title: 'درء تعارض العقل والنقل', author: 'ابن تيمية', editor: 'محمد رشاد سالم', publisher: 'جامعة الإمام', place: 'الرياض', edition: 'ط2', year: '1411هـ', demo: true };
     const s2 = { id: uid('src'), title: 'الصواعق المرسلة', author: 'ابن القيم', editor: 'علي الدخيل الله', publisher: 'دار العاصمة', place: 'الرياض', edition: 'ط1', year: '1408هـ', demo: true };
     state.sources.push(s1, s2);
-    const p = normProject({ title: 'ضوابط الاستدلال في المسائل العقدية (مثال)', type: 'رسالة علمية', startDate: addDays(t, -40), deadline: addDays(t, 140), totalPages: 240, readingTarget: 900, demo: true });
+    const p = normProject({ reportAt: addDays(t, -6), title: 'ضوابط الاستدلال في المسائل العقدية (مثال)', type: 'رسالة علمية', startDate: addDays(t, -40), deadline: addDays(t, 140), totalPages: 240, readingTarget: 900, demo: true });
     const ch = [['مقدمة', 'المقدمة', 12, 'مكتمل'], ['باب', 'الباب الأول: الأصول', 0, 'قيد الكتابة'], ['فصل', 'الفصل الأول: مصادر التلقي', 40, 'قيد الكتابة'], ['مبحث', 'المبحث الأول: حجية الوحي', 20, 'قيد الكتابة'], ['فصل', 'الفصل الثاني: قواعد الاستدلال', 60, 'لم يبدأ'], ['خاتمة', 'الخاتمة', 10, 'لم يبدأ']];
     p.chapters = ch.map(([level, title, target, status]) => ({ id: uid('ch'), level, title, target, baseline: 0, status }));
     p.chapters[0].baseline = 12;
@@ -3301,6 +3453,15 @@ const A = {
   previewStart(d, el, e) { e?.preventDefault(); location.hash = 'start'; location.reload(); },
   dailyRemind() { dailyRemind(); },
   logPick(d) { logPicker(d.k); },
+  compassGo(d) {
+    const p = activeProject(); haptic();
+    if (d.a === 'sup') return A.tab({ tab: 'sup' });
+    if (d.a === 'ms' || d.a === 'stages') return vt(() => { state.ui.tab = 'plan'; state.ui.psec = d.a; save(); render(); window.scrollTo(0, 0); });
+    if (d.a === 'report') return A.reportSheet();
+    if (d.a === 'focus') return A.timerToggle();
+    if (d.a === 'edit' && p) return A.editProject({ id: p.id });
+    A.logOpen();
+  },
   allStudents(d) { vt(() => { state.ui.sAll = true; if (d && d.rel) { state.ui.srel = d.rel; state.ui.sfilter = 'all'; } save(); render(); window.scrollTo(0, 0); }); },
   supHome() { vt(() => { state.ui.sAll = false; state.ui.supSeenAt = today(); save(); render(); window.scrollTo(0, 0); }); },
   beadTap(d, el) {
@@ -3497,6 +3658,7 @@ const A = {
     $('[data-qr]', ov).onclick = async () => showQR(await shortLink('r', r), 'رمز تقريرك', 'يمسحه مشرفك من تطبيق مَسار بزر «امسح رمزًا» في قسم الطلاب، فيدخل تقريرك إلى لوحته.');
     $('[data-share]', ov).onclick = async () => { const msg = `تقريري المرحلي في «${p.title}» من مَسار:`; if (navigator.share) { try { await navigator.share({ title: 'تقرير من مَسار', text: msg, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } } copyText(msg + '\n' + link, 'نُسخ الرابط. الصقه في محادثة مشرفك.'); };
     $('[data-copy]', ov).onclick = () => copyText(link, 'نُسخ رابط التقرير');
+    ['qr', 'share', 'copy', 'text'].forEach(k => $(`[data-${k}]`, ov)?.addEventListener('click', () => { p.reportAt = today(); saveQuiet(); }));
     $('[data-text]', ov).onclick = () => copyText('تقرير مرحلي — مَسار\n' + text, 'نُسخ نص التقرير');
   },
   pasteReport() {
@@ -3886,18 +4048,18 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '5.3';
+  const V = '5.4';
   if (PREVIEW || state.seenVer === V) return;
-  if (!state.onboarded || state.role === 'researcher') { state.seenVer = V; saveQuiet(); return; }
+  if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
     if (sheetStack.length) return;
     state.seenVer = V; saveQuiet();
     const r = state.role === 'researcher' && activeProject();
     const li = [
-      ['users', 'مسارك الإشرافي', 'صفحة جديدة: خرزة لكل طالب على خط ذهبي، تمتلئ ما دام بينكما لقاء أو تقرير في إيقاعكما المتفق عليه.'],
-      ['inbox', 'بانتظار كلمتك', 'ثلاثة طلاب على الأكثر ينتظرون منك شيئًا، لكل واحد منهم خطوة واحدة، ويمكنك تأجيله.'],
-      ['spark', 'ثمرة الغرس', 'حين يتقدم طالب في تقريره تراه هنا، وترسل له دعوة طيبة بلمسة.'],
-      ['gear', 'إيقاع التواصل', 'حدّد في الإعدادات كم يومًا بين كل لقاء وآخر (٣٠ يومًا افتراضيًا).']
+      ['compass', 'بوصلة مَسار', 'عند كل دخول تجيبك عن سؤال واحد: ما أهم ما ينبغي فعله الآن؟ من بياناتك أنت، ولا تختلق لك مهامّ.'],
+      ['today', 'تحية تعرف وقتك وحالك', 'عبارات رصينة تتبدّل من الفجر إلى الليل وبحسب حال بحثك، وتثبت طوال يومك.'],
+      state.role === 'supervisor' ? ['users', 'مسارك الإشرافي', 'خرزة لكل طالب، و«بانتظار كلمتك» مرتّبة: المدد النظامية أولًا، ثم ما ينتظر منك.'] : ['plan', 'خطوتك التالية', 'بطاقة صغيرة تحت التحية تقودك بلمسة إلى أولى خطواتك: ملاحظة مشرف، أو بند متأخر، أو المبحث الجاري.'],
+      ['spark', 'ضوء الوقت', 'خلفية التحية تدفأ قليلًا في الفجر والعصر، وتهدأ في الليل.']
     ].map(([i, t, d]) => `<div class="wn">${ic(i)}<div><b>${t}</b><div class="small muted">${d}</div></div></div>`).join('');
     const ov = openSheet('الجديد في مَسار', `<div class="wn-list">${li}</div>`, `${r ? `<button class="btn soft" data-rem>${ic('bell', 'sm')} ذكّرني يوميًا</button>` : ''}<button class="btn primary" data-act="closeSheet">ابدأ</button>`);
     $('[data-rem]', ov)?.addEventListener('click', () => { closeSheet(); dailyRemind(); });
