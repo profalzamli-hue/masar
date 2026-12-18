@@ -386,6 +386,19 @@ body.dark .orb.glass .orb-in{color:#F5EEDC;text-shadow:0 2px 14px rgba(0,0,0,.45
 .sl-track.end .sl-end{background:var(--gold);color:#fff;transform:scale(1.1)}
 .sl-hint{text-align:center;font-size:12px;color:var(--muted)}
 body.dark .sl-thumb,body.dark .sl-thumb em{background:#2E8A69}
+.tbar{max-width:520px;margin:22px auto 0}
+.tbar .quick{margin-top:0}
+.tbar .qchips{flex-wrap:wrap;overflow:visible;gap:6px}
+.tbar .qchips .chip{padding:5px 11px}
+.tbar .qchips .chip[aria-pressed="true"]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.tbar .qchips .chip svg{width:15px;height:15px;vertical-align:-2px}
+.tprev{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px;min-height:1.4em}
+.tprev b{color:var(--forest)}
+.sl-hint svg{width:14px;height:14px;vertical-align:-3px}
+.pk-fix{margin-top:18px;border-top:1px solid var(--border);padding-top:12px}
+.pk-fix-h{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:6px;margin-bottom:6px;color:var(--ink)}
+.pk-e{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.pk-e small{color:var(--muted);font-size:12px;margin-inline-start:6px}
 /* المكرة */
 .pk-now{text-align:center;font-size:14px;color:var(--muted);margin-bottom:8px}
 .pk{display:flex;align-items:center;justify-content:center;gap:14px}
@@ -710,7 +723,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '4.8';
+const APP_VERSION = '4.9';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -817,6 +830,8 @@ document.addEventListener('change', e => {
 
 /* ===================== أيقونات ===================== */
 const IC = {
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
   more: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   today: '<path d="M3 10h18M8 3v4M16 3v4"/><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M12 14v3l2 1"/>',
@@ -894,7 +909,7 @@ function normProject(p) {
     readingTarget: Math.max(0, num(p.readingTarget)), readBaseline: Math.max(0, num(p.readBaseline)),
     targetFromPlan: !!p.targetFromPlan,
     workDays: Array.isArray(p.workDays) && p.workDays.length ? p.workDays.filter(d => d >= 0 && d <= 6) : DEFAULT_WORKDAYS.slice(),
-    log: Array.isArray(p.log) ? p.log.filter(e => validIso(e.date)).map(e => ({ id: e.id || uid('lg'), date: e.date, written: num(e.written), read: num(e.read), chapterId: e.chapterId || '' })) : [],
+    log: Array.isArray(p.log) ? p.log.filter(e => validIso(e.date)).map(e => ({ id: e.id || uid('lg'), date: e.date, written: num(e.written), read: num(e.read), chapterId: e.chapterId || '', at: num(e.at) || 0 })) : [],
     sessions: Array.isArray(p.sessions) ? p.sessions.map(s => ({ id: s.id || uid('ss'), date: validIso(s.date) ? s.date : t, minutes: num(s.minutes), manual: !!s.manual })) : [],
     milestones: (p.milestones || []).map(m => ({ id: m.id || uid('ms'), title: String(m.title || ''), done: !!m.done, due: validIso(m.due) ? m.due : '', noteId: m.noteId || '' })),
     supNotes: (p.supNotes || []).map(n => ({ id: n.id || uid('sn'), date: validIso(n.date) ? n.date : today(), supervisor: String(n.supervisor || ''), sup: String(n.sup || ''), std: String(n.std || ''), nx: String(n.nx || ''), nd: validIso(n.nd) ? n.nd : '', sx: String(n.sx || ''), sd: validIso(n.sd) ? n.sd : '', sdn: !!n.sdn, receivedAt: validIso(n.receivedAt) ? n.receivedAt : today() })),
@@ -1495,10 +1510,63 @@ function dayHero(p, c) {
     <div class="orb-hint" id="orbHint"></div>
     <div class="durseg" id="timerDur" aria-label="مدة الجلسة">${[25, 45, 60].map(m => `<button data-act="timerDur" data-m="${m}" aria-pressed="${state.timer.duration === m}">${ar(m)} د</button>`).join('')}${state.timer.startedAt || state.timer.elapsedMs ? `<button data-act="timerReset" class="rst">إعادة</button>` : ''}</div>
     ${slogHtml(p, c)}
-    <div class="quick"><input id="quickIn" type="text" enterkeyhint="send" autocomplete="off" placeholder="سجّل بسرعة: كتبت ٣ صفحات" aria-label="سجّل بسرعة" /><button class="btn primary icon" data-act="quick" aria-label="سجّل">${ic('send', 'sm')}</button></div>
-    <div class="chips qchips">${[['كتبت ', 'كتبت…'], ['قرأت ', 'قرأت…'], ['جذاذة: ', 'جذاذة…'], ['مهمة: ', 'مهمة…']].map(([v, l]) => `<button class="chip" data-act="quickFill" data-v="${v}">${l}</button>`).join('')}</div>
+    ${taskBar()}
   </section>
 `;
+}
+/* ===== شريط المهام في «اليوم» ===== */
+function dueOf(v) {
+  const t = today();
+  if (v === 'today') return t;
+  if (v === 'tomorrow') return addDays(t, 1);
+  if (v === 'week') { let d = t; for (let i = 0; i < 7 && weekday(d) !== 4; i++) d = addDays(d, 1); return d; }
+  if (v === 'pick') return validIso(state.ui.taskPick) ? state.ui.taskPick : t;
+  return '';
+}
+function dueLabel(iso) {
+  if (!validIso(iso)) return 'بلا موعد';
+  const d = dnum(iso) - dnum(today());
+  return d === 0 ? 'اليوم' : d === 1 ? 'غدًا' : d === 2 ? 'بعد غد' : `${DAY_NAME[weekday(iso)]} ${fmtShort(iso)}`;
+}
+function parseDue(raw) {
+  // يفهم المواعيد المكتوبة بالعربية داخل نص المهمة، ثم يحذفها من العنوان
+  const t0 = raw.replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x)), E = '(?=\\s|$|[،,.؛])', S = '(^|\\s)(?:في\\s+|يوم\\s+|قبل\\s+)?';
+  const today_ = today();
+  const rules = [
+    [new RegExp(S + 'بعد\\s+(?:غد|غدا|غدًا|بكرة|بكره)' + E), () => 2],
+    [new RegExp(S + '(?:اليوم|الليلة|الليله)' + E), () => 0],
+    [new RegExp(S + '(?:غدا|غدًا|بكرة|بكره|الغد)' + E), () => 1],
+    [new RegExp(S + 'بعد\\s+يومين' + E), () => 2],
+    [new RegExp(S + 'بعد\\s+(\\d+)\\s*(?:يوم|أيام|ايام)' + E), m => +m[2]],
+    [new RegExp(S + 'بعد\\s+(?:أسبوعين|اسبوعين)' + E), () => 14],
+    [new RegExp(S + 'بعد\\s+(?:أسبوع|اسبوع)' + E), () => 7],
+    [new RegExp(S + '(?:الأسبوع|الاسبوع)\\s+(?:القادم|الجاي|المقبل)' + E), () => { let d = 1; while (weekday(addDays(today_, d)) !== 0) d++; return d; }],
+    [new RegExp(S + '(?:ال)?(أحد|احد|إثنين|اثنين|ثلاثاء|ثلاثا|أربعاء|اربعاء|خميس|جمعة|جمعه|سبت)' + E), m => {
+      const W7 = [['أحد', 'احد'], ['إثنين', 'اثنين'], ['ثلاثاء', 'ثلاثا'], ['أربعاء', 'اربعاء'], ['خميس'], ['جمعة', 'جمعه'], ['سبت']];
+      const wd = W7.findIndex(a => a.includes(m[2])); let d = 1; while (weekday(addDays(today_, d)) !== wd) d++; return d;
+    }]
+  ];
+  for (const [re, f] of rules) {
+    const m = t0.match(re);
+    if (m) { const n = f(m); const title = (t0.slice(0, m.index) + ' ' + t0.slice(m.index + m[0].length)).replace(/\s+/g, ' ').replace(/^[\s،,:-]+|[\s،,:-]+$/g, '').trim(); return { iso: addDays(today_, n), title }; }
+  }
+  return null;
+}
+function taskBar() {
+  const v = state.ui.taskDue || 'today';
+  const ch = [['today', 'اليوم'], ['tomorrow', 'غدًا'], ['week', 'هذا الأسبوع'], ['none', 'بلا موعد'], ['pick', v === 'pick' && validIso(state.ui.taskPick) ? dueLabel(state.ui.taskPick) : 'تاريخ…']];
+  return `<div class="tbar">
+    <div class="quick"><input id="taskIn" type="text" enterkeyhint="done" autocomplete="off" placeholder="أضف مهمة… مثل: مراجعة الفصل الثاني غدًا" aria-label="أضف مهمة" /><button class="btn primary icon" data-act="addTask" aria-label="أضف المهمة">${ic('plus')}</button></div>
+    <div class="chips qchips" id="taskDue" role="group" aria-label="موعد المهمة">${ch.map(([k, l]) => `<button class="chip" data-act="taskDue" data-v="${k}" aria-pressed="${v === k}">${k === 'pick' ? ic('cal', 'sm') + ' ' : ''}${l}</button>`).join('')}</div>
+    <div class="tprev" id="taskPrev" aria-live="polite">${taskPrevText()}</div>
+  </div>`;
+}
+function taskPrevText() {
+  const raw = ($('#taskIn') || {}).value || '', pd = raw ? parseDue(raw) : null;
+  const iso = pd ? pd.iso : dueOf(state.ui.taskDue || 'today');
+  if (pd) return `فهمت الموعد: <b>${dueLabel(iso)}</b>`;
+  if (!iso) return 'بلا موعد: تجدها في الخطة ← المهام';
+  return dnum(iso) - dnum(today()) <= warnDays() ? `تظهر في «يومي» ${dnum(iso) === dnum(today()) ? 'اليوم' : 'مع اقتراب موعدها'}` : `موعدها ${dueLabel(iso)}، وتظهر في «يومي» حين يقترب`;
 }
 function slogHtml(p, c) {
   const row = (k, label, done, quota) => {
@@ -1509,12 +1577,12 @@ function slogHtml(p, c) {
         <span class="sl-fill"></span><span class="sl-thumb"><em></em></span>
         <button class="sl-end" data-act="logPick" data-k="${k}" aria-label="أرقام أكثر">${ic('more', 'sm')}</button></div></div>`;
   };
-  return `<div class="slog">${row('w', 'كتابة', c.tw, c.quotaW)}${p.readingTarget > 0 ? row('r', 'قراءة', c.tr, c.quotaR) : ''}<div class="sl-hint">اسحب لتسجّل ما أنجزت، أو اضغط النقاط لأرقام أكثر</div></div>`;
+  return `<div class="slog">${row('w', 'كتابة', c.tw, c.quotaW)}${p.readingTarget > 0 ? row('r', 'قراءة', c.tr, c.quotaR) : ''}<div class="sl-hint">اسحب لتسجّل ما أنجزت. لأرقام أكثر أو <b>لتصحيح خطأ</b> اضغط ${ic('more', 'sm')}</div></div>`;
 }
 function addPages(k, n) {
   const p = activeProject(); if (!p || !n) return;
   const lbl = k === 'w' ? 'كتابة' : 'قراءة';
-  withUndo(`${lbl}: ${n > 0 ? 'أُضيف' : 'أُنقص'} ${cw(Math.abs(n), W.page)}`, () => { p.log.push({ id: uid('lg'), date: today(), written: k === 'w' ? n : 0, read: k === 'r' ? n : 0, chapterId: '' }); });
+  withUndo(`${lbl}: ${n > 0 ? 'أُضيف' : 'أُنقص'} ${cw(Math.abs(n), W.page)}`, () => { p.log.push({ id: uid('lg'), date: today(), written: k === 'w' ? n : 0, read: k === 'r' ? n : 0, chapterId: '', at: Date.now() }); });
   haptic(n > 0 ? 'success' : '');
 }
 function logPicker(k0) {
@@ -1527,11 +1595,17 @@ function logPicker(k0) {
     <div class="pk"><button type="button" class="pk-b" data-d="1" aria-label="زِد">+</button>
       <div class="pk-wheel-w"><div class="pk-band" aria-hidden="true"></div><div class="pk-wheel" id="pkW" tabindex="0" aria-label="عدد الصفحات"></div></div>
       <button type="button" class="pk-b" data-d="-1" aria-label="أنقص">−</button></div>
-    <div class="chips pk-q">${[1, 2, 5, 10].map(n => `<button type="button" class="chip" data-q="${n}">+${ar(n)}</button>`).join('')}</div>`,
+    <div class="chips pk-q">${[1, 2, 5, 10].map(n => `<button type="button" class="chip" data-q="${n}">+${ar(n)}</button>`).join('')}</div>
+    <div class="pk-fix"><div class="pk-fix-h">${ic('undo', 'sm')} سجّلت خطأً؟</div><div id="pkToday"></div><p class="xs muted" style="margin-top:6px">احذف القيد الخطأ من هنا، أو أنقص بزر − حتى يصير الرقم بالسالب. وما سجّلته في الأيام السابقة تجده في الخطة ← السجل.</p></div>`,
     `<button class="btn primary" data-ok></button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
   const wheel = $('#pkW', ov), ok = $('[data-ok]', ov);
   const fmt = n => (n < 0 ? '−' : '') + ar(Math.abs(n));
   const build = () => { wheel.innerHTML = '<div class="pk-pad"></div>' + Array.from({ length: MAX - MIN() + 1 }, (_, i) => `<div class="pk-i" data-n="${MIN() + i}">${fmt(MIN() + i)}</div>`).join('') + '<div class="pk-pad"></div>'; };
+  const listToday = () => {
+    const L = p.log.filter(e => e.date === today() && (k === 'w' ? e.written : e.read));
+    $('#pkToday', ov).innerHTML = L.length ? L.map(e => { const n = k === 'w' ? e.written : e.read, tm = e.at ? new Date(e.at).toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' }) : ''; return `<div class="pk-e"><span>${n < 0 ? 'إنقاص' : 'تسجيل'} ${cw(Math.abs(n), W.page)}${tm ? ` <small>${tm}</small>` : ''}</span><button type="button" class="btn ghost sm" data-del="${e.id}">${ic('trash', 'sm')} احذف</button></div>`; }).join('') : '<div class="xs muted">لا شيء مسجّل اليوم في هذا الورد.</div>';
+    $$('[data-del]', ov).forEach(b => b.onclick = () => { const id = b.dataset.del; withUndo('حُذف القيد', () => { p.log = p.log.filter(e => e.id !== id); }); c.tw = calc(p).tw; c.tr = calc(p).tr; build(); go(clamp(v, MIN(), MAX), false); listToday(); });
+  };
   const paint = () => {
     $$('.pk-i', wheel).forEach(e => e.classList.toggle('on', +e.dataset.n === v));
     const lbl = k === 'w' ? 'كتابة' : 'قراءة', q = quotaOf(k);
@@ -1551,9 +1625,9 @@ function logPicker(k0) {
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop));
   });
   $$('.pk-q .chip', ov).forEach(b => b.onclick = () => { go(v + +b.dataset.q, true); haptic(); });
-  $$('#pkK button', ov).forEach(b => b.onclick = () => { k = b.dataset.v; $$('#pkK button', ov).forEach(x => x.setAttribute('aria-pressed', String(x === b))); build(); go(clamp(v, MIN(), MAX), false); });
+  $$('#pkK button', ov).forEach(b => b.onclick = () => { k = b.dataset.v; $$('#pkK button', ov).forEach(x => x.setAttribute('aria-pressed', String(x === b))); build(); go(clamp(v, MIN(), MAX), false); listToday(); });
   ok.onclick = () => { if (!v) return; closeSheet(); addPages(k, v); };
-  build(); requestAnimationFrame(() => go(1, false));
+  build(); listToday(); requestAnimationFrame(() => go(1, false));
 }
 function bindSlog() {
   $$('.sl-track').forEach(tr => {
@@ -1782,7 +1856,7 @@ function obSupervisor() {
 }
 function firstTip() {
   if (!state.ui.firstTip) return '';
-  return `<div class="tipcard"><div><b>أول مرة؟ ثلاثة أشياء تكفيك</b><ul><li>اضغط ${coreName()} لتبدأ جلسة عمل مركّز.</li><li>اكتب «كتبت ٢» في «سجّل بسرعة» ليُحسب إنجازك.</li><li>أضف فصول رسالتك من «الخطة».</li></ul></div><div class="row"><button class="btn soft sm" data-act="dailyRemind">${ic('bell', 'sm')} ذكّرني يوميًا</button></div></div><button class="btn soft sm" data-act="tipDone">فهمت</button></div>`;
+  return `<div class="tipcard"><div><b>أول مرة؟ ثلاثة أشياء تكفيك</b><ul><li>اضغط ${coreName()} لتبدأ جلسة عمل مركّز.</li><li>اسحب شريط «كتابة» بإصبعك ليُحسب إنجازك.</li><li>أضف فصول رسالتك من «الخطة».</li></ul></div><div class="row"><button class="btn soft sm" data-act="dailyRemind">${ic('bell', 'sm')} ذكّرني يوميًا</button></div></div><button class="btn soft sm" data-act="tipDone">فهمت</button></div>`;
 }
 
 /* ===================== الباحث: اليوم ===================== */
@@ -3059,6 +3133,24 @@ const A = {
   previewStart(d, el, e) { e?.preventDefault(); location.hash = 'start'; location.reload(); },
   dailyRemind() { dailyRemind(); },
   logPick(d) { logPicker(d.k); },
+  taskDue(d) {
+    if (d.v === 'pick') {
+      const ov = openSheet('موعد المهمة', `<div class="field"><label>اختر اليوم</label>${hField('tpDate', validIso(state.ui.taskPick) ? state.ui.taskPick : addDays(today(), 3))}</div>`, `<button class="btn primary" data-ok>اعتمد الموعد</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+      $('[data-ok]', ov).onclick = () => { const iso = readH('tpDate'); if (!validIso(iso)) return toast('اختر تاريخًا صحيحًا'); state.ui.taskPick = iso; state.ui.taskDue = 'pick'; save(); closeSheet(); const keep = val('taskIn'); render(); if ($('#taskIn')) { $('#taskIn').value = keep; $('#taskPrev').innerHTML = taskPrevText(); } };
+      return;
+    }
+    state.ui.taskDue = d.v; saveQuiet(); haptic();
+    $$('#taskDue .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === d.v)));
+    if ($('#taskPrev')) $('#taskPrev').innerHTML = taskPrevText();
+    $('#taskIn')?.focus();
+  },
+  addTask() {
+    const p = activeProject(), raw = val('taskIn'); if (!p) return;
+    if (!raw) { $('#taskIn')?.focus(); return toast('اكتب المهمة أولًا'); }
+    const pd = parseDue(raw), title = (pd && pd.title) || raw.trim(), due = pd ? pd.iso : dueOf(state.ui.taskDue || 'today');
+    withUndo(`أُضيفت المهمة، ${due ? 'وموعدها ' + dueLabel(due) : 'بلا موعد'}`, () => { p.milestones.push({ id: uid('ms'), title, done: false, due, noteId: '' }); });
+    haptic('success');
+  },
   tipDone() { state.ui.firstTip = false; save(); render(); },
   chooseRole(d) { state.role = d.role; state.onboarded = true; state.ui.tab = d.role === 'researcher' ? 'today' : 'students'; save(); render(); },
   settings() {
@@ -3441,27 +3533,6 @@ const A = {
     if (d.a === 'plan') return A.tab({ tab: 'plan' });
     if (d.a === 'ms') { const p = activeProject(), m = p.milestones.find(x => x.id === d.id); if (m) withUndo('أحسنت. أُنجزت المهمة.', () => { m.done = true; }); }
   },
-  quickFill(d) { const i = $('#quickIn'); if (!i) return; i.value = d.v; i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} },
-  quick() {
-    const p = activeProject(), raw = val('quickIn'); if (!p || !raw) return;
-    const t = raw.replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x));
-    const w = t.match(/(?:كتبت|كتابة|كتب)\D{0,8}?(\d+)/), r = t.match(/(?:قرأت|قراءة|قرات|قرأ)\D{0,8}?(\d+)/);
-    if (w || r) {
-      const wn = w ? +w[1] : 0, rn = r ? +r[1] : 0;
-      withUndo([wn ? 'كتابة ' + cw(wn, W.page) : '', rn ? 'قراءة ' + cw(rn, W.page) : ''].filter(Boolean).join('، ') + ': سُجّلت', () => { p.log.push({ id: uid('lg'), date: today(), written: wn, read: rn, chapterId: '' }); });
-      return;
-    }
-    const jm = raw.match(/^\s*(جذاذة|نقل حرفي|نقل|تلخيص|تعليق)\s*[:：]?\s*/);
-    if (jm) {
-      const cat = /تلخيص/.test(jm[1]) ? 'تلخيص' : /تعليق/.test(jm[1]) ? 'تعليق الباحث' : 'نقل حرفي';
-      A.newJ();
-      $('#jText').value = raw.slice(jm[0].length);
-      $$('#jCat button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === cat)));
-      return;
-    }
-    const title = raw.replace(/^\s*مهمة\s*[:：]?\s*/, '').trim(); if (!title) return;
-    withUndo('أُضيفت إلى مهامك المرحلية', () => { p.milestones.push({ id: uid('ms'), title, done: false, due: today(), noteId: '' }); });
-  },
   delLogS(d) { withUndo('حُذف المحضر', () => { state.supervisionLogs = state.supervisionLogs.filter(x => x.id !== d.id); }); },
   backup() { doBackup(); },
   snoozeBackup() { state.settings.backupNudgeAt = Date.now(); save(); render(); },
@@ -3523,7 +3594,8 @@ document.addEventListener('click', e => {
   if (el.tagName === 'A') e.preventDefault();
   fn(el.dataset, el, e);
 });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')) { e.preventDefault(); e.target.click(); } if (e.key === 'Enter' && e.target.id === 'quickIn' && !e.isComposing) { e.preventDefault(); A.quick(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')) { e.preventDefault(); e.target.click(); } if (e.key === 'Enter' && e.target.id === 'taskIn' && !e.isComposing) { e.preventDefault(); A.addTask(); } });
+document.addEventListener('input', e => { if (e.target.id === 'taskIn' && $('#taskPrev')) $('#taskPrev').innerHTML = taskPrevText(); });
 const obLive = e => { if (e.target.closest && e.target.closest('.ob2') && $('#obPrev')) $('#obPrev').innerHTML = obPreviewHtml(); };
 document.addEventListener('input', obLive);
 document.addEventListener('change', obLive);
