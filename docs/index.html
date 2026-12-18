@@ -68,7 +68,7 @@ a{color:var(--forest)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Top bar */
-.topbar{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+.topbar{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
 .topbar-in{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
 .mark{width:40px;height:40px;flex-shrink:0;display:block}
@@ -98,7 +98,10 @@ body.dark .brand-name{color:var(--ink)}
   .nav-mob button svg{box-sizing:content-box;padding:4px 16px;border-radius:16px;transition:background .2s,color .2s}
   .nav-mob button[aria-current="page"] svg{background:var(--forest-soft)}
   .nav-mob button[aria-current="page"] span{font-weight:700}
-  body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom))}
+  .nav-mob{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:3px 4px;border:1px solid rgba(255,255,255,.65);border-radius:28px;background:rgba(250,248,244,.8);-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);box-shadow:0 14px 34px -14px rgba(20,40,32,.4),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35)}
+  body.dark .nav-mob{background:rgba(26,32,29,.8);border-color:rgba(255,255,255,.12);box-shadow:0 14px 34px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14)}
+  .nav-mob button{min-height:54px}
 }
 
 /* Layout */
@@ -344,6 +347,43 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
 .orb-in small{font-size:14.5px;opacity:.92;margin-top:6px;font-weight:600}
 .orb.run{animation:orbBreathe 3.6s ease-in-out infinite,orbMorph 9s ease-in-out infinite}
 .orb-hint{font-size:13px;color:var(--muted);margin-top:8px}
+/* ===== الزجاجة: زجاج سائل على طريقة Apple ===== */
+.g-amb{position:absolute;inset:-18%;pointer-events:none;z-index:0}
+.g-amb i{position:absolute;border-radius:50%;filter:blur(18px)}
+.g-amb i:nth-child(1){width:62%;height:62%;left:6%;top:10%;background:radial-gradient(circle,rgba(31,148,104,.5),rgba(31,148,104,0) 70%);animation:amb1 14s ease-in-out infinite alternate}
+.g-amb i:nth-child(2){width:46%;height:46%;right:6%;top:8%;background:radial-gradient(circle,rgba(217,178,96,.55),rgba(217,178,96,0) 70%);animation:amb2 17s ease-in-out infinite alternate}
+@keyframes amb1{to{transform:translate(22%,18%) scale(1.12)}}
+@keyframes amb2{to{transform:translate(-20%,-16%) scale(1.1)}}
+.core-glass::before{display:none}
+.orb.glass{--hx:38%;--hy:24%;z-index:1;overflow:hidden;background:radial-gradient(circle at var(--hx) var(--hy),rgba(255,255,255,.55),rgba(255,255,255,.12) 38%,rgba(255,255,255,.06) 62%,rgba(255,255,255,.2) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1.5px 1px rgba(255,255,255,.5),inset 10px 0 24px rgba(255,255,255,.18),inset 0 -26px 50px rgba(25,75,60,.12),0 34px 60px -22px rgba(25,75,60,.45),0 0 0 1px rgba(255,255,255,.55);
+  animation:orbBreathe 8s ease-in-out infinite}
+.orb.glass .liquid{background:linear-gradient(180deg,rgba(240,214,150,.78),rgba(196,160,92,.82));box-shadow:inset 0 3px 0 rgba(255,248,226,.9);backdrop-filter:none}
+.orb.glass .liquid::after{background:rgba(185,148,80,.32)}
+.orb.glass .gloss{top:5%;left:16%;width:46%;height:24%;background:radial-gradient(ellipse at center,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);opacity:.75}
+.g-rim{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:1;background:conic-gradient(from 200deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.9) 30deg,rgba(255,255,255,0) 70deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.55) 215deg,rgba(255,255,255,0) 250deg);-webkit-mask:radial-gradient(circle,transparent 63%,#000 66%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 66%,#000 68.5%,#000 70.5%,transparent 71%);opacity:.9}
+.g-shine{position:absolute;left:24%;right:24%;bottom:7%;height:14%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,250,230,.75),rgba(255,250,230,0) 70%);z-index:1;pointer-events:none;mix-blend-mode:screen}
+.orb.glass .orb-in{color:#123A2E;text-shadow:0 1px 0 rgba(255,255,255,.7),0 0 18px rgba(255,255,255,.6)}
+.orb.glass.run{animation:orbBreathe 3.6s ease-in-out infinite}
+body.dark .orb.glass{background:radial-gradient(circle at var(--hx) var(--hy),rgba(255,255,255,.3),rgba(255,255,255,.06) 40%,rgba(255,255,255,.03) 64%,rgba(255,255,255,.12) 100%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -1.5px 1px rgba(255,255,255,.25),inset 0 -26px 50px rgba(0,0,0,.25),0 34px 60px -22px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.18)}
+body.dark .orb.glass .orb-in{color:#F5EEDC;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+/* ===== الجوهرة ===== */
+.core-gem::before{background:radial-gradient(circle,rgba(47,191,133,.22),rgba(47,191,133,0) 64%)}
+.orb.gem{background:none;box-shadow:none;border-radius:0;overflow:visible;animation:gemFloat 7s ease-in-out infinite}
+.gem-svg{position:absolute;inset:-4%;width:108%;height:108%;filter:drop-shadow(0 22px 26px rgba(11,60,42,.35))}
+.gem-svg polygon.lit{animation:facet 5.6s ease-in-out infinite;animation-delay:var(--d)}
+.gem-sheen{animation:sheen 6.5s cubic-bezier(.4,0,.2,1) infinite}
+.gem-spark path{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite;animation-delay:var(--d);opacity:0}
+.orb.gem .orb-in{color:#FFF9EA;text-shadow:0 2px 10px rgba(4,30,20,.75),0 0 2px rgba(4,30,20,.6)}
+.orb.gem.run{animation:gemFloat 3.4s ease-in-out infinite}
+.orb.gem.run .gem-glow{animation:gglow 2.4s ease-in-out infinite}
+@keyframes gemFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-.6deg)}}
+@keyframes facet{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+@keyframes sheen{0%,55%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(420px) skewX(-18deg)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:.2}}
+@keyframes gglow{0%,100%{opacity:.6}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.g-amb i,.orb.glass,.orb.gem,.gem-svg polygon.lit,.gem-sheen,.gem-spark path{animation:none!important}.gem-spark path{opacity:.8}}
 @keyframes orbBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @keyframes orbMorph{0%,100%{border-radius:50%}33%{border-radius:52% 48% 50% 50%/48% 52% 49% 51%}66%{border-radius:49% 51% 48% 52%/51% 49% 52% 48%}}
 @keyframes wave{to{transform:rotate(360deg)}}
@@ -631,7 +671,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '4.6';
+const APP_VERSION = '4.7';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -845,6 +885,7 @@ function migrate(raw) {
   const legacy = !raw.version;
   s.theme = ['light', 'dark', 'auto'].includes(raw.theme) ? raw.theme : 'auto';
   s.font = raw.font === 'l' ? 'l' : 'n';
+  s.core = ['glass', 'orb', 'gem'].includes(raw.core) ? raw.core : 'glass';
   s.seenVer = typeof raw.seenVer === 'string' ? raw.seenVer : '';
   s.deviceId = raw.deviceId || s.deviceId;
   s.profile = { name: raw.profile?.name && raw.profile.name !== 'باحث / عضو هيئة تدريس' ? raw.profile.name : '', role: raw.profile?.role && !/حفظ محلي|صلاحية محلية/.test(raw.profile.role) ? raw.profile.role : '' };
@@ -1410,7 +1451,7 @@ function dayHero(p, c) {
   return `<section class="dayhero">
     <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span><span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div>
     <div class="greet"><h1>${greeting()}${name ? '، ' + esc(name) : ''}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p></div>
-    <div class="orb-wrap"><button class="orb ${state.timer.startedAt ? 'run' : ''}" id="orb" data-act="timerToggle" style="--lvl:${lvl}%" data-lvl="${lvl}" data-tw="${c.tw}" data-qw="${c.quotaW}" aria-label="ورد اليوم ${pct(lvl)}. اضغط لتبدأ جلسة عمل مركّز أو توقفها"><span class="liquid" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span><span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>
+    <div class="orb-wrap core-${state.core || 'glass'}">${(state.core || 'glass') === 'glass' ? '<span class="g-amb" aria-hidden="true"><i></i><i></i></span>' : ''}<button class="orb ${state.core === 'orb' ? '' : state.core || 'glass'} ${state.timer.startedAt ? 'run' : ''}" id="orb" data-act="timerToggle" style="--lvl:${lvl}%" data-lvl="${lvl}" data-tw="${c.tw}" data-qw="${c.quotaW}" aria-label="ورد اليوم ${pct(lvl)}. اضغط لتبدأ جلسة عمل مركّز أو توقفها">${state.core === 'gem' ? gemSvg(lvl, stk) : '<span class="liquid" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span>' + ((state.core || 'glass') === 'glass' ? '<span class="g-rim" aria-hidden="true"></span><span class="g-shine" aria-hidden="true"></span>' : '')}<span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>
     <div class="orb-hint" id="orbHint"></div>
     <div class="durseg" id="timerDur" aria-label="مدة الجلسة">${[25, 45, 60].map(m => `<button data-act="timerDur" data-m="${m}" aria-pressed="${state.timer.duration === m}">${ar(m)} د</button>`).join('')}${state.timer.startedAt || state.timer.elapsedMs ? `<button data-act="timerReset" class="rst">إعادة</button>` : ''}</div>
     <div class="quick"><input id="quickIn" type="text" enterkeyhint="send" autocomplete="off" placeholder="سجّل بسرعة: كتبت ٣ صفحات" aria-label="سجّل بسرعة" /><button class="btn primary icon" data-act="quick" aria-label="سجّل">${ic('send', 'sm')}</button></div>
@@ -1418,6 +1459,44 @@ function dayHero(p, c) {
   </section>
 `;
 }
+function gemSvg(lvl, stk) {
+  // زمرّدة بقطع الزمرد (Step cut): ثلاث درجات حول الطاولة، تضيء أوجهها من أسفل إلى أعلى بقدر الإنجاز
+  const W = 150, H = 184, cx = 100, cy = 100, C = .19;
+  const oct = k => { const w = W * k / 2, h = H * k / 2, c = Math.min(w, h) * C * 2.1; return [[cx - w + c, cy - h], [cx + w - c, cy - h], [cx + w, cy - h + c], [cx + w, cy + h - c], [cx + w - c, cy + h], [cx - w + c, cy + h], [cx - w, cy + h - c], [cx - w, cy - h + c]]; };
+  const rings = [1, .8, .62, .46].map(oct), f = clamp(lvl / 100, 0, 1), yLine = cy + H / 2 - H * f, done = f >= 1;
+  const P = a => a.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' ');
+  // ظلّ كل وجه بحسب اتجاهه: الأعلى أفتح، والأسفل أعمق
+  const tone = [1, .86, .7, .58, .5, .58, .7, .86];
+  let facets = '', n = 0;
+  for (let r = 0; r < 3; r++) for (let e = 0; e < 8; e++) {
+    const a = rings[r][e], b = rings[r][(e + 1) % 8], c2 = rings[r + 1][(e + 1) % 8], d = rings[r + 1][e];
+    const yc = (a[1] + b[1] + c2[1] + d[1]) / 4, lit = done || yc >= yLine, t = tone[e] * (1 - r * .06);
+    facets += `<polygon points="${P([a, b, c2, d])}" fill="url(#gm${lit ? 'L' : 'D'})" fill-opacity="${(lit ? .55 + .45 * t : .7 + .3 * t).toFixed(2)}" class="${lit ? 'lit' : ''}" style="--d:${(n++ % 8) * .35}s"/>`;
+  }
+  const tb = rings[3], tableLit = done || cy >= yLine;
+  const spark = Math.min(6, stk || 0) + (done ? 2 : 0), sp = [[58, 38], [146, 52], [40, 120], [160, 140], [92, 176], [120, 22], [70, 160], [150, 96]];
+  return `<svg class="gem-svg" viewBox="0 0 200 200" aria-hidden="true"><defs>
+    <linearGradient id="gmL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FE0B4"/><stop offset=".45" stop-color="#1F9468"/><stop offset="1" stop-color="#0B5A3E"/></linearGradient>
+    <linearGradient id="gmD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A4A3F"/><stop offset="1" stop-color="#0C1F18"/></linearGradient>
+    <linearGradient id="gmT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tableLit ? '#9BF0C8' : '#355B4D'}"/><stop offset="1" stop-color="${tableLit ? '#178A5F' : '#10291F'}"/></linearGradient>
+    <linearGradient id="gmS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="gmC"><polygon points="${P(rings[0])}"/></clipPath>
+    <radialGradient id="gmG" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#2FBF85" stop-opacity="${(.15 + .45 * f).toFixed(2)}"/><stop offset="1" stop-color="#2FBF85" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="104" rx="98" ry="98" fill="url(#gmG)" class="gem-glow"/>
+  <ellipse cx="100" cy="194" rx="52" ry="5" fill="#0B241C" opacity=".18"/>
+  <g clip-path="url(#gmC)">${facets}
+    <polygon points="${P(tb)}" fill="url(#gmT)"/>
+    <g stroke="#fff" stroke-opacity=".16" stroke-width=".7" fill="none">${tb.map(p => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${cx}" y2="${cy}"/>`).join('')}</g>
+    <rect class="gem-sheen" x="-120" y="0" width="70" height="200" fill="url(#gmS)" transform="skewX(-18)"/>
+  </g>
+  <g fill="none" stroke-linejoin="round">${rings.slice(1).map(r => `<polygon points="${P(r)}" stroke="#fff" stroke-opacity=".22" stroke-width=".8"/>`).join('')}${[0, 1, 2, 3, 4, 5, 6, 7].map(e => `<line x1="${rings[0][e][0].toFixed(1)}" y1="${rings[0][e][1].toFixed(1)}" x2="${tb[e][0].toFixed(1)}" y2="${tb[e][1].toFixed(1)}" stroke="#fff" stroke-opacity=".14" stroke-width=".7"/>`).join('')}
+    <polygon points="${P(rings[0])}" stroke="url(#gmRim)" stroke-width="2.4"/></g>
+  <defs><linearGradient id="gmRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DFAE"/><stop offset=".5" stop-color="#B99B60"/><stop offset="1" stop-color="#E8D3A0"/></linearGradient></defs>
+  <g class="gem-spark">${sp.slice(0, spark).map(([x, y], k) => `<path d="M${x} ${y - 6}L${x + 1.4} ${y - 1.4}L${x + 6} ${y}L${x + 1.4} ${y + 1.4}L${x} ${y + 6}L${x - 1.4} ${y + 1.4}L${x - 6} ${y}L${x - 1.4} ${y - 1.4}Z" fill="#FFF8E6" style="--d:${(k * .7).toFixed(1)}s"/>`).join('')}</g>
+  </svg>`;
+}
+const coreName = () => ({ glass: 'الزجاجة', gem: 'الجوهرة', orb: 'الدائرة' })[state.core || 'glass'];
 function updateOrb() {
   const orb = $('#orb'); if (!orb) return;
   const T = state.timer, active = T.startedAt || T.elapsedMs;
@@ -1427,12 +1506,12 @@ function updateOrb() {
     const s = Math.ceil(timerRemaining() / 1000);
     big.textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
     big.style.direction = 'ltr'; subl.textContent = T.startedAt ? 'جلسة مركّزة' : 'متوقفة مؤقتًا';
-    hint.textContent = T.startedAt ? 'اضغط الفقاعة لإيقافها مؤقتًا' : 'اضغط الفقاعة لتستأنف';
+    hint.textContent = T.startedAt ? `اضغط ${coreName()} لإيقافها مؤقتًا` : `اضغط ${coreName()} لتستأنف`;
   } else {
     const tw = num(orb.dataset.tw), qw = num(orb.dataset.qw);
     big.textContent = qw ? `${ar(tw)} من ${ar(qw)}` : '✓'; big.style.direction = 'rtl';
     subl.textContent = qw ? 'صفحة من ورد اليوم' : 'أتممت الورد';
-    hint.textContent = `اضغط الفقاعة لتبدأ جلسة مركّزة ${ar(T.duration)} دقيقة`;
+    hint.textContent = `اضغط ${coreName()} لتبدأ جلسة مركّزة ${ar(T.duration)} دقيقة`;
   }
 }
 
@@ -1567,7 +1646,7 @@ function obSupervisor() {
 }
 function firstTip() {
   if (!state.ui.firstTip) return '';
-  return `<div class="tipcard"><div><b>أول مرة؟ ثلاثة أشياء تكفيك</b><ul><li>اضغط الفقاعة لتبدأ جلسة عمل مركّز.</li><li>اكتب «كتبت ٢» في «سجّل بسرعة» ليُحسب إنجازك.</li><li>أضف فصول رسالتك من «الخطة».</li></ul></div><div class="row"><button class="btn soft sm" data-act="dailyRemind">${ic('bell', 'sm')} ذكّرني يوميًا</button></div></div><button class="btn soft sm" data-act="tipDone">فهمت</button></div>`;
+  return `<div class="tipcard"><div><b>أول مرة؟ ثلاثة أشياء تكفيك</b><ul><li>اضغط ${coreName()} لتبدأ جلسة عمل مركّز.</li><li>اكتب «كتبت ٢» في «سجّل بسرعة» ليُحسب إنجازك.</li><li>أضف فصول رسالتك من «الخطة».</li></ul></div><div class="row"><button class="btn soft sm" data-act="dailyRemind">${ic('bell', 'sm')} ذكّرني يوميًا</button></div></div><button class="btn soft sm" data-act="tipDone">فهمت</button></div>`;
 }
 
 /* ===================== الباحث: اليوم ===================== */
@@ -2268,7 +2347,8 @@ function settingsBody() {
   <div id="trustWrap">${trustCard()}</div>
   <div class="accs">
   ${acc(`${ic('users', 'sm')} حسابك ووضعك`, 'اسمك وصفتك، وباحث أو مشرف', `<div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div><div style="margin-top:12px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div></div>`)}
-  ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div></div>`)}
+  ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gem', 'الجوهرة'], ['orb', 'الدائرة']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.core || 'glass') === k}">${l}</button>`).join('')}</div></div>
+  <div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div></div>`)}
 
   ${sup ? '' : acc(`${ic('spark', 'sm')} المشرف المساعد`, c.provider ? 'مربوط بمفتاحك في ' + aiProviders[c.provider] : 'بلا مفتاح: يُنسخ الطلب إلى مساعدك', `<div class="small muted" style="margin-bottom:10px">المفتاح على هذا الجهاز وحده، ولا يدخل في النسخ الاحتياطية.</div><button class="btn soft" data-act="aiSetup">${c.provider ? 'إدارة المفتاح' : 'اربط مفتاحك'}</button>`)}
   ${acc(`${ic('bell', 'sm')} التذكير والتنبيهات`, (sup ? 'متى يصير البند برتقاليًا، والمدد النظامية' : 'تذكير يومي بوردك، ومتى يصير البند برتقاليًا'), `${!sup && p ? `<button type="button" class="btn soft sm" data-act="dailyRemind" style="margin-bottom:12px">${ic('bell', 'sm')} ذكّرني بوردي في أيام عملي</button>` : ''}<div class="field"><label for="wDays">يتحوّل البند إلى البرتقالي قبل موعده بـ (أيام)</label><input class="input" id="wDays" type="number" inputmode="numeric" min="1" max="60" value="${st.warnDays || 7}" /><div class="hint">الأخضر في الموعد، والبرتقالي اقترب موعده، والأحمر تجاوزه.</div></div>
@@ -2851,7 +2931,8 @@ const A = {
   saveSettings() {
     state.profile.name = val('pName'); state.profile.role = val('pRole');
     state.settings.warnDays = clamp(Math.round(num(val('wDays'))) || 7, 1, 60);
-    const role = segVal('setRole'), theme = segVal('setTheme'), font = segVal('setFont');
+    const role = segVal('setRole'), theme = segVal('setTheme'), font = segVal('setFont'), core = segVal('setCore');
+    if (core) state.core = core;
     if (theme) state.theme = theme;
     if (font) state.font = font;
     if ($('#aDays')) { state.settings.alertDays = Math.max(1, num(val('aDays')) || 14); state.settings.alertPct = clamp(num(val('aPct')) || 75, 1, 100); state.settings.durations.master = num(val('dM')) || null; state.settings.durations.phd = num(val('dP')) || null; }
@@ -3358,6 +3439,11 @@ timerLoop();
   setTimeout(go, Math.max(400, (+sp.dataset.ms || 3000) - performance.now()));
 })();
 window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled', scrollY > 4), { passive: true });
+(function () {
+  const set = (x, y) => { const o = $('#orb'); if (o) { o.style.setProperty('--hx', (50 + x * 22).toFixed(1) + '%'); o.style.setProperty('--hy', (30 + y * 18).toFixed(1) + '%'); } };
+  document.addEventListener('pointermove', e => { const o = $('#orb.glass, #orb.gem'); if (!o || e.pointerType !== 'mouse') return; const r = o.getBoundingClientRect(); set(clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1)); }, { passive: true });
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') window.addEventListener('deviceorientation', e => { if (e.gamma == null || reduceMotion()) return; set(clamp(e.gamma / 35, -1, 1), clamp((e.beta - 45) / 35, -1, 1)); }, { passive: true });
+})();
 (function () {
   const q = new URLSearchParams(location.search).get('do'); if (!q) return;
   history.replaceState(null, '', location.pathname + location.hash);
