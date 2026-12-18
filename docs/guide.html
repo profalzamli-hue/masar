@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
+<meta name="color-scheme" content="light" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>دليل استخدام مَسار</title>
 <meta name="description" content="دليل مصوّر لاستخدام مَسار: للباحث والمشرف، خطوة بخطوة." />
@@ -27,14 +28,6 @@
   --line:rgba(28,36,32,.1); --line2:rgba(28,36,32,.2); --mark:#194B3C;
   --serif:'Amiri','Plex',serif; --sans:'Plex',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root{
-  --bg:#111613; --paper:#18201C; --soft:#202925; --sand:#283230;
-  --ink:#EEF0EC; --ink2:#C3C8C2; --muted:#8F938B;
-  --forest:#6FB59A; --forest-d:#123A2E; --forest-s:rgba(111,181,154,.13);
-  --gold:#CDB07A; --gold-ink:#D9BE88; --gold-s:rgba(205,176,122,.15);
-  --warn:#E5A952; --warn-s:rgba(229,169,82,.13); --danger:#E57B7D; --danger-s:rgba(229,123,125,.13);
-  --line:rgba(238,240,236,.1); --line2:rgba(238,240,236,.2); --mark:#E9E4D8;
-}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -51,7 +44,6 @@ b,strong{font-weight:700}
 .brand img{width:36px;height:36px;border-radius:10px}
 .brand span{font-size:21px;font-weight:700;color:var(--forest)}
 .gwm{width:59px;height:30px;color:var(--forest)}
-@media (prefers-color-scheme: dark){.gwm{color:#E2B84E}}
 .why3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
 .why3 h4{font-family:'Amiri',serif;font-size:24px}
 .why3 ul{margin:8px 20px 0 0;padding:0;line-height:1.9;color:var(--ink2);font-size:15.5px}
@@ -62,16 +54,13 @@ b,strong{font-weight:700}
 .extras b{display:block;color:var(--forest);font-size:16.5px;margin-bottom:2px}
 .extras span{color:var(--ink2);font-size:15px;line-height:1.8}
 @media (max-width:700px){.extras{grid-template-columns:1fr}}
-@media (prefers-color-scheme: dark){.brand span{color:var(--ink)}}
 .gmark{width:38px;height:38px;display:block}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);font:600 14.5px var(--sans);text-decoration:none;cursor:pointer}
 .btn.pri{background:var(--forest-d);border-color:var(--forest-d);color:#fff}
-@media (prefers-color-scheme: dark){.btn.pri{background:#2E6E56;border-color:#2E6E56}}
 
 /* Hero */
 .hero{padding:44px 0 26px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
 .hero h1{font-size:clamp(42px,7vw,72px);line-height:1.1;font-weight:700;letter-spacing:0;color:var(--forest)}
-@media (prefers-color-scheme: dark){.hero h1{color:var(--ink)}}
 .hero h1 small{display:flex;align-items:center;gap:12px;font-size:.3em;color:var(--muted);font-weight:500;margin-top:14px;line-height:1.4}
 .hero h1 small::before{content:'';width:32px;height:1.5px;background:var(--gold)}
 .hero p{font-size:18px;color:var(--ink2);margin-top:16px;max-width:34em}
@@ -148,7 +137,6 @@ ol.steps li::before{content:counter(s,arabic-indic);position:absolute;right:0;to
 
 /* Phone mock */
 .phone{width:min(100%,300px);margin:0 auto;border:9px solid var(--ink);border-radius:36px;background:var(--bg);padding:14px 10px 18px;position:relative;font-size:12px;line-height:1.6;box-shadow:0 18px 40px rgba(30,28,26,.14)}
-@media (prefers-color-scheme: dark){.phone{border-color:#3a403c}}
 .phone::before{content:'';display:block;width:70px;height:6px;border-radius:6px;background:var(--line2);margin:0 auto 10px}
 .m-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:8px;position:relative}
 .m-k{font-size:10.5px;color:var(--muted)}
