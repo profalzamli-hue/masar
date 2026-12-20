@@ -468,6 +468,76 @@ body.dark mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(216,195
 .jtools .t-x{color:var(--muted)}
 .jprev{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;line-height:1.9;min-height:1em;white-space:pre-wrap}
 .jprev:empty{display:none}
+/* ============ سطح المكتب (حاسب بفأرة فقط؛ لا يمسّ الجوال ولا الآيباد) ============ */
+html.is-desk{--top-h:0px;--sb:248px}
+html.is-desk.desk-rail{--sb:78px}
+html.is-desk body{padding-right:var(--sb)}
+html.is-desk .topbar{position:fixed;top:0;right:0;bottom:0;width:var(--sb);display:flex;flex-direction:column;gap:6px;padding:22px 14px 18px;border-bottom:0;border-left:1px solid var(--border);background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;overflow-y:auto;z-index:50}
+html.is-desk .topbar-in{display:contents}
+html.is-desk .brand{order:1;padding:0 8px 18px;margin-bottom:4px;border-bottom:1px solid var(--border)}
+html.is-desk .nav-desk{order:2;display:flex;flex-direction:column;gap:2px;max-width:none;margin:8px 0 0;padding:0}
+html.is-desk .nav-desk button{justify-content:flex-start;width:100%;min-height:42px;padding:9px 12px;border-radius:12px;font-size:15px;gap:12px}
+html.is-desk .nav-desk button:hover{background:var(--soft);color:var(--ink)}
+html.is-desk .nav-desk button[aria-current="page"]{background:var(--forest-soft);color:var(--forest)}
+html.is-desk .nav-desk button[aria-current="page"]::after{right:0;left:auto;top:10px;bottom:10px;width:3px;height:auto;background:var(--gold);border-radius:3px}
+html.is-desk .nav-desk button svg{width:20px;height:20px;flex:none}
+html.is-desk .nav-desk .kbd{margin-inline-start:auto;font-size:11px;color:var(--muted);opacity:0;transition:opacity .2s;font-family:inherit}
+html.is-desk .nav-desk button:hover .kbd{opacity:.8}
+html.is-desk .top-actions{order:3;margin-top:auto;flex-direction:column;align-items:stretch;gap:6px;padding-top:14px;border-top:1px solid var(--border)}
+html.is-desk .top-actions .btn{width:100%;justify-content:center}
+html.is-desk .sb-keys{display:block;order:4;font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px;cursor:pointer;background:none;border:0;font-family:inherit}
+.sb-keys{display:none}
+html.is-desk.desk-rail .brand-wm,html.is-desk.desk-rail .brand-sub,html.is-desk.desk-rail .nav-desk span,html.is-desk.desk-rail .nav-desk .kbd,html.is-desk.desk-rail .sb-keys,html.is-desk.desk-rail .guide-btn span{display:none}
+html.is-desk.desk-rail .brand{justify-content:center;padding:0 0 16px}
+html.is-desk.desk-rail .nav-desk button{justify-content:center;padding:9px 0}
+html.is-desk .wrap{max-width:1180px;padding:30px 40px 60px}
+html.is-desk .demo-banner{padding:8px 14px;margin-bottom:18px;font-size:13px}
+html.is-desk .demo-banner .btn{min-height:34px;padding:4px 12px;font-size:13px}
+/* اليوم: المنصّة في الوسط، و«يومي» عمود ثابت بجانبها */
+html.is-desk .dayhero{grid-template-columns:minmax(0,1fr) 340px;column-gap:48px}
+html.is-desk .dayhero>.myday{top:30px;grid-row:1/span 9}
+html.is-desk .dayhero>.myday ul{display:block!important}
+html.is-desk .dayhero>.myday .myday-h svg{display:none}
+html.is-desk .dayhero .greet{margin-top:0}
+html.is-desk .dayhero .greet h1{font-size:34px}
+html.is-desk .dayhero .orb-wrap.core-glass{width:clamp(220px,33vh,300px);margin-top:14px}
+html.is-desk .dayhero .orb-wrap.core-gauge{width:clamp(300px,44vh,380px);margin-top:14px}
+html.is-desk .dayhero>.core-sw{justify-self:center}
+html.is-desk .dayhero>.core-acts{margin-top:10px}
+/* الخطة والتقارير */
+html.is-desk .lay2{grid-template-columns:340px minmax(0,1fr);gap:28px}
+html.is-desk .lay2>aside{top:30px}
+html.is-desk .secseg{margin-bottom:14px}
+html.is-desk .secseg button{flex-direction:row;gap:8px;min-height:44px;font-size:14px}
+html.is-desk .secseg .si svg{width:18px;height:18px}
+html.is-desk .secseg .n{position:static;margin-inline-start:2px}
+html.is-desk .pcurve .pchart{max-height:46vh}
+/* الجذاذات: سطور مقروءة في عمودين */
+html.is-desk #jlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;align-items:start}
+html.is-desk #jlist>.jcard{margin:0}
+html.is-desk #jlist>div:not(.jcard):not(.empty){display:none}
+html.is-desk #jlist>.empty{grid-column:1/-1}
+html.is-desk .jcard .item-acts .btn.icon{opacity:.3;transition:opacity .2s}
+html.is-desk .jcard:hover .item-acts .btn.icon,html.is-desk .jcard .item-acts .btn.icon:focus-visible{opacity:1}
+/* المشرف: «بانتظار كلمتك» عمود العمل، والنبض بجانبه */
+html.is-desk .suph{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:48px;align-items:start;padding-bottom:40px}
+html.is-desk .suph>.greet,html.is-desk .suph>.bead-wrap,html.is-desk .suph>.core-acts,html.is-desk .suph>.bl-empty,html.is-desk .suph>.sup-start{grid-column:2}
+html.is-desk .suph>.nh,html.is-desk .suph>.needs,html.is-desk .suph>.fruits{grid-column:1}
+html.is-desk .suph>.nh{grid-row:1;margin-top:0}
+html.is-desk .suph>.needs{grid-row:2/span 4}
+html.is-desk .suph>.fruits{grid-row:6}
+html.is-desk .suph>.greet{grid-row:1/span 2;position:sticky;top:30px}
+html.is-desk .suph>.bead-wrap{grid-row:3}
+html.is-desk .suph>.core-acts{grid-row:4}
+html.is-desk .suph:has(.bl-empty){display:block;max-width:560px;margin:0 auto}
+html.is-desk .ncard{padding:14px 18px}
+html.is-desk .nc-a{flex-direction:row;align-items:center}
+/* النوافذ: درج جانبي من الطرف الأيسر، وما خلفه مقروء */
+html.is-desk .overlay{justify-content:flex-start;align-items:stretch;padding:0;background:rgba(10,12,11,.22);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.is-desk .sheet{max-width:500px;height:100vh;max-height:100vh;border-radius:0;padding:14px 26px 24px;transform:translateX(-40px);box-shadow:20px 0 60px -20px rgba(0,0,0,.35)}
+html.is-desk .overlay.open .sheet{transform:none}
+html.is-desk .sheet .grab{display:none}
+.kbd-b{font-family:inherit;font-size:12.5px;font-weight:600;background:var(--soft);border:1px solid var(--border);border-bottom-width:2px;border-radius:8px;padding:3px 9px;white-space:nowrap}
 /* ===== التقارير ===== */
 .kpis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .kpi{position:relative;background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:10px 10px 8px;overflow:hidden}
@@ -916,6 +986,7 @@ body.dark .me-av{color:#123A2E}
     <div class="top-actions" id="topActions"></div>
   </div>
   <nav class="nav nav-desk" id="navDesk" aria-label="الأقسام"></nav>
+  <button class="sb-keys" data-act="keysHelp">اختصارات لوحة المفاتيح (؟)</button>
 </header>
 <main id="app" class="wrap" tabindex="-1"></main>
 <nav class="nav nav-mob" id="navMob" aria-label="الأقسام"></nav>
@@ -943,7 +1014,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '5.7';
+const APP_VERSION = '5.8';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -2343,7 +2414,7 @@ function renderChrome() {
   const tabs = role ? TABS[role] : [];
   if (role && !tabs.some(t => t[0] === state.ui.tab) && !(role === 'supervisor' && state.ui.tab === 'dept')) state.ui.tab = tabs[0][0];
   const navHtml = tabs.map(([k, label, icon]) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''}>${ic(icon)}<span>${label}</span></button>`).join('');
-  $('#navDesk').innerHTML = navHtml;
+  $('#navDesk').innerHTML = tabs.map(([k, label, icon], i) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''} title="${label}">${ic(icon)}<span>${label}</span><kbd class="kbd">${isMac ? '⌘' : 'Ctrl+'}${ar(i + 1)}</kbd></button>`).join('');
   $('#navMob').innerHTML = navHtml;
   $('#navDesk').classList.toggle('hidden', !role);
   $('#navMob').classList.toggle('hidden', !role);
@@ -2853,6 +2924,35 @@ function viewMeetings() {
     if (Math.abs(dx) > 60 && Math.abs(dy) < 45) { window._coreSwiped = Date.now(); A.coreSwitch({}); }
   }, { passive: true });
 })();
+/* ===================== سطح المكتب: كشف الجهاز واختصارات لوحة المفاتيح ===================== */
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+function setDesk() {
+  const m = window.matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)').matches && !(navigator.maxTouchPoints > 0);
+  document.documentElement.classList.toggle('is-desk', m);
+  document.documentElement.classList.toggle('desk-rail', m && innerWidth < 1280);
+}
+setDesk(); addEventListener('resize', () => { clearTimeout(setDesk.t); setDesk.t = setTimeout(setDesk, 120); });
+const KEYS = [['Ctrl/⌘ + ١…٥', 'التنقل بين الأقسام'], ['L', 'سجّل صفحاتك'], ['F', 'ابدأ جلسة التركيز أو أوقفها'], ['N', 'جديد في الصفحة الحالية'], ['G', 'بدّل بين الزجاجة والمؤشر'], ['Esc', 'أغلق النافذة'], ['?', 'هذه القائمة']];
+document.addEventListener('keydown', e => {
+  if (!document.documentElement.classList.contains('is-desk') || !state.onboarded) return;
+  const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  const open = !!$('.overlay') || !!$('#focusOv');
+  if ((e.ctrlKey || e.metaKey) && /^Digit[1-9]$/.test(e.code)) {
+    const tabs = TABS[state.role] || [], k = +e.code.slice(5) - 1; if (!tabs[k]) return;
+    e.preventDefault(); closeAllSheets(); A.tab({ tab: tabs[k][0] }); return;
+  }
+  if (typing || open || e.ctrlKey || e.metaKey || e.altKey) return;
+  const R = state.role === 'researcher';
+  if (e.code === 'KeyL' && R) { e.preventDefault(); A.logOpen(); }
+  else if (e.code === 'KeyF' && R) { e.preventDefault(); A.timerToggle(); }
+  else if (e.code === 'KeyG' && R && state.ui.tab === 'today') { e.preventDefault(); A.coreSwitch({}); }
+  else if (e.code === 'KeyN') {
+    e.preventDefault();
+    if (R) ({ juth: () => A.newJ(), today: () => A.taskSheet(), plan: () => A.taskSheet() })[state.ui.tab]?.();
+    else if (state.ui.tab === 'meetings') A.newLog({}); else A.newStudent();
+  }
+  else if (e.key === '?' || (e.code === 'Slash' && e.shiftKey)) { e.preventDefault(); A.keysHelp(); }
+});
 /* ===================== المؤقت ===================== */
 let timerTick = null;
 function timerRemaining() {
@@ -3880,6 +3980,7 @@ const A = {
     };
     wpRender();
   },
+  keysHelp() { openSheet('اختصارات لوحة المفاتيح', `<div class="list">${KEYS.map(([k, d]) => `<div class="item"><div class="item-main"><div class="item-t small">${d}</div></div><kbd class="kbd-b">${k}</kbd></div>`).join('')}</div><p class="xs muted" style="margin-top:10px">تعمل الاختصارات بأي لغة للوحة المفاتيح، ولا تعمل وأنت تكتب في حقل.</p>`, '<button class="btn primary" data-act="closeSheet">تم</button>'); },
   coreSwitch(d) {
     const v = d.v || (state.core === 'glass' ? 'gauge' : 'glass'); if (v === state.core) return;
     state.core = v; GL.lvl = null; GA.prevLit = null; save(); haptic(); vt(render);
