@@ -195,6 +195,10 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
 .item-acts{display:flex;gap:2px;flex-shrink:0}
 @media (max-width:520px){.item.wrapm{flex-wrap:wrap}.item.wrapm .item-acts{width:100%;justify-content:flex-end;margin-top:-6px}}
 .g3k{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.pc-dates{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px;padding:12px 14px;border-radius:var(--r-md);background:var(--bg)}
+.pc-dates b{display:block;font-size:15px;font-weight:600;line-height:1.6;margin-top:2px}
+.pc-dates>div:last-child{text-align:left}
+.pc-arrow{color:var(--gold-ink);font-size:18px;padding-bottom:3px}
 .done .item-t{text-decoration:line-through;color:var(--muted)}
 /* جداول المراحل والمطلوبات */
 .tbl-wrap{overflow-x:auto;margin:6px -4px 0;padding:0 4px}
@@ -251,14 +255,36 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
   .dayhero .orb-wrap{margin-top:20px}
 }
 /* ميثاق البساطة: أقسام، وطيّ، واختيار */
-.secseg{display:flex;gap:4px;background:var(--soft);border-radius:var(--pill);padding:4px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
-.secseg::-webkit-scrollbar{display:none}
-.secseg button{flex:1 1 auto;border:0;background:none;border-radius:var(--pill);padding:8px 14px;min-height:42px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap}
-@media (max-width:480px){.secseg button{padding:8px 6px;font-size:13.5px;flex:1 1 0;min-width:max-content}.secseg .n{margin-right:3px;min-width:18px;height:18px;font-size:11px}}
-@media (max-width:370px){.secseg button{font-size:13px;padding:8px 3px}}
-.secseg button[aria-selected="true"]{background:var(--paper);color:var(--forest);box-shadow:0 1px 3px rgba(28,36,32,.12)}
-.secseg .n{display:inline-block;min-width:20px;margin-right:6px;padding:0 6px;border-radius:var(--pill);background:var(--border);font-size:11.5px;line-height:19px;color:var(--ink2)}
-.secseg button[aria-selected="true"] .n{background:var(--forest);color:#fff}
+.secseg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:5px;margin:4px 0 16px;background:var(--paper);border:1px solid var(--border);border-radius:22px;box-shadow:0 1px 2px rgba(28,36,32,.04),0 8px 24px -18px rgba(18,63,53,.35)}
+.secseg button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:8px 4px;border:0;border-radius:17px;background:none;color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .25s ease,color .25s ease,box-shadow .25s ease}
+.secseg .si{position:relative;display:grid;place-items:center}
+.secseg .si svg{width:21px;height:21px;stroke-width:1.6}
+.secseg button:not([aria-selected="true"]):hover{background:var(--soft);color:var(--ink)}
+.secseg button[aria-selected="true"]{background:linear-gradient(160deg,#1B5948,#123F35);color:#F5F0E4;box-shadow:0 8px 16px -8px rgba(18,63,53,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.secseg button[aria-selected="true"] .si{color:#E2C98F}
+.secseg .n{position:absolute;top:-6px;left:-12px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:rgba(185,154,97,.2);color:var(--gold-ink);font-size:10.5px;line-height:17px;font-weight:700;text-align:center}
+.secseg button[aria-selected="true"] .n{background:#E2C98F;color:#123F35}
+@media (max-width:370px){.secseg button{font-size:12.5px;min-height:56px}.secseg .si svg{width:19px;height:19px}}
+@media (prefers-reduced-motion:reduce){.secseg button{transition:none}}
+/* بطاقة البحث */
+.pcard{position:relative;overflow:hidden;border-radius:24px;padding:18px 18px 16px;color:#F5F0E4;background:radial-gradient(120% 90% at 100% 0%,#22705A 0%,transparent 55%),linear-gradient(160deg,#1B5948,#0F362D);box-shadow:0 18px 36px -22px rgba(15,54,45,.8),inset 0 1px 0 rgba(255,255,255,.1)}
+.pcard::after{content:'';position:absolute;left:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(226,201,143,.18);pointer-events:none}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pc-k{font-size:12.5px;font-weight:600;color:#E2C98F;letter-spacing:0}
+.pc-acts{display:flex;gap:2px;margin-inline-end:-6px}
+.pc-ib{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:12px;background:transparent;color:rgba(245,240,228,.72);cursor:pointer}
+.pc-ib:hover,.pc-ib:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+.pc-title{font-family:'Amiri',serif;font-size:25px;line-height:1.45;font-weight:700;margin:8px 0 14px;color:#FBF8F0}
+.pc-track{position:relative;height:8px;border-radius:99px;background:rgba(245,240,228,.16)}
+.pc-fill{position:absolute;inset-block:0;inset-inline-start:0;width:var(--d);border-radius:99px;background:linear-gradient(90deg,#B99A61,#E9D3A0);box-shadow:0 0 12px rgba(226,201,143,.45)}
+.pc-exp{position:absolute;top:-4px;bottom:-4px;inset-inline-start:var(--e);width:2px;margin-inline-start:-1px;border-radius:2px;background:#F5F0E4;opacity:.75}
+.pc-stat{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:rgba(245,240,228,.78)}
+.pc-stat b{font-size:17px;color:#fff;font-weight:700}
+.pc-dates2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(245,240,228,.14)}
+.pc-dates2 small{display:block;font-size:12px;color:rgba(245,240,228,.6)}
+.pc-dates2 span{display:block;font-size:14.5px;font-weight:600;line-height:1.6}
+.pc-dates2>div:last-child{text-align:left}
+.pc-days{margin-top:10px;font-size:12.5px;color:rgba(245,240,228,.6)}
 .acc-card{margin-top:22px}
 .acc-card>summary,.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:var(--r-md);padding:14px 16px;background:var(--soft);font-weight:700;font-size:16px;min-height:52px}
 .acc-card>summary::-webkit-details-marker,.acc>summary::-webkit-details-marker{display:none}
@@ -829,7 +855,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '5.4';
+const APP_VERSION = '5.5';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -899,6 +925,7 @@ function fmtG(iso) { return validIso(iso) ? G_TEXT.format(new Date(dnum(iso) * 8
 function fmtH(iso) {
   if (!validIso(iso) || !H_TEXT) return '';
   let s = H_TEXT.format(new Date(dnum(iso) * 864e5 + 432e5));
+  s = s.replace(/\s*،\s*/g, ' ');
   if (!/هـ/.test(s)) s += ' هـ';
   return s;
 }
@@ -1570,8 +1597,9 @@ function obsForm(o, stages) {
 
 
 /* ===================== أقسام داخل الصفحة (ميثاق البساطة: قسم واحد ظاهر) ===================== */
+const SEC_IC = { chapters: 'book', stages: 'flag', ms: 'check', log: 'clock', items: 'check', meet: 'users', report: 'notes' };
 function secTabs(key, opts, cur) {
-  return `<div class="secseg" role="tablist">${opts.map(([v, l, n]) => `<button role="tab" data-act="secPick" data-k="${key}" data-v="${v}" aria-selected="${v === cur}">${l}${n ? `<span class="n">${ar(n)}</span>` : ''}</button>`).join('')}</div>`;
+  return `<div class="secseg" role="tablist">${opts.map(([v, l, n]) => `<button role="tab" data-act="secPick" data-k="${key}" data-v="${v}" aria-selected="${v === cur}"><span class="si">${ic(SEC_IC[v] || 'plan')}${n ? `<span class="n">${ar(n)}</span>` : ''}</span><span class="sl">${l}</span></button>`).join('')}</div>`;
 }
 const secOf = (key, opts, def) => { const v = state.ui[key]; return opts.some(o => o[0] === v) ? v : def; };
 
@@ -2180,14 +2208,17 @@ function viewPlan() {
   const logHtml = logs.length ? logs.map(e => { const ch = p.chapters.find(x => x.id === e.chapterId); return `<div class="item"><div class="item-main"><div class="item-t small">${fmtShort(e.date)}</div><div class="xs muted">${e.written ? 'كتابة ' + cw(e.written, W.page) : ''}${e.written && e.read ? ' · ' : ''}${e.read ? 'قراءة ' + cw(e.read, W.page) : ''}${ch ? ' · ' + esc(ch.title) : ''}</div></div><button class="btn icon ghost danger" data-act="delLog" data-id="${e.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div>`; }).join('') : `<div class="small muted">لم تسجّل إنجازًا بعد.</div>`;
   return `${projectChips()}
   <div class="page-head"><div class="page-title">خطة البحث</div></div>
-  <div class="lay2"><aside><div class="card stack">
-    <div class="between"><div><div class="card-k">${esc(p.type)}</div><div class="card-t">${esc(p.title)}</div></div><div class="row"><button class="btn soft" data-act="editProject" data-id="${p.id}">${ic('edit', 'sm')} تعديل</button><button class="btn icon ghost danger" data-act="delProject" data-id="${p.id}" aria-label="حذف المشروع">${ic('trash', 'sm')}</button></div></div>
-    <div class="grid g3 g3k" style="gap:10px">
-      <div><div class="xs muted">البداية</div><div class="small" style="font-weight:600">${fmtShort(p.startDate)}</div></div>
-      <div><div class="xs muted">التسليم</div><div class="small" style="font-weight:600">${fmtShort(p.deadline)}</div></div>
-      <div><div class="xs muted">الهدف</div><div class="small" style="font-weight:600">${cw(c.target, W.page)}</div></div>
+  <div class="lay2"><aside><div class="stack">
+    <div class="pcard">
+      <div class="pc-top"><span class="pc-k">${esc(p.type)} · ${cw(c.target, W.page)}</span><div class="pc-acts"><button class="pc-ib" data-act="editProject" data-id="${p.id}" aria-label="تعديل بيانات البحث">${ic('edit', 'sm')}</button><button class="pc-ib" data-act="delProject" data-id="${p.id}" aria-label="حذف البحث">${ic('trash', 'sm')}</button></div></div>
+      <h2 class="pc-title">${esc(p.title)}</h2>
+      <div class="pc-journey" role="img" aria-label="أنجزت ${ar(Math.round(c.donePct))}٪ من بحثك، والمتوقع الآن ${ar(Math.round(c.expectedPct))}٪">
+        <div class="pc-track"><i class="pc-fill" style="--d:${clamp(c.donePct, 0, 100)}%"></i><i class="pc-exp" style="--e:${clamp(c.expectedPct, 0, 100)}%" title="المتوقع الآن"></i></div>
+        <div class="pc-stat"><span><b>${ar(Math.round(c.donePct))}٪</b> أنجزت</span><span>${c.daysLeft < 0 ? 'تجاوزت موعد التسليم' : c.donePct >= c.expectedPct ? 'على خطتك · بقي ' + cw(c.daysLeft, W.day) : 'المتوقع الآن ' + ar(Math.round(c.expectedPct)) + '٪ · بقي ' + cw(c.daysLeft, W.day)}</span></div>
+      </div>
+      <div class="pc-dates2"><div><small>البداية</small><span>${fmtShort(p.startDate)}</span></div><div><small>التسليم</small><span>${fmtShort(p.deadline)}</span></div></div>
+      <div class="pc-days">أيام العمل: ${p.workDays.length === 7 ? 'كل الأيام' : [6, 0, 1, 2, 3, 4, 5].filter(d => p.workDays.includes(d)).map(d => DAY_NAME[d]).join('، ')}</div>
     </div>
-    <div class="xs muted">أيام العمل: ${p.workDays.length === 7 ? 'كل الأيام' : [6, 0, 1, 2, 3, 4, 5].filter(d => p.workDays.includes(d)).map(d => DAY_NAME[d]).join('، ')}</div>
   </div>
   </aside><div class="lay2-main">
   ${secTabs('psec', PSECS(p), psec)}
