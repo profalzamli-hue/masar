@@ -48,6 +48,7 @@ b,strong{font-weight:700}
 .ul{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.36em}
 main{counter-reset:part}
 .part-head h2::before{counter-increment:part;content:counter(part,arabic-indic);display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-left:.3em;border-radius:50%;background:var(--gold-s);color:var(--gold-ink);font-size:.6em;vertical-align:.28em}
+#new .part-head h2::before{content:none;counter-increment:none}
 .tldr{margin:6px 0 30px;border:1px solid var(--line2);border-radius:18px;background:var(--paper);padding:22px 24px}
 .tldr h2{font-family:'Amiri',serif;font-size:28px;color:var(--forest);margin:0 0 12px}
 .tldr ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:t}
@@ -322,10 +323,25 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
     </ol>
   </section>
 
+  <section class="part" id="new">
+    <div class="part-head"><div class="who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/></svg></div><div><h2>الجديد في مَسار ٦</h2><p>ما أُضيف منذ آخر نسخة من الدليل، وكل بند يحيلك إلى شرحه</p></div></div>
+    <div class="extras">
+      <div><b><a href="#r2">بوصلة مَسار</a></b><span>تحية تعرف وقتك من الفجر إلى الليل، ورسالة تعرف حال بحثك، وبطاقة «خطوتك التالية» تقودك بلمسة إلى أهم ما ينبغي فعله الآن.</span></div>
+      <div><b><a href="#r2">الزجاجة المطوّرة والمؤشر</a></b><span>شكلان لقلب صفحة «اليوم» تتنقل بينهما بالسحب: زجاجة يُصبّ فيها السائل ويميل مع جوالك، ومؤشر تضيء فيه لمبة لكل صفحة.</span></div>
+      <div><b><a href="#focus">ساعة التركيز</a></b><span>عدّ تنازلي زجاجي في المقدمة، وما خلفه مغبّش، والشاشة مضيئة حتى تنتهي الجلسة.</span></div>
+      <div><b><a href="#r4">التقارير ومنحنى التقدم</a></b><span>ما كتبته منذ البداية مقابل خطتك، وأيام نشاطك وانقطاعك، وموعد الإتمام المتوقع بإيقاعك.</span></div>
+      <div><b><a href="#s2">مسارك الإشرافي</a></b><span>للمشرف: مدار يقرب فيه من تواصلت معه ويبتعد من طال انقطاعه، ومؤشر بلمبة لكل طالب، و«بانتظار كلمتك».</span></div>
+      <div><b><a href="#s3">موجز قبل اللقاء وحصاد الفصل</a></b><span>نصف دقيقة تعرف فيها ما طلبتَه من الطالب وما أنجزه قبل أن تلقاه، وتقرير فصلي مطبوع لإشرافك.</span></div>
+      <div><b><a href="#wall">خلفيات مَسار</a></b><span>خلفية مجانية للجوال والآيباد والحاسب، فيها أيامك المتبقية حتى التسليم.</span></div>
+      <div><b><a href="#desk">مَسار على الحاسب</a></b><span>شريط جانبي، وصفحات من عمودين، ونوافذ جانبية، واختصارات للوحة المفاتيح.</span></div>
+    </div>
+  </section>
+
   <nav class="toc" aria-label="محتويات الدليل">
+    <a href="#new">الجديد في مَسار ٦<span>البوصلة، والمؤشر، والمدار، وساعة التركيز</span></a>
     <a href="#why">لماذا مَسار؟<span>الثغرة التي يسدّها وفائدته</span></a>
     <a href="#start">ابدأ هنا<span>التثبيت واختيار دورك</span></a>
-    <a href="#researcher">دليل الباحث<span>سبع محطات</span></a>
+    <a href="#researcher">دليل الباحث<span>سبع محطات وساعة التركيز</span></a>
     <a href="#supervisor">دليل المشرف<span>سبع محطات</span></a>
     <a href="#extras">لمسات يومية<span>ما يجعل يومك في مَسار أيسر</span></a>
     <a href="#alerts">الألوان والتذكير<span>متى يحمرّ البند، وكيف تتذكّره</span></a>
@@ -474,16 +490,20 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
             <p>أول ما يفتح عليه التطبيق، وهي <span class="hl">صفحة نظيفة عمدًا</span>: لا يظهر فيها إلا ما تحتاجه الآن، وكل أداة أخرى تظهر <span class="ul">حين تلمس ما يخصّها</span>.</p>
             <ul class="callouts">
               <li><span>١</span><div><b>يومي:</b> ما عليك اليوم من مهام ومتأخرات، تُنجز كل بند بلمسة.</div></li>
-              <li><span>٢</span><div><b>الزجاجة:</b> يمتلئ سائلها بقدر ما كتبت من وردك، والرقم داخلها صفحاتك. <span class="hl">المسها لتسجّل</span> ما كتبت وقرأت. وإن تجاوزت وردك ظهر تحتها «فوق وردك».</div></li>
-              <li><span>٣</span><div><b>زر «جلسة»:</b> يبدأ جلسة تركيز ويوقفها، ويدور حول الزجاجة <span class="ul">خيط ذهبي</span> حتى تنتهي. والسهم بجانبه لاختيار المدة.</div></li>
-              <li><span>٤</span><div><b>زر «+ مهمة»:</b> تكتب المهمة وموعدها بكلامك: «غدًا»، «يوم الخميس»، «بعد ٣ أيام».</div></li>
-              <li><span>٥</span><div><b>تفاصيل وردك:</b> مطوية، فيها موعد التسليم ووتيرتك ومراجعة الأسبوع.</div></li>
+              <li><span>٢</span><div><b>بوصلة مَسار:</b> تحية تتبدّل بين الفجر والليل، وتحتها رسالة من حال بحثك: ملاحظة من مشرفك، أو بند متأخر، أو اقتراب التسليم، أو «أنجزت وردك». ثم بطاقة صغيرة <span class="hl">«خطوتك التالية»</span> المسها لتنتقل إلى أهم ما ينبغي فعله الآن. ولا تظهر البطاقة إن لم تكن ثمة خطوة حقيقية.</div></li>
+              <li><span>٣</span><div><b>الزجاجة:</b> يُصبّ فيها السائل بقدر ما كتبت من وردك ويتموّج، ويدفأ لونه كلما اقتربت من الورد، والرقم داخلها صفحاتك. <span class="hl">المسها لتسجّل</span> ما كتبت وقرأت. وإن تجاوزت وردك أضاءت حافتها بهالة ذهبية.</div></li>
+              <li><span>٤</span><div><b>زر «جلسة»:</b> يبدأ جلسة تركيز فتظهر <a href="#focus">ساعة التركيز</a>، وتصعد في الزجاجة فقاعات صغيرة ما دامت الجلسة تعمل. والسهم بجانبه لاختيار المدة.</div></li>
+              <li><span>٥</span><div><b>زر «+ مهمة»:</b> تكتب المهمة وموعدها بكلامك: «غدًا»، «يوم الخميس»، «بعد ٣ أيام».</div></li>
+              <li><span>٦</span><div><b>تفاصيل وردك:</b> مطوية، فيها موعد التسليم ووتيرتك ومراجعة الأسبوع.</div></li>
             </ul>
-            <div class="note green"><b>تفضّل شكلًا آخر؟</b> من الإعدادات ← المظهر والقراءة ← «قلب صفحة اليوم»: الزجاجة، أو الجوهرة، أو الدائرة.</div>
+            <div class="note green"><b>الزجاجة أو المؤشر:</b> <span class="hl">اسحب الشكل يمينًا أو يسارًا</span>، أو اختر من الزرّين تحته. <b>المؤشر</b> لوحة خضراء فيها <span class="ul">لمبة لكل صفحة</span> من وردك تضيء حين تتمّها، وشُرَط تتقدّم مع النسبة، ونقطة مضيئة تسير مع ساعات يومك؛ فإن سبقتها الشُّرَط فأنت «متقدّم على يومك». والقوس الداخلي للقراءة.</div>
+            <div class="note"><b>السائل يميل مع جوالك:</b> من الإعدادات ← المظهر والقراءة ← «السائل في الزجاجة» ← <span class="kbd">يميل مع الجوال</span>. ويطلب الآيفون إذنك مرة واحدة. ومن الموضع نفسه تحدّد «ساعات يومك في المؤشر» (من الثامنة صباحًا إلى العاشرة ليلًا في البداية).</div>
           </div>
           <div class="phone" aria-hidden="true">
             <div class="m-card"><div class="m-row"><span class="m-k">يومي</span><span class="m-k">١ من ٣</span></div><div style="font-size:11.5px;margin-top:4px">• مراجعة الفصل الثاني <span style="color:var(--muted)">اليوم</span></div></div>
-            <div style="text-align:center;font-family:Amiri,serif;font-weight:700;color:var(--forest);font-size:19px;margin-top:6px">صباح الخير</div>
+            <div style="text-align:center;font-family:Amiri,serif;font-weight:700;color:var(--forest);font-size:19px;margin-top:6px">صباح المعرفة</div>
+            <div style="text-align:center;font-size:10px;color:var(--muted)">ملاحظات مشرفك بانتظارك، والعمل بها أول خطوة.</div>
+            <div class="m-card" style="margin:6px 8px 0;padding:6px 9px;border-color:rgba(185,154,97,.5)"><div style="font-size:9px;color:var(--gold-ink);font-weight:700">من مشرفك</div><div style="font-size:11px;font-weight:700">إعادة تبويب الفصل الثاني</div></div>
             <div class="m-glass"><div>١ من ٢<small>صفحة من ورد الكتابة</small></div></div>
             <div style="text-align:center;font-size:9.5px;color:var(--muted)">المس الزجاجة لتسجّل صفحاتك</div>
             <div class="m-pills"><span>▶ جلسة ٢٥ د</span><span>+ مهمة</span></div>
@@ -527,18 +547,38 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
         </div>
       </article>
 
+      <article class="st" id="focus"><div class="st-n">✦</div>
+        <h3>ساعة التركيز: أغلق المشتتات</h3>
+        <p>حين تبدأ جلسة من زر <span class="kbd">جلسة</span> تظهر في مقدمة الشاشة <span class="hl">ساعة زجاجية</span> تعدّ تنازليًا، ويغبش التطبيق كله خلفها، وفي أعلاها «// متّصل بهدفك» واسم الفصل الذي تكتبه. وتبقى شاشة جوالك مضيئة حتى تنتهي الجلسة.</p>
+        <div class="fields">
+          <div><b>زر التشغيل في وسطها</b><span>إيقاف مؤقت واستئناف. تخرج منه موجات هادئة ما دامت الجلسة تعمل، وتلتف حوله حلقة بما مضى منها.</span></div>
+          <div><b>تصغير</b><span>تعود إلى التطبيق والجلسة مستمرة. والمس زر الجلسة لتعود الساعة.</span></div>
+          <div><b>إنهاء الجلسة</b><span>تُنهي الجلسة دون تسجيل.</span></div>
+          <div><b>تفضّلها في الصفحة؟</b><span>من سهم الجلسة ← «ساعة التركيز» ← <span class="kbd">في الصفحة فقط</span>.</span></div>
+        </div>
+        <p>وعند انتهاء الجلسة تظهر «أتممت الجلسة» وتُسجَّل دقائقها، ثم تختفي الساعة وحدها.</p>
+      </article>
+
       <article class="st" id="r4"><div class="st-n">٤</div>
         <h3>الخطة: الأبواب والفصول والمهام</h3>
         <div class="st-grid">
           <div>
-            <p>قسم <span class="kbd">الخطة</span> يعرض جزءًا واحدًا كل مرة، تختاره من الشريط أعلاه: <span class="kbd">الفصول</span> <span class="kbd">المراحل</span> <span class="kbd">المهام</span> <span class="kbd">السجل</span>. واضغط أي فصل لتعدّله أو تقدّمه أو تؤخره أو تحذفه.</p>
+            <p>في أعلى قسم <span class="kbd">الخطة</span> <b>بطاقة بحثك</b> الخضراء: عنوانه ونوعه وهدفه من الصفحات، وتحته <span class="hl">شريط المسيرة</span>: امتلاء ذهبي بما أنجزت، وخط عاجي عند الموضع المتوقع الآن بحسب الوقت، فترى في نظرة واحدة أين أنت من خطتك. والتعديل والحذف أيقونتان في أعلاها.</p>
+            <p>وتحتها شريط بأيقونات يعرض جزءًا واحدًا كل مرة: <span class="kbd">الفصول</span> <span class="kbd">المراحل</span> <span class="kbd">المهام</span> <span class="kbd">التقارير</span>. واضغط أي فصل لتعدّله أو تقدّمه أو تؤخره أو تحذفه.</p>
             <p><b>جدول المراحل:</b> اضغط <span class="kbd">أنشئ جدول المراحل</span> فيقسّم مَسار مدة بحثك على خمس مراحل بمدد مقترحة: إعداد الخطة، وجمع المادة، والكتابة، والمراجعة، والتسليم والمناقشة. عدّل اسم أي مرحلة وتاريخ بدايتها ونهايتها من زر التعديل، وأضف مراحل أخرى إن شئت. وحين تكتمل مرحلة، علّمها في المربع بجانبها.</p>
             <p>كل مرحلة لها لون يتغير وحده: <span class="badge b-good"><span class="dot d-g"></span>في الموعد</span> <span class="badge b-warn"><span class="dot d-o"></span>بقي أسبوع أو أقل</span> <span class="badge b-danger"><span class="dot d-r"></span>تجاوزت مدتها</span>. والمرحلة التي لم يحن وقتها رمادية.</p>
             <p><b>المعوقات والحلول:</b> سجّل كل ما يعطّل بحثك، وحلّه المقترح، ومن المسؤول عن الحل: <b>الباحث</b> أو <b>المشرف</b> أو <b>القسم</b>، والمرحلة التي عطّلها. وحين يُحلّ، اضغط علامة ✓ بجانبه. وتصل المعوقات إلى مشرفك مع تقريرك.</p>
             <p><b>أبواب الرسالة وفصولها:</b> أضف كل جزء بمستواه وعنوانه وعدد صفحاته المستهدفة وحالته: <span class="badge b-n">لم يبدأ</span> <span class="badge b-warn">قيد الكتابة</span> <span class="badge b-gold">قيد المراجعة</span> <span class="badge b-good">مكتمل</span>. ورتّبها بالسهمين.</p>
             <p>إذا اختلف مجموع صفحات الخطة عن هدف المشروع، يظهر زر <span class="kbd">اعتمد مجموع الخطة هدفًا</span>. اضغطه ليُحسب الورد من خطتك التفصيلية.</p>
             <p><b>المهام المرحلية:</b> مثل «حصر المصادر» أو «تسليم الفصل الأول»، ولكل مهمة موعد اختياري. تُعلَّم المهمة المتأخرة بالأحمر. والمهام التي أرسلها مشرفك تحمل شارة <span class="badge b-gold">من المشرف</span>.</p>
-            <p><b>سجل الإنجاز اليومي:</b> آخر ما سجّلته، مع إمكان الحذف.</p>
+            <p><b>التقارير:</b> في أعلاها ثلاث بطاقات: <b>أيام النشاط</b> ونسبة انتظامك، و<b>الصفحات المكتوبة</b> ونسبتها من الهدف، و<b>أطول انقطاع</b>. ثم <span class="hl">منحنى التقدم</span> من البداية إلى التسليم:</p>
+            <div class="fields">
+              <div><b>الخط الأخضر</b><span>ما كتبته فعلًا منذ البداية.</span></div>
+              <div><b>الخط الذهبي المتقطع</b><span>خطتك حتى موعد التسليم.</span></div>
+              <div><b>الخط المنقّط</b><span>إيقاعك في آخر ثلاثين يومًا ممدودًا إلى الأمام.</span></div>
+              <div><b>الشريط تحته</b><span>لكل يوم علامة: خضراء ليوم نشاط، ونقطة باهتة ليوم عمل لم تسجّل فيه.</span></div>
+            </div>
+            <p>وتحته سطر يقدّر موعد إتمامك بإيقاعك، وهل هو قبل موعدك أو بعده. <span class="ul">المس المنحنى</span> لترى التاريخ وعدد الصفحات في أي يوم. ثم <b>سجل الإنجاز اليومي</b>: آخر ما سجّلته، مع إمكان الحذف.</p>
           </div>
           <div>
             <div class="tree" aria-label="مثال لخطة رسالة">
@@ -652,10 +692,19 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
       </article>
 
       <article class="st" id="s2"><div class="st-n">٢</div>
-        <h3>لوحة الطلاب وتنبيهاتها</h3>
+        <h3>مسارك الإشرافي وتنبيهاته</h3>
         <div class="st-grid">
           <div>
-            <p>في أعلى اللوحة أربعة أرقام: <b>قيد الإشراف</b>، و<b>يحتاجون متابعة</b>، و<b>تأخّر ردّي</b> (ما وعدتَ به ولم تنجزه في موعده)، و<b>متوسط الإنجاز</b>. وفوقها شريط أحمر بكل بند متأخر عند طلابك أو عندك. وتحتها بطاقة لكل طالب، <b>مرتبة تلقائيًا</b>: المتأخرون أولًا، ثم من يحتاج متابعة، ثم المنتظمون بحسب أقرب موعد.</p>
+            <p>أول ما تراه صفحة <span class="hl">«مسارك الإشرافي»</span>: تحية من بوصلة مَسار ورسالة من حال طلابك، ثم أحد عرضين تتنقل بينهما بالزرّين تحته:</p>
+            <ul class="callouts">
+              <li><span>١</span><div><b>المدار:</b> أنت في المركز، وكل طالب يدور حولك. <span class="ul">قربه منك يدل على حداثة تواصلكما</span>، فمن طال انقطاعه ينجرف نحو الحافة ويتجاوز الحلقة المنقّطة، وهي إيقاعك المتفق عليه. وحول كل طالب حلقة خضراء بإنجازه، ونقطة كهرمانية إن احتاج عناية، ووميض ذهبي إن وصل منه تقرير لم تقرأه، وحدّ متقطع لطالب الإرشاد.</div></li>
+              <li><span>٢</span><div><b>المؤشر:</b> لوحة فيها لمبة لكل طالب: خضراء على تواصل، وكهرمانية تقترب من الحد، وخافتة طال انقطاعها. وفي الوسط نسبة طلابك الذين على تواصل، وفي الأسفل أقرب لقاء ينبغي أن تعقده.</div></li>
+              <li><span>٣</span><div><b>بانتظار كلمتك:</b> ثلاثة طلاب على الأكثر ينتظرون منك شيئًا، مرتبون: المدد النظامية أولًا، ثم تقرير لم تقرأه، ثم ما وعدتَ به، ثم التعثر، ثم طول الانقطاع. لكل واحد <span class="hl">خطوة واحدة</span> (اقرأ التقرير، سجّل لقاءً، رسالة لطيفة)، وزر «لاحقًا» يؤجّله ثلاثة أيام.</div></li>
+              <li><span>٤</span><div><b>نبض الأسبوع:</b> لقاءات هذا الأسبوع، والتقارير التي وصلت، والمطلوبات التي أنجزها طلابك، وأعمدة صغيرة بلقاءاتك في ثمانية أسابيع.</div></li>
+              <li><span>٥</span><div><b>ثمرة الغرس:</b> حين يتقدّم طالب في تقريره تراه هنا، وترسل له «بارك الله في جهده» بلمسة.</div></li>
+            </ul>
+            <div class="note green"><b>المس الطالب</b> في المدار أو المؤشر مرة ليظهر حاله، ومرة ثانية لتفتح <a href="#s3">موجز ما قبل اللقاء</a>. وزر <span class="kbd">كل الطلاب</span> يفتح القائمة الكاملة بجدولها وتصفيتها.</div>
+            <p>وفي القائمة الكاملة بطاقة لكل طالب، <b>مرتبة تلقائيًا</b>: المتأخرون أولًا، ثم من يحتاج متابعة، ثم المنتظمون بحسب أقرب موعد. وحالاته:</p>
             <div class="legend">
               <div class="lg"><span class="badge b-danger">تجاوز الموعد</span><span>مضى الموعد النهائي ولم يبلغ الإنجاز ١٠٠٪.</span></div>
               <div class="lg"><span class="badge b-danger">مرحلة متأخرة</span><span>تجاوزت المرحلة الحالية في جدول مراحله مدتها المتوقعة.</span></div>
@@ -665,19 +714,23 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
               <div class="lg"><span class="badge b-warn">اقتربت نهاية المدة النظامية</span><span>مضى ٨٥٪ من مدته النظامية أو أكثر.</span></div>
               <div class="lg"><span class="badge b-good">منتظم</span><span>لا شيء مما سبق.</span></div>
             </div>
-            <p>استعمل أزرار التصفية: <span class="kbd">الكل</span> <span class="kbd">يحتاج متابعة</span> <span class="kbd">منتظم</span> <span class="kbd">المؤرشفون</span>.</p>
+            <p>في القائمة استعمل أزرار التصفية: <span class="kbd">الكل</span> <span class="kbd">يحتاج متابعة</span> <span class="kbd">منتظم</span> <span class="kbd">المؤرشفون</span>.</p>
             <p><b>عرض الجدول:</b> اضغط <span class="kbd">جدول</span> لترى طلابك في جدول واحد: الطالب، ومرحلته الحالية بلونها، والمطلوب منه، و<b>المطلوب منك</b>، ومعوقاته القائمة، ونسبة إنجازه.</p>
           </div>
           <div class="phone" aria-hidden="true">
-            <div class="m-row" style="margin-bottom:6px"><span class="m-t" style="font-size:15px">طلابي</span><span class="m-btn">+ طالب</span></div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px">
-              <div class="m-card" style="margin:0;padding:6px"><div class="m-big" style="font-size:16px">٦</div><div class="m-k">قيد الإشراف</div></div>
-              <div class="m-card" style="margin:0;padding:6px"><div class="m-big w" style="font-size:16px">٢</div><div class="m-k">يحتاجون متابعة</div></div>
-              <div class="m-card" style="margin:0;padding:6px"><div class="m-big" style="font-size:16px">٤١٪</div><div class="m-k">متوسط الإنجاز</div></div>
-            </div>
-            <div class="m-card"><div class="m-row"><span class="m-t">عبدالله</span><span class="badge b-danger" style="font-size:9px">تجاوز الموعد</span></div><div class="m-k">ضوابط الاستدلال في المسائل العقدية</div><div class="m-bar"><i style="width:40%"></i></div></div>
-            <div class="m-card"><div class="m-row"><span class="m-t">مريم</span><span class="badge b-warn" style="font-size:9px">حلّ موعد المطلوب التالي</span></div><div class="m-k">المصطلح العقدي عند المتكلمين</div><div class="m-bar"><i style="width:25%"></i></div><div class="m-k"><b>المطلوب التالي:</b> قائمة المصادر</div></div>
-            <div class="m-card"><div class="m-row"><span class="m-t">خالد</span><span class="badge b-good" style="font-size:9px">منتظم</span></div><div class="m-k">مناهج التأليف في الفرق</div><div class="m-bar"><i style="width:65%"></i></div></div>
+            <div style="text-align:center;font-family:Amiri,serif;font-weight:700;color:var(--forest);font-size:18px">صباح الأثر العلمي</div>
+            <div style="text-align:center;font-size:9.5px;color:var(--muted);margin-bottom:4px">وصل تقرير جديد ينتظر قراءتك.</div>
+            <svg viewBox="0 0 200 170" style="width:100%;display:block">
+              <circle cx="100" cy="85" r="80" fill="rgba(185,154,97,.08)" stroke="rgba(185,154,97,.45)"/>
+              <circle cx="100" cy="85" r="56" fill="rgba(44,138,104,.07)" stroke="rgba(185,154,97,.8)" stroke-dasharray="2 4"/>
+              <circle cx="100" cy="85" r="24" fill="#123F35"/><text x="100" y="88" text-anchor="middle" fill="#F5F0E4" font-size="11" font-weight="700">٣/٤</text><text x="100" y="99" text-anchor="middle" fill="#cfe" font-size="6">على تواصل</text>
+              <g><circle cx="100" cy="42" r="11" fill="#E9F4EF" stroke="#2C8A68" stroke-width="2"/><circle cx="100" cy="42" r="15" fill="none" stroke="#C9A866" stroke-width="1.5" opacity=".7"/><text x="100" y="45.5" text-anchor="middle" font-size="9" font-weight="700" fill="#123F35">ع</text></g>
+              <g><circle cx="58" cy="78" r="11" fill="#E9F4EF" stroke="#2C8A68" stroke-width="2"/><text x="58" y="81.5" text-anchor="middle" font-size="9" font-weight="700" fill="#123F35">م</text></g>
+              <g><circle cx="88" cy="128" r="11" fill="#F6EBD3" stroke="#2C8A68" stroke-width="2"/><text x="88" y="131.5" text-anchor="middle" font-size="9" font-weight="700" fill="#123F35">خ</text></g>
+              <g><circle cx="172" cy="110" r="11" fill="#F2EFE8" stroke="#B99A61" stroke-width="2" stroke-dasharray="3 2"/><text x="172" y="113.5" text-anchor="middle" font-size="9" font-weight="700" fill="#123F35">س</text><circle cx="181" cy="101" r="3.5" fill="#B8664A"/></g>
+            </svg>
+            <div style="text-align:center;font-family:Amiri,serif;font-weight:700;color:var(--forest);font-size:14px;margin-top:2px">بانتظار كلمتك</div>
+            <div class="m-card"><div class="m-row"><span class="m-t">عبدالله</span><span class="m-btn">اقرأ التقرير</span></div><div class="m-k">وصل تقريره منذ يومين</div></div>
             <div class="m-nav"><b>الطلاب</b><span>المحاضر</span></div>
           </div>
         </div>
@@ -685,6 +738,7 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
 
       <article class="st" id="s3"><div class="st-n">٣</div>
         <h3>صفحة الطالب</h3>
+        <div class="note green"><b>موجز قبل اللقاء:</b> المس اسم أي طالب في «بانتظار كلمتك»، أو زر <span class="kbd">موجز قبل اللقاء</span> في صفحته، فتقرأ في نصف دقيقة: آخر لقاء وما قلتَه له، و<span class="hl">ما طلبتَه منه وهل أنجزه</span>، وما قدّمه هو، وتقدّمه بين آخر تقريرين، وما عليك أنت. وفي آخره <span class="ul">سؤال يناسب مرحلته</span> يعينك على التوجيه، ثم زر يبدأ محضر اللقاء.</div>
         <p>اضغط بطاقة الطالب لتفتح صفحته: في أعلاها بياناته ونسبة إنجازه، وتحتها شريط بأربعة أقسام يُعرض منها واحد: <span class="kbd">المطلوبات</span> (ومعها المعوقات)، و<span class="kbd">المراحل</span> (ومعها اعتماد الخطة)، و<span class="kbd">اللقاءات</span>، و<span class="kbd">التقرير</span>. وفيها:</p>
         <div class="fields">
           <div><b>جدول المراحل</b><span>مراحل الطالب بمددها وألوانها. يصل جاهزًا مع تقرير الطالب ويتحدّث مع كل تقرير، أو تنشئه أنت بزر «أنشئ جدول المراحل» لمن لا يستعمل مَسار.</span></div>
@@ -735,7 +789,8 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
 
       <article class="st" id="s6"><div class="st-n">٦</div>
         <h3>التقرير الإشرافي للطباعة</h3>
-        <p>في صفحة الطالب اضغط <span class="kbd">تقرير للطباعة</span>. يخرج تقرير فيه بيانات الطالب ومرحلته وإنجازه والمدة النظامية، وآخر تقرير منه، وجدول بكل اللقاءات، ثم أسطر للتوقيع. اختر <b>الطباعة</b> أو <b>الحفظ PDF</b> لترفعه إلى القسم أو لجنة الدراسات العليا.</p>
+        <p><b>حصاد الفصل:</b> من «نبض الأسبوع» اضغط <span class="kbd">حصاد الفصل</span> واختر المدة، فيخرج تقرير واحد لإشرافك كله: عدد طلاب الإشراف والإرشاد، و<span class="hl">اللقاءات الموثّقة بمحاضر</span>، والمطلوبات وما أُنجز منها، وجدول بحال كل طالب، ثم أسطر لتوقيعك و«اطلع رئيس القسم». يصلح لملف التقييم السنوي ولقسمك، و<span class="ul">تُرمَّز أسماء الطلاب</span> فيه افتراضيًا (الطالب ١، الطالب ٢…).</p>
+        <p><b>تقرير الطالب:</b> في صفحة الطالب اضغط <span class="kbd">تقرير للطباعة</span>. يخرج تقرير فيه بيانات الطالب ومرحلته وإنجازه والمدة النظامية، وآخر تقرير منه، وجدول بكل اللقاءات، ثم أسطر للتوقيع. اختر <b>الطباعة</b> أو <b>الحفظ PDF</b> لترفعه إلى القسم أو لجنة الدراسات العليا.</p>
       </article>
 
       <article class="st" id="s7"><div class="st-n">٧</div>
@@ -744,6 +799,7 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
         <div class="fields">
           <div><b>اسمك</b><span>يظهر في المحاضر المرسلة وفي التقرير المطبوع.</span></div>
           <div><b>التنبيه قبل الموعد</b><span>عدد الأيام (١٤ في البداية) ونسبة الإنجاز (٧٥٪ في البداية) التي يُنبَّه دونها.</span></div>
+          <div><b>إيقاع التواصل</b><span>كم يومًا بين كل لقاء وآخر (٣٠ في البداية). يُعدّ الطالب «على تواصل» ما دام بينكما لقاء أو تقرير في هذه المدة، وعليه يُبنى المدار والمؤشر. اتفقا عليه في أول لقاء.</span></div>
           <div><b>المدد النظامية</b><span>مدة الماجستير ومدة الدكتوراه بالسنوات بحسب لائحة جامعتك. تبقى فارغة حتى تحددها، فلا يحسب مَسار مددًا من عنده.</span></div>
           <div><b>تقرير من ملف</b><span>لاستيراد تقارير بصيغة الملف من الإصدار القديم.</span></div>
         </div>
@@ -756,8 +812,11 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
     <div class="part-head"><div class="who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div><div><h2>لمسات يومية</h2><p>تفاصيل صغيرة تجعل يومك في مَسار أيسر</p></div></div>
     <div class="extras">
       <div><b>عبارة تفتتح بها يومك</b><span>عند فتح مَسار تظهر آية أو حديث أو حكمة في طلب العلم، تتغيّر كل مرة. ثلاث ثوانٍ في أول فتح من اليوم، وأقل من ذلك بعده، ولمسة واحدة تتخطّاها.</span></div>
-      <div><b>سطر تحت اسم مَسار</b><span>للباحث: كم يومًا أنجزت فيه متتابعًا «على المسار». وللمشرف: كم بندًا ينتظر متابعته. وأيام الراحة لا تقطع العدّ.</span></div>
-      <div><b>تهنئة هادئة</b><span>حين تُتم وردك أو فصلًا، أو تبلغ ربع رسالتك ونصفها وثلاثة أرباعها، تنبض الفقاعة وتظهر تهنئة قصيرة ثم تختفي.</span></div>
+      <div><b>سطر تحت اسم مَسار</b><span>للباحث: كم يومًا أنجزت فيه متتابعًا «على المسار»، وأيام الراحة لا تقطع العدّ. وللمشرف: عدد لقاءاته هذا الشهر.</span></div>
+      <div id="wall"><b>خلفيات مَسار</b><span>من الإعدادات ← المظهر والقراءة ← <b>خلفيات مَسار لشاشتك</b>: اختر الجوال أو الآيباد أو الحاسب، وخلفية «بأيامك المتبقية» حتى التسليم أو «عبارة عامة»، ثم «احفظ الصورة». على الآيفون اختر «حفظ الصورة»، ثم من الصور: مشاركة ← استخدام كخلفية. وأعد صنعها متى شئت لتتحدّث أيامك.</span></div>
+      <div id="desk"><b>مَسار على الحاسب</b><span>على الحاسب بالفأرة: الأقسام في شريط جانبي، و«اليوم» و«مسارك الإشرافي» في عمودين، والنوافذ تفتح من الجانب. واختصارات: <span class="kbd">Ctrl</span> أو <span class="kbd">⌘</span> مع ١ إلى ٥ للأقسام، و<span class="kbd">L</span> للتسجيل، و<span class="kbd">F</span> للجلسة، و<span class="kbd">N</span> لجديد، و<span class="kbd">G</span> للتبديل بين الزجاجة والمؤشر، و<span class="kbd">؟</span> لقائمتها. والجوال والآيباد على حالهما.</span></div>
+      <div><b>مثال تجريبي للدورين</b><span>«جرّب بمثال» يضيف مشروعًا لباحث وطلابًا لمشرف معًا، فتجد في كل دور ما تجرّبه. وتحذفه بزر واحد من الشريط أعلى الصفحة.</span></div>
+      <div><b>تهنئة هادئة</b><span>حين تُتم وردك أو فصلًا، أو تبلغ ربع رسالتك ونصفها وثلاثة أرباعها، تظهر تهنئة قصيرة ثم تختفي.</span></div>
       <div><b>ذكّرني بوردي</b><span>من الإعدادات ← التذكير والتنبيهات: تذكير في تقويم جوالك في أيام عملك فقط، في الوقت الذي تختاره، حتى موعد التسليم.</span></div>
       <div><b>اختصارات الأيقونة</b><span>على أندرويد والكمبيوتر: اضغط مطوّلًا على أيقونة مَسار لتسجّل إنجازك، أو تبدأ جلسة تركيز، أو تكتب جذاذة، أو تستقبل تقرير طالب.</span></div>
       <div><b>سجّل بالسحب</b><span>اسحب شريط «كتابة» أو «قراءة» بإصبعك فيظهر العدد فوقه، وارفع إصبعك ليُسجَّل. ولأرقام أكبر اسحب إلى آخر الشريط أو اضغط النقاط الثلاث فتفتح مكرة أرقام بزرّي + و−.</span></div>
