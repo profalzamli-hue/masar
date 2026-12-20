@@ -524,8 +524,8 @@ html.is-desk .suph{max-width:none;display:grid;grid-template-columns:minmax(0,1f
 html.is-desk .suph>.greet,html.is-desk .suph>.bead-wrap,html.is-desk .suph>.core-acts,html.is-desk .suph>.bl-empty,html.is-desk .suph>.sup-start{grid-column:2}
 html.is-desk .suph>.nh,html.is-desk .suph>.needs,html.is-desk .suph>.fruits{grid-column:1}
 html.is-desk .suph>.nh{grid-row:1;margin-top:0}
-html.is-desk .suph>.needs{grid-row:2/span 4}
-html.is-desk .suph>.fruits{grid-row:6}
+html.is-desk .suph>.needs{grid-row:2/span 3}
+html.is-desk .suph>.fruits{grid-row:5;align-self:start}
 html.is-desk .suph>.greet{grid-row:1/span 2;position:sticky;top:30px}
 html.is-desk .suph>.bead-wrap{grid-row:3}
 html.is-desk .suph>.core-acts{grid-row:4}
@@ -538,6 +538,27 @@ html.is-desk .sheet{max-width:500px;height:100vh;max-height:100vh;border-radius:
 html.is-desk .overlay.open .sheet{transform:none}
 html.is-desk .sheet .grab{display:none}
 .kbd-b{font-family:inherit;font-size:12.5px;font-weight:600;background:var(--soft);border:1px solid var(--border);border-bottom-width:2px;border-radius:8px;padding:3px 9px;white-space:nowrap}
+/* ===== نبض الأسبوع وموجز اللقاء ===== */
+.pulse{margin:18px auto 0;max-width:420px;text-align:right;background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:14px 16px 12px}
+.pl-h{display:flex;justify-content:space-between;align-items:center}
+.pl-h b{font-family:'Amiri',serif;font-size:19px;color:var(--forest)}
+.pl-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.pl-n b{display:block;font-size:24px;font-weight:700;color:var(--ink);line-height:1.3}
+.pl-n span{font-size:12px;color:var(--muted)}
+.pl-bars{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;align-items:end;height:38px;margin-top:10px}
+.pl-bars i{display:block;height:max(4px,var(--h));border-radius:4px 4px 2px 2px;background:rgba(44,138,104,.35)}
+.pl-bars i.now{background:#B99A61}
+.pl-cap{font-size:11.5px;color:var(--muted);margin-top:4px}
+.nc-t[data-act=brief]{cursor:pointer}
+.nc-t[data-act=brief] b::after{content:' · موجز';font-family:inherit;font-size:12px;font-weight:600;color:var(--gold-ink)}
+.brief{display:grid;gap:2px}
+.bf-row{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:14.5px;line-height:1.7}
+.bf-k{color:var(--muted);font-size:13px;font-weight:600}
+.bf-row .ok{color:#22785A}.bf-row .wait{color:#8C6A2F}
+.bf-ask{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--forest-soft)}
+.bf-ask small{display:block;font-size:12px;color:var(--forest);font-weight:600}
+.bf-ask b{display:block;font-family:'Amiri',serif;font-size:19px;color:var(--ink);line-height:1.6;margin-top:2px}
+html.is-desk .suph>.pulse{grid-column:2;grid-row:5;margin:18px 0 0;max-width:none}
 /* ===== التقارير ===== */
 .kpis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .kpi{position:relative;background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:10px 10px 8px;overflow:hidden}
@@ -1014,7 +1035,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '5.8';
+const APP_VERSION = '5.9';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -2708,6 +2729,63 @@ function sourcesBody() {
 }
 
 /* ===================== المشرف: الطلاب ===================== */
+/* ===================== المشرف: نبض الأسبوع، وموجز اللقاء، وحصاد الفصل ===================== */
+function weekPulse(act) {
+  const t = today(), ids = new Set(act.map(x => x.id)), L = state.supervisionLogs.filter(l => ids.has(l.studentId));
+  const inDays = (iso, a, b) => validIso(iso) && daysSince(iso) >= a && daysSince(iso) < b;
+  const meet = L.filter(l => inDays(l.date, 0, 7)).length;
+  const reps = act.filter(x => x.lastReport && inDays(x.lastReport.receivedAt, 0, 7)).length;
+  const doneReq = L.filter(l => l.nextAction && (l.nextDone || reportDone(act.find(x => x.id === l.studentId), l.nextAction)) && inDays(l.date, 0, 60)).length;
+  const weeks = Array.from({ length: 8 }, (_, i) => L.filter(l => inDays(l.date, (7 - i) * 7, (8 - i) * 7)).length);
+  const mx = Math.max(1, ...weeks);
+  return `<div class="pulse">
+    <div class="pl-h"><b>نبض الأسبوع</b><button class="linkbtn" data-act="harvest">حصاد الفصل ←</button></div>
+    <div class="pl-n"><div><b>${ar(meet)}</b><span>${meet === 1 ? 'لقاء' : 'لقاءات'}</span></div><div><b>${ar(reps)}</b><span>${reps === 1 ? 'تقرير وصل' : 'تقارير وصلت'}</span></div><div><b>${ar(doneReq)}</b><span>مطلوبًا أنجزه طلابك</span></div></div>
+    <div class="pl-bars" role="img" aria-label="لقاءاتك في الأسابيع الثمانية الأخيرة">${weeks.map((v, i) => `<i style="--h:${Math.round(v / mx * 100)}%" class="${i === 7 ? 'now' : ''}" title="${ar(v)}"></i>`).join('')}</div>
+    <div class="pl-cap">لقاءاتك في ثمانية أسابيع، والأخير هذا الأسبوع</div>
+  </div>`;
+}
+const STAGE_ASK = [
+  'ما السؤال الذي يريد بحثك أن يجيب عنه، في جملة واحدة؟',
+  'لو اعترض محكّم على خطتك، فأين تتوقع اعتراضه؟',
+  'ما المصادر التي لم تصل إليها بعد، وما بديلها إن تعذّرت؟',
+  'قبل أن أعلّق: ما خطتك للمبحث القادم، ومتى تسلّمه؟',
+  'ما أضعف موضع في رسالتك الآن، وكيف ستعالجه؟',
+  'ما الاعتراض الذي تخشاه في المناقشة، وكيف تجيب عنه؟'
+];
+function briefHtml(s) {
+  const L = studentLogs(s.id), last = L[0], st = studentStatus(s), H = s.reportHistory || [];
+  const req = last ? [last.nextAction && { t: last.nextAction, done: last.nextDone || reportDone(s, last.nextAction), due: last.nextDue }].filter(Boolean) : [];
+  const mine = itemsForStudent(s).filter(x => x.kind === 'sup' && !x.done);
+  const pr = H.length >= 2 ? `تقدّم من ${pct(H[H.length - 2].pr)} إلى ${pct(H[H.length - 1].pr)} بين آخر تقريرين` : s.lastReport ? `آخر تقرير وصل ${sinceTxt(daysSince(s.lastReport.receivedAt)) || 'اليوم'}، ونسبة إنجازه ${pct(s.progress)}` : 'لم يصل منه تقرير بعد';
+  const si = Math.max(0, STAGES.indexOf(currentStage(s.stages)?.name || s.stage));
+  const ask = STAGE_ASK[Math.min(STAGE_ASK.length - 1, Math.round(si / Math.max(1, STAGES.length - 1) * (STAGE_ASK.length - 1)))];
+  return `<div class="brief">
+    <div class="bf-row"><span class="bf-k">آخر لقاء</span><span>${last ? `${fmtShort(last.date)} · ${daysSince(last.date) ? sinceTxt(daysSince(last.date)) : 'اليوم'}` : 'لم يُسجَّل لقاء بعد'}</span></div>
+    ${last && last.supervisorDecision ? `<div class="bf-row"><span class="bf-k">قلتَ له</span><span>${esc(last.supervisorDecision)}</span></div>` : ''}
+    <div class="bf-row"><span class="bf-k">طلبتَ منه</span><span>${req.length ? req.map(x => `${x.done ? '<b class="ok">✓ أنجزه</b>' : '<b class="wait">لم يُنجز بعد</b>'} · ${esc(x.t)}`).join('<br>') : 'لا مطلوب مسجّل'}</span></div>
+    ${last && last.studentSubmission ? `<div class="bf-row"><span class="bf-k">قدّم هو</span><span>${esc(last.studentSubmission)}</span></div>` : ''}
+    <div class="bf-row"><span class="bf-k">تقدّمه</span><span>${pr}</span></div>
+    ${mine.length ? `<div class="bf-row"><span class="bf-k">عليك أنت</span><span>${mine.map(x => esc(x.text)).join('، ')}</span></div>` : ''}
+    <div class="bf-row"><span class="bf-k">حاله</span><span>${esc(st.label)}</span></div>
+    <div class="bf-ask"><small>سؤال يناسب مرحلته</small><b>${ask}</b></div>
+  </div>`;
+}
+function harvestPrint(from, to, coded) {
+  const act = state.students.filter(x => !x.archived), inR = iso => validIso(iso) && dnum(iso) >= dnum(from) && dnum(iso) <= dnum(to);
+  const L = state.supervisionLogs.filter(l => inR(l.date) && act.some(x => x.id === l.studentId));
+  const nm = (x, i) => coded ? `الطالب ${ar(i + 1)}` : x.studentName;
+  const rows = act.map((x, i) => { const ml = L.filter(l => l.studentId === x.id); const req = ml.filter(l => l.nextAction), dn = req.filter(l => l.nextDone || reportDone(x, l.nextAction)); const stg = x.stages.filter(g => g.done && validIso(g.doneAt || g.end) && inR(g.doneAt || g.end)).length; return [nm(x, i), x.rel === 'adv' ? 'إرشاد' : 'إشراف', x.degree || '—', currentStage(x.stages)?.name || x.stage, pct(x.progress), ar(ml.length), `${ar(dn.length)} من ${ar(req.length)}`, studentStatus(x).label]; });
+  const sup = act.filter(x => x.rel !== 'adv'), adv = act.filter(x => x.rel === 'adv');
+  const tot = { meet: L.length, req: L.filter(l => l.nextAction).length, done: L.filter(l => l.nextAction && (l.nextDone || reportDone(act.find(x => x.id === l.studentId), l.nextAction))).length, reps: act.filter(x => (x.reportHistory || []).some(h => inR(h.receivedAt))).length };
+  $('#printArea').innerHTML = `<h1>حصاد الفصل: تقرير الإشراف العلمي</h1><div class="meta">من ${esc(fmtShort(from))} إلى ${esc(fmtShort(to))}${state.profile.name ? ' — المشرف: ' + esc(state.profile.name) : ''} — صدر في ${esc(fmtDual(today()))}</div>
+  <table><tr><th>طلاب الإشراف</th><td>${ar(sup.length)} (ماجستير ${ar(sup.filter(x => x.degree === 'ماجستير').length)}، دكتوراه ${ar(sup.filter(x => x.degree === 'دكتوراه').length)})</td></tr><tr><th>طلاب الإرشاد</th><td>${ar(adv.length)}</td></tr><tr><th>اللقاءات الموثّقة بمحاضر</th><td>${ar(tot.meet)}</td></tr><tr><th>المطلوبات الصادرة عن اللقاءات</th><td>${ar(tot.req)}، أُنجز منها ${ar(tot.done)}</td></tr><tr><th>الطلاب الذين وصلت منهم تقارير تقدّم</th><td>${ar(tot.reps)}</td></tr></table>
+  <h2>حال الطلاب</h2><table><tr><th>الطالب</th><th>النوع</th><th>الدرجة</th><th>المرحلة</th><th>الإنجاز</th><th>اللقاءات</th><th>المطلوبات المنجزة</th><th>الحال</th></tr>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>
+  <h2>ما يحتاجه الإشراف في الفصل القادم</h2><div style="min-height:70px;border-bottom:1px dotted #999"></div>
+  <p style="font-size:10pt;color:#555">توثيق مساند أعدّه المشرف في مَسار من بياناته على جهازه، ولا يغني عن النماذج الرسمية للجامعة.${coded ? ' أسماء الطلاب مرمّزة حفظًا لخصوصيتهم.' : ''}</p>
+  <div class="sig"><div>المشرف: ........................</div><div>التوقيع: ........................</div><div>اطلع رئيس القسم: ........................</div></div>`;
+  setTimeout(() => window.print(), 60);
+}
 /* ===================== المشرف: مسارك الإشرافي ===================== */
 const rhythm = () => Math.max(7, num(state.settings.supRhythm) || 30);
 function lastContact(s) {
@@ -2734,12 +2812,14 @@ function needOf(s) {
 }
 function viewSupHome() {
   const act = sortedStudents(state.students.filter(x => !x.archived)), t = today(), snz = state.ui.snooze || {};
+  if (!act.length && demoHas('researcher') && !state.ui.supDemoTried) setTimeout(() => { state.ui.supDemoTried = true; loadDemoFor('supervisor'); save(); render(); }, 0);
   const name = (state.profile.name || '').trim().split(/\s+/)[0];
   if (!act.length) return `<section class="suph">
     <div class="greet"><h1>${cpGreet('sup')}</h1><p>${phrase('sup', 'st', 'empty')}</p></div>
     <div class="bead-line bl-empty" aria-hidden="true"><span class="bead ghost"></span></div>
     <ol class="sup-start"><li>أضف طالبك، إشرافًا أو إرشادًا.</li><li>استقبل تقريره برمز أو رابط يرسله لك من مَسار.</li><li>اكتب محضر اللقاء، فتصله المطلوبات مهامَّ.</li></ol>
-    <div class="core-acts"><button class="tpill" data-act="newStudent">${ic('plus', 'sm')} أضف طالبك الأول</button><button class="tpill soft" data-act="receiveSheet">${ic('inbox', 'sm')} استقبل تقريرًا</button></div></section>`;
+    <div class="core-acts"><button class="tpill" data-act="newStudent">${ic('plus', 'sm')} أضف طالبك الأول</button><button class="tpill soft" data-act="receiveSheet">${ic('inbox', 'sm')} استقبل تقريرًا</button></div>
+    <button class="linkbtn" data-act="loadDemo" style="margin-top:14px">أو جرّب مَسار بطلاب تجريبيين ←</button></section>`;
   const inR = act.filter(x => daysSince(lastContact(x)) <= rhythm()).length;
   const needs = act.map(x => ({ s: x, n: needOf(x) })).filter(o => o.n && !(validIso(snz[o.s.id]) && dnum(snz[o.s.id]) > dnum(t))).sort((a, b) => a.n.w - b.n.w).slice(0, 3);
   const fresh = state.ui.beadDay !== t; if (fresh) { state.ui.beadDay = t; saveQuiet(); }
@@ -2747,7 +2827,7 @@ function viewSupHome() {
   const supL = act.filter(x => x.rel !== 'adv'), advL = act.filter(x => x.rel === 'adv');
   const beadRow = (L, lbl, rel, off) => `<div class="bead-row">${lbl ? `<button class="br-l" data-act="allStudents" data-rel="${rel}">${lbl} <span>${ar(L.length)}</span></button>` : ''}<div class="bead-line ${fresh ? 'lightup' : ''}">${L.map((x, i) => bead(x, i + off)).join('')}</div></div>`;
   const beads = advL.length && supL.length ? beadRow(supL, 'الإشراف', 'sup', 0) + beadRow(advL, 'الإرشاد', 'adv', supL.length) : beadRow(act, advL.length ? 'الإرشاد' : '', advL.length ? 'adv' : 'sup', 0);
-  const cards = needs.length ? needs.map(o => `<div class="ncard"><div class="nc-t"><b>${esc(o.s.studentName)}${o.s.rel === 'adv' && supL.length ? '<em class="tag-adv">إرشاد</em>' : ''}</b><span>${esc(o.n.why)}</span></div><div class="nc-a"><button class="btn primary sm" data-act="needDo" data-id="${o.s.id}" data-a="${o.n.act}">${o.n.lbl}</button><button class="btn ghost sm" data-act="needLater" data-id="${o.s.id}">لاحقًا</button></div></div>`).join('')
+  const cards = needs.length ? needs.map(o => `<div class="ncard"><div class="nc-t" data-act="brief" data-id="${o.s.id}" role="button" tabindex="0" title="موجز قبل اللقاء"><b>${esc(o.s.studentName)}${o.s.rel === 'adv' && supL.length ? '<em class="tag-adv">إرشاد</em>' : ''}</b><span>${esc(o.n.why)}</span></div><div class="nc-a"><button class="btn primary sm" data-act="needDo" data-id="${o.s.id}" data-a="${o.n.act}">${o.n.lbl}</button><button class="btn ghost sm" data-act="needLater" data-id="${o.s.id}">لاحقًا</button></div></div>`).join('')
     : `<div class="ncalm"><b>لا أحد ينتظرك اليوم. جزاك الله خيرًا.</b><span>«من دلّ على خيرٍ فله مثلُ أجرِ فاعله» — رواه مسلم</span></div>`;
   const seen = state.ui.supSeenAt || '';
   const fruits = act.filter(x => x.lastReport && validIso(x.lastReport.receivedAt) && (!seen || dnum(x.lastReport.receivedAt) >= dnum(seen))).map(x => { const H = x.reportHistory || [], a = H[H.length - 1], b = H[H.length - 2], dl = a && b ? Math.round(a.pr - b.pr) : 0; return dl > 0 ? { x, dl } : null; }).filter(Boolean).slice(0, 2);
@@ -2761,6 +2841,7 @@ function viewSupHome() {
       <div class="bead-cap">تواصلت مع <b>${ar(inR)} من ${ar(act.length)}</b> من طلابك في آخر ${cw(rhythm(), W.day)}</div>
       <div class="bead-key"><span><i class="k on"></i>على تواصل</span><span><i class="k fade"></i>طال الانقطاع</span><span><i class="k ember"></i>يحتاج عناية</span></div></div>
     <div class="core-acts"><button class="tpill" data-act="receiveSheet">${ic('inbox', 'sm')} استقبل تقريرًا</button><button class="tpill soft" data-act="allStudents">كل الطلاب <span class="n">${ar(act.length)}</span></button></div>
+    ${weekPulse(act)}
     <h2 class="nh">بانتظار كلمتك</h2>
     <div class="needs">${cards}</div>
     ${fruits.length ? `<div class="fruits"><div class="fr-h">ثمرة الغرس</div>${fruits.map(o => `<div class="fr"><span>تقدّم <b>${esc(o.x.studentName)}</b> ${ar(o.dl)}٪ في تقريره الأخير</span><button class="linkbtn" data-act="blessStudent" data-id="${o.x.id}">بارك الله في جهده ←</button></div>`).join('')}</div>` : ''}
@@ -2851,7 +2932,7 @@ function viewStudent() {
   const SSECS = [['items', 'المطلوبات', itemsForStudent(s).filter(x => !x.done).length], ['stages', 'المراحل', 0], ['meet', 'اللقاءات', L.length], ['report', 'التقرير', 0]];
   const ssec = secOf('ssec', SSECS, 'items');
   if (ssec === 'report' && s.lastReport && s.reportSeen !== today()) { s.reportSeen = today(); saveQuiet(); }
-  return `<div class="page-head"><button class="btn ghost" data-act="backStudents">${ic('back')} الطلاب</button><div class="row"><button class="btn soft" data-act="printStudent" data-id="${s.id}">${ic('print', 'sm')} تقرير للطباعة</button></div></div>
+  return `<div class="page-head"><button class="btn ghost" data-act="backStudents">${ic('back')} الطلاب</button><div class="row"><button class="btn soft" data-act="brief" data-id="${s.id}">${ic('notes', 'sm')} موجز قبل اللقاء</button><button class="btn soft" data-act="printStudent" data-id="${s.id}">${ic('print', 'sm')} تقرير للطباعة</button></div></div>
   <div class="lay2"><aside><div class="card stack">
     <div class="between" style="align-items:flex-start"><div><div class="page-title" style="font-size:24px">${esc(s.studentName)}</div><div class="muted">${esc(s.thesisTitle)}</div></div><span class="badge ${st.cls}">${st.label}</span></div>
     <div class="grid g3 g3k" style="gap:10px">
@@ -2880,7 +2961,7 @@ function viewAdvStudent(s) {
   const ASECS = [['plan', 'الخطة', 0], ['items', 'المطلوبات', itemsForStudent(s).filter(x => !x.done).length], ['meet', 'اللقاءات', L.length]];
   const asec = secOf('asec', ASECS, 'plan');
   const tl = L.length ? `<div class="tl">${L.map(logItem).join('')}</div>` : `<div class="small muted">لا لقاءات إرشادية مسجّلة بعد.</div>`;
-  return `<div class="page-head"><button class="btn ghost" data-act="backStudents">${ic('back')} طلاب الإرشاد</button><div class="row"><button class="btn soft" data-act="printStudent" data-id="${s.id}">${ic('print', 'sm')} تقرير للطباعة</button></div></div>
+  return `<div class="page-head"><button class="btn ghost" data-act="backStudents">${ic('back')} طلاب الإرشاد</button><div class="row"><button class="btn soft" data-act="brief" data-id="${s.id}">${ic('notes', 'sm')} موجز قبل اللقاء</button><button class="btn soft" data-act="printStudent" data-id="${s.id}">${ic('print', 'sm')} تقرير للطباعة</button></div></div>
   <div class="lay2"><aside><div class="card stack">
     <div class="between" style="align-items:flex-start"><div><div class="card-k">طالب إرشاد</div><div class="page-title" style="font-size:24px">${esc(s.studentName)}</div><div class="muted">${esc(s.thesisTitle) || 'لم يُحدَّد الموضوع بعد'}</div></div><span class="badge ${st.cls}">${st.label}</span></div>
     <div class="grid g3 g3k" style="gap:10px">
@@ -3208,9 +3289,9 @@ function readJsonFile(input, cb) {
 }
 
 /* ===================== بيانات تجريبية ===================== */
-function loadDemo() {
+function loadDemoFor(r) {
   const t = today();
-  if (state.role === 'supervisor') {
+  if (r === 'supervisor') {
     const a = normStudent({ studentName: 'عبدالله (مثال)', thesisTitle: 'ضوابط الاستدلال في المسائل العقدية المعاصرة: دراسة تأصيلية', degree: 'ماجستير', stage: STAGES[2], progress: 40, deadline: addDays(t, 9), registrationDate: addDays(t, -900), demo: true });
     const b = normStudent({ studentName: 'مريم (مثال)', thesisTitle: 'المصطلح العقدي عند المتكلمين المتأخرين: دراسة نقدية', degree: 'دكتوراه', stage: STAGES[1], progress: 25, deadline: addDays(t, 200), registrationDate: addDays(t, -400), demo: true });
     a.stages = makeStages(addDays(t, -300), addDays(t, 120)); a.stages[0].done = true; a.stages[1].done = true; a.stages[2].end = addDays(t, -3);
@@ -3223,6 +3304,8 @@ function loadDemo() {
     const e = normStudent({ rel: 'adv', studentName: 'سارة (مثال)', thesisTitle: '', degree: 'دكتوراه', registrationDate: addDays(t, -40), demo: true });
     cur = addDays(t, -40); e.plan = PLAN_STEPS.map(([name, days]) => { cur = addDays(cur, days); return normPStep({ name, due: cur }); });
     e.plan[0].due = addDays(t, -6);
+    a.lastReport = { receivedAt: addDays(t, -2), data: { n: a.studentName, t: a.thesisTitle, ty: 'رسالة علمية', d: a.deadline, pr: 40, tp: 240, w: 96, wk: [9, 14, 5], h: 6.5, ms: ['حصر المصادر الأولية', 'مسودة المبحث الأول'], nx: ['إعادة تبويب الفصل الثاني'] } };
+    a.reportHistory = [{ receivedAt: addDays(t, -31), pr: 32 }, { receivedAt: addDays(t, -2), pr: 40 }];
     state.students.push(a, b, c, e);
     state.supervisionLogs.push(normLog({ studentId: c.id, studentName: c.studentName, date: addDays(t, -9), studentSubmission: 'عرض ملحوظات حلقة القسم على الخطة.', supervisorDecision: 'تعديل حدود الدراسة، وإضافة مبحث للدراسات السابقة.', nextAction: 'إعادة الخطة معدّلة', nextDue: addDays(t, 5), demo: true }));
     state.supervisionLogs.push(normLog({ studentId: a.id, studentName: a.studentName, date: addDays(t, -20), studentSubmission: 'سلّم مسودة المبحث الأول مع قائمة أولية بالمصادر.', supervisorDecision: 'اعتماد هيكل المبحث، وتعميق المناقشة في المسألة الثالثة.', nextAction: 'تسليم المسودة المنقحة', nextDue: addDays(t, -6), supTask: 'قراءة المبحث الأول وإعادة الملحوظات', supDue: addDays(t, -2), demo: true }));
@@ -3249,6 +3332,11 @@ function loadDemo() {
     p.milestones.push({ id: uid('ms'), title: 'إعادة تبويب الفصل الثاني', done: false, due: addDays(t, 12), noteId: p.supNotes[0].id });
     state.projects.push(p); state.activeProjectId = p.id;
   }
+}
+const demoHas = r => r === 'supervisor' ? state.students.some(x => x.demo) : state.projects.some(p => p.demo);
+function loadDemo() {
+  // مثال واحد يكفي للدورين: يتنقل المستخدم بين الباحث والمشرف فيجد في كلٍّ منهما ما يجرّبه
+  ['supervisor', 'researcher'].forEach(r => { if (!demoHas(r)) loadDemoFor(r); });
   save(); render(); toast('أُضيفت بيانات تجريبية. احذفها متى شئت من الشريط أعلى الصفحة.');
 }
 function clearDemo() {
@@ -3938,6 +4026,17 @@ const A = {
     if (d.a === 'edit' && p) return A.editProject({ id: p.id });
     A.logOpen();
   },
+  brief(d) {
+    const s_ = state.students.find(x => x.id === d.id); if (!s_) return;
+    const ov = openSheet(`موجز قبل اللقاء: ${s_.studentName}`, briefHtml(s_), `<button class="btn primary" data-bfm>${ic('plus', 'sm')} ابدأ محضر اللقاء</button><button class="btn soft" data-act="openStudent" data-id="${s_.id}">صفحته</button>`);
+    $('[data-bfm]', ov).onclick = () => { closeSheet(); A.newLog({ sid: s_.id }); };
+  },
+  harvest() {
+    const ov = openSheet('حصاد الفصل', `<p class="small muted" style="margin:0 0 12px">تقرير مطبوع لإشرافك في مدة تختارها: عدد الطلاب، واللقاءات الموثّقة، والمطلوبات وما أُنجز منها، وحال كل طالب. يصلح لملف التقييم السنوي ولقسمك.</p>
+      <div class="grid g2" style="gap:10px"><div class="field"><label for="hvF">من</label><input class="input" type="date" id="hvF" value="${addDays(today(), -120)}"></div><div class="field"><label for="hvT">إلى</label><input class="input" type="date" id="hvT" value="${today()}"></div></div>
+      <label class="row" style="gap:8px;margin-top:10px;font-size:14px"><input type="checkbox" id="hvC" checked> رمّز أسماء الطلاب (الطالب ١، الطالب ٢…)</label>`, `<button class="btn primary" data-hv>${ic('print', 'sm')} اطبع الحصاد</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    $('[data-hv]', ov).onclick = () => { const f = val('hvF'), t_ = val('hvT'); if (!validIso(f) || !validIso(t_)) return toast('اختر تاريخين صحيحين'); closeSheet(); harvestPrint(f, t_, $('#hvC').checked); };
+  },
   allStudents(d) { vt(() => { state.ui.sAll = true; if (d && d.rel) { state.ui.srel = d.rel; state.ui.sfilter = 'all'; } save(); render(); window.scrollTo(0, 0); }); },
   supHome() { vt(() => { state.ui.sAll = false; state.ui.supSeenAt = today(); save(); render(); window.scrollTo(0, 0); }); },
   beadTap(d, el) {
@@ -4050,7 +4149,7 @@ const A = {
     if (font) state.font = font;
     if ($('#sRh')) state.settings.supRhythm = clamp(num(val('sRh')) || 30, 7, 120);
     if ($('#aDays')) { state.settings.alertDays = Math.max(1, num(val('aDays')) || 14); state.settings.alertPct = clamp(num(val('aPct')) || 75, 1, 100); state.settings.durations.master = num(val('dM')) || null; state.settings.durations.phd = num(val('dP')) || null; }
-    if (role && role !== state.role) { state.role = role; state.ui.tab = role === 'researcher' ? 'today' : 'students'; state.ui.studentId = null; }
+    if (role && role !== state.role) { state.role = role; state.ui.tab = role === 'researcher' ? 'today' : 'students'; state.ui.studentId = null; if ((demoHas('supervisor') || demoHas('researcher')) && !demoHas(role)) loadDemoFor(role); }
     save(); closeSheet(); render(); toast('حُفظت الإعدادات');
   },
   closeSheet() { closeSheet(); },
