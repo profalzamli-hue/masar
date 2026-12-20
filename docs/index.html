@@ -468,6 +468,41 @@ body.dark mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(216,195
 .jtools .t-x{color:var(--muted)}
 .jprev{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;line-height:1.9;min-height:1em;white-space:pre-wrap}
 .jprev:empty{display:none}
+/* ===== الزجاجة المطوّرة ===== */
+.g-tilt{position:absolute;inset:-30%;transform:rotate(var(--ang,0deg));pointer-events:none;z-index:0}
+.orb.glass .g-tilt .liquid{top:calc((130% - var(--lvl)) / 1.6);background:linear-gradient(180deg,var(--lt,rgba(240,214,150,.78)),var(--lb,rgba(196,160,92,.82)))}
+.g-bub{position:absolute;inset:0;pointer-events:none;z-index:1}
+.g-bub i{position:absolute;bottom:6%;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,.3) 60%,transparent 72%);opacity:0}
+.orb.glass.run .g-bub i{animation:gRise var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes gRise{0%{transform:translateY(0);opacity:0}12%{opacity:.85}100%{transform:translateY(calc(-1 * var(--lvl) * 2.4));opacity:0}}
+.core-glass.overq::after{box-shadow:0 34px 60px -22px rgba(25,75,60,.45),0 0 0 3px rgba(226,201,143,.5),0 0 36px 6px rgba(226,201,143,.42)}
+/* ===== المؤشر ===== */
+.orb-wrap.core-gauge{width:min(88vw,340px);aspect-ratio:auto;margin-top:22px}
+.core-gauge::before{display:none}
+.gauge{display:block;width:100%;border:0;padding:14px 8px 2px;border-radius:28px;cursor:pointer;font-family:inherit;background:radial-gradient(120% 90% at 50% 0%,#1E5D4B 0%,transparent 60%),linear-gradient(170deg,#163F35,#0B2620);box-shadow:0 24px 40px -26px rgba(11,38,32,.9),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .15s}
+.gauge:active{transform:scale(.985)}
+.gauge svg{display:block;width:100%;height:auto;overflow:visible}
+.gk{stroke:rgba(245,240,228,.16);stroke-width:3.2;stroke-linecap:round}
+.gk.on{stroke:#7FD1AE;filter:url(#gBloom)}
+.gk.gold{stroke:#E9CE8E}
+.gk.ign{animation:gIgn .7s ease-out both}
+@keyframes gIgn{0%{stroke:rgba(245,240,228,.16);filter:none}40%{stroke:#fff}100%{}}
+.gl{fill:rgba(245,240,228,.14);transition:fill .4s}
+.gl.on{fill:#E9CE8E;filter:url(#gBloom)}
+.g-rtrack{fill:none;stroke:rgba(245,240,228,.1);stroke-width:3;stroke-linecap:round}
+.g-read{fill:none;stroke:#7FD1AE;stroke-width:3;stroke-linecap:round}
+.g-dot{fill:#F5F0E4}.g-dotg{fill:rgba(127,209,174,.8)}
+.gauge.run .g-dotg{animation:gPulse 1.6s ease-in-out infinite}
+@keyframes gPulse{0%,100%{opacity:.35}50%{opacity:1}}
+.g-pct{font:700 52px Amiri,serif;fill:#F5F0E4;text-anchor:middle}
+.g-sub{font-size:13px;fill:rgba(245,240,228,.68);text-anchor:middle}
+.g-st{font-size:12.5px;font-weight:600;fill:rgba(245,240,228,.68);text-anchor:middle}
+.g-st.good{fill:#7FD1AE}.g-st.warm,.g-st.gold{fill:#E9CE8E}
+.g-clock{font-size:12px;fill:rgba(245,240,228,.55);text-anchor:middle}
+.core-sw{display:inline-flex;gap:2px;margin-top:8px;padding:3px;border-radius:99px;background:var(--soft)}
+.core-sw button{border:0;background:none;border-radius:99px;padding:4px 12px;font:600 12px inherit;font-family:inherit;color:var(--muted);cursor:pointer}
+.core-sw button[aria-pressed="true"]{background:var(--paper);color:var(--forest);box-shadow:0 1px 2px rgba(28,36,32,.12)}
+@media (prefers-reduced-motion:reduce){.gk.ign,.gauge.run .g-dotg,.orb.glass.run .g-bub i{animation:none}}
 /* ===== بوصلة مَسار ===== */
 .compass{display:flex;align-items:center;gap:12px;width:100%;max-width:420px;margin:14px auto 0;padding:11px 14px;border:1px solid rgba(185,154,97,.45);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(245,240,228,.6));text-align:right;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(28,36,32,.05);transition:transform .15s,box-shadow .2s}
 .compass:active{transform:scale(.985)}
@@ -855,7 +890,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '5.5';
+const APP_VERSION = '5.6';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1076,7 +1111,8 @@ function migrate(raw) {
   const legacy = !raw.version;
   s.theme = ['light', 'dark', 'auto'].includes(raw.theme) ? raw.theme : 'auto';
   s.font = raw.font === 'l' ? 'l' : 'n';
-  s.core = ['glass', 'orb', 'gem'].includes(raw.core) ? raw.core : 'glass';
+  s.core = raw.core === 'gauge' ? 'gauge' : 'glass';
+  s.tilt = !!raw.tilt;
   s.seenVer = typeof raw.seenVer === 'string' ? raw.seenVer : '';
   s.deviceId = raw.deviceId || s.deviceId;
   s.profile = { name: raw.profile?.name && raw.profile.name !== 'باحث / عضو هيئة تدريس' ? raw.profile.name : '', role: raw.profile?.role && !/حفظ محلي|صلاحية محلية/.test(raw.profile.role) ? raw.profile.role : '' };
@@ -1762,8 +1798,9 @@ function dayHero(p, c) {
   return `<section class="dayhero">
     <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span><span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div>
     <div class="greet"><h1>${cpGreet('res')}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p>${compassCard(cx.act)}</div>
-    <div class="orb-wrap core-${state.core || 'glass'}">${(state.core || 'glass') === 'glass' ? '<span class="g-amb" aria-hidden="true"><i></i><i></i></span>' : ''}<svg class="t-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6" pathLength="100"/></svg><button class="orb ${state.core === 'orb' ? '' : state.core || 'glass'} ${state.timer.startedAt ? 'run' : ''}" id="orb" data-act="logOpen" style="--lvl:${lvl}%" data-lvl="${lvl}" data-tw="${c.tw}" data-qw="${c.quotaW}" aria-label="ورد الكتابة اليوم ${pct(lvl)}. المس لتسجّل صفحاتك">${state.core === 'gem' ? gemSvg(lvl, stk) : '<span class="liquid" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span>' + ((state.core || 'glass') === 'glass' ? '<span class="g-rim" aria-hidden="true"></span><span class="g-shine" aria-hidden="true"></span>' : '')}<span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>
+    ${corePiece(c, lvl)}
     <div class="orb-hint" id="orbHint"></div>
+    <div class="core-sw" role="group" aria-label="شكل قلب الصفحة">${[['glass', 'الزجاجة'], ['gauge', 'المؤشر']].map(([k, l]) => `<button data-act="coreSwitch" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div>
     ${over ? `<div class="over">+${cw(over, W.page)} فوق وردك</div>` : ''}
     <div class="core-acts">
       <span class="tgrp"><button class="tpill" id="tPill" data-act="timerToggle"></button><button class="tmore" data-act="timerMenu" aria-label="مدة الجلسة">${ic('chev', 'sm')}</button></span>
@@ -1966,15 +2003,92 @@ function gemSvg(lvl, stk) {
   <g class="gem-spark">${sp.slice(0, spark).map(([x, y], k) => `<path d="M${x} ${y - 6}L${x + 1.4} ${y - 1.4}L${x + 6} ${y}L${x + 1.4} ${y + 1.4}L${x} ${y + 6}L${x - 1.4} ${y + 1.4}L${x - 6} ${y}L${x - 1.4} ${y - 1.4}Z" fill="#FFF8E6" style="--d:${(k * .7).toFixed(1)}s"/>`).join('')}</g>
   </svg>`;
 }
-const coreName = () => ({ glass: 'الزجاجة', gem: 'الجوهرة', orb: 'الدائرة' })[state.core || 'glass'];
+/* ===================== قلب صفحة اليوم: الزجاجة والمؤشر ===================== */
+const coreName = () => ({ glass: 'الزجاجة', gauge: 'المؤشر' })[state.core] || 'الزجاجة';
+const mixRgb = (a, b, t, al) => `rgba(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')},${al})`;
+function corePiece(c, lvl) {
+  const tw = c.tw, qw = c.quotaW, run = state.timer.startedAt ? 'run' : '';
+  const aria = `ورد الكتابة اليوم ${pct(lvl)}. المس لتسجّل صفحاتك`;
+  if (state.core === 'gauge') return gaugeHtml(c, aria, run);
+  const t = qw ? clamp(tw / qw, 0, 1) : (tw ? 1 : 0), over = qw && tw > qw;
+  const st = `--lvl:${GL.lvl == null ? lvl : GL.lvl}%;--lt:${mixRgb([243, 230, 194], [239, 203, 126], t, .8)};--lb:${mixRgb([216, 192, 142], [184, 135, 58], t, .85)}`;
+  return `<div class="orb-wrap core-glass ${over ? 'overq' : ''}"><span class="g-amb" aria-hidden="true"><i></i><i></i></span><svg class="t-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6" pathLength="100"/></svg><button class="orb glass ${run}" id="orb" data-act="logOpen" style="${st}" data-lvl="${lvl}" data-tw="${tw}" data-qw="${qw}" aria-label="${aria}"><span class="g-tilt" aria-hidden="true"><span class="liquid"></span></span><span class="g-bub" aria-hidden="true">${[[22, 7, 4.2, 0], [34, 5, 3.4, 1.4], [47, 9, 5, 2.6], [58, 4, 3.1, .7], [66, 6, 4, 3.3], [41, 4, 3.6, 4.1], [72, 5, 4.6, 1.9], [29, 6, 5.2, 3.8]].map(([x, z, d, dl]) => `<i style="left:${x}%;--s:${z}px;--d:${d}s;--dl:-${dl}s"></i>`).join('')}</span><span class="gloss" aria-hidden="true"></span><span class="g-rim" aria-hidden="true"></span><span class="g-shine" aria-hidden="true"></span><span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>`;
+}
+/* الزجاجة: نابض للمستوى (صبّ وتموّج) ونابض للميل مع الجوال */
+const GL = { lvl: null, v: 0, ang: 0, av: 0, tgt: 0, raf: 0, last: 0, el: null };
+function glassKick() {
+  const orb = $('#orb.glass'); if (!orb) return;
+  const goal = Math.min(num(orb.dataset.lvl), 93);
+  if (GL.lvl == null || reduceMotion()) { GL.lvl = goal; orb.style.setProperty('--lvl', goal + '%'); }
+  else if (Math.abs(goal - GL.lvl) > .5 && orb !== GL.el) GL.av += (goal > GL.lvl ? 1 : -1) * 55;
+  GL.el = orb;
+  if (!GL.raf && !reduceMotion()) { GL.last = performance.now(); GL.raf = requestAnimationFrame(glassFrame); }
+}
+function glassFrame(now) {
+  const orb = GL.el && document.body.contains(GL.el) ? GL.el : $('#orb.glass');
+  if (!orb) { GL.raf = 0; return; }
+  GL.el = orb;
+  const dt = Math.min(.033, (now - GL.last) / 1000); GL.last = now;
+  const goal = Math.min(num(orb.dataset.lvl), 93);
+  GL.v += ((goal - GL.lvl) * 55 - GL.v * 7.5) * dt; GL.lvl += GL.v * dt;
+  GL.av += ((GL.tgt - GL.ang) * 38 - GL.av * 4) * dt; GL.ang += GL.av * dt;
+  orb.style.setProperty('--lvl', Math.max(0, GL.lvl).toFixed(2) + '%');
+  orb.style.setProperty('--ang', GL.ang.toFixed(2) + 'deg');
+  const calm = Math.abs(goal - GL.lvl) < .05 && Math.abs(GL.v) < .05 && Math.abs(GL.tgt - GL.ang) < .05 && Math.abs(GL.av) < .05;
+  if (calm) { GL.lvl = goal; GL.ang = GL.tgt; GL.raf = 0; return; }
+  GL.raf = requestAnimationFrame(glassFrame);
+}
+function onTilt(e) {
+  if (e.gamma == null || state.core !== 'glass') return;
+  const portrait = !screen.orientation || /portrait/.test(screen.orientation.type);
+  const g = portrait ? e.gamma : 0, t = clamp(-g * .9, -28, 28);
+  if (Math.abs(t - GL.tgt) < .6) return;
+  GL.tgt = t; if (!GL.raf && $('#orb.glass') && !reduceMotion()) { GL.last = performance.now(); GL.raf = requestAnimationFrame(glassFrame); }
+}
+function tiltBind() { removeEventListener('deviceorientation', onTilt); if (state.tilt && !reduceMotion()) addEventListener('deviceorientation', onTilt); else GL.tgt = 0; }
+/* المؤشر: لمبة لكل صفحة، وشرط للنسبة، ونقطة تسير مع ساعات اليوم */
+const GA = { prevLit: null, N: 36 };
+const gPt = (f, R) => { const a = (30 - 240 * f) * Math.PI / 180; return [150 + R * Math.cos(a), 140 + R * Math.sin(a)]; };
+const gArc = (f1, R) => { const [x0, y0] = gPt(0, R), [x1, y1] = gPt(Math.max(.0005, f1), R); return `M${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 ${240 * f1 > 180 ? 1 : 0} 0 ${x1.toFixed(2)},${y1.toFixed(2)}`; };
+function gaugeHtml(c, aria, run) {
+  const tw = c.tw, qw = c.quotaW, tr = c.tr, qr = c.quotaR, N = GA.N;
+  const p = qw ? tw / qw : (tw ? 1 : 0), done = qw ? tw >= qw : tw > 0;
+  const lit = Math.round(clamp(p, 0, 1) * N), prev = GA.prevLit == null || reduceMotion() ? lit : Math.min(GA.prevLit, lit);
+  GA.prevLit = lit;
+  const ticks = Array.from({ length: N }, (_, i) => { const f = i / (N - 1), [x1, y1] = gPt(f, 98), [x2, y2] = gPt(f, 112); const on = i < lit; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="gk${on ? (done ? ' on gold' : ' on') : ''}${on && i >= prev ? ' ign' : ''}"${on && i >= prev ? ` style="animation-delay:${(i - prev) * 45}ms"` : ''}/>`; }).join('');
+  const L = qw ? Math.min(qw, 12) : 0;
+  const lamps = Array.from({ length: L }, (_, j) => { const [x, y] = gPt((j + 1) / L, 124), on = tw >= Math.ceil((j + 1) * qw / L); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" class="gl${on ? ' on' : ''}"/>`; }).join('');
+  const rf = qr ? clamp(tr / qr, 0, 1) : 0;
+  return `<div class="orb-wrap core-gauge"><button class="gauge ${run}" id="orb" data-act="logOpen" data-tw="${tw}" data-qw="${qw}" data-p="${p}" data-done="${done ? 1 : 0}" aria-label="${aria}">
+    <svg viewBox="0 0 300 246" aria-hidden="true"><defs><filter id="gBloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="gDot" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <g class="g-ticks">${ticks}</g><g class="g-lamps">${lamps}</g>
+    <path class="g-rtrack" d="${gArc(1, 88)}"/>${rf ? `<path class="g-read" d="${gArc(rf, 88)}"/>` : ''}
+    <circle class="g-dotg" r="9" cx="150" cy="35" filter="url(#gDot)"/><circle class="g-dot" r="5" cx="150" cy="35"/>
+    <text x="150" y="138" class="g-pct">${qw ? ar(Math.round(p * 100)) + '٪' : '✓'}</text>
+    <text x="150" y="164" class="g-sub">${qw ? `كتابة ${ar(tw)} من ${ar(qw)}` : 'يوم راحة'}${qr ? ` · قراءة ${ar(tr)} من ${ar(qr)}` : ''}</text>
+    <text x="150" y="188" class="g-st"></text><text x="150" y="224" class="g-clock"></text></svg></button></div>`;
+}
+function gaugeTick() {
+  const g = $('#orb.gauge'); if (!g) return;
+  const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+  const a = clamp(num(state.settings.dayFrom) || 8, 0, 23) * 60, b = Math.max(a + 60, clamp(num(state.settings.dayTo) || 22, 1, 24) * 60);
+  const ef = clamp((m - a) / (b - a), 0, 1), p = num(g.dataset.p), done = g.dataset.done === '1', qw = num(g.dataset.qw);
+  const [x, y] = gPt(ef, 105);
+  $$('.g-dot,.g-dotg', g).forEach(c => { c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); });
+  const st = !qw ? ['استرح، أو اقرأ قليلًا', ''] : done ? ['أتممت وردك اليوم', 'gold'] : m < a ? ['يومك لم يبدأ بعد', ''] : p >= ef ? ['متقدّم على يومك', 'good'] : ['خلف الإيقاع قليلًا', 'warm'];
+  const t = $('.g-st', g); t.textContent = st[0]; t.setAttribute('class', 'g-st ' + st[1]);
+  $('.g-clock', g).textContent = `${ar(pad(d.getHours()))}:${ar(pad(d.getMinutes()))} · المتوقع الآن ${ar(Math.round(ef * 100))}٪`;
+}
+setInterval(gaugeTick, 60000);
+function coreKick() { if (state.core === 'gauge') gaugeTick(); else glassKick(); }
 function updateOrb() {
   const orb = $('#orb'); if (!orb) return;
   const T = state.timer, active = T.startedAt || T.elapsedMs;
   orb.classList.toggle('run', !!T.startedAt);
   const big = $('#orbBig'), subl = $('#orbSub'), hint = $('#orbHint'), pill = $('#tPill'), wrap = orb.closest('.orb-wrap');
   const tw = num(orb.dataset.tw), qw = num(orb.dataset.qw);
-  big.textContent = qw ? `${ar(tw)} من ${ar(qw)}` : '✓'; big.style.direction = 'rtl';
-  subl.textContent = qw ? 'صفحة من ورد الكتابة' : 'أتممت الورد';
+  if (big) { big.textContent = qw ? `${ar(tw)} من ${ar(qw)}` : '✓'; big.style.direction = 'rtl'; }
+  if (subl) subl.textContent = qw ? 'صفحة من ورد الكتابة' : 'أتممت الورد';
   hint.textContent = `المس ${coreName()} لتسجّل صفحاتك`;
   if (pill) {
     if (active) {
@@ -1984,6 +2098,7 @@ function updateOrb() {
     } else { pill.innerHTML = `<i class="tp-ic play"></i>جلسة ${ar(T.duration)} د`; pill.classList.remove('on'); pill.setAttribute('aria-label', `ابدأ جلسة تركيز ${ar(T.duration)} دقيقة`); }
   }
   if (wrap) { const tot = T.duration * 60000, fr = active ? clamp(1 - timerRemaining() / tot, 0, 1) : 0; wrap.classList.toggle('timing', !!active); const rc = $('.t-ring circle', wrap); if (rc) rc.setAttribute('stroke-dasharray', `${(fr * 100).toFixed(2)} 100`); }
+  coreKick();
 }
 
 /* ===================== التنقل والإطار ===================== */
@@ -2022,7 +2137,9 @@ function renderChrome() {
   let gSeen = false; try { gSeen = !!localStorage.getItem('masar_guide_seen'); } catch (e) {}
   $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
 }
+let tiltBound = false;
 function render() {
+  if (!tiltBound) { tiltBound = true; tiltBind(); }
   applyTheme();
   document.body.dataset.tod = TOD[periodNow()];
   renderChrome();
@@ -2512,6 +2629,15 @@ function viewMeetings() {
   <div class="card">${L.length ? `<div class="tl">${L.map(logItem).join('')}</div>` : `<div class="empty">${state.students.length ? 'لا محاضر بعد.' : 'أضف طلابك أولًا من قسم «الطلاب».'}</div>`}</div>`;
 }
 
+/* سحب أفقي على قلب الصفحة للتنقل بين الزجاجة والمؤشر */
+(() => {
+  let sx = null, sy = 0;
+  document.addEventListener('pointerdown', e => { const w = e.target.closest?.('.orb-wrap'); sx = w ? e.clientX : null; sy = e.clientY; }, { passive: true });
+  document.addEventListener('pointerup', e => {
+    if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 45) { window._coreSwiped = Date.now(); A.coreSwitch({}); }
+  }, { passive: true });
+})();
 /* ===================== المؤقت ===================== */
 let timerTick = null;
 function timerRemaining() {
@@ -2907,7 +3033,9 @@ function settingsBody() {
   <div id="trustWrap">${trustCard()}</div>
   <div class="accs">
   ${acc(`${ic('users', 'sm')} حسابك ووضعك`, 'اسمك وصفتك، وباحث أو مشرف', `<div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div><div style="margin-top:12px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div></div>`)}
-  ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gem', 'الجوهرة'], ['orb', 'الدائرة']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.core || 'glass') === k}">${l}</button>`).join('')}</div></div>
+  ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gauge', 'المؤشر']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div><div class="xs muted" style="margin-top:4px">وتتنقل بينهما أيضًا بسحب الشكل يمينًا أو يسارًا.</div></div>
+  <div><span class="lbl">السائل في الزجاجة</span><div class="seg" id="setTilt" style="max-width:300px">${[['on', 'يميل مع الجوال'], ['off', 'ثابت']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.tilt ? 'on' : 'off') === k}">${l}</button>`).join('')}</div></div>
+  <div><span class="lbl">ساعات يومك في المؤشر</span><div class="row" style="gap:8px;align-items:center"><select class="input" id="dFrom" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${(num(state.settings.dayFrom) || 8) === h ? 'selected' : ''}>من ${ar(h)}:٠٠</option>`).join('')}</select><select class="input" id="dTo" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => h + 1).map(h => `<option value="${h}" ${(num(state.settings.dayTo) || 22) === h ? 'selected' : ''}>إلى ${ar(h)}:٠٠</option>`).join('')}</select></div><div class="xs muted" style="margin-top:4px">تسير النقطة المضيئة في المؤشر خلال هذه الساعات، لتعرف أين ينبغي أن تكون الآن.</div></div>
   <div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div></div>`)}
 
   ${sup ? '' : acc(`${ic('spark', 'sm')} المشرف المساعد`, c.provider ? 'مربوط بمفتاحك في ' + aiProviders[c.provider] : 'بلا مفتاح: يُنسخ الطلب إلى مساعدك', `<div class="small muted" style="margin-bottom:10px">المفتاح على هذا الجهاز وحده، ولا يدخل في النسخ الاحتياطية.</div><button class="btn soft" data-act="aiSetup">${c.provider ? 'إدارة المفتاح' : 'اربط مفتاحك'}</button>`)}
@@ -3516,7 +3644,12 @@ const A = {
     const msg = `السلام عليكم ورحمة الله، اطّلعت على تقريرك الأخير، فبارك الله في جهدك وزادك توفيقًا وسدادًا. واصل على هذا المسار.\n— مَسار`;
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   },
+  coreSwitch(d) {
+    const v = d.v || (state.core === 'glass' ? 'gauge' : 'glass'); if (v === state.core) return;
+    state.core = v; GL.lvl = null; GA.prevLit = null; save(); haptic(); vt(render);
+  },
   logOpen() {
+    if (Date.now() - (window._coreSwiped || 0) < 450) return;
     const p = activeProject(); if (!p) return; haptic();
     const c = calc(p), ov = openSheet('سجّل صفحاتك', `<div id="slogSheet">${slogHtml(p, c)}</div><button class="linkbtn" style="display:block;margin:14px auto 0" data-past>نسيت يومًا سابقًا، أو تريد ربطه بمبحث؟</button>`, `<button class="btn soft" data-act="closeSheet">تم</button>`);
     $('[data-past]', ov).onclick = () => { closeSheet(); A.logSheet(); };
@@ -3565,6 +3698,14 @@ const A = {
     state.settings.warnDays = clamp(Math.round(num(val('wDays'))) || 7, 1, 60);
     const role = segVal('setRole'), theme = segVal('setTheme'), font = segVal('setFont'), core = segVal('setCore');
     if (core) state.core = core;
+    if ($('#dFrom')) { state.settings.dayFrom = num(val('dFrom')); state.settings.dayTo = Math.max(state.settings.dayFrom + 1, num(val('dTo'))); }
+    const tilt = segVal('setTilt');
+    if (tilt === 'off') { state.tilt = false; tiltBind(); }
+    else if (tilt === 'on' && !state.tilt) {
+      const DOE = window.DeviceOrientationEvent;
+      if (DOE && typeof DOE.requestPermission === 'function') DOE.requestPermission().then(r => { state.tilt = r === 'granted'; save(); tiltBind(); if (!state.tilt) toast('لم يُسمح بقراءة ميل الجوال، فبقي السائل ثابتًا'); }).catch(() => {});
+      else { state.tilt = true; tiltBind(); }
+    }
     if (theme) state.theme = theme;
     if (font) state.font = font;
     if ($('#sRh')) state.settings.supRhythm = clamp(num(val('sRh')) || 30, 7, 120);
@@ -4079,19 +4220,21 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '5.4';
+  const V = '5.6';
   if (PREVIEW || state.seenVer === V) return;
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
     if (sheetStack.length) return;
     state.seenVer = V; saveQuiet();
     const r = state.role === 'researcher' && activeProject();
-    const li = [
-      ['compass', 'بوصلة مَسار', 'عند كل دخول تجيبك عن سؤال واحد: ما أهم ما ينبغي فعله الآن؟ من بياناتك أنت، ولا تختلق لك مهامّ.'],
-      ['today', 'تحية تعرف وقتك وحالك', 'عبارات رصينة تتبدّل من الفجر إلى الليل وبحسب حال بحثك، وتثبت طوال يومك.'],
-      state.role === 'supervisor' ? ['users', 'مسارك الإشرافي', 'خرزة لكل طالب، و«بانتظار كلمتك» مرتّبة: المدد النظامية أولًا، ثم ما ينتظر منك.'] : ['plan', 'خطوتك التالية', 'بطاقة صغيرة تحت التحية تقودك بلمسة إلى أولى خطواتك: ملاحظة مشرف، أو بند متأخر، أو المبحث الجاري.'],
-      ['spark', 'ضوء الوقت', 'خلفية التحية تدفأ قليلًا في الفجر والعصر، وتهدأ في الليل.']
-    ].map(([i, t, d]) => `<div class="wn">${ic(i)}<div><b>${t}</b><div class="small muted">${d}</div></div></div>`).join('');
+    const li = (state.role === 'supervisor' ? [
+      ['compass', 'بوصلة مَسار', 'عند كل دخول تجيبك عن سؤال واحد: ما أهم ما ينبغي فعله الآن؟'],
+      ['users', 'مسارك الإشرافي', 'خرزة لكل طالب، و«بانتظار كلمتك» مرتّبة: المدد النظامية أولًا، ثم ما ينتظر منك.']
+    ] : [
+      ['today', 'الزجاجة المطوّرة', 'يُصبّ السائل ويتموّج عند التسجيل، ويدفأ لونه كلما اقتربت من وردك، وتصعد فيه فقاعات أثناء الجلسة. ويمكن أن يميل مع جوالك من الإعدادات.'],
+      ['clock', 'مؤشر الورد', 'شكل جديد: لمبة لكل صفحة تضيء حين تتمّها، ونقطة تسير مع ساعات يومك لتعرف أين ينبغي أن تكون الآن.'],
+      ['spark', 'تنقّل بينهما', 'اسحب الشكل يمينًا أو يسارًا، أو اختر من الزرّين تحته.']
+    ]).map(([i, t, d]) => `<div class="wn">${ic(i)}<div><b>${t}</b><div class="small muted">${d}</div></div></div>`).join('');
     const ov = openSheet('الجديد في مَسار', `<div class="wn-list">${li}</div>`, `${r ? `<button class="btn soft" data-rem>${ic('bell', 'sm')} ذكّرني يوميًا</button>` : ''}<button class="btn primary" data-act="closeSheet">ابدأ</button>`);
     $('[data-rem]', ov)?.addEventListener('click', () => { closeSheet(); dailyRemind(); });
   }, 700);
