@@ -468,6 +468,59 @@ body.dark mark.hl{background:linear-gradient(180deg,transparent 52%,rgba(216,195
 .jtools .t-x{color:var(--muted)}
 .jprev{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;line-height:1.9;min-height:1em;white-space:pre-wrap}
 .jprev:empty{display:none}
+/* ===== التقارير ===== */
+.kpis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kpi{position:relative;background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:10px 10px 8px;overflow:hidden}
+.kpi small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.kpi b{display:block;font-size:19px;font-weight:700;line-height:1.4;color:var(--ink);white-space:nowrap}
+.kb{display:inline-block;white-space:nowrap;font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 7px;line-height:1.7}
+.kb.up{background:rgba(44,138,104,.12);color:#22785A}.kb.dn{background:rgba(185,154,97,.16);color:#8C6A2F}
+.kspark{display:block;margin-top:6px;width:100%;height:16px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kspark.g{stroke:#2C8A68}
+.pcurve .pchart{display:block;width:100%;height:auto;margin-top:8px;touch-action:pan-y;font-family:inherit}
+.pg{stroke:var(--border);stroke-width:1}
+.pyl{font-size:9px;fill:var(--muted);text-anchor:start}
+.pplan{fill:none;stroke:#B99A61;stroke-width:1.6;stroke-dasharray:4 4}
+.pline{fill:none;stroke:#1B5948;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.pproj{fill:none;stroke:#2C8A68;stroke-width:1.6;stroke-dasharray:1.5 4;stroke-linecap:round}
+.ptoday{stroke:rgba(27,89,72,.3);stroke-width:1}
+.pdot{fill:#1B5948;stroke:#fff;stroke-width:2}
+.pxl{font-size:9.5px;fill:var(--muted);text-anchor:middle}.pxl.end{text-anchor:start}.pxl.start{text-anchor:end}
+.pa{fill:#2C8A68}.pn{fill:rgba(185,154,97,.55)}
+.ptip{transition:opacity .2s;pointer-events:none}.ptipl{stroke:#1B5948;stroke-width:1}.ptipb{fill:#123F35}.ptipt{font-size:10px;fill:#F5F0E4;text-anchor:middle}
+.plegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.plegend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-inline-end:5px;vertical-align:3px}
+.lg-a{background:#1B5948}.lg-p{background:repeating-linear-gradient(90deg,#B99A61 0 4px,transparent 4px 7px)}.lg-j{background:repeating-linear-gradient(90deg,#2C8A68 0 2px,transparent 2px 5px)}
+.lg-s{background:#2C8A68;height:8px!important;width:4px!important;vertical-align:0!important}.lg-n{background:rgba(185,154,97,.55);height:4px!important;width:4px!important}
+body.dark .kpi{background:var(--paper)}body.dark .pline{stroke:#7FD1AE}body.dark .pdot{fill:#7FD1AE;stroke:#111}
+/* ===== ساعة التركيز ===== */
+.fx{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(6,23,18,.64);backdrop-filter:blur(20px) saturate(1.25);-webkit-backdrop-filter:blur(20px) saturate(1.25);animation:fxIn .35s ease both}
+.fx.out{animation:fxOut .28s ease both}
+@keyframes fxIn{from{opacity:0}}@keyframes fxOut{to{opacity:0}}
+.fx-card{width:min(90vw,380px);padding:26px 22px 18px;border-radius:34px;text-align:center;color:#F5F0E4;background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 55%,rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.22);box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fxCard .45s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes fxCard{from{transform:translateY(24px) scale(.96);opacity:0}}
+.fx-k{font-weight:600;font-size:14px;color:#9BE3C4;letter-spacing:.3px}
+.fx.done .fx-k{color:#E9CE8E}
+.fx-time{font:600 clamp(70px,23vw,104px)/1.05 Plex,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:1px;margin:6px 0 2px;background:linear-gradient(180deg,#FFFFFF,#CFE9DD);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 10px 40px rgba(127,209,174,.25)}
+.fx-sub{font-size:13.5px;color:rgba(245,240,228,.72);max-width:300px;margin:0 auto;line-height:1.7}
+.fx-power{position:relative;display:grid;place-items:center;width:128px;height:128px;margin:26px auto 10px;border:0;border-radius:50%;cursor:pointer;color:#F5F0E4;background:radial-gradient(circle at 35% 30%,#5B6A64,#1C2A25 70%);box-shadow:0 18px 30px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.fx-ic svg{width:40px;height:40px;stroke-width:2}
+.fx-ring{position:absolute;pointer-events:none;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);transform:rotate(-90deg) scaleY(-1)}
+.fx-ring circle{fill:none;stroke-width:2.4;stroke-linecap:round}.fx-ring .tr{stroke:rgba(255,255,255,.12)}.fx-ring .pr{stroke:#7FD1AE;filter:drop-shadow(0 0 4px rgba(127,209,174,.8))}
+.fx-waves{position:absolute;inset:0;pointer-events:none}
+.fx-waves i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(127,209,174,.5);opacity:0}
+.fx.run .fx-waves i{animation:fxWave 3.6s ease-out infinite}.fx.run .fx-waves i:nth-child(2){animation-delay:1.2s}.fx.run .fx-waves i:nth-child(3){animation-delay:2.4s}
+@keyframes fxWave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.fx.run .fx-power{box-shadow:0 18px 30px -12px rgba(0,0,0,.6),0 0 0 1px rgba(127,209,174,.4),0 0 40px rgba(127,209,174,.25),inset 0 1px 0 rgba(255,255,255,.25)}
+.fx-lbl{font-size:13px;color:rgba(245,240,228,.75);min-height:20px}
+.fx-row{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.fx-row button{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#F5F0E4;border-radius:99px;padding:8px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.fx-row button svg{transform:rotate(180deg)}
+body.fx-on{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.fx,.fx-card,.fx.run .fx-waves i{animation:none}}
+/* ===== خلفيات ===== */
+.wp-prev{display:grid;place-items:center;margin-top:12px;padding:12px;border-radius:18px;background:var(--soft)}
+.wp-prev canvas{max-width:100%;max-height:46vh;width:auto;height:auto;border-radius:14px;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
 /* ===== الزجاجة المطوّرة ===== */
 .g-tilt{position:absolute;inset:-30%;transform:rotate(var(--ang,0deg));pointer-events:none;z-index:0}
 .orb.glass .g-tilt .liquid{top:calc((130% - var(--lvl)) / 1.6);background:linear-gradient(180deg,var(--lt,rgba(240,214,150,.78)),var(--lb,rgba(196,160,92,.82)))}
@@ -890,7 +943,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '5.6';
+const APP_VERSION = '5.7';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -999,6 +1052,9 @@ document.addEventListener('change', e => {
 
 /* ===================== أيقونات ===================== */
 const IC = {
+  chart: '<path d="M4 19h16"/><path d="m5 15 4-4 3 3 7-7"/><path d="M15 7h4v4"/>',
+  power: '<path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.3 4.9-4.9 2.3 2.3-4.9z"/>',
   cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
@@ -1633,7 +1689,7 @@ function obsForm(o, stages) {
 
 
 /* ===================== أقسام داخل الصفحة (ميثاق البساطة: قسم واحد ظاهر) ===================== */
-const SEC_IC = { chapters: 'book', stages: 'flag', ms: 'check', log: 'clock', items: 'check', meet: 'users', report: 'notes' };
+const SEC_IC = { chapters: 'book', stages: 'flag', ms: 'check', log: 'chart', items: 'check', meet: 'users', report: 'notes' };
 function secTabs(key, opts, cur) {
   return `<div class="secseg" role="tablist">${opts.map(([v, l, n]) => `<button role="tab" data-act="secPick" data-k="${key}" data-v="${v}" aria-selected="${v === cur}"><span class="si">${ic(SEC_IC[v] || 'plan')}${n ? `<span class="n">${ar(n)}</span>` : ''}</span><span class="sl">${l}</span></button>`).join('')}</div>`;
 }
@@ -2003,6 +2059,78 @@ function gemSvg(lvl, stk) {
   <g class="gem-spark">${sp.slice(0, spark).map(([x, y], k) => `<path d="M${x} ${y - 6}L${x + 1.4} ${y - 1.4}L${x + 6} ${y}L${x + 1.4} ${y + 1.4}L${x} ${y + 6}L${x - 1.4} ${y + 1.4}L${x - 6} ${y}L${x - 1.4} ${y - 1.4}Z" fill="#FFF8E6" style="--d:${(k * .7).toFixed(1)}s"/>`).join('')}</g>
   </svg>`;
 }
+/* ===================== التقارير: منحنى التقدم من البداية إلى التسليم ===================== */
+function progressData(p) {
+  const t = today(), byDay = {};
+  p.log.forEach(e => { if (!validIso(e.date)) return; const d = byDay[e.date] || (byDay[e.date] = { w: 0, r: 0 }); d.w += num(e.written); d.r += num(e.read); });
+  const logged = Object.keys(byDay).sort((a, b) => dnum(a) - dnum(b));
+  const target = effTarget(p), base = Math.max(0, writtenTotal(p) - sum(p.log, e => num(e.written)));
+  let start = validIso(p.startDate) ? p.startDate : t; if (logged[0] && dnum(logged[0]) < dnum(start)) start = logged[0];
+  const end = validIso(p.deadline) && dnum(p.deadline) > dnum(t) ? p.deadline : t;
+  const n = dnum(end) - dnum(start) + 1, ti = clamp(dnum(t) - dnum(start), 0, n - 1);
+  const wd = p.workDays.length ? p.workDays : DEFAULT_WORKDAYS;
+  const cum = [], act = []; let c = base;
+  for (let i = 0; i <= ti; i++) { const iso = addDays(start, i), d = byDay[iso]; c += d ? d.w : 0; cum.push(c); act.push(d && (d.w > 0 || d.r > 0) ? Math.max(1, d.w) : wd.includes(weekday(iso)) ? 0 : -1); }
+  const firstAct = act.findIndex(v => v > 0);
+  let activeDays = 0, workDays = 0, gap = 0, maxGap = 0;
+  act.forEach((v, i) => { if (v > 0) { activeDays++; workDays++; gap = 0; } else if (v === 0 && firstAct >= 0 && i > firstAct && i < ti) { workDays++; gap++; maxGap = Math.max(maxGap, gap); } });
+  const look = Math.min(30, ti + 1), recent = cum[ti] - (ti - look >= 0 ? cum[ti - look] : base);
+  const pace = recent / look, remain = Math.max(0, target - cum[ti]);
+  const eta = remain <= 0 ? t : pace > 0.05 ? addDays(t, Math.ceil(remain / pace)) : '';
+  return { start, end, n, ti, cum, act, target, base, pace, eta, activeDays, workDays, maxGap, deadline: p.deadline, startPlan: validIso(p.startDate) ? p.startDate : start };
+}
+function progressReport(p) {
+  const D = progressData(p), W_ = 340, H_ = 190, L = 8, R = 332, T = 18, B = 150;
+  const ymax = Math.max(D.target, D.cum[D.ti] || 0, 1) * 1.08;
+  const X = i => R - (R - L) * (i / Math.max(1, D.n - 1)), Y = v => B - (B - T) * (v / ymax);
+  const pts = D.cum.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
+  const area = pts.length ? `M${X(0).toFixed(1)},${B} L${pts.join(' L')} L${X(D.ti).toFixed(1)},${B}Z` : '';
+  const ps = dnum(D.startPlan) - dnum(D.start), pe = dnum(D.deadline) - dnum(D.start);
+  const plan = validIso(D.deadline) ? `M${X(ps).toFixed(1)},${Y(D.base).toFixed(1)} L${X(pe).toFixed(1)},${Y(D.target).toFixed(1)}` : '';
+  const proj = D.pace > 0.05 && D.ti < D.n - 1 ? `M${X(D.ti).toFixed(1)},${Y(D.cum[D.ti]).toFixed(1)} L${X(D.n - 1).toFixed(1)},${Y(Math.min(ymax / 1.08 * 1.2, D.cum[D.ti] + D.pace * (D.n - 1 - D.ti))).toFixed(1)}` : '';
+  const bw = Math.max(.6, (R - L) / D.n - .4);
+  const fa = D.act.findIndex(v => v > 0);
+  const strip = D.act.map((v, i) => v === -1 || (v === 0 && (fa < 0 || i < fa || i === D.ti)) ? '' : `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${v > 0 ? 160 : 168}" width="${bw.toFixed(2)}" height="${v > 0 ? 12 : 4}" rx="${Math.min(1, bw / 2).toFixed(1)}" class="${v > 0 ? 'pa' : 'pn'}"/>`).join('');
+  const done = D.cum[D.ti] || 0, pctDone = Math.round(done / Math.max(1, D.target) * 100);
+  const actPct = D.workDays ? Math.round(D.activeDays / Math.max(1, D.workDays) * 100) : 0;
+  const spark = (arr, cls) => { if (arr.length < 2) return ''; const mx = Math.max(...arr, 1); return `<svg class="kspark ${cls}" viewBox="0 0 60 18" aria-hidden="true"><polyline points="${arr.map((v, i) => `${(60 - 60 * i / (arr.length - 1)).toFixed(1)},${(17 - 15 * v / mx).toFixed(1)}`).join(' ')}"/></svg>`; };
+  const last14 = D.act.slice(-14).map(v => Math.max(0, v)), cum30 = D.cum.slice(-30);
+  const etaTxt = !D.eta ? 'سجّل صفحات أيامك ليقدّر لك مَسار موعد الإتمام.' : D.cum[D.ti] >= D.target ? 'بلغت الهدف المكتوب. بارك الله في جهدك.'
+    : (() => { const df = dnum(D.deadline) - dnum(D.eta); return `بإيقاعك في آخر ${cw(Math.min(30, D.ti + 1), W.day)} (${ar((Math.round(D.pace * 10) / 10).toString())} صفحة يوميًا) تُتمّ الكتابة نحو <b>${fmtShort(D.eta)}</b>، ${df >= 0 ? `قبل موعدك بـ${cw(df, W.day)}` : `بعد موعدك بـ${cw(-df, W.day)}`}.`; })();
+  return `<div class="kpis3">
+    <div class="kpi"><small>أيام النشاط</small><b>${ar(D.activeDays)}</b><span class="kb ${actPct >= 60 ? 'up' : 'dn'}">${ar(actPct)}٪ انتظام</span>${spark(last14, 'g')}</div>
+    <div class="kpi"><small>الصفحات المكتوبة</small><b>${ar(done)}</b><span class="kb up">${ar(pctDone)}٪ من الهدف</span>${spark(cum30, 'g')}</div>
+    <div class="kpi"><small>أطول انقطاع</small><b>${cw(D.maxGap, W.day)}</b><span class="kb ${D.maxGap > 7 ? 'dn' : 'up'}">${D.maxGap > 7 ? 'تجنّب تكراره' : 'إيقاع ثابت'}</span></div>
+  </div>
+  <div class="card pcurve">
+    <div class="between"><div class="sec-title">منحنى التقدم</div><span class="xs muted">من البداية إلى التسليم</span></div>
+    <svg class="pchart" viewBox="0 0 ${W_} ${H_}" role="img" aria-label="منحنى الصفحات المكتوبة: ${ar(done)} من ${ar(D.target)}" data-start="${D.start}" data-c="${D.cum.join(',')}" data-n="${D.n}">
+      <defs><linearGradient id="pcA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C8A68" stop-opacity=".35"/><stop offset="1" stop-color="#2C8A68" stop-opacity="0"/></linearGradient></defs>
+      ${[0.33, 0.66, 1].map(f => `<line x1="${L}" x2="${R}" y1="${Y(D.target * f).toFixed(1)}" y2="${Y(D.target * f).toFixed(1)}" class="pg"/><text x="${R}" y="${(Y(D.target * f) - 3).toFixed(1)}" class="pyl">${ar(Math.round(D.target * f))}</text>`).join('')}
+      ${plan ? `<path d="${plan}" class="pplan"/>` : ''}
+      <path d="${area}" fill="url(#pcA)"/><polyline points="${pts.join(' ')}" class="pline"/>
+      ${proj ? `<path d="${proj}" class="pproj"/>` : ''}
+      <line x1="${X(D.ti).toFixed(1)}" x2="${X(D.ti).toFixed(1)}" y1="${T}" y2="${B}" class="ptoday"/><circle cx="${X(D.ti).toFixed(1)}" cy="${Y(done).toFixed(1)}" r="4.5" class="pdot"/>
+      <text x="${X(D.ti).toFixed(1)}" y="12" class="pxl">اليوم</text>
+      <g class="pstrip">${strip}</g>
+      <text x="${R}" y="186" class="pxl end">${fmtShort(D.start)}</text><text x="${L}" y="186" class="pxl start">${validIso(D.deadline) ? 'التسليم ' + fmtShort(D.deadline) : ''}</text>
+      <g class="ptip" opacity="0"><line y1="${T}" y2="${B}" class="ptipl"/><rect rx="7" height="22" y="${T - 2}" class="ptipb"/><text y="${T + 13}" class="ptipt"></text></g>
+    </svg>
+    <div class="plegend"><span><i class="lg-a"></i>ما كتبته</span><span><i class="lg-p"></i>الخطة</span><span><i class="lg-j"></i>إيقاعك الحالي</span><span><i class="lg-s"></i>يوم نشاط</span><span><i class="lg-n"></i>يوم عمل بلا تسجيل</span></div>
+    <p class="small" style="margin:10px 0 0;line-height:1.8">${etaTxt}</p>
+  </div>`;
+}
+/* لمس المنحنى يُظهر التاريخ والعدد */
+document.addEventListener('pointermove', e => { const sv = e.target.closest?.('.pchart'); if (sv) chartTip(sv, e); }, { passive: true });
+document.addEventListener('pointerdown', e => { const sv = e.target.closest?.('.pchart'); if (sv) chartTip(sv, e); }, { passive: true });
+function chartTip(sv, e) {
+  const r = sv.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * 340, c = sv.dataset.c.split(',').map(Number), n = +sv.dataset.n;
+  const i = clamp(Math.round((332 - vx) / 324 * (n - 1)), 0, c.length - 1), x = 332 - 324 * i / Math.max(1, n - 1);
+  const g = $('.ptip', sv), tx = `${fmtShort(addDays(sv.dataset.start, i))} · ${cw(c[i], W.page)}`;
+  const t = $('.ptipt', g); t.textContent = tx; const w = Math.min(220, tx.length * 6.4 + 16), bx = clamp(x - w / 2, 2, 338 - w);
+  $('.ptipl', g).setAttribute('x1', x); $('.ptipl', g).setAttribute('x2', x); $('.ptipb', g).setAttribute('x', bx); $('.ptipb', g).setAttribute('width', w); t.setAttribute('x', bx + w / 2);
+  g.setAttribute('opacity', 1); clearTimeout(chartTip.t); chartTip.t = setTimeout(() => g.setAttribute('opacity', 0), 2600);
+}
 /* ===================== قلب صفحة اليوم: الزجاجة والمؤشر ===================== */
 const coreName = () => ({ glass: 'الزجاجة', gauge: 'المؤشر' })[state.core] || 'الزجاجة';
 const mixRgb = (a, b, t, al) => `rgba(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')},${al})`;
@@ -2101,6 +2229,93 @@ function updateOrb() {
   coreKick();
 }
 
+/* ===================== ساعة التركيز: زجاجية في المقدمة وما خلفها مغبّش ===================== */
+const focusFull = () => state.ui.focusFull !== false;
+let fxLock = null;
+function openFocus() {
+  if ($('#focusOv')) return updateFocus();
+  const p = activeProject(), ch = p && p.chapters.find(x => x.status === 'قيد الكتابة' && x.level !== 'باب');
+  const ov = document.createElement('div'); ov.id = 'focusOv'; ov.className = 'fx'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'ساعة التركيز');
+  ov.innerHTML = `<div class="fx-card">
+    <div class="fx-k" id="fxK"></div>
+    <div class="fx-time" id="fxTime" dir="ltr"></div>
+    <div class="fx-sub">${esc(ch ? ch.title : p ? p.title : 'جلسة عمل مركّز')}</div>
+    <button class="fx-power" data-fx="toggle" aria-label="إيقاف مؤقت أو استئناف"><span class="fx-waves" aria-hidden="true"><i></i><i></i><i></i></span><svg class="fx-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="100" class="tr"/><circle cx="50" cy="50" r="46" pathLength="100" class="pr" id="fxRing"/></svg><span class="fx-ic">${ic('power')}</span></button>
+    <div class="fx-lbl" id="fxLbl"></div>
+    <div class="fx-row"><button data-fx="min">${ic('chev', 'sm')} تصغير</button><button data-fx="end">إنهاء الجلسة</button></div>
+  </div>`;
+  document.body.appendChild(ov); document.body.classList.add('fx-on');
+  ov.addEventListener('click', e => {
+    const a = e.target.closest('[data-fx]')?.dataset.fx; if (!a) return; haptic();
+    if (a === 'toggle') A.timerToggle(true);
+    if (a === 'min') closeFocus();
+    if (a === 'end') { closeFocus(); A.timerReset(); }
+  });
+  try { navigator.wakeLock?.request('screen').then(l => fxLock = l).catch(() => {}); } catch (e) {}
+  updateFocus();
+}
+function closeFocus(msg) {
+  const ov = $('#focusOv'); if (!ov) return;
+  const go = () => { ov.classList.add('out'); setTimeout(() => ov.remove(), 280); document.body.classList.remove('fx-on'); try { fxLock?.release(); } catch (e) {} fxLock = null; };
+  if (msg) { $('#fxK', ov).textContent = '// أتممت الجلسة'; $('#fxTime', ov).textContent = '00:00'; $('#fxRing', ov).setAttribute('stroke-dasharray', '100 100'); $('#fxLbl', ov).textContent = msg; ov.classList.add('done'); setTimeout(go, 2600); } else go();
+}
+function updateFocus() {
+  const ov = $('#focusOv'); if (!ov) return;
+  const T = state.timer, s = Math.ceil(timerRemaining() / 1000), run = !!T.startedAt;
+  $('#fxTime', ov).textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+  $('#fxK', ov).textContent = run ? '// متّصل بهدفك' : '// متوقفة مؤقتًا';
+  $('#fxLbl', ov).textContent = run ? 'أغلقتَ المشتتات. المس الزر لإيقاف مؤقت' : 'المس الزر لتعود إلى التركيز';
+  ov.classList.toggle('run', run);
+  const fr = clamp(1 - timerRemaining() / (T.duration * 60000), 0, 1); $('#fxRing', ov).setAttribute('stroke-dasharray', `${(fr * 100).toFixed(2)} 100`);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#focusOv')) closeFocus(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#focusOv') && !fxLock) try { navigator.wakeLock?.request('screen').then(l => fxLock = l).catch(() => {}); } catch (e) {} });
+/* ===================== خلفيات مَسار للجوال والآيباد والحاسب ===================== */
+const WP_SIZES = { phone: [1290, 2796, 'الجوال'], ipad: [2048, 2732, 'الآيباد'], desk: [2880, 1800, 'الحاسب'] };
+function wpStar(ctx, x, y, r) { ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = Math.PI / 8 * i, rr = i % 2 ? r * .55 : r; ctx.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } ctx.closePath(); ctx.stroke(); }
+function drawWallpaper(cv, kind, style) {
+  const [W0, H0] = WP_SIZES[kind], ctx = cv.getContext('2d'); cv.width = W0; cv.height = H0;
+  const land = W0 > H0, tab = !land && H0 / W0 < 1.6, u = (land ? Math.min(W0, H0) : Math.min(W0, H0 * .55)) / 1000, p = activeProject(), c = p ? calc(p) : null;
+  const g = ctx.createLinearGradient(0, 0, 0, H0); g.addColorStop(0, '#12382F'); g.addColorStop(.55, '#0B2620'); g.addColorStop(1, '#061712'); ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+  ctx.save(); ctx.strokeStyle = 'rgba(226,201,143,.05)'; ctx.lineWidth = 1.4 * u; const st = 120 * u;
+  for (let y = st / 2; y < H0; y += st) for (let x = ((y / st) % 2 ? st : st / 2); x < W0; x += st) wpStar(ctx, x, y, 26 * u); ctx.restore();
+  const bx = land ? W0 * .3 : W0 / 2, by = land ? H0 * .52 : tab ? H0 * .76 : H0 * .73, R = (land ? 170 : 150) * u;
+  const glow = ctx.createRadialGradient(bx, by, R * .2, bx, by, R * 4.2); glow.addColorStop(0, 'rgba(95,200,160,.30)'); glow.addColorStop(1, 'rgba(95,200,160,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, W0, H0);
+  ctx.save(); for (let k = 1; k <= 5; k++) { ctx.strokeStyle = `rgba(127,209,174,${.34 - k * .055})`; ctx.lineWidth = 2.2 * u; ctx.beginPath(); ctx.ellipse(bx, by + R * .55, R * (1.1 + k * .42), R * (.34 + k * .14), 0, 0, Math.PI * 2); ctx.stroke(); } ctx.restore();
+  const pill = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+  const ph = R * 2.7, pw = R * 1.55; pill(bx - pw / 2, by - ph / 2, pw, ph, pw / 2);
+  const pg = ctx.createLinearGradient(bx - pw / 2, 0, bx + pw / 2, 0); pg.addColorStop(0, 'rgba(255,255,255,.10)'); pg.addColorStop(.5, 'rgba(255,255,255,.03)'); pg.addColorStop(1, 'rgba(255,255,255,.12)');
+  ctx.fillStyle = 'rgba(8,26,21,.75)'; ctx.fill(); ctx.fillStyle = pg; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 2 * u; ctx.stroke();
+  const cy2 = by + ph * .14, r2 = pw * .38, bg2 = ctx.createRadialGradient(bx - r2 * .3, cy2 - r2 * .4, r2 * .1, bx, cy2, r2);
+  bg2.addColorStop(0, '#5B6A64'); bg2.addColorStop(1, '#1C2A25'); ctx.fillStyle = bg2; ctx.beginPath(); ctx.arc(bx, cy2, r2, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(127,209,174,.9)'; ctx.lineWidth = 3.2 * u; ctx.shadowColor = 'rgba(127,209,174,.8)'; ctx.shadowBlur = 18 * u; ctx.beginPath(); ctx.arc(bx, cy2, r2 + 6 * u, 0, Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = '#F5F0E4'; ctx.lineWidth = 7 * u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(bx, cy2 + 4 * u, r2 * .42, -Math.PI / 2 + .75, -Math.PI / 2 - .75 + Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(bx, cy2 - r2 * .52); ctx.lineTo(bx, cy2 - r2 * .05); ctx.stroke();
+  ctx.fillStyle = 'rgba(127,209,174,.95)'; ctx.beginPath(); ctx.arc(bx, by - ph * .3, 5 * u, 0, Math.PI * 2); ctx.fill();
+  ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.fillStyle = 'rgba(245,240,228,.8)'; ctx.font = `600 ${26 * u}px Plex`; ctx.fillText('أغلق المشتتات', bx, by - ph * .16);
+  ctx.fillStyle = 'rgba(245,240,228,.55)'; ctx.font = `500 ${22 * u}px Plex`; ctx.fillText('ركّز على هدفك', bx, by + ph / 2 + 70 * u);
+  const tx = land ? W0 * .66 : W0 / 2; let ty = land ? H0 * .3 : tab ? H0 * .24 : H0 * .33;
+  ctx.fillStyle = '#C9A866'; ctx.font = `700 ${46 * u}px Amiri`; ctx.fillText('مَسار', tx, ty); ty += 70 * u;
+  ctx.fillStyle = '#7FD1AE'; ctx.font = `600 ${30 * u}px Plex`; ctx.fillText('// مُتّصل بهدفك', tx, ty); ty += 40 * u;
+  const personal = style === 'me' && p && c && c.daysLeft >= 0;
+  if (personal) {
+    ctx.fillStyle = '#FBF8F0'; ctx.font = `600 ${230 * u}px Plex`; ctx.fillText(ar(c.daysLeft), tx, ty + 210 * u); ty += 290 * u;
+    ctx.fillStyle = 'rgba(245,240,228,.8)'; ctx.font = `500 ${34 * u}px Plex`; ctx.fillText('يومًا حتى تسليم رسالتك', tx, ty); ty += 64 * u;
+    ctx.fillStyle = 'rgba(245,240,228,.55)'; ctx.font = `500 ${26 * u}px Plex`; ctx.fillText(`${fmtShort(p.deadline).replace(/\u00A0/g, ' ')}  ·  ${ar(Math.round(c.donePct))}٪ أنجزت`, tx, ty); ty += 70 * u;
+    ctx.fillStyle = 'rgba(245,240,228,.9)'; ctx.font = `700 ${40 * u}px Amiri`;
+    const words = p.title.split(/\s+/), lines = []; let ln = ''; const maxW = (land ? W0 * .5 : W0 * .8);
+    words.forEach(w => { const tt = ln ? ln + ' ' + w : w; if (ctx.measureText(tt).width > maxW && ln) { lines.push(ln); ln = w; } else ln = tt; }); if (ln) lines.push(ln);
+    lines.slice(0, 2).forEach((l, i) => ctx.fillText(l + (i === 1 && lines.length > 2 ? '…' : ''), tx, ty + i * 56 * u));
+  } else {
+    ctx.fillStyle = '#FBF8F0'; ctx.font = `700 ${120 * u}px Amiri`; ctx.fillText('أغلق المشتتات', tx, ty + 140 * u); ty += 230 * u;
+    ctx.fillStyle = 'rgba(245,240,228,.75)'; ctx.font = `700 ${50 * u}px Amiri`; ctx.fillText('وامضِ في مسارك', tx, ty);
+  }
+}
+const WP = { kind: 'phone', style: 'me' };
+async function wpRender() {
+  const cv = $('#wpCv'); if (!cv) return;
+  try { await Promise.all(['600 40px Plex', '500 40px Plex', '700 40px Amiri'].map(f => document.fonts.load(f, 'مسار ١٢٣'))); } catch (e) {}
+  drawWallpaper(cv, WP.kind, WP.style);
+}
 /* ===================== التنقل والإطار ===================== */
 const TABS = {
   researcher: [['today', 'اليوم', 'today'], ['plan', 'الخطة', 'plan'], ['juth', 'الجذاذات', 'cards'], ['ai', 'المساعد', 'spark'], ['sup', 'المشرف', 'notes']],
@@ -2307,7 +2522,7 @@ function needsBackupNudge() {
 }
 
 /* ===================== الباحث: الخطة ===================== */
-const PSECS = p => [['chapters', 'الفصول', p.chapters.length], ['stages', 'المراحل', 0], ['ms', 'المهام', p.milestones.filter(m => !m.done).length], ['log', 'السجل', 0]];
+const PSECS = p => [['chapters', 'الفصول', p.chapters.length], ['stages', 'المراحل', 0], ['ms', 'المهام', p.milestones.filter(m => !m.done).length], ['log', 'التقارير', 0]];
 function viewPlan() {
   const p = activeProject();
   if (!p) return noProject();
@@ -2354,7 +2569,7 @@ function viewPlan() {
       <div class="between"><div class="sec-title">المهام المرحلية</div><button class="btn soft" data-act="newMs">${ic('plus', 'sm')} إضافة</button></div>
       <div class="list" style="margin-top:8px">${ms}</div>
     </div>` : ''}
-  ${psec === 'log' ? `<div class="card">
+  ${psec === 'log' ? `${progressReport(p)}<div class="card">
     <div class="between"><div class="sec-title">سجل الإنجاز اليومي</div><button class="btn soft" data-act="logSheet">${ic('plus', 'sm')} سجّل</button></div>
     <div class="list" style="margin-top:6px">${logHtml}</div>
   </div>` : ''}
@@ -2647,6 +2862,7 @@ function timerRemaining() {
 }
 function updateTimerUI() {
   updateOrb();
+  updateFocus();
   const txt = $('#timerText'), btn = $('#timerBtn');
   if (!txt) return;
   const ms = timerRemaining(), s = Math.ceil(ms / 1000);
@@ -2668,6 +2884,7 @@ function finishTimer() {
   save(); render();
   try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
   toast(`أحسنت. سُجّلت ${cw(T.duration, W.minute)} من العمل المركّز.`);
+  closeFocus(`سُجّلت ${cw(T.duration, W.minute)} من العمل المركّز. بارك الله في وقتك.`);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state.timer.startedAt) { if (timerRemaining() <= 0) finishTimer(); else updateTimerUI(); } });
 
@@ -3033,7 +3250,7 @@ function settingsBody() {
   <div id="trustWrap">${trustCard()}</div>
   <div class="accs">
   ${acc(`${ic('users', 'sm')} حسابك ووضعك`, 'اسمك وصفتك، وباحث أو مشرف', `<div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div><div style="margin-top:12px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div></div>`)}
-  ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gauge', 'المؤشر']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div><div class="xs muted" style="margin-top:4px">وتتنقل بينهما أيضًا بسحب الشكل يمينًا أو يسارًا.</div></div>
+  ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><button type="button" class="btn soft" data-act="wallpapers" style="width:100%;justify-content:center">${ic('image', 'sm')} خلفيات مَسار لشاشتك</button></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gauge', 'المؤشر']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div><div class="xs muted" style="margin-top:4px">وتتنقل بينهما أيضًا بسحب الشكل يمينًا أو يسارًا.</div></div>
   <div><span class="lbl">السائل في الزجاجة</span><div class="seg" id="setTilt" style="max-width:300px">${[['on', 'يميل مع الجوال'], ['off', 'ثابت']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.tilt ? 'on' : 'off') === k}">${l}</button>`).join('')}</div></div>
   <div><span class="lbl">ساعات يومك في المؤشر</span><div class="row" style="gap:8px;align-items:center"><select class="input" id="dFrom" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${(num(state.settings.dayFrom) || 8) === h ? 'selected' : ''}>من ${ar(h)}:٠٠</option>`).join('')}</select><select class="input" id="dTo" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => h + 1).map(h => `<option value="${h}" ${(num(state.settings.dayTo) || 22) === h ? 'selected' : ''}>إلى ${ar(h)}:٠٠</option>`).join('')}</select></div><div class="xs muted" style="margin-top:4px">تسير النقطة المضيئة في المؤشر خلال هذه الساعات، لتعرف أين ينبغي أن تكون الآن.</div></div>
   <div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div></div>`)}
@@ -3644,6 +3861,25 @@ const A = {
     const msg = `السلام عليكم ورحمة الله، اطّلعت على تقريرك الأخير، فبارك الله في جهدك وزادك توفيقًا وسدادًا. واصل على هذا المسار.\n— مَسار`;
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   },
+  wallpapers() {
+    const ov = openSheet('خلفيات مَسار', `<p class="small muted" style="margin:0 0 10px">خلفية لشاشتك تذكّرك بهدفك: أغلق المشتتات وامضِ في مسارك. مجانية، وتُصنع على جهازك.</p>
+      <div class="seg" id="wpKind">${Object.entries(WP_SIZES).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${WP.kind === k}">${v[2]}</button>`).join('')}</div>
+      <div class="seg" id="wpStyle" style="margin-top:8px">${[['me', 'بأيامك المتبقية'], ['gen', 'عبارة عامة']].map(([k, l]) => `<button type="button" data-s="${k}" aria-pressed="${WP.style === k}">${l}</button>`).join('')}</div>
+      <div class="wp-prev"><canvas id="wpCv"></canvas></div>
+      <p class="xs muted" style="margin:8px 0 0;line-height:1.8">على آيفون وآيباد: اختر «حفظ الصورة»، ثم افتحها في الصور، ومن زر المشاركة اختر «استخدام كخلفية». أعِد صنعها متى شئت لتتحدث أيامك المتبقية.</p>`,
+      `<button class="btn primary" data-wpsave>${ic('image', 'sm')} احفظ الصورة</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    $$('#wpKind button', ov).forEach(b => b.onclick = () => { WP.kind = b.dataset.k; $$('#wpKind button', ov).forEach(x => x.setAttribute('aria-pressed', String(x === b))); wpRender(); });
+    $$('#wpStyle button', ov).forEach(b => b.onclick = () => { WP.style = b.dataset.s; $$('#wpStyle button', ov).forEach(x => x.setAttribute('aria-pressed', String(x === b))); wpRender(); });
+    $('[data-wpsave]', ov).onclick = async () => {
+      await wpRender(); const cv = $('#wpCv');
+      cv.toBlob(async bl => {
+        if (!bl) return; const name = `masar-${WP.kind}.png`, file = new File([bl], name, { type: 'image/png' });
+        try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'خلفية مَسار' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('حُفظت الخلفية');
+      }, 'image/png');
+    };
+    wpRender();
+  },
   coreSwitch(d) {
     const v = d.v || (state.core === 'glass' ? 'gauge' : 'glass'); if (v === state.core) return;
     state.core = v; GL.lvl = null; GA.prevLit = null; save(); haptic(); vt(render);
@@ -3663,10 +3899,13 @@ const A = {
     const T = state.timer, active = T.startedAt || T.elapsedMs;
     const ov = openSheet('جلسة التركيز', `<p class="small muted" style="margin-bottom:12px">جلسة عمل مركّز تبعد فيها المشتتات. تبدأها من زر الجلسة تحت ${coreName()}، ويدور حولها خيط ذهبي حتى تنتهي.</p>
       <div class="lbl">المدة</div><div class="seg" id="tmDur">${[25, 45, 60, 90].map(m => `<button type="button" data-m="${m}" aria-pressed="${T.duration === m}" ${active ? 'disabled' : ''}>${ar(m)} د</button>`).join('')}</div>
-      ${active ? '<p class="xs muted" style="margin-top:8px">لتغيير المدة أنهِ الجلسة الحالية أولًا.</p>' : ''}`,
+      ${active ? '<p class="xs muted" style="margin-top:8px">لتغيير المدة أنهِ الجلسة الحالية أولًا.</p>' : ''}
+      <div class="lbl" style="margin-top:14px">ساعة التركيز</div><div class="seg" id="tmFull">${[['on', 'بملء الشاشة'], ['off', 'في الصفحة فقط']].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${(focusFull() ? 'on' : 'off') === k}">${l}</button>`).join('')}</div>
+      <p class="xs muted" style="margin-top:6px">بملء الشاشة: تظهر ساعة زجاجية للعد التنازلي، ويغبش ما خلفها، وتبقى الشاشة مضيئة حتى تنتهي الجلسة.</p>`,
       `${active ? '<button class="btn soft" data-rst>أنهِ الجلسة</button>' : ''}<button class="btn primary" data-act="closeSheet">تم</button>`);
     $$('#tmDur button', ov).forEach(b => b.onclick = () => { if (active) return; T.duration = +b.dataset.m; save(); $$('#tmDur button', ov).forEach(x => x.setAttribute('aria-pressed', String(x === b))); updateTimerUI(); haptic(); });
     $('[data-rst]', ov)?.addEventListener('click', () => { closeSheet(); A.timerReset(); });
+    $$('#tmFull button', ov).forEach(b => b.onclick = () => { state.ui.focusFull = b.dataset.f === 'on'; save(); $$('#tmFull button', ov).forEach(x => x.setAttribute('aria-pressed', String(x === b))); haptic(); });
   },
   taskDue(d) {
     if (d.v === 'pick') {
@@ -3807,13 +4046,15 @@ const A = {
   copyBib() { copyText(state.sources.slice().sort((a, b) => a.title.localeCompare(b.title, 'ar')).map((s, i) => `${ar(i + 1)}. ${bibOf(s)}`).join('\n'), 'نُسخت قائمة المصادر'); },
   exportBib() { deliverFile(bibDocx(), 'قائمة المصادر والمراجع.docx').then(ok => ok && toast('صُدّرت القائمة إلى Word')); },
   timerDur(d) { if (state.timer.startedAt || state.timer.elapsedMs) { toast('أعد ضبط المؤقت أولًا'); return; } state.timer.duration = num(d.m); save(); render(); },
-  timerToggle() {
+  timerToggle(fromFocus) {
     const T = state.timer, p = activeProject();
+    if (fromFocus !== true && focusFull() && T.startedAt && !$('#focusOv')) return openFocus();
     if (T.startedAt) { T.elapsedMs += Date.now() - T.startedAt; T.startedAt = null; }
     else { T.startedAt = Date.now(); T.projectId = p?.id || null; }
     save(); updateTimerUI(); timerLoop();
+    if (T.startedAt && focusFull() && fromFocus !== true) openFocus();
   },
-  timerReset() { Object.assign(state.timer, { startedAt: null, elapsedMs: 0 }); clearInterval(timerTick); save(); render(); },
+  timerReset() { Object.assign(state.timer, { startedAt: null, elapsedMs: 0 }); clearInterval(timerTick); closeFocus(); save(); render(); },
   manualSession() {
     const ov = openSheet('تسجيل جلسة يدويًا', `<div class="field"><label for="msMin">مدة الجلسة بالدقائق</label><input class="input" id="msMin" type="number" inputmode="numeric" min="1" value="30" /></div><div class="hint">تظهر في سجلك أنها مسجّلة يدويًا.</div>`, `<button class="btn primary" data-ok>حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
     $('[data-ok]', ov).onclick = () => { const m = Math.round(num(val('msMin'))); if (m < 1) return; activeProject().sessions.push({ id: uid('ss'), date: today(), minutes: m, manual: true }); save(); closeSheet(); render(); toast(`سُجّلت ${cw(m, W.minute)}`); };
@@ -4220,7 +4461,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '5.6';
+  const V = '5.7';
   if (PREVIEW || state.seenVer === V) return;
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
@@ -4231,9 +4472,9 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
       ['compass', 'بوصلة مَسار', 'عند كل دخول تجيبك عن سؤال واحد: ما أهم ما ينبغي فعله الآن؟'],
       ['users', 'مسارك الإشرافي', 'خرزة لكل طالب، و«بانتظار كلمتك» مرتّبة: المدد النظامية أولًا، ثم ما ينتظر منك.']
     ] : [
-      ['today', 'الزجاجة المطوّرة', 'يُصبّ السائل ويتموّج عند التسجيل، ويدفأ لونه كلما اقتربت من وردك، وتصعد فيه فقاعات أثناء الجلسة. ويمكن أن يميل مع جوالك من الإعدادات.'],
-      ['clock', 'مؤشر الورد', 'شكل جديد: لمبة لكل صفحة تضيء حين تتمّها، ونقطة تسير مع ساعات يومك لتعرف أين ينبغي أن تكون الآن.'],
-      ['spark', 'تنقّل بينهما', 'اسحب الشكل يمينًا أو يسارًا، أو اختر من الزرّين تحته.']
+      ['power', 'ساعة التركيز', 'حين تبدأ جلسة تظهر ساعة زجاجية للعد التنازلي في المقدمة، ويغبش ما خلفها، وتبقى الشاشة مضيئة.'],
+      ['chart', 'منحنى التقدم', 'في الخطة ← التقارير: ما كتبته منذ البداية مقابل خطتك، وأيام نشاطك وأيام انقطاعك، وموعد الإتمام المتوقع بإيقاعك.'],
+      ['image', 'خلفيات مَسار', 'خلفية مجانية للجوال والآيباد والحاسب تذكّرك بهدفك، من الإعدادات ← المظهر والقراءة.']
     ]).map(([i, t, d]) => `<div class="wn">${ic(i)}<div><b>${t}</b><div class="small muted">${d}</div></div></div>`).join('');
     const ov = openSheet('الجديد في مَسار', `<div class="wn-list">${li}</div>`, `${r ? `<button class="btn soft" data-rem>${ic('bell', 'sm')} ذكّرني يوميًا</button>` : ''}<button class="btn primary" data-act="closeSheet">ابدأ</button>`);
     $('[data-rem]', ov)?.addEventListener('click', () => { closeSheet(); dailyRemind(); });
