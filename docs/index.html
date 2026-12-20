@@ -521,7 +521,7 @@ html.is-desk .jcard .item-acts .btn.icon{opacity:.3;transition:opacity .2s}
 html.is-desk .jcard:hover .item-acts .btn.icon,html.is-desk .jcard .item-acts .btn.icon:focus-visible{opacity:1}
 /* المشرف: «بانتظار كلمتك» عمود العمل، والنبض بجانبه */
 html.is-desk .suph{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:48px;align-items:start;padding-bottom:40px}
-html.is-desk .suph>.greet,html.is-desk .suph>.bead-wrap,html.is-desk .suph>.core-acts,html.is-desk .suph>.bl-empty,html.is-desk .suph>.sup-start{grid-column:2}
+html.is-desk .suph>.greet,html.is-desk .suph>.bead-wrap,html.is-desk .suph>.sv-wrap,html.is-desk .suph>.core-acts,html.is-desk .suph>.bl-empty,html.is-desk .suph>.sup-start{grid-column:2}
 html.is-desk .suph>.nh,html.is-desk .suph>.needs,html.is-desk .suph>.fruits{grid-column:1}
 html.is-desk .suph>.nh{grid-row:1;margin-top:0}
 html.is-desk .suph>.needs{grid-row:2/span 3}
@@ -538,6 +538,46 @@ html.is-desk .sheet{max-width:500px;height:100vh;max-height:100vh;border-radius:
 html.is-desk .overlay.open .sheet{transform:none}
 html.is-desk .sheet .grab{display:none}
 .kbd-b{font-family:inherit;font-size:12.5px;font-weight:600;background:var(--soft);border:1px solid var(--border);border-bottom-width:2px;border-radius:8px;padding:3px 9px;white-space:nowrap}
+/* ===== مدار الإشراف ===== */
+.sv-wrap{margin:10px auto 0;max-width:420px}
+.orbit{display:block;width:min(74vw,310px);height:auto;margin:0 auto;overflow:visible}
+.ob-zone{stroke:none}.ob-zone.far{fill:rgba(185,154,97,.07)}.ob-zone.mid{fill:rgba(185,154,97,.08)}.ob-zone.near{fill:rgba(44,138,104,.08)}
+.ob-ring{fill:none;stroke:rgba(185,154,97,.45);stroke-width:1}.ob-ring.lim{stroke-dasharray:2 5;stroke:rgba(185,154,97,.8)}
+.ob-sweep{transform-origin:160px 160px;animation:obSweep 14s linear infinite}
+.ob-sweep path{fill:url(#obSw);fill:rgba(44,138,104,.07)}
+@keyframes obSweep{to{transform:rotate(360deg)}}
+.ob-core{filter:drop-shadow(0 8px 14px rgba(14,47,39,.35))}
+.ob-n{font:700 22px 'IBM Plex Sans Arabic',sans-serif;fill:#F5F0E4;text-anchor:middle;direction:ltr;unicode-bidi:plaintext}
+.ob-l{font-size:10.5px;fill:rgba(245,240,228,.75);text-anchor:middle}
+.onode{cursor:pointer;animation:obFloat 6s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes obFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.on-trk{fill:none;stroke:rgba(28,36,32,.1);stroke-width:3}
+.on-pr{fill:none;stroke:#2C8A68;stroke-width:3;stroke-linecap:round}
+.on-core{fill:#FFFDF8;stroke:rgba(28,36,32,.12);stroke-width:1;filter:drop-shadow(0 3px 5px rgba(18,63,53,.25));transition:transform .2s}
+.onode.near .on-core{fill:#E9F4EF}.onode.edge .on-core{fill:#F6EBD3}.onode.far .on-core{fill:#F2EFE8}.onode.far .on-pr{stroke:#B99A61}
+.onode.adv .on-core{stroke-dasharray:3 2;stroke:#B99A61}
+.on-ini{font:700 13px 'IBM Plex Sans Arabic',sans-serif;fill:#123F35;text-anchor:middle;pointer-events:none}
+.on-nm{font-size:10.5px;fill:var(--muted);text-anchor:middle;pointer-events:none}
+.on-em{fill:#B8664A;stroke:#fff;stroke-width:1.5}
+.on-ping{fill:none;stroke:#C9A866;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:obPing 2.2s ease-out infinite}
+@keyframes obPing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.onode.sel .on-core{stroke:#123F35;stroke-width:2}
+.ob-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:11.5px;color:var(--muted);margin-top:4px}
+.ob-key .k{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px;vertical-align:-1px}
+.ob-key .k.near{background:#BFE0D2}.ob-key .k.edge{background:#EBD7A8}.ob-key .k.far{background:#E2DCCF}.ob-key .k.ring{border:2px solid #2C8A68;width:8px;height:8px}
+.ob-key .k.advk{border:1.5px dashed #B99A61;width:8px;height:8px}
+.ob-key .k.g-on{background:#7FD1AE}.ob-key .k.g-am{background:#E9CE8E}.ob-key .k.g-off{background:#CFC8B8}
+.sv-gauge{width:min(88vw,360px);margin:0 auto}
+.sv-gauge .gauge{cursor:default}
+.gl.amber{fill:#E9CE8E;filter:url(#gBloom)}
+.gauge .gl.on{fill:#7FD1AE}
+.gl.fresh{animation:glFresh 1.8s ease-in-out infinite}
+@keyframes glFresh{50%{fill:#fff}}
+.glamp{cursor:pointer}
+.g-em{fill:#E07B57}
+.sv-wrap .core-sw{display:flex;width:max-content;margin:8px auto 0}
+@media (prefers-reduced-motion:reduce){.ob-sweep,.onode,.on-ping,.gl.fresh{animation:none}}
+html.is-desk .suph>.sv-wrap{grid-column:2;grid-row:3}
 /* ===== نبض الأسبوع وموجز اللقاء ===== */
 .pulse{margin:18px auto 0;max-width:420px;text-align:right;background:var(--paper);border:1px solid var(--border);border-radius:20px;padding:14px 16px 12px}
 .pl-h{display:flex;justify-content:space-between;align-items:center}
@@ -1035,7 +1075,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '5.9';
+const APP_VERSION = '6.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -2786,6 +2826,50 @@ function harvestPrint(from, to, coded) {
   <div class="sig"><div>المشرف: ........................</div><div>التوقيع: ........................</div><div>اطلع رئيس القسم: ........................</div></div>`;
   setTimeout(() => window.print(), 60);
 }
+/* ===================== مؤشرات المشرف: المدار والمؤشر ===================== */
+const contactRatio = x => { const d = daysSince(lastContact(x)); return d === Infinity ? 1.6 : clamp(d / rhythm(), 0, 1.6); };
+const newReport = x => x.lastReport && validIso(x.lastReport.receivedAt) && (!validIso(x.reportSeen) || dnum(x.lastReport.receivedAt) > dnum(x.reportSeen));
+function supOrbit(act) {
+  const C = 160, R0 = 64, R1 = 142, n = act.length, inR = act.filter(x => daysSince(lastContact(x)) <= rhythm()).length;
+  const nodes = act.map((x, i) => {
+    const k = contactRatio(x), r = R0 + (R1 - R0) * (k / 1.6), a = (-90 + (360 / n) * i + (n > 1 ? 18 : 0)) * Math.PI / 180;
+    const cx = C + r * Math.cos(a), cy = C + r * Math.sin(a), st = studentStatus(x), pr = clamp(num(x.progress), 0, 100);
+    const cls = st.k === 'late' ? 'late' : k > 1 ? 'far' : k > .75 ? 'edge' : 'near';
+    const ini = esc((x.studentName || '؟').trim().charAt(0)), Cc = 2 * Math.PI * 17;
+    return `<g class="onode ${cls} ${x.rel === 'adv' ? 'adv' : ''} ${newReport(x) ? 'fresh' : ''}" data-act="beadTap" data-id="${x.id}" role="button" tabindex="0" style="--dl:-${(i * 1.3).toFixed(1)}s" aria-label="${esc(x.studentName)}: ${esc(st.label)}">
+      <g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})">${newReport(x) ? '<circle class="on-ping" r="17"/>' : ''}
+      <circle class="on-trk" r="17"/><circle class="on-pr" r="17" stroke-dasharray="${(Cc * pr / 100).toFixed(1)} ${Cc.toFixed(1)}" transform="rotate(-90)"/>
+      <circle class="on-core" r="12.5"/><text class="on-ini" dy="4.5">${ini}</text>${st.k === 'late' ? '<circle class="on-em" cx="11" cy="-11" r="4"/>' : ''}
+      ${n <= 8 ? `<text class="on-nm" y="31">${esc(x.studentName.replace(/\s*\(.*\)\s*/, '').split(/\s+/)[0])}</text>` : ''}</g></g>`;
+  }).join('');
+  return `<svg class="orbit" viewBox="0 0 320 320" aria-label="مدار الإشراف: قرب الطالب من المركز يدل على حداثة التواصل">
+    <defs><radialGradient id="obG" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1E5D4B"/><stop offset="1" stop-color="#0E2F27"/></radialGradient></defs>
+    <circle cx="${C}" cy="${C}" r="${R1 + 14}" class="ob-zone far"/><circle cx="${C}" cy="${C}" r="${R0 + (R1 - R0) / 1.6}" class="ob-zone mid"/><circle cx="${C}" cy="${C}" r="${R0 + (R1 - R0) * .75 / 1.6}" class="ob-zone near"/>
+    <circle cx="${C}" cy="${C}" r="${R0 + (R1 - R0) / 1.6}" class="ob-ring lim"/><circle cx="${C}" cy="${C}" r="${R1 + 14}" class="ob-ring"/>
+    <g class="ob-sweep"><path d="M${C} ${C} L${C} ${C - R1 - 14} A${R1 + 14} ${R1 + 14} 0 0 1 ${(C + (R1 + 14) * Math.sin(Math.PI / 7)).toFixed(1)} ${(C - (R1 + 14) * Math.cos(Math.PI / 7)).toFixed(1)}Z"/></g>
+    <circle cx="${C}" cy="${C}" r="44" fill="url(#obG)" class="ob-core"/>
+    <text x="${C}" y="${C + 2}" class="ob-n">${ar(inR)}/${ar(n)}</text><text x="${C}" y="${C + 22}" class="ob-l">على تواصل</text>
+    ${nodes}</svg>
+    <div class="ob-key"><span><i class="k near"></i>قريب العهد</span><span><i class="k edge"></i>يقترب من حدّ الإيقاع</span><span><i class="k far"></i>طال الانقطاع</span><span><i class="k ring"></i>الحلقة: إنجازه</span>${act.some(x => x.rel === 'adv') ? '<span><i class="k advk"></i>إرشاد</span>' : ''}</div>`;
+}
+function supGauge(act) {
+  const n = act.length, N = 36, inR = act.filter(x => daysSince(lastContact(x)) <= rhythm()).length, p = n ? inR / n : 0, lit = Math.round(p * N);
+  const ticks = Array.from({ length: N }, (_, i) => { const f = i / (N - 1), [x1, y1] = gPt(f, 98), [x2, y2] = gPt(f, 112); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="gk${i < lit ? (p >= 1 ? ' on gold' : ' on') : ''}"/>`; }).join('');
+  const shown = act.slice(0, 12), L = shown.length;
+  const lamps = shown.map((x, j) => { const f = L === 1 ? .5 : j / (L - 1), [cx, cy] = gPt(f, 126), k = contactRatio(x), st = studentStatus(x); return `<g class="glamp" data-act="beadTap" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.studentName)}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" class="gl ${k <= .75 ? 'on' : k <= 1 ? 'amber' : ''}${newReport(x) ? ' fresh' : ''}"/>${st.k === 'late' ? `<circle cx="${(cx + 6).toFixed(1)}" cy="${(cy - 6).toFixed(1)}" r="2.6" class="g-em"/>` : ''}</g>`; }).join('');
+  const reg = act.map(x => ({ x, r: regInfo(x) })).filter(o => o.r && o.r.used < 100).sort((a, b) => b.r.used - a.r.used)[0];
+  const due = act.filter(x => daysSince(lastContact(x)) <= rhythm()).map(x => ({ x, left: rhythm() - daysSince(lastContact(x)) })).sort((a, b) => a.left - b.left)[0];
+  const st = p >= 1 ? ['طلابك جميعًا على تواصل', 'gold'] : p >= .6 ? ['إيقاع إشرافي حسن', 'good'] : ['بعض طلابك ينتظر لقاءً', 'warm'];
+  return `<div class="core-gauge sv-gauge"><div class="gauge" aria-label="مؤشر الإشراف: ${ar(inR)} من ${ar(n)} على تواصل"><svg viewBox="0 0 300 246" aria-hidden="false">
+    <defs><filter id="gBloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g class="g-ticks">${ticks}</g><g class="g-lamps">${lamps}</g>
+    <text x="150" y="132" class="g-pct">${ar(Math.round(p * 100))}٪</text>
+    <text x="150" y="158" class="g-sub">${ar(inR)} من ${ar(n)} على تواصل في ${cw(rhythm(), W.day)}</text>
+    <text x="150" y="182" class="g-st ${st[1]}">${st[0]}</text>
+    <text x="150" y="214" class="g-clock">${due ? `أقرب لقاء ينبغي: ${esc(due.x.studentName.replace(/\s*\(.*\)\s*/, ''))} خلال ${cw(Math.max(0, due.left), W.day)}` : reg ? `أطول مدة نظامية مستهلكة: ${esc(reg.x.studentName.replace(/\s*\(.*\)\s*/, ''))} ${pct(reg.r.used)}` : ''}</text>
+  </svg></div></div>
+  <div class="ob-key"><span><i class="k g-on"></i>لمبة مضيئة: على تواصل</span><span><i class="k g-am"></i>يقترب من الحد</span><span><i class="k g-off"></i>طال الانقطاع</span></div>`;
+}
 /* ===================== المشرف: مسارك الإشرافي ===================== */
 const rhythm = () => Math.max(7, num(state.settings.supRhythm) || 30);
 function lastContact(s) {
@@ -2837,9 +2921,8 @@ function viewSupHome() {
   const supMsg = sk ? phrase('sup', 'st', sk) : phrase('sup', 'ask', periodNow());
   return `<section class="suph">
     <div class="greet"><h1>${cpGreet('sup')}</h1><p>${supMsg}</p></div>
-    <div class="bead-wrap">${beads}<div class="bead-tip" id="beadTip" aria-live="polite"></div>
-      <div class="bead-cap">تواصلت مع <b>${ar(inR)} من ${ar(act.length)}</b> من طلابك في آخر ${cw(rhythm(), W.day)}</div>
-      <div class="bead-key"><span><i class="k on"></i>على تواصل</span><span><i class="k fade"></i>طال الانقطاع</span><span><i class="k ember"></i>يحتاج عناية</span></div></div>
+    <div class="sv-wrap">${state.ui.supView === 'gauge' ? supGauge(act) : supOrbit(act)}<div class="bead-tip" id="beadTip" aria-live="polite"></div>
+      <div class="core-sw" role="group" aria-label="طريقة العرض">${[['orbit', 'المدار'], ['gauge', 'المؤشر']].map(([k, l]) => `<button data-act="supView" data-v="${k}" aria-pressed="${(state.ui.supView || 'orbit') === k}">${l}</button>`).join('')}</div></div>
     <div class="core-acts"><button class="tpill" data-act="receiveSheet">${ic('inbox', 'sm')} استقبل تقريرًا</button><button class="tpill soft" data-act="allStudents">كل الطلاب <span class="n">${ar(act.length)}</span></button></div>
     ${weekPulse(act)}
     <h2 class="nh">بانتظار كلمتك</h2>
@@ -4037,15 +4120,16 @@ const A = {
       <label class="row" style="gap:8px;margin-top:10px;font-size:14px"><input type="checkbox" id="hvC" checked> رمّز أسماء الطلاب (الطالب ١، الطالب ٢…)</label>`, `<button class="btn primary" data-hv>${ic('print', 'sm')} اطبع الحصاد</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
     $('[data-hv]', ov).onclick = () => { const f = val('hvF'), t_ = val('hvT'); if (!validIso(f) || !validIso(t_)) return toast('اختر تاريخين صحيحين'); closeSheet(); harvestPrint(f, t_, $('#hvC').checked); };
   },
+  supView(d) { state.ui.supView = d.v; save(); haptic(); vt(render); },
   allStudents(d) { vt(() => { state.ui.sAll = true; if (d && d.rel) { state.ui.srel = d.rel; state.ui.sfilter = 'all'; } save(); render(); window.scrollTo(0, 0); }); },
   supHome() { vt(() => { state.ui.sAll = false; state.ui.supSeenAt = today(); save(); render(); window.scrollTo(0, 0); }); },
   beadTap(d, el) {
     const s_ = state.students.find(x => x.id === d.id); if (!s_) return;
-    if (state.ui.beadSel === d.id) { state.ui.beadSel = ''; return A.openStudent({ id: d.id }); }
+    if (state.ui.beadSel === d.id) { state.ui.beadSel = ''; return A.brief({ id: d.id }); }
     state.ui.beadSel = d.id; haptic();
-    $$('.bead').forEach(b => b.classList.toggle('sel', b === el));
+    $$('.bead,.onode,.glamp').forEach(b => b.classList.toggle('sel', b === el));
     const lc = lastContact(s_), tip = $('#beadTip');
-    if (tip) tip.innerHTML = `<b>${esc(s_.studentName)}</b> · ${validIso(lc) ? (daysSince(lc) ? 'آخر تواصل ' + sinceTxt(daysSince(lc)) : 'تواصلتما اليوم') : 'لا تواصل مسجّل'} · ${esc(studentStatus(s_).label)} <span class="muted">(المس مرة أخرى لفتح صفحته)</span>`;
+    if (tip) tip.innerHTML = `<b>${esc(s_.studentName)}</b> · ${validIso(lc) ? (daysSince(lc) ? 'آخر تواصل ' + sinceTxt(daysSince(lc)) : 'تواصلتما اليوم') : 'لا تواصل مسجّل'} · ${esc(studentStatus(s_).label)} <span class="muted">(المس مرة أخرى للموجز)</span>`;
   },
   needDo(d) {
     const s_ = state.students.find(x => x.id === d.id); if (!s_) return;
