@@ -204,11 +204,20 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{padding-block:30px 90px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:15px;color:var(--mute)}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
 /* luxury */
+/* vellum header */
+header.top{position:sticky;top:0;z-index:40;max-width:none;margin:0;padding:12px max(20px,calc(50% - 580px));background:rgba(250,246,236,.93);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);border-bottom:1px solid rgba(185,155,96,.38);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -18px rgba(12,42,33,.45);transition:background .35s,box-shadow .35s,padding .35s}
+header.top::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(125,100,49,.18) .6px,transparent .8px);background-size:3px 3px;mix-blend-mode:multiply}
+header.top::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,102,.9) 30%,rgba(241,223,174,1) 50%,rgba(201,168,102,.9) 70%,transparent)}
+header.top.scrolled{background:rgba(250,246,236,.86);padding-block:8px;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 14px 34px -16px rgba(0,0,0,.45)}
+header.top .brand{position:relative}
+header.top .brand img{height:34px}
+header.top nav{position:relative}
+header.top nav a{color:#194B3C;font-weight:600}
+header.top nav a:hover{color:#7D6431}
+.story .sstage{padding-top:calc(clamp(18px,4vh,40px) + 58px)}
+
 /* cinematic hero */
 body{background:#0C2A21}
-header.top{max-width:none;background:#0C2A21}
-header.top .brand img[alt="مَسار"]{filter:brightness(0) invert(1)}
-header nav a{color:#C9D3CC}
 .ann{background:#123A2E}
 .hero.cine{position:relative;isolation:isolate;color:#F3EBD9}
 .hero.cine::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:linear-gradient(180deg,rgba(12,42,33,.55) 0%,rgba(12,42,33,.35) 22%,rgba(12,42,33,.75) 48%,#0C2A21 66%),url(about/brain.jpg) center top/cover no-repeat}
@@ -335,7 +344,6 @@ header nav a{color:#C9D3CC}
 </style>
 </head>
 <body>
-<p class="ann">جديد في مَسار: <b>فحص الفكرة البحثية</b> للمشرفين</p>
 <header class="top">
 <a class="brand" href="#top" aria-label="مَسار"><img src="mark.svg" alt="" width="34" height="30"><img src="wordmark.svg" alt="مَسار" width="80" height="30"></a>
 <nav aria-label="أقسام الصفحة"><a href="#how">كيف يعمل</a><a href="#sup">للمشرف</a><a href="#trust">الخصوصية</a><a href="#support">ادعم مَسار</a></nav>
@@ -588,6 +596,8 @@ function setStatic(on){
 setStatic(RM.matches);
 RM.addEventListener&&RM.addEventListener('change',()=>setStatic(RM.matches));
 
+/* vellum header state */
+const hdr=document.querySelector('header.top');const hs=()=>hdr.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',hs,{passive:true});hs();
 /* copy IBAN */
 const cp=document.getElementById('copy'),cn=document.getElementById('copyNote');
 cp.onclick=async()=>{const v='SA5180000532608016664663';try{await navigator.clipboard.writeText(v)}catch(e){}cn.textContent='نُسخ الرقم، جزاك الله خيرًا';setTimeout(()=>cn.textContent='المس الرقم لنسخه',3500);};
