@@ -203,6 +203,97 @@ details.more ul{margin:0 0 14px;padding:0 20px 0 0}
 footer{border-top:1px solid var(--line)}
 footer .wrap{padding-block:30px 90px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:15px;color:var(--mute)}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
+/* luxury */
+/* luxury: shared */
+.foil{background:linear-gradient(100deg,#B08D4F 0%,#F1DFAE 22%,#C9A866 40%,#FFF1C9 52%,#B99B60 68%,#E7D19C 86%,#A9864A 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out infinite alternate}
+@keyframes foil{to{background-position:100% 0}}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;margin:0 auto;width:min(100%,420px)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#B99B60)}
+.orn::after{background:linear-gradient(90deg,#B99B60,transparent)}
+.orn svg{width:22px;height:22px;flex:none}
+/* trust vault */
+.vault{position:relative;background:#0C2A21;color:#EDE6D3;overflow:hidden;padding:clamp(72px,13vw,130px) 0}
+.vault .pat{position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D4BC85' stroke-width='1'%3E%3Cpath d='M32 6l7.4 18.6L58 32l-18.6 7.4L32 58l-7.4-18.6L6 32l18.6-7.4z'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");background-size:64px 64px}
+.vault .wrap{position:relative}
+.vault .frame{position:absolute;inset:clamp(12px,3vw,28px);border:1px solid rgba(212,188,133,.35);pointer-events:none}
+.vault .frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,188,133,.15)}
+.vhead{text-align:center}
+.vhead .kick{color:#D4BC85}
+.vhead h2{font-size:clamp(46px,12.5vw,104px);line-height:1.25;margin-top:6px}
+.vhead p{color:#C9D3CC;margin:14px auto 0;max-width:30em}
+.shield{position:relative;width:min(78vw,340px);aspect-ratio:1;margin:clamp(30px,6vw,52px) auto}
+.shield svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.shield .rot{transform-origin:170px 170px;animation:spin 26s linear infinite}
+.shield .rot2{transform-origin:170px 170px;animation:spin 40s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shield .core{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#24604B,#0F3428 70%);border:1.5px solid #D4BC85;box-shadow:0 0 0 8px rgba(212,188,133,.08),0 0 60px rgba(212,188,133,.25);display:grid;place-items:center;text-align:center}
+.shield .core b{display:block;font-family:'Amiri',serif;font-size:clamp(18px,5vw,24px);color:#F1DFAE;line-height:1.3}
+.shield .core small{display:block;font-size:12px;color:#C9D3CC;margin-top:2px}
+.medals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:clamp(14px,3vw,24px)}
+.medals li{position:relative;text-align:center;padding:26px 18px 22px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));border:1px solid rgba(212,188,133,.28);border-radius:22px}
+.medals li::before{content:"";position:absolute;inset:5px;border:1px solid rgba(212,188,133,.1);border-radius:17px;pointer-events:none}
+.medal{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2A6A54,#0F3428);box-shadow:inset 0 0 0 2px #C9A866,inset 0 0 0 5px #0F3428,inset 0 0 0 6px rgba(212,188,133,.5),0 10px 24px -10px rgba(0,0,0,.6)}
+.medal svg{width:36px;height:36px;fill:none;stroke:#F1DFAE;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.medals h3{font-size:clamp(22px,5.8vw,27px);color:#FFFFFF}
+.medals p{font-size:15px;color:#BFCBC3;margin-top:4px}
+.also{margin-top:clamp(48px,9vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:4px 40px;padding-top:28px;border-top:1px solid rgba(212,188,133,.25)}
+.also h3{grid-column:1/-1;font-size:clamp(26px,7vw,34px);text-align:center;margin-bottom:12px}
+.also p{display:flex;gap:12px;align-items:baseline;color:#DCE3DE;padding:9px 0;border-bottom:1px solid rgba(212,188,133,.1);font-size:clamp(15px,4.1vw,17px)}
+.also p::before{content:"";flex:none;width:7px;height:7px;background:#C9A866;transform:rotate(45deg) translateY(-2px)}
+/* charter */
+.charter2{text-align:center;padding:clamp(72px,12vw,120px) 0 clamp(56px,10vw,90px);background:radial-gradient(70% 60% at 50% 40%,#FFFDF7,#F6F1E5)}
+.charter2 blockquote{margin:clamp(22px,5vw,36px) auto 0;max-width:15em;font-family:'Amiri',serif;font-size:clamp(34px,8.6vw,64px);line-height:1.5;color:#1C2420}
+.charter2 blockquote em{font-style:normal;color:#194B3C}
+.charter2 cite{display:block;font-style:normal;color:#7D6431;font-weight:600;font-size:15px;margin:18px 0 clamp(30px,6vw,46px)}
+.forline{margin:22px auto 0;max-width:40em;color:#3E4741;font-size:clamp(15px,4.1vw,18px);line-height:2.1}
+.forline span{white-space:nowrap}
+.forline i{display:inline-block;width:6px;height:6px;background:#B99B60;transform:rotate(45deg);margin:0 12px 3px}
+/* donation: ink & pen */
+.don2{position:relative;background:#0B261E;color:#EDE6D3;overflow:hidden}
+.don2 .nib{position:relative;max-width:1000px;margin:0 auto;height:clamp(220px,52vw,440px);background:url(about/nib.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@media (max-width:700px){.don2 .nib{-webkit-mask-image:none;mask-image:none}}
+.don2 .nib::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,38,30,0) 40%,#0B261E 96%),linear-gradient(90deg,rgba(11,38,30,.35),transparent 50%)}
+.don2 .wrap{position:relative;margin-top:clamp(-120px,-14vw,-60px);padding-bottom:clamp(64px,12vw,110px)}
+.don2 .kick{color:#E6B94A}
+.don2 h2{font-size:clamp(40px,11vw,86px);line-height:1.25;margin-top:6px}
+.don2 .lead{color:#C9D3CC;margin-top:12px;max-width:32em}
+.ledger{margin-top:clamp(30px,6vw,46px);background:#F6F0E1;color:#1C2420;border-radius:6px;padding:clamp(20px,5vw,40px);position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.ledger::before{content:"";position:absolute;inset:8px;border:1px solid #C9A866;border-radius:3px;pointer-events:none}
+.ledger::after{content:"";position:absolute;inset:12px;border:1px solid rgba(201,168,102,.4);border-radius:2px;pointer-events:none}
+.lgrid{position:relative;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:stretch}
+.lgrid>div{padding:14px 8px;text-align:center;border-bottom:1px solid rgba(125,100,49,.22)}
+.lgrid .hd{font-family:'Amiri',serif;font-size:clamp(22px,6vw,30px);font-weight:700;color:#194B3C;border-bottom:1.5px solid #B99B60}
+.lgrid .rl{text-align:right;font-weight:700;color:#7D6431;font-size:clamp(13px,3.6vw,16px);display:flex;align-items:center;padding-inline-start:4px}
+.lgrid .v b{display:block;font-family:'Amiri',serif;font-size:clamp(30px,8.4vw,48px);line-height:1.1;color:#1C2420}
+.lgrid .v small{display:block;font-size:clamp(11px,3vw,13px);color:#5C635D;line-height:1.5}
+.lgrid .mid{background:rgba(201,168,102,.16)}
+.lgrid .hd.mid{position:relative}
+.lgrid .hd.mid::after{content:"مقترح";position:absolute;top:-13px;left:50%;transform:translateX(-50%);font:700 11px 'IBM Plex Sans Arabic',sans-serif;color:#1C2420;background:#CD991F;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.lgrid>div:nth-last-child(-n+4){border-bottom:0}
+.lnote{position:relative;margin-top:16px;font-size:14px;color:#5C635D;text-align:center}
+.plaque{display:block;width:100%;margin-top:clamp(24px,5vw,36px);border:0;cursor:copy;font-family:inherit;text-align:center;padding:22px 18px;border-radius:14px;color:#1C2420;background:linear-gradient(135deg,#B08D4F,#F1DFAE 30%,#C9A866 55%,#FFF1C9 75%,#B99B60);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.15),0 18px 40px -18px rgba(0,0,0,.8)}
+.plaque span{display:block;font-size:13px;font-weight:600;color:#3B2F14}
+.plaque b{display:block;direction:ltr;font-size:clamp(17px,4.9vw,26px);letter-spacing:1px;margin-top:6px;font-variant-numeric:tabular-nums;color:#1C2420;text-shadow:0 1px 0 rgba(255,255,255,.5);overflow-wrap:anywhere}
+.plaque em{display:block;font-style:normal;font-size:12px;color:#4B3C17;margin-top:6px}
+.steps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px 24px;margin-top:22px;color:#C9D3CC;font-size:15px}
+.steps2 p{display:flex;gap:10px;align-items:baseline}
+.steps2 b{font-family:'Amiri',serif;color:#E6B94A;font-size:22px;line-height:1}
+.qorg{display:flex;gap:16px;align-items:center;margin-top:clamp(28px,6vw,40px);padding-top:22px;border-top:1px solid rgba(212,188,133,.22)}
+.qorg img{width:64px;flex:none}
+.qorg p{font-size:14px;line-height:1.75;color:#C9D3CC}
+.qorg a{color:#F1DFAE}
+.hadith{margin-top:26px;text-align:center;font-family:'Amiri',serif;font-size:clamp(22px,6vw,32px)}
+/* final scene */
+.end{position:relative;background:#0C2A21;color:#EDE6D3;text-align:center;overflow:hidden;padding:clamp(80px,14vw,140px) 0 clamp(60px,10vw,100px)}
+.end .pat{position:absolute;inset:0;opacity:.06;background:inherit}
+.end h2{font-size:clamp(48px,13vw,110px);line-height:1.2}
+.end .lead{color:#C9D3CC;margin:14px auto 0;max-width:28em}
+.addr{display:inline-flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(30px,6vw,46px);padding:22px 26px;border:1px solid rgba(212,188,133,.45);border-radius:18px;background:rgba(255,255,255,.03)}
+.addr img{width:clamp(130px,36vw,170px);height:auto;background:#FAF8F4;padding:10px;border-radius:12px}
+.addr a{direction:ltr;color:#F1DFAE;font-size:clamp(13px,3.6vw,16px);letter-spacing:.3px;text-decoration:none;border-bottom:1px solid rgba(241,223,174,.4)}
+.addr small{color:#AFC0B6;font-size:13px}
+@media (prefers-reduced-motion:reduce){.foil,.shield .rot,.shield .rot2{animation:none}}
+
 /* sticky cta */
 .stick{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;z-index:20;transform:translateY(140%);transition:transform .35s ease}
 .stick.on{transform:none}
@@ -220,11 +311,10 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<a class="ann" href="#sup">جديد: <b>فحص الفكرة البحثية</b> للمشرفين</a>
+<p class="ann">جديد في مَسار: <b>فحص الفكرة البحثية</b> للمشرفين</p>
 <header class="top">
 <a class="brand" href="#top" aria-label="مَسار"><img src="mark.svg" alt="" width="34" height="30"><img src="wordmark.svg" alt="مَسار" width="80" height="30"></a>
 <nav aria-label="أقسام الصفحة"><a href="#how">كيف يعمل</a><a href="#sup">للمشرف</a><a href="#trust">الخصوصية</a><a href="#support">ادعم مَسار</a></nav>
-<a class="btn pri" href="./">افتح مَسار</a>
 </header>
 
 <main id="top">
@@ -232,11 +322,8 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 <p class="kick">رفيق الباحث من التسجيل إلى المناقشة</p>
 <h1>رسالتك تُكتب صفحةً صفحة.</h1>
 <p class="sub">مَسار يقسم رسالتك إلى وِرد يومي، ويريك كم بقي.</p>
-<div class="cta">
-<a class="btn pri" href="./" id="heroCta">ابدأ وِرد اليوم، مجانًا</a>
-<a class="how" href="#how">كيف يعمل؟</a>
-</div>
-<ul class="chips"><li>مجاني</li><li>بلا حساب</li><li>يعمل دون اتصال</li><li>بياناتك على جهازك</li></ul>
+
+<p class="forline" style="margin-top:18px">مجاني<i></i>بلا حساب<i></i>يعمل دون اتصال<i></i>بياناتك على جهازك</p>
 <div class="stage">
 <span class="ph side" style="transform:rotate(4deg)"><img src="about/gauge.jpg" alt="مؤشر الإنجاز اليومي" width="780" height="1688"></span>
 <span class="ph main"><img src="about/glass.jpg" alt="زجاجة وِرد اليوم في مَسار" width="780" height="1688" fetchpriority="high"></span>
@@ -325,58 +412,97 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 </div>
 </section>
 
-<section class="wrap trust" id="trust" aria-labelledby="trusth">
+<section class="vault" id="trust" aria-labelledby="trusth">
+<div class="pat" aria-hidden="true"></div>
+<div class="frame" aria-hidden="true"></div>
+<div class="wrap">
+<div class="vhead">
 <p class="kick">ما ليس في مَسار</p>
-<h2 class="h2" id="trusth">لأن رسالتك أمانة.</h2>
-<ul class="nots">
-<li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#B99B60" stroke-width="2"/><path d="M12 12l10 10M22 12L12 22" stroke="#7D6431" stroke-width="2.4" stroke-linecap="round"/></svg>لا حساب ولا كلمة مرور</li>
-<li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#B99B60" stroke-width="2"/><path d="M12 12l10 10M22 12L12 22" stroke="#7D6431" stroke-width="2.4" stroke-linecap="round"/></svg>لا خادم يحفظ بياناتك</li>
-<li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#B99B60" stroke-width="2"/><path d="M12 12l10 10M22 12L12 22" stroke="#7D6431" stroke-width="2.4" stroke-linecap="round"/></svg>لا إعلانات</li>
-<li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#B99B60" stroke-width="2"/><path d="M12 12l10 10M22 12L12 22" stroke="#7D6431" stroke-width="2.4" stroke-linecap="round"/></svg>لا اشتراك</li>
+<h2 id="trusth" class="foil">لأن رسالتك أمانة.</h2>
+<p>سنوات من جهدك لا تُودَع عند غيرك. كل ما تكتبه في مَسار يبقى على جهازك أنت.</p>
+</div>
+<div class="shield" aria-hidden="true">
+<svg viewBox="0 0 340 340">
+<defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F1DFAE"/><stop offset=".5" stop-color="#B99B60"/><stop offset="1" stop-color="#E7D19C"/></linearGradient></defs>
+<circle cx="170" cy="170" r="160" fill="none" stroke="rgba(212,188,133,.18)" stroke-width="1"/>
+<g class="rot2"><circle cx="170" cy="170" r="148" fill="none" stroke="url(#gg)" stroke-width="1.2" stroke-dasharray="1 7"/></g>
+<g class="rot"><circle cx="170" cy="170" r="124" fill="none" stroke="url(#gg)" stroke-width="2"/>
+<circle cx="170" cy="46" r="5" fill="#F1DFAE"/><circle cx="294" cy="170" r="3.5" fill="#D4BC85"/><circle cx="82" cy="258" r="4" fill="#E7D19C"/><circle cx="258" cy="258" r="2.5" fill="#B99B60"/></g>
+<circle cx="170" cy="170" r="104" fill="none" stroke="rgba(212,188,133,.35)" stroke-width="1"/>
+</svg>
+<div class="core"><div><b>بياناتك<br>هنا</b><small>على جهازك وحدك</small></div></div>
+</div>
+<ul class="medals">
+<li><div class="medal"><svg viewBox="0 0 36 36"><circle cx="18" cy="12" r="5.5"/><path d="M7 30c1.5-6 6-9 11-9s9.5 3 11 9"/><path d="M5 5l26 26"/></svg></div><h3>لا حساب ولا كلمة مرور</h3><p>تفتحه وتبدأ، بلا تسجيل.</p></li>
+<li><div class="medal"><svg viewBox="0 0 36 36"><rect x="7" y="6" width="22" height="9" rx="2"/><rect x="7" y="19" width="22" height="9" rx="2"/><path d="M11 10.5h2M11 23.5h2"/><path d="M5 5l26 26"/></svg></div><h3>لا خادم يحفظ بياناتك</h3><p>رسالتك لا تغادر جهازك.</p></li>
+<li><div class="medal"><svg viewBox="0 0 36 36"><path d="M7 15v6h4l9 6V9l-9 6z"/><path d="M24 14c1.5 1.2 2.5 2.6 2.5 4s-1 2.8-2.5 4"/><path d="M5 5l26 26"/></svg></div><h3>لا إعلانات</h3><p>لا شيء يزاحم وِردك.</p></li>
+<li><div class="medal"><svg viewBox="0 0 36 36"><rect x="5" y="9" width="26" height="18" rx="3"/><path d="M5 15h26M10 22h5"/><path d="M5 5l26 26"/></svg></div><h3>لا اشتراك</h3><p>مجاني اليوم، وغدًا.</p></li>
 </ul>
-<details class="more"><summary>وفيه أيضًا (٦)</summary>
-<ul><li>تذكير يومي في تقويمك أو على واتساب</li><li>ملاحظات المشرف وتقاريره في مكان واحد</li><li>مراحل الرسالة بمددها، ومهام بمواعيدها</li><li>نسخة احتياطية في Google Drive الخاص بك</li><li>خلفيات لجوالك وحاسبك تذكّرك بهدفك</li><li>مثال تجريبي تتعرف به على كل شيء</li></ul>
-</details>
-<div class="charter">
-<img src="mark.svg" alt="" width="48" height="42">
-<blockquote>«خطوة واحدة ظاهرة في كل شاشة، ولا شيء يشتّتك عنها.»</blockquote>
-<p>ميثاق البساطة في مَسار</p>
+<div class="also">
+<h3 class="foil">وفيه أيضًا</h3>
+<p>تذكير يومي في تقويمك أو على واتساب</p>
+<p>ملاحظات المشرف وتقاريره في مكان واحد</p>
+<p>مراحل الرسالة بمددها، ومهام بمواعيدها</p>
+<p>نسخة احتياطية في Google Drive الخاص بك</p>
+<p>خلفيات لجوالك وحاسبك تذكّرك بهدفك</p>
+<p>مثال تجريبي تتعرف به على كل شيء</p>
 </div>
-<ul class="for" aria-label="لمن صُنع"><li>باحث الماجستير</li><li>باحث الدكتوراه</li><li>المشرف</li><li>المرشد الأكاديمي</li><li>القسم العلمي</li></ul>
+</div>
 </section>
 
-<section class="wrap don" id="support" aria-labelledby="donh">
-<div class="dbox">
+<section class="charter2" aria-label="ميثاق البساطة">
+<div class="wrap">
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M11 1l2.6 6.4L20 10l-6.4 2.6L11 21l-2.6-8.4L2 10l6.4-2.6z" fill="#B99B60"/></svg></div>
+<blockquote>«خطوة واحدة ظاهرة في كل شاشة، <em>ولا شيء يشتّتك عنها.</em>»</blockquote>
+<cite>ميثاق البساطة في مَسار</cite>
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M11 1l2.6 6.4L20 10l-6.4 2.6L11 21l-2.6-8.4L2 10l6.4-2.6z" fill="#B99B60"/></svg></div>
+<p class="forline">صُنع لـ <span>باحث الماجستير</span><i></i><span>باحث الدكتوراه</span><i></i><span>المشرف</span><i></i><span>المرشد الأكاديمي</span><i></i><span>القسم العلمي</span></p>
+</div>
+</section>
+
+<section class="don2" id="support" aria-labelledby="donh">
+<div class="nib" role="img" aria-label="سنّ قلم ذهبي"></div>
+<div class="wrap">
 <p class="kick">مَسار مجاني، وسيبقى مجانيًا</p>
-<h2 id="donh">أقل من كوب قهوة في الشهر.</h2>
-<p class="sub">يبقى به مَسار مجانيًا، ويصل إلى باحث بعدك.</p>
-<div class="seg" role="radiogroup" aria-label="طريقة التبرع">
-<button type="button" role="radio" data-mode="monthly" aria-checked="true">استقطاع شهري</button>
-<button type="button" role="radio" data-mode="once" aria-checked="false">مرة واحدة</button>
+<h2 id="donh" class="foil">أقل من كوب قهوة في الشهر.</h2>
+<p class="lead">يبقى به مَسار مجانيًا، ويصل إلى باحث بعدك. يذهب تبرعك إلى جمعية قلم العلمية مباشرة.</p>
+<div class="ledger">
+<div class="lgrid">
+<div class="hd" aria-hidden="true"></div><div class="hd">وِرد</div><div class="hd mid">فصل</div><div class="hd">رسالة</div>
+<div class="rl">شهريًا</div>
+<div class="v"><b>١٠</b><small>ريالات<br>٣٣ هللة في اليوم</small></div>
+<div class="v mid"><b>٥٠</b><small>ريالًا<br>أقل من ريالين يوميًا</small></div>
+<div class="v"><b>٢٠٠</b><small>ريال<br>نحو ٧ ريالات يوميًا</small></div>
+<div class="rl">مرة واحدة</div>
+<div class="v"><b>٢٥</b><small>ريالًا<br>أقل من ثمن كتاب</small></div>
+<div class="v mid"><b>١٠٠</b><small>ريال<br>ثمن مرجع واحد</small></div>
+<div class="v"><b>٥٠٠</b><small>ريال<br>للأساتذة والداعمين</small></div>
 </div>
-<div class="tiers" id="tiers"></div>
-<p class="sum" id="sum" aria-live="polite"></p>
-<div class="pay">
-<div class="org"><img src="about/qalam-dark.png" alt="جمعية قلم العلمية" width="56" height="74"><p><b>جمعية قلم العلمية</b> بمنطقة عسير، مرخّصة برقم ٥٣٣٨، وتحت إشراف وزارة التعليم. <a href="https://qlm.org.sa">qlm.org.sa</a></p></div>
-<ol class="howto" id="howto"></ol>
-<div class="iban">SA51 8000 0532 6080 1666 4663</div>
-<button class="btn copy" type="button" id="copy">انسخ رقم الحساب</button>
-<p class="assure">يذهب تبرعك إلى حساب الجمعية مباشرة، ولا يمرّ بمَسار.<span id="stopnote"> والتحويل الشهري بيدك، توقفه متى شئت من بنكك.</span></p>
+<p class="lnote">الاستقطاع الشهري بيدك، توقفه متى شئت من بنكك.</p>
 </div>
-<div class="dfoot"><q id="hadith">أحبّ الأعمال إلى الله أدومها وإن قلّ</q></div>
+<button class="plaque" type="button" id="copy" aria-label="انسخ رقم حساب جمعية قلم العلمية"><span>حساب جمعية قلم العلمية (آيبان)</span><b>SA51 8000 0532 6080 1666 4663</b><em id="copyNote">المس الرقم لنسخه</em></button>
+<div class="steps2">
+<p><b>١</b>انسخ رقم الحساب</p>
+<p><b>٢</b>حوّل من تطبيق بنكك، مرة أو شهريًا</p>
+<p><b>٣</b>اكتب في الملاحظة «دعم مَسار»</p>
+</div>
+<div class="qorg"><img src="about/qalam.png" alt="جمعية قلم العلمية" width="64" height="85" loading="lazy"><p><b style="color:#F1DFAE">جمعية قلم العلمية</b> بمنطقة عسير، مرخّصة برقم ٥٣٣٨، وتحت إشراف وزارة التعليم. <a href="https://qlm.org.sa">qlm.org.sa</a></p></div>
+<p class="hadith foil">«أحبّ الأعمال إلى الله أدومها وإن قلّ»</p>
 </div>
 </section>
 
-<section class="wrap final" aria-labelledby="finh">
-<div class="fbox">
-<div style="flex:1 1 min(420px,100%);min-width:0">
-<h2 id="finh">ابدأ وِرد اليوم.</h2>
-<p class="sub">صفحتان اليوم، وصفحتان غدًا… وتكتمل الرسالة.</p>
-<a class="btn gold" href="./">افتح مَسار الآن</a>
-</div>
-<div class="qr"><img src="about/qr.svg" alt="رمز QR لفتح مَسار على الجوال" width="160" height="160" loading="lazy">وجّه كاميرا جوالك هنا</div>
+<section class="end" aria-labelledby="finh">
+<div class="wrap">
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M11 1l2.6 6.4L20 10l-6.4 2.6L11 21l-2.6-8.4L2 10l6.4-2.6z" fill="#B99B60"/></svg></div>
+<h2 id="finh" class="foil" style="margin-top:18px">ابدأ وِرد اليوم.</h2>
+<p class="lead">صفحتان اليوم، وصفحتان غدًا… وتكتمل الرسالة.</p>
+<div class="addr"><img src="about/qr.svg" alt="رمز QR لفتح مَسار" width="170" height="170" loading="lazy"><a href="./">profalzamli-hue.github.io/masar</a><small>افتحه من متصفح جوالك، ثم أضفه إلى الشاشة الرئيسية</small></div>
 </div>
 </section>
+
+
+
+
 </main>
 
 <footer><div class="wrap">
@@ -384,7 +510,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}
 <nav aria-label="روابط"><a href="./">التطبيق</a><a href="guide.html">دليل الاستخدام</a><a href="privacy.html">الخصوصية</a></nav>
 </div></footer>
 
-<div class="stick" id="stick" aria-hidden="true"><a class="btn pri" href="./" tabindex="-1">افتح مَسار، مجانًا</a></div>
+
 
 <script>
 (()=>{
@@ -438,44 +564,9 @@ function setStatic(on){
 setStatic(RM.matches);
 RM.addEventListener&&RM.addEventListener('change',()=>setStatic(RM.matches));
 
-/* donation */
-const T={monthly:[
-  {nm:'وِرد',amt:'١٠',u:'ريالات',who:'أقل من كوب قهوة في الشهر، ٣٣ هللة في اليوم.'},
-  {nm:'فصل',amt:'٥٠',u:'ريالًا',who:'أقل من ريالين في اليوم، يحمل تطوير مَسار شهرًا بعد شهر.',tag:'مقترح'},
-  {nm:'رسالة',amt:'٢٠٠',u:'ريال',who:'نحو ٧ ريالات في اليوم، شريك دائم في الأثر.'}],
- once:[
-  {nm:'وِرد',amt:'٢٥',u:'ريالًا',who:'أقل من ثمن كتاب، ويُعين باحثًا لا تعرفه.'},
-  {nm:'فصل',amt:'١٠٠',u:'ريال',who:'ثمن مرجع واحد، يبقى أثره في رسائل غيرك.',tag:'مقترح'},
-  {nm:'رسالة',amt:'٥٠٠',u:'ريال',who:'للأساتذة والداعمين، ومن وسّع الله عليه.'}]};
-let mode='monthly',tier=1;
-const tiers=document.getElementById('tiers'),sum=document.getElementById('sum'),howto=document.getElementById('howto'),had=document.getElementById('hadith'),stopn=document.getElementById('stopnote');
-function draw(){
-  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===mode));
-  tiers.innerHTML='';
-  T[mode].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='tier';b.setAttribute('aria-pressed',i===tier);
-    b.innerHTML=`<span class="row"><span class="nm"></span>${t.tag?'<span class="tag">'+t.tag+'</span>':''}</span><span class="amt">${t.amt} <span>${t.u}${mode==='monthly'?' شهريًا':''}</span></span><span class="who"></span>`;
-    b.querySelector('.nm').textContent=t.nm;b.querySelector('.who').textContent=t.who;
-    b.onclick=()=>{tier=i;draw();};tiers.appendChild(b);});
-  const t=T[mode][tier];
-  sum.textContent=`تبرعك: ${t.amt} ${t.u}${mode==='monthly'?' شهريًا':''} لجمعية قلم العلمية`;
-  howto.innerHTML=mode==='monthly'?'<li>انسخ رقم الحساب</li><li>أنشئ تحويلًا شهريًا من تطبيق بنكك بالمبلغ</li><li>اكتب في الملاحظة «دعم مَسار»</li>':'<li>انسخ رقم الحساب</li><li>حوّل المبلغ من تطبيق بنكك</li><li>اكتب في الملاحظة «دعم مَسار»</li>';
-  had.textContent=mode==='monthly'?'أحبّ الأعمال إلى الله أدومها وإن قلّ':'ما نقصت صدقةٌ من مال';
-  stopn.hidden=mode!=='monthly';
-}
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw();});
-draw();
-const cp=document.getElementById('copy');
-cp.onclick=async()=>{const v='SA5180000532608016664663';try{await navigator.clipboard.writeText(v)}catch(e){const r=document.createRange();r.selectNodeContents(document.querySelector('.iban'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(_){}}cp.textContent='نُسخ ✓ جزاك الله خيرًا';setTimeout(()=>cp.textContent='انسخ رقم الحساب',3500);};
-
-/* sticky cta (phones) */
-const st=document.getElementById('stick'),hero=document.getElementById('heroCta');
-if('IntersectionObserver' in window){
-  let heroOut=false,endIn=false;const upd=()=>{const on=heroOut&&!endIn;st.classList.toggle('on',on);st.setAttribute('aria-hidden',!on);st.querySelector('a').tabIndex=on?0:-1;};
-  new IntersectionObserver(es=>{heroOut=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;upd();}).observe(hero);
-  const ends=new Set();new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?ends.add(x.target):ends.delete(x.target));endIn=ends.size>0;upd();}).observe(document.getElementById('support'));
-  new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?ends.add(x.target):ends.delete(x.target));endIn=ends.size>0;upd();}).observe(document.querySelector('.final'));
-  new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?ends.add(x.target):ends.delete(x.target));endIn=ends.size>0;upd();}).observe(document.getElementById('how'));
-}
+/* copy IBAN */
+const cp=document.getElementById('copy'),cn=document.getElementById('copyNote');
+cp.onclick=async()=>{const v='SA5180000532608016664663';try{await navigator.clipboard.writeText(v)}catch(e){}cn.textContent='نُسخ الرقم، جزاك الله خيرًا';setTimeout(()=>cn.textContent='المس الرقم لنسخه',3500);};
 })();
 </script>
 </body>
