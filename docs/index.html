@@ -1062,6 +1062,18 @@ body.dark .me-av{color:#123A2E}
 .pr th{background:#eee;width:28%}
 .pr h2{font-size:14pt;margin:14px 0 6px;border-bottom:1px solid #999}
 .pr .sig{display:flex;justify-content:space-between;margin-top:36px}
+
+/* phone: floating header (pills over a fading blur) */
+@media (max-width:760px){
+  html:not(.is-desk) .topbar{background:none;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;isolation:isolate;pointer-events:none}
+  html:not(.is-desk) .topbar::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-26px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 45%,transparent 100%);background:linear-gradient(180deg,rgba(250,248,244,.92) 0%,rgba(250,248,244,.5) 50%,rgba(250,248,244,0) 100%)}
+  body.dark .topbar::before{background:linear-gradient(180deg,rgba(17,22,19,.92) 0%,rgba(17,22,19,.5) 50%,rgba(17,22,19,0) 100%)}
+  html:not(.is-desk) .topbar-in{padding:10px 12px}
+  html:not(.is-desk) .topbar .brand{pointer-events:auto}
+  html:not(.is-desk) .topbar .top-actions{pointer-events:auto;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);border-radius:999px;box-shadow:0 10px 26px -14px rgba(20,40,32,.45),inset 0 1px 0 rgba(255,255,255,.9)}
+  html:not(.is-desk) .topbar .top-actions{padding:4px}
+  body.dark .topbar .top-actions{background:rgba(26,32,29,.86);border-color:rgba(255,255,255,.12);box-shadow:0 10px 26px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1)}
+}
 </style>
 </head>
 <body>
