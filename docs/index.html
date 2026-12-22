@@ -481,13 +481,9 @@ html.is-desk .nav-desk button:hover{background:var(--soft);color:var(--ink)}
 html.is-desk .nav-desk button[aria-current="page"]{background:var(--forest-soft);color:var(--forest)}
 html.is-desk .nav-desk button[aria-current="page"]::after{right:0;left:auto;top:10px;bottom:10px;width:3px;height:auto;background:var(--gold);border-radius:3px}
 html.is-desk .nav-desk button svg{width:20px;height:20px;flex:none}
-html.is-desk .nav-desk .kbd{margin-inline-start:auto;font-size:11px;color:var(--muted);opacity:0;transition:opacity .2s;font-family:inherit}
-html.is-desk .nav-desk button:hover .kbd{opacity:.8}
 html.is-desk .top-actions{order:3;margin-top:auto;flex-direction:column;align-items:stretch;gap:6px;padding-top:14px;border-top:1px solid var(--border)}
 html.is-desk .top-actions .btn{width:100%;justify-content:center}
-html.is-desk .sb-keys{display:block;order:4;font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px;cursor:pointer;background:none;border:0;font-family:inherit}
-.sb-keys{display:none}
-html.is-desk.desk-rail .brand-wm,html.is-desk.desk-rail .brand-sub,html.is-desk.desk-rail .nav-desk span,html.is-desk.desk-rail .nav-desk .kbd,html.is-desk.desk-rail .sb-keys,html.is-desk.desk-rail .guide-btn span{display:none}
+html.is-desk.desk-rail .brand-wm,html.is-desk.desk-rail .brand-sub,html.is-desk.desk-rail .nav-desk span,html.is-desk.desk-rail .guide-btn span{display:none}
 html.is-desk.desk-rail .brand{justify-content:center;padding:0 0 16px}
 html.is-desk.desk-rail .nav-desk button{justify-content:center;padding:9px 0}
 html.is-desk .wrap{max-width:1180px;padding:30px 40px 60px}
@@ -599,6 +595,42 @@ html.is-desk .suph>.sv-wrap{grid-column:2;grid-row:3}
 .bf-ask small{display:block;font-size:12px;color:var(--forest);font-weight:600}
 .bf-ask b{display:block;font-family:'Amiri',serif;font-size:19px;color:var(--ink);line-height:1.6;margin-top:2px}
 html.is-desk .suph>.pulse{grid-column:2;grid-row:5;margin:18px 0 0;max-width:none}
+/* ===== خزانة الأفكار ===== */
+.ihero{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(160deg,#1B5948,#0F362D);color:#F5F0E4;border-radius:22px;padding:16px 18px;box-shadow:0 18px 34px -24px rgba(15,54,45,.8)}
+.ihero b{display:block;font-family:'Amiri',serif;font-size:22px;color:#FBF8F0}
+.ihero span{display:block;font-size:13.5px;line-height:1.8;color:rgba(245,240,228,.78);max-width:520px}
+.ihero .btn.primary{background:#E9CE8E;color:#123F35;border-color:#E9CE8E}
+.ihero .btn.soft{background:rgba(255,255,255,.1);color:#F5F0E4;border-color:rgba(255,255,255,.2)}
+.ideas{display:grid;gap:10px;margin-top:12px}
+.idea{background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:12px 14px}
+.id-top{display:flex;gap:12px;align-items:center}
+.id-main{flex:1;min-width:0}.id-t{font-weight:700;font-size:15.5px;line-height:1.6}
+.id-p{margin:8px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.8}
+.iring{width:58px;height:58px;flex:none}
+.iring .tr{fill:none;stroke:var(--soft);stroke-width:6}.iring .pr{fill:none;stroke-width:6;stroke-linecap:round;stroke:#2C8A68}
+.iring text{font:700 13px 'IBM Plex Sans Arabic',sans-serif;fill:var(--ink);text-anchor:middle}
+.iring.gold .pr{stroke:#B99A61}.iring.warm .pr{stroke:#C98B4E}.iring.low .pr{stroke:#B8664A}
+.iring.none{display:grid;place-items:center;border-radius:50%;border:2px dashed var(--border-strong);font-size:10.5px;color:var(--muted);text-align:center;line-height:1.3}
+.ic-list{display:grid;gap:10px}
+.ic-q{border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:var(--paper)}
+.ic-h{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.ic-h i{flex:none;font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--forest-soft);color:var(--forest);font-weight:700;font-size:12.5px}
+.ic-h b{display:block;font-size:14.5px}.ic-h span{display:block;font-size:13px;color:var(--ink2);line-height:1.7}
+.ic-seg{display:grid;grid-template-columns:repeat(4,1fr)}
+.ic-box{margin-top:12px}
+.ic-wait{text-align:center;font-size:13.5px;color:var(--muted);padding:10px;border-radius:12px;background:var(--soft)}
+.ic-res{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--forest-soft)}
+.ic-res b{display:block;font-size:16px}.ic-res span{font-size:13px;color:var(--ink2)}
+.ic-res.gold{background:rgba(185,154,97,.14)}.ic-res.warm,.ic-res.low{background:rgba(201,139,78,.12)}
+.ic-sec{margin-top:10px}.ic-sec>b{display:block;font-size:14px;color:var(--forest);margin-bottom:4px}.ic-sec>span{font-size:13.5px}
+.ic-fix{display:flex;gap:8px;font-size:13.5px;line-height:1.8;margin-top:6px}
+.ic-fix i{flex:none;font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#F1E6CC;color:#8C6A2F;font-weight:700;font-size:11.5px;margin-top:3px}
+.ic-fix u{text-decoration:none;font-weight:700}
+.ideabox{border:1px solid var(--border);border-radius:16px;padding:12px;background:linear-gradient(160deg,#FFFDF8,#F6F0E2)}
+.ideabox>.between b{font-family:'Amiri',serif;font-size:18px;color:var(--forest)}
+.ib-r{display:flex;gap:10px;align-items:center;margin-top:6px}.ib-r b{display:block;font-size:14px}.ib-r span{font-size:12.5px;color:var(--muted)}
+body.dark .ideabox{background:var(--paper)}
+html.is-desk .ideas{grid-template-columns:repeat(auto-fill,minmax(420px,1fr));align-items:start}
 /* ===== الجذاذات ===== */
 .jintro{background:linear-gradient(160deg,#FFFDF8,#F6F0E2);border:1px solid var(--border);border-radius:20px;padding:16px 16px 12px;margin-bottom:14px}
 .ji-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -1074,7 +1106,6 @@ body.dark .me-av{color:#123A2E}
     <div class="top-actions" id="topActions"></div>
   </div>
   <nav class="nav nav-desk" id="navDesk" aria-label="الأقسام"></nav>
-  <button class="sb-keys" data-act="keysHelp">اختصارات لوحة المفاتيح (؟)</button>
 </header>
 <main id="app" class="wrap" tabindex="-1"></main>
 <nav class="nav nav-mob" id="navMob" aria-label="الأقسام"></nav>
@@ -1102,7 +1133,7 @@ body.dark .me-av{color:#123A2E}
 'use strict';
 /* ===================== أدوات عامة ===================== */
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.1';
+const APP_VERSION = '6.2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1280,7 +1311,7 @@ function freshState() {
     profile: { name: '', role: '' },
     settings: { alertDays: 14, alertPct: 75, warnDays: 7, durations: { master: null, phd: null }, lastBackupAt: null, backupNudgeAt: null, folderBackupAt: null, tpl: null, drive: {} },
     activeProjectId: null, dept: [],
-    projects: [], sources: [], students: [], supervisionLogs: [],
+    projects: [], sources: [], students: [], supervisionLogs: [], ideas: [],
     timer: { projectId: null, duration: 25, startedAt: null, elapsedMs: 0 },
     ui: { tab: 'today', srel: 'sup', studentId: null, jq: '', jcat: 'الكل', jch: '', jsrc: '', sfilter: 'all', mfilter: '', sview: 'cards' }
   };
@@ -1313,6 +1344,7 @@ function normStudent(s) {
     degree: DEGREES.includes(s.degree) ? s.degree : '', stage: s.stage || STAGES[0], progress: clamp(num(s.progress), 0, 100),
     deadline: validIso(s.deadline) ? s.deadline : '', registrationDate: validIso(s.registrationDate) ? s.registrationDate : '',
     notes: String(s.notes || ''), reportSeen: validIso(s.reportSeen) ? s.reportSeen : '', archived: !!s.archived, rel: s.rel === 'adv' ? 'adv' : 'sup', plan: (s.plan || []).map(normPStep), stages: (s.stages || []).map(normStage), obstacles: (s.obstacles || []).map(normObs), lastReport: s.lastReport || null, reportHistory: Array.isArray(s.reportHistory) ? s.reportHistory.slice(-20) : [],
+    ideaChecks: (s.ideaChecks || []).filter(c => validIso(c.date)).map(c => ({ date: c.date, title: String(c.title || ''), pct: clamp(num(c.pct), 0, 100), sc: c.sc || {} })),
     demo: !!s.demo
   };
 }
@@ -1346,6 +1378,7 @@ function migrate(raw) {
   });
   s.sources = (raw.sources || []).map(x => ({ id: x.id || uid('src'), title: String(x.title || ''), author: String(x.author || ''), editor: String(x.editor || ''), publisher: String(x.publisher || ''), place: String(x.place || ''), edition: String(x.edition || ''), year: String(x.year || ''), demo: !!x.demo }));
   s.students = (raw.students || []).map(x => { const n = normStudent(x); if (legacy && x.id === 'stu-1' && /مسار بحثي/.test(x.studentName || '')) n.demo = true; return n; });
+  s.ideas = (raw.ideas || []).map(normIdea);
   s.supervisionLogs = (raw.supervisionLogs || []).map(x => { const n = normLog(x); if (legacy && x.id === 'log-1') n.demo = true; return n; });
   s.activeProjectId = s.projects.some(p => p.id === raw.activeProjectId) ? raw.activeProjectId : (s.projects[0]?.id || null);
   if (raw.timer && !legacy) s.timer = Object.assign(s.timer, raw.timer);
@@ -1364,6 +1397,18 @@ function loadState() {
   return migrate(raw);
 }
 const PREVIEW = /^#start\b/.test(location.hash);
+const IDEA_CRIT = [
+  { k: 'prob', w: 2, t: 'وضوح المشكلة', q: 'هل يمكن أن تُكتب مشكلة البحث في سؤال واحد واضح؟', fix: 'اكتب المشكلة سؤالًا واحدًا في سطرين، ثم اسأل: ما الذي لا نعرفه بعد، ويجيب عنه هذا البحث؟' },
+  { k: 'new', w: 2, t: 'الجِدّة والإضافة', q: 'هل تضيف جديدًا، أو تدرس موضوعًا معروفًا من زاوية لم تُدرس؟', fix: 'ابحث في فهارس الرسائل الجامعية وقواعد البيانات، واكتب في سطر واحد ما يميّز الفكرة عن أقرب دراسة إليها.' },
+  { k: 'need', w: 1.5, t: 'الأهمية والحاجة', q: 'هل يحتاجها التخصص أو الواقع، ويُعرف من سينتفع بها؟', fix: 'اذكر من سينتفع بالبحث، وما المشكلة العلمية أو الواقعية التي يعالجها.' },
+  { k: 'src', w: 1, t: 'توافر المصادر', q: 'هل مصادرها الأصلية متاحة، ويمكن الوصول إليها؟', fix: 'اجمع قائمة أولية بعشرة مصادر أصلية، وتأكد أنها متاحة قبل اعتماد الفكرة.' },
+  { k: 'size', w: 1, t: 'مناسبة حجمها للدرجة', q: 'هل تتسع لها مدة الماجستير أو الدكتوراه، دون توسّع زائد أو ضيق؟', fix: 'إن اتسعت فقيّدها بعَلَم أو كتاب أو مدة، وإن ضاقت فوسّعها بالمقارنة أو بمسائل قريبة منها.' },
+  { k: 'fit', w: 1, t: 'انتماؤها إلى التخصص', q: 'هل تقع في صميم تخصص القسم؟', fix: 'اربط المسألة بأصول التخصص، أو انقلها إلى القسم الأقرب إليها.' },
+  { k: 'scope', w: 1, t: 'وضوح الحدود والمنهج', q: 'هل حدودها واضحة، ومنهجها مناسب؟', fix: 'حدّد مجالها الموضوعي والزمني، واختر المنهج الأنسب: استقرائي أو تحليلي أو مقارن أو نقدي.' },
+  { k: 'cap', w: 1, t: 'قدرة الباحث عليها', q: 'هل يملك الطالب أدواتها: اللغة، والعلوم المساعدة، والوقت؟', fix: 'حدّد ما ينقص الطالب من أدوات، وهل يحصّله في المدة، أو اختر فكرة أقرب إلى أدواته.' }
+];
+const IDEA_LVL = ['ضعيف', 'مقبول', 'جيد', 'قوي'];
+const IDEA_ST = ['متاحة', 'مقترحة', 'مُسندة'];
 let state = PREVIEW ? migrate(null) : loadState();
 function save() {
   if (PREVIEW) return;
@@ -2480,7 +2525,7 @@ async function wpRender() {
 /* ===================== التنقل والإطار ===================== */
 const TABS = {
   researcher: [['today', 'اليوم', 'today'], ['plan', 'الخطة', 'plan'], ['juth', 'الجذاذات', 'cards'], ['ai', 'المساعد', 'spark'], ['sup', 'المشرف', 'notes']],
-  supervisor: [['students', 'الطلاب', 'users'], ['meetings', 'المحاضر', 'notes']]
+  supervisor: [['students', 'الطلاب', 'users'], ['ideas', 'الأفكار', 'spark'], ['meetings', 'المحاضر', 'notes']]
 };
 function applyTheme() {
   const dark = state.theme === 'dark' || (state.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -2504,7 +2549,7 @@ function renderChrome() {
   const tabs = role ? TABS[role] : [];
   if (role && !tabs.some(t => t[0] === state.ui.tab) && !(role === 'supervisor' && state.ui.tab === 'dept')) state.ui.tab = tabs[0][0];
   const navHtml = tabs.map(([k, label, icon]) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''}>${ic(icon)}<span>${label}</span></button>`).join('');
-  $('#navDesk').innerHTML = tabs.map(([k, label, icon], i) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''} title="${label}">${ic(icon)}<span>${label}</span><kbd class="kbd">${isMac ? '⌘' : 'Ctrl+'}${ar(i + 1)}</kbd></button>`).join('');
+  $('#navDesk').innerHTML = tabs.map(([k, label, icon], i) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''} title="${label}">${ic(icon)}<span>${label}</span></button>`).join('');
   $('#navMob').innerHTML = navHtml;
   $('#navDesk').classList.toggle('hidden', !role);
   $('#navMob').classList.toggle('hidden', !role);
@@ -2523,7 +2568,7 @@ function render() {
   let html = '';
   if (!state.onboarded) html = viewWelcome();
   else if (state.role === 'researcher') html = ({ today: viewToday, plan: viewPlan, juth: viewJuth, ai: viewAI, sup: viewSupNotes })[state.ui.tab]();
-  else html = state.ui.studentId ? viewStudent() : ({ students: state.ui.sAll ? viewStudents : viewSupHome, meetings: viewMeetings, dept: viewDept })[state.ui.tab]();
+  else html = state.ui.studentId ? viewStudent() : ({ students: state.ui.sAll ? viewStudents : viewSupHome, ideas: viewIdeas, meetings: viewMeetings, dept: viewDept })[state.ui.tab]();
   html = html.replace(/<div class="page-title">([^<]+)<\/div>/, (m, t) => PAGE_SUB[t] ? `<div class="ph-t"><h1 class="page-title">${t}</h1><div class="page-sub">${PAGE_SUB[t]}</div></div>` : m);
   app.innerHTML = demoBanner() + html;
   updateTimerUI();
@@ -2541,6 +2586,7 @@ const PAGE_SUB = {
   'ملاحظات المشرف': 'ما بينك وبين مشرفك: المطلوبات ومحاضر اللقاءات',
   'طلابي': 'طلاب الإشراف والإرشاد، ومن يحتاج متابعتك',
   'محاضر اللقاءات': 'لقاءاتك مع طلابك مؤرّخة، وتُطبع للقسم',
+  'خزانة الأفكار': 'أفكار بحثية تقترحها على طلابك، وأداة تقيس قوة كل فكرة',
   'ابدأ مسارك': 'أنشئ مشروعك، فيحسب لك مَسار وردك اليومي'
 };
 function demoBanner() {
@@ -2815,6 +2861,51 @@ function sourcesBody() {
 }
 
 /* ===================== المشرف: الطلاب ===================== */
+/* ===================== المشرف: خزانة الأفكار البحثية وفحص الفكرة ===================== */
+function normIdea(x) { return { id: x.id || uid('idea'), title: String(x.title || ''), field: String(x.field || ''), degree: ['ماجستير', 'دكتوراه', 'كلاهما'].includes(x.degree) ? x.degree : 'كلاهما', problem: String(x.problem || ''), status: IDEA_ST.includes(x.status) ? x.status : 'متاحة', studentId: x.studentId || '', checks: (x.checks || []).filter(c => validIso(c.date)).map(c => ({ date: c.date, pct: clamp(num(c.pct), 0, 100), sc: c.sc || {} })), createdAt: num(x.createdAt) || Date.now(), demo: !!x.demo }; }
+function ideaScore(sc) { let a = 0, b = 0; IDEA_CRIT.forEach(c => { if (sc[c.k] != null) a += sc[c.k] / 3 * c.w; b += c.w; }); return Math.round(a / b * 100); }
+function ideaVerdict(p, sc) {
+  if (sc && sc.new === 0) return ['سُبقت بدراسة مطابقة: تحتاج زاوية جديدة', 'warm'];
+  return p >= 80 ? ['فكرة قوية، تصلح للتقدّم بها', 'good'] : p >= 60 ? ['فكرة واعدة، تحتاج صقلًا', 'gold'] : p >= 40 ? ['تحتاج إعادة نظر في جوانب أساسية', 'warm'] : ['يُستحسن البحث عن زاوية أخرى', 'low'];
+}
+const ideaRing = (p, cls) => { const C = 2 * Math.PI * 26; return `<svg class="iring ${cls}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="tr"/><circle cx="32" cy="32" r="26" class="pr" stroke-dasharray="${(C * p / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37">${ar(p)}٪</text></svg>`; };
+function ideaResult(sc) {
+  const n = IDEA_CRIT.filter(c => sc[c.k] != null).length;
+  if (n < IDEA_CRIT.length) return `<div class="ic-wait">أجب عن الأسئلة كلها لتظهر النتيجة. <b>${ar(n)} من ${ar(IDEA_CRIT.length)}</b></div>`;
+  const p = ideaScore(sc), [v, cls] = ideaVerdict(p, sc);
+  const strong = IDEA_CRIT.filter(c => sc[c.k] === 3), weak = IDEA_CRIT.filter(c => sc[c.k] <= 1).sort((a, b) => sc[a.k] - sc[b.k] || b.w - a.w).slice(0, 3);
+  return `<div class="ic-res ${cls}">${ideaRing(p, cls)}<div><b>${v}</b><span>قوة الفكرة ${ar(p)}٪</span></div></div>
+    ${strong.length ? `<div class="ic-sec"><b>ما يقوّيها</b><span>${strong.map(c => c.t).join('، ')}</span></div>` : ''}
+    ${weak.length ? `<div class="ic-sec"><b>ابدأ بتحسين هذا</b>${weak.map((c, i) => `<div class="ic-fix"><i>${ar(i + 1)}</i><div><u>${c.t}</u> ${c.fix}</div></div>`).join('')}</div>` : `<div class="ic-sec"><b>لا ضعف ظاهرًا</b><span>راجعها مع الطالب في لقاء، ثم انتقلا إلى كتابة الخطة.</span></div>`}`;
+}
+function ideaShareText(title, sc) {
+  const p = ideaScore(sc), [v] = ideaVerdict(p, sc), weak = IDEA_CRIT.filter(c => sc[c.k] <= 1).sort((a, b) => sc[a.k] - sc[b.k] || b.w - a.w).slice(0, 3);
+  return `السلام عليكم ورحمة الله،\nنظرت في فكرة بحثك «${title}»:\n${v} (قوة الفكرة ${ar(p)}٪).\n${weak.length ? 'وأقترح أن تبدأ بهذا:\n' + weak.map((c, i) => `${ar(i + 1)}. ${c.t}: ${c.fix}`).join('\n') : 'ولا ضعف ظاهرًا فيها، فلننتقل إلى كتابة الخطة.'}\nوفقك الله.\n— مَسار`;
+}
+function ideaBox(s) {
+  const last = s.ideaChecks[s.ideaChecks.length - 1], H = last ? s.ideaChecks.filter(c => c.title === last.title) : [], vd = last ? ideaVerdict(last.pct, last.sc) : null;
+  return `<div class="ideabox"><div class="between"><b>فكرة بحثه</b>${last ? `<span class="xs muted">${fmtShort(last.date)}</span>` : ''}</div>
+    ${last ? `<div class="ib-r">${ideaRing(last.pct, vd[1])}<div><b>${vd[0]}</b>${H.length > 1 ? `<span>من ${ar(H[0].pct)}٪ إلى ${ar(last.pct)}٪ في ${cw(H.length, { one: 'فحص', two: 'فحصين', few: 'فحوص', many: 'فحصًا', sing: 'فحص' })}</span>` : `<span>${esc(last.title)}</span>`}</div></div>` : `<p class="xs muted" style="margin:4px 0 0">لم تُفحص فكرته بعد. افحصها معه في لقاء الإرشاد، أو اقترح عليه فكرة من خزانتك.</p>`}
+    <button class="btn soft sm" data-act="ideaCheck" data-sid="${s.id}" style="margin-top:8px">${ic('spark', 'sm')} ${last ? 'أعد فحص فكرته' : 'افحص فكرته'}</button></div>`;
+}
+function viewIdeas() {
+  const u = state.ui, f = u.ideaF || 'الكل', all = state.ideas.slice().sort((a, b) => b.createdAt - a.createdAt), items = f === 'الكل' ? all : all.filter(x => x.status === f);
+  const card = x => { const last = x.checks[x.checks.length - 1], st = state.students.find(s => s.id === x.studentId), vd = last ? ideaVerdict(last.pct, last.sc) : null;
+    return `<div class="idea"><div class="id-top">${last ? ideaRing(last.pct, vd[1]) : `<div class="iring none">لم تُفحص</div>`}<div class="id-main"><div class="id-t">${esc(x.title)}</div><div class="row xs muted" style="gap:6px;margin-top:3px">${x.field ? `<span>${esc(x.field)}</span>` : ''}<span>${x.degree === 'كلاهما' ? 'ماجستير أو دكتوراه' : x.degree}</span><span class="badge ${x.status === 'متاحة' ? 'b-good' : x.status === 'مقترحة' ? 'b-gold' : 'b-neutral'}">${x.status}${st ? ': ' + esc(st.studentName) : ''}</span></div>${last ? `<div class="xs" style="margin-top:4px;color:var(--ink2)">${vd[0]}${x.checks.length > 1 ? ` · كانت ${ar(x.checks[x.checks.length - 2].pct)}٪` : ''}</div>` : ''}</div></div>
+      ${x.problem ? `<p class="id-p">${esc(x.problem)}</p>` : ''}
+      <div class="row" style="gap:6px;margin-top:8px"><button class="btn primary sm" data-act="ideaCheck" data-id="${x.id}">${last ? 'أعد فحصها' : 'افحصها'}</button>${x.status === 'متاحة' ? `<button class="btn soft sm" data-act="ideaGive" data-id="${x.id}">اقترحها على طالب</button>` : ''}<button class="btn icon ghost" data-act="ideaEdit" data-id="${x.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="ideaDel" data-id="${x.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div>`; };
+  return `<div class="page-head"><div class="page-title">خزانة الأفكار</div></div>
+  <div class="ihero"><div><b>افحص فكرة بحثية في دقيقتين</b><span>ثمانية أسئلة بسيطة، تعطيك درجة قوة الفكرة، وما يحتاج تحسينه أولًا. تنفعك مع طلاب الإرشاد حين يختارون موضوعاتهم، ومع أفكارك أنت.</span></div><div class="row" style="gap:8px"><button class="btn primary" data-act="ideaCheck">${ic('spark', 'sm')} افحص فكرة</button><button class="btn soft" data-act="ideaNew">${ic('plus', 'sm')} أضف فكرة إلى الخزانة</button></div></div>
+  ${all.length ? `<div class="chips" style="margin:14px 0 10px">${['الكل', ...IDEA_ST].map(c => `<button class="chip" data-act="ideaF" data-v="${c}" aria-pressed="${f === c}">${c}${c === 'الكل' ? '' : ' (' + ar(all.filter(x => x.status === c).length) + ')'}</button>`).join('')}</div>` : ''}
+  <div class="ideas">${items.length ? items.map(card).join('') : `<div class="empty">${all.length ? 'لا أفكار بهذه الحالة.' : 'الخزانة فارغة. قيّد فيها الموضوعات التي تراها جديرة بالبحث، لتقترحها على طلابك حين يسألونك عن موضوع.'}</div>`}</div>`;
+}
+function ideaForm(x) {
+  x = x || { title: '', field: '', degree: 'كلاهما', problem: '', status: 'متاحة' };
+  return `<div class="field"><label for="idT">عنوان الفكرة</label><input class="input" id="idT" value="${esc(x.title)}" placeholder="مثال: أثر الاستدلال بالإجماع في تقرير مسائل الصفات" /></div>
+  <div class="grid g2" style="gap:10px"><div class="field"><label for="idF">التخصص الدقيق</label><input class="input" id="idF" value="${esc(x.field)}" placeholder="العقيدة، الحديث…" /></div><div class="field"><label for="idD">تصلح لـ</label>${selectHtml('idD', [['كلاهما', 'الماجستير أو الدكتوراه'], ['ماجستير', 'الماجستير'], ['دكتوراه', 'الدكتوراه']], x.degree)}</div></div>
+  <div class="field"><label for="idP">المشكلة في سطرين</label><textarea class="input" id="idP" rows="3" placeholder="ما السؤال الذي يجيب عنه البحث؟">${esc(x.problem)}</textarea></div>
+  ${x.id ? `<div class="field"><label for="idS">الحالة</label>${selectHtml('idS', IDEA_ST.map(v => [v, v]), x.status)}</div>` : ''}`;
+}
 /* ===================== المشرف: نبض الأسبوع، وموجز اللقاء، وحصاد الفصل ===================== */
 function weekPulse(act) {
   const t = today(), ids = new Set(act.map(x => x.id)), L = state.supervisionLogs.filter(l => ids.has(l.studentId));
@@ -3099,6 +3190,7 @@ function viewAdvStudent(s) {
       <div><div class="xs muted">اللقاءات</div><div class="small" style="font-weight:600">${cw(L.length, W.meeting)}</div></div>
     </div>
     ${s.notes ? `<div class="box"><b>ملاحظات</b>${esc(s.notes)}</div>` : ''}
+    ${ideaBox(s)}
     <div class="row"><button class="btn soft" data-act="editStudent" data-id="${s.id}">${ic('edit', 'sm')} تعديل البيانات</button><button class="btn soft" data-act="archiveStudent" data-id="${s.id}">${ic('archive', 'sm')} ${s.archived ? 'إعادة من الأرشيف' : 'أرشفة'}</button><button class="btn ghost danger" data-act="delStudent" data-id="${s.id}">${ic('trash', 'sm')} حذف</button></div>
   </div>
   </aside><div class="lay2-main">
@@ -3135,34 +3227,12 @@ function viewMeetings() {
   }, { passive: true });
 })();
 /* ===================== سطح المكتب: كشف الجهاز واختصارات لوحة المفاتيح ===================== */
-const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 function setDesk() {
   const m = window.matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)').matches && !(navigator.maxTouchPoints > 0);
   document.documentElement.classList.toggle('is-desk', m);
   document.documentElement.classList.toggle('desk-rail', m && innerWidth < 1280);
 }
 setDesk(); addEventListener('resize', () => { clearTimeout(setDesk.t); setDesk.t = setTimeout(setDesk, 120); });
-const KEYS = [['Ctrl/⌘ + ١…٥', 'التنقل بين الأقسام'], ['L', 'سجّل صفحاتك'], ['F', 'ابدأ جلسة التركيز أو أوقفها'], ['N', 'جديد في الصفحة الحالية'], ['G', 'بدّل بين الزجاجة والمؤشر'], ['Esc', 'أغلق النافذة'], ['?', 'هذه القائمة']];
-document.addEventListener('keydown', e => {
-  if (!document.documentElement.classList.contains('is-desk') || !state.onboarded) return;
-  const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-  const open = !!$('.overlay') || !!$('#focusOv');
-  if ((e.ctrlKey || e.metaKey) && /^Digit[1-9]$/.test(e.code)) {
-    const tabs = TABS[state.role] || [], k = +e.code.slice(5) - 1; if (!tabs[k]) return;
-    e.preventDefault(); closeAllSheets(); A.tab({ tab: tabs[k][0] }); return;
-  }
-  if (typing || open || e.ctrlKey || e.metaKey || e.altKey) return;
-  const R = state.role === 'researcher';
-  if (e.code === 'KeyL' && R) { e.preventDefault(); A.logOpen(); }
-  else if (e.code === 'KeyF' && R) { e.preventDefault(); A.timerToggle(); }
-  else if (e.code === 'KeyG' && R && state.ui.tab === 'today') { e.preventDefault(); A.coreSwitch({}); }
-  else if (e.code === 'KeyN') {
-    e.preventDefault();
-    if (R) ({ juth: () => A.newJ(), today: () => A.taskSheet(), plan: () => A.taskSheet() })[state.ui.tab]?.();
-    else if (state.ui.tab === 'meetings') A.newLog({}); else A.newStudent();
-  }
-  else if (e.key === '?' || (e.code === 'Slash' && e.shiftKey)) { e.preventDefault(); A.keysHelp(); }
-});
 /* ===================== المؤقت ===================== */
 let timerTick = null;
 function timerRemaining() {
@@ -3436,7 +3506,10 @@ function loadDemoFor(r) {
     e.plan[0].due = addDays(t, -6);
     a.lastReport = { receivedAt: addDays(t, -2), data: { n: a.studentName, t: a.thesisTitle, ty: 'رسالة علمية', d: a.deadline, pr: 40, tp: 240, w: 96, wk: [9, 14, 5], h: 6.5, ms: ['حصر المصادر الأولية', 'مسودة المبحث الأول'], nx: ['إعادة تبويب الفصل الثاني'] } };
     a.reportHistory = [{ receivedAt: addDays(t, -31), pr: 32 }, { receivedAt: addDays(t, -2), pr: 40 }];
+    c.ideaChecks = [{ date: addDays(t, -40), title: c.thesisTitle, pct: 52, sc: { prob: 1, new: 1, need: 2, src: 2, size: 1, fit: 3, scope: 1, cap: 2 } }, { date: addDays(t, -6), title: c.thesisTitle, pct: 74, sc: { prob: 2, new: 2, need: 2, src: 3, size: 2, fit: 3, scope: 2, cap: 2 } }];
     state.students.push(a, b, c, e);
+    state.ideas.push(normIdea({ demo: true, title: 'دلالة السياق في تقرير مسائل الاعتقاد عند المفسرين (مثال)', field: 'العقيدة', degree: 'دكتوراه', problem: 'كيف وظّف المفسرون السياق في ترجيح المعاني العقدية، وما ضوابطه عندهم؟', checks: [{ date: addDays(t, -12), pct: 83, sc: { prob: 3, new: 2, need: 3, src: 3, size: 2, fit: 3, scope: 2, cap: 2 } }] }),
+      normIdea({ demo: true, title: 'المسائل العقدية في رسائل علماء نجد إلى الآفاق (مثال)', field: 'العقيدة', degree: 'ماجستير', problem: 'ما المسائل التي عالجتها الرسائل، وما منهجها في الاستدلال؟' }));
     state.supervisionLogs.push(normLog({ studentId: c.id, studentName: c.studentName, date: addDays(t, -9), studentSubmission: 'عرض ملحوظات حلقة القسم على الخطة.', supervisorDecision: 'تعديل حدود الدراسة، وإضافة مبحث للدراسات السابقة.', nextAction: 'إعادة الخطة معدّلة', nextDue: addDays(t, 5), demo: true }));
     state.supervisionLogs.push(normLog({ studentId: a.id, studentName: a.studentName, date: addDays(t, -20), studentSubmission: 'سلّم مسودة المبحث الأول مع قائمة أولية بالمصادر.', supervisorDecision: 'اعتماد هيكل المبحث، وتعميق المناقشة في المسألة الثالثة.', nextAction: 'تسليم المسودة المنقحة', nextDue: addDays(t, -6), supTask: 'قراءة المبحث الأول وإعادة الملحوظات', supDue: addDays(t, -2), demo: true }));
     state.supervisionLogs.push(normLog({ studentId: b.id, studentName: b.studentName, date: addDays(t, -5), studentSubmission: 'عرضت خطة الجرد وحصر المصادر.', supervisorDecision: 'الموافقة، مع إضافة مصادر الأشاعرة المتأخرين.', nextAction: 'قائمة المصادر كاملة', nextDue: addDays(t, 25), demo: true }));
@@ -3475,6 +3548,7 @@ function clearDemo() {
     state.students = state.students.filter(s => !s.demo);
     state.supervisionLogs = state.supervisionLogs.filter(l => !l.demo && state.students.some(s => s.id === l.studentId));
     state.sources = state.sources.filter(s => !s.demo);
+    state.ideas = state.ideas.filter(x => !x.demo);
     if (!state.projects.some(p => p.id === state.activeProjectId)) state.activeProjectId = state.projects[0]?.id || null;
     state.ui.studentId = null;
   });
@@ -4168,6 +4242,50 @@ const A = {
     $('[data-hv]', ov).onclick = () => { const f = val('hvF'), t_ = val('hvT'); if (!validIso(f) || !validIso(t_)) return toast('اختر تاريخين صحيحين'); closeSheet(); harvestPrint(f, t_, $('#hvC').checked); };
   },
   supView(d) { state.ui.supView = d.v; save(); haptic(); vt(render); },
+  ideaF(d) { state.ui.ideaF = d.v; save(); render(); },
+  ideaNew() { openSheet('فكرة جديدة في الخزانة', ideaForm(null), `<button class="btn primary" data-act="ideaSave">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
+  ideaEdit(d) { const x = state.ideas.find(i => i.id === d.id); if (!x) return; openSheet('تعديل الفكرة', ideaForm(x), `<button class="btn primary" data-act="ideaSave" data-id="${x.id}">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
+  ideaSave(d) {
+    const t = val('idT'); if (!t) return toast('اكتب عنوان الفكرة');
+    const o = { title: t, field: val('idF'), degree: val('idD') || 'كلاهما', problem: val('idP') };
+    if (d.id) { const x = state.ideas.find(i => i.id === d.id); Object.assign(x, o); if ($('#idS')) { x.status = val('idS'); if (x.status === 'متاحة') x.studentId = ''; } }
+    else state.ideas.push(normIdea(o));
+    save(); closeSheet(); render(); toast(d.id ? 'حُدّثت الفكرة' : 'حُفظت في الخزانة');
+  },
+  ideaDel(d) { withUndo('حُذفت الفكرة', () => { state.ideas = state.ideas.filter(x => x.id !== d.id); }); },
+  ideaGive(d) {
+    const x = state.ideas.find(i => i.id === d.id); if (!x) return;
+    const L = state.students.filter(s => !s.archived).sort((a, b) => (a.rel === 'adv' ? 0 : 1) - (b.rel === 'adv' ? 0 : 1));
+    if (!L.length) return toast('أضف طالبًا أولًا من قسم الطلاب');
+    const ov = openSheet('اقترحها على طالب', `<p class="small muted" style="margin:0 0 10px">«${esc(x.title)}». اختر الطالب، فتُسجَّل الفكرة مقترحة له، وتظهر في صفحته مع نتيجة فحصها.</p><div class="list">${L.map(s => `<button class="item tap" data-give="${s.id}" style="width:100%;text-align:right"><div class="item-main"><div class="item-t">${esc(s.studentName)}</div><div class="xs muted">${s.rel === 'adv' ? 'طالب إرشاد' : 'طالب إشراف'}${s.thesisTitle ? ' · ' + esc(s.thesisTitle) : ' · لم يحدّد موضوعه'}</div></div></button>`).join('')}</div>`, `<button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+    $$('[data-give]', ov).forEach(b => b.onclick = () => {
+      const s_ = state.students.find(z => z.id === b.dataset.give); x.status = 'مقترحة'; x.studentId = s_.id;
+      const last = x.checks[x.checks.length - 1]; if (last) s_.ideaChecks.push({ date: today(), title: x.title, pct: last.pct, sc: last.sc });
+      if (!s_.thesisTitle) s_.thesisTitle = x.title;
+      save(); closeSheet(); render(); toast(`اقتُرحت على ${s_.studentName}`, { label: 'أرسلها له', fn: () => window.open('https://wa.me/?text=' + encodeURIComponent(`السلام عليكم ورحمة الله،\nأقترح عليك أن تنظر في هذه الفكرة البحثية: «${x.title}»${x.problem ? '\n' + x.problem : ''}\nتأمّلها، ولنتحدث عنها في لقائنا القادم.\n— مَسار`), '_blank') });
+    });
+  },
+  ideaCheck(d) {
+    const x = d.id ? state.ideas.find(i => i.id === d.id) : null, stu = d.sid ? state.students.find(s => s.id === d.sid) : null;
+    const prev = x ? x.checks[x.checks.length - 1] : stu ? stu.ideaChecks[stu.ideaChecks.length - 1] : null;
+    const sc = Object.assign({}, prev ? prev.sc : {});
+    const title0 = x ? x.title : stu ? (prev?.title || stu.thesisTitle) : '';
+    const ov = openSheet('فحص الفكرة البحثية', `<div class="field"><label for="icT">الفكرة</label><input class="input" id="icT" value="${esc(title0)}" placeholder="اكتب عنوان الفكرة أو وصفها في سطر" /></div>
+      ${stu ? `<p class="xs muted" style="margin:-4px 0 10px">لطالبك ${esc(stu.studentName)}. ${prev ? 'الإجابات السابقة معبّأة، فعدّل ما تغيّر.' : 'أجب عن الأسئلة كما تراها الآن.'}</p>` : ''}
+      <div class="ic-list">${IDEA_CRIT.map((c, i) => `<div class="ic-q"><div class="ic-h"><i>${ar(i + 1)}</i><div><b>${c.t}</b><span>${c.q}</span></div></div><div class="seg ic-seg" data-k="${c.k}">${IDEA_LVL.map((l, v) => `<button type="button" data-v="${v}" aria-pressed="${sc[c.k] === v}">${l}</button>`).join('')}</div></div>`).join('')}</div>
+      <div id="icRes" class="ic-box">${ideaResult(sc)}</div>`,
+      `<button class="btn primary" data-icsave>${x ? 'احفظ النتيجة' : stu ? 'احفظ في صفحة الطالب' : 'احفظ في الخزانة'}</button>${stu ? `<button class="btn soft" data-icsend>${ic('send', 'sm')} أرسلها له</button>` : ''}<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    $$('.ic-seg', ov).forEach(g => $$('button', g).forEach(b => b.onclick = () => { sc[g.dataset.k] = +b.dataset.v; $$('button', g).forEach(z => z.setAttribute('aria-pressed', String(z === b))); haptic(); $('#icRes', ov).innerHTML = ideaResult(sc); }));
+    const ready = () => { if (IDEA_CRIT.some(c => sc[c.k] == null)) { toast('أجب عن الأسئلة الثمانية أولًا'); return false; } return true; };
+    $('[data-icsave]', ov).onclick = () => {
+      if (!ready()) return; const t = val('icT') || 'فكرة بلا عنوان', rec = { date: today(), pct: ideaScore(sc), sc: Object.assign({}, sc) };
+      if (x) { x.checks.push(rec); if (!x.title) x.title = t; }
+      else if (stu) stu.ideaChecks.push(Object.assign({ title: t }, rec));
+      else state.ideas.push(normIdea({ title: t, checks: [rec] }));
+      save(); closeSheet(); render(); toast(stu ? 'حُفظت النتيجة في صفحة الطالب' : x ? 'حُفظت النتيجة' : 'حُفظت الفكرة ونتيجتها في الخزانة');
+    };
+    $('[data-icsend]', ov)?.addEventListener('click', () => { if (!ready()) return; window.open('https://wa.me/?text=' + encodeURIComponent(ideaShareText(val('icT') || 'فكرتك', sc)), '_blank'); });
+  },
   allStudents(d) { vt(() => { state.ui.sAll = true; if (d && d.rel) { state.ui.srel = d.rel; state.ui.sfilter = 'all'; } save(); render(); window.scrollTo(0, 0); }); },
   supHome() { vt(() => { state.ui.sAll = false; state.ui.supSeenAt = today(); save(); render(); window.scrollTo(0, 0); }); },
   beadTap(d, el) {
@@ -4210,7 +4328,6 @@ const A = {
     };
     wpRender();
   },
-  keysHelp() { openSheet('اختصارات لوحة المفاتيح', `<div class="list">${KEYS.map(([k, d]) => `<div class="item"><div class="item-main"><div class="item-t small">${d}</div></div><kbd class="kbd-b">${k}</kbd></div>`).join('')}</div><p class="xs muted" style="margin-top:10px">تعمل الاختصارات بأي لغة للوحة المفاتيح، ولا تعمل وأنت تكتب في حقل.</p>`, '<button class="btn primary" data-act="closeSheet">تم</button>'); },
   coreSwitch(d) {
     const v = d.v || (state.core === 'glass' ? 'gauge' : 'glass'); if (v === state.core) return;
     state.core = v; GL.lvl = null; GA.prevLit = null; save(); haptic(); vt(render);
@@ -4797,7 +4914,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '6.1';
+  const V = '6.2';
   if (PREVIEW || state.seenVer === V) return;
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
@@ -4805,8 +4922,9 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
     state.seenVer = V; saveQuiet();
     const r = state.role === 'researcher' && activeProject();
     const li = (state.role === 'supervisor' ? [
-      ['compass', 'بوصلة مَسار', 'عند كل دخول تجيبك عن سؤال واحد: ما أهم ما ينبغي فعله الآن؟'],
-      ['users', 'مسارك الإشرافي', 'خرزة لكل طالب، و«بانتظار كلمتك» مرتّبة: المدد النظامية أولًا، ثم ما ينتظر منك.']
+      ['spark', 'خزانة الأفكار', 'قسم جديد للمشرف: قيّد فيه الموضوعات الجديرة بالبحث، واقترحها على طلابك بلمسة.'],
+      ['check', 'فحص الفكرة البحثية', 'ثمانية أسئلة بسيطة تعطيك قوة الفكرة بالنسبة المئوية، وما يحتاج تحسينه أولًا، وترسلها للطالب.'],
+      ['users', 'فكرة طالب الإرشاد', 'في صفحة طالب الإرشاد ترى نتيجة فحص فكرته، وكيف تحسّنت من فحص إلى فحص.']
     ] : [
       ['book', 'الجذاذة في أكثر من موضع', 'حين تحفظ جذاذة تختار أين ستستعملها في رسالتك، ولك أن تختار أكثر من مبحث.'],
       ['plan', 'ما ينقص كل مبحث', 'في الخطة بجانب كل مبحث عدد جذاذاته، فتعرف قبل الكتابة هل جمعت مادته.'],
