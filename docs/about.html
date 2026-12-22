@@ -204,16 +204,55 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{padding-block:30px 90px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:15px;color:var(--mute)}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
 /* luxury */
-/* vellum header */
-header.top{position:sticky;top:0;z-index:40;max-width:none;margin:0;padding:12px max(20px,calc(50% - 580px));background:rgba(250,246,236,.93);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);border-bottom:1px solid rgba(185,155,96,.38);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -18px rgba(12,42,33,.45);transition:background .35s,box-shadow .35s,padding .35s}
-header.top::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(125,100,49,.18) .6px,transparent .8px);background-size:3px 3px;mix-blend-mode:multiply}
-header.top::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,102,.9) 30%,rgba(241,223,174,1) 50%,rgba(201,168,102,.9) 70%,transparent)}
-header.top.scrolled{background:rgba(250,246,236,.86);padding-block:8px;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 14px 34px -16px rgba(0,0,0,.45)}
-header.top .brand{position:relative}
-header.top .brand img{height:34px}
-header.top nav{position:relative}
-header.top nav a{color:#194B3C;font-weight:600}
-header.top nav a:hover{color:#7D6431}
+/* bank simulation */
+.bankwrap{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;margin-top:clamp(30px,6vw,46px)}
+.bankwrap .ledger{flex:1 1 min(520px,100%);min-width:0;margin-top:0}
+.lgrid button.v{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;border-radius:10px;transition:background .25s,box-shadow .25s}
+.lgrid button.v.mid{background:rgba(201,168,102,.16)}
+.lgrid button.v[aria-pressed=true]{background:#FFF8E6;box-shadow:inset 0 0 0 2px #CD991F}
+.bank{flex:0 1 300px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.bank figcaption{font-size:13px;color:#AFC0B6;text-align:center}
+.bphone{position:relative;width:min(78vw,290px);aspect-ratio:9/18.5;border-radius:40px;background:#F4F6F5;border:9px solid #05140F;box-shadow:0 0 0 1px rgba(212,188,133,.35),0 40px 80px -30px rgba(0,0,0,.85);overflow:hidden;color:#1B2421;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl}
+.bstat{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 4px;font-size:11px;font-weight:600;direction:ltr}
+.bsig{display:flex;gap:2px;align-items:flex-end}.bsig i{width:3px;background:#1B2421;border-radius:1px}.bsig i:nth-child(1){height:5px}.bsig i:nth-child(2){height:7px}.bsig i:nth-child(3){height:9px}
+.bhead{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 12px;border-bottom:1px solid #E3E8E6}
+.bhead svg{width:18px;height:18px;fill:none;stroke:#1B2421;stroke-width:2;stroke-linecap:round}
+.bhead b{font-size:14px}.bhead span{width:18px}
+.bbody{padding:14px;display:flex;flex-direction:column;gap:10px}
+.bben{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 0 #E3E8E6}
+.bben img{width:30px;height:auto}
+.bben small,.bf small{display:block;font-size:10.5px;color:#6B7672}
+.bben b{display:block;font-size:13px}
+.bben em{display:inline-block;font-style:normal;font-size:10px;color:#0E6B52;background:#E2F3EC;border-radius:999px;padding:0 8px;margin-top:2px}
+.bf{background:#fff;border-radius:12px;padding:9px 12px;box-shadow:0 1px 0 #E3E8E6;opacity:.25;transform:translateY(4px);transition:opacity .35s,transform .35s,box-shadow .35s}
+.bf b{display:block;font-size:13px;min-height:1.4em}
+.bf.on{opacity:1;transform:none}
+.bf.act{box-shadow:0 0 0 2px #0E6B52}
+.bf.big b{font-size:24px;font-weight:700;color:#0B3B2E}.bf.big em{font-style:normal;font-size:13px;color:#6B7672}
+.bgo{margin-top:4px;text-align:center;background:#0E6B52;color:#fff;border-radius:12px;padding:11px;font-size:13px;font-weight:700;transition:transform .15s,filter .15s}
+.bgo.press{transform:scale(.96);filter:brightness(1.15)}
+.bdone{position:absolute;inset:0;background:rgba(244,246,245,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .4s}
+.bdone.on{opacity:1}
+.bchk{width:64px;height:64px;border-radius:50%;background:#0E6B52;display:grid;place-items:center;transform:scale(.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.bdone.on .bchk{transform:none}
+.bchk svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bdone b{font-size:16px;color:#0B3B2E}.bdone small{font-size:12px;color:#6B7672}
+.blur{filter:blur(6px);user-select:none;-webkit-user-select:none}
+.plaque b.blur{filter:blur(7px)}
+@media (prefers-reduced-motion:reduce){.bf,.bdone,.bchk,.bgo{transition:none}}
+
+/* floating header (Muse-style) */
+header.top{position:fixed;top:0;left:0;right:0;z-index:40;max-width:none;margin:0;padding:12px max(16px,calc(50% - 584px)) 30px;background:none;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header.top::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%);background:linear-gradient(180deg,var(--hdr) 0%,var(--hdr2) 45%,transparent 100%);transition:background .4s}
+header.top{--hdr:rgba(12,42,33,.78);--hdr2:rgba(12,42,33,.35)}
+header.top.light{--hdr:rgba(250,248,244,.9);--hdr2:rgba(250,248,244,.45)}
+header.top .brand,header.top nav{pointer-events:auto;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 28px -12px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.9) inset;border-radius:999px}
+header.top .brand{padding:9px 18px 9px 16px;gap:10px;transition:transform .3s}
+header.top .brand img{height:30px}
+header.top nav{padding:6px 8px;gap:2px}
+header.top nav a{color:#194B3C;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px}
+header.top nav a:hover{background:rgba(25,75,60,.08)}
+.hero.cine{padding-top:calc(clamp(28px,7vw,64px) + 76px)}
 .story .sstage{padding-top:calc(clamp(18px,4vh,40px) + 58px)}
 
 /* cinematic hero */
@@ -498,23 +537,41 @@ body{background:#0C2A21}
 <p class="kick">مَسار مجاني، وسيبقى مجانيًا</p>
 <h2 id="donh" class="foil">أقل من كوب قهوة في الشهر.</h2>
 <p class="lead">يبقى به مَسار مجانيًا، ويصل إلى باحث بعدك. يذهب تبرعك إلى جمعية قلم العلمية مباشرة.</p>
+<div class="bankwrap">
 <div class="ledger">
 <div class="lgrid">
 <div class="hd" aria-hidden="true"></div><div class="hd">وِرد</div><div class="hd mid">فصل</div><div class="hd">رسالة</div>
 <div class="rl">شهريًا</div>
-<div class="v"><b>١٠</b><small>ريالات<br>٣٣ هللة في اليوم</small></div>
-<div class="v mid"><b>٥٠</b><small>ريالًا<br>أقل من ريالين يوميًا</small></div>
-<div class="v"><b>٢٠٠</b><small>ريال<br>نحو ٧ ريالات يوميًا</small></div>
+<button type="button" class="v" data-m="m" data-i="0" aria-pressed="false"><b>١٠</b><small>ريالات<br>٣٣ هللة في اليوم</small></button>
+<button type="button" class="v mid" data-m="m" data-i="1" aria-pressed="false"><b>٥٠</b><small>ريالًا<br>أقل من ريالين يوميًا</small></button>
+<button type="button" class="v" data-m="m" data-i="2" aria-pressed="false"><b>٢٠٠</b><small>ريال<br>نحو ٧ ريالات يوميًا</small></button>
 <div class="rl">مرة واحدة</div>
-<div class="v"><b>٢٥</b><small>ريالًا<br>أقل من ثمن كتاب</small></div>
-<div class="v mid"><b>١٠٠</b><small>ريال<br>ثمن مرجع واحد</small></div>
-<div class="v"><b>٥٠٠</b><small>ريال<br>للأساتذة والداعمين</small></div>
+<button type="button" class="v" data-m="o" data-i="0" aria-pressed="false"><b>٢٥</b><small>ريالًا<br>أقل من ثمن كتاب</small></button>
+<button type="button" class="v mid" data-m="o" data-i="1" aria-pressed="false"><b>١٠٠</b><small>ريال<br>ثمن مرجع واحد</small></button>
+<button type="button" class="v" data-m="o" data-i="2" aria-pressed="false"><b>٥٠٠</b><small>ريال<br>للأساتذة والداعمين</small></button>
 </div>
-<p class="lnote">الاستقطاع الشهري بيدك، توقفه متى شئت من بنكك.</p>
+<p class="lnote">اختر مبلغًا، وانظر كيف يبدو تحويله. والاستقطاع الشهري بيدك، توقفه متى شئت.</p>
 </div>
-<button class="plaque" type="button" id="copy" aria-label="انسخ رقم حساب جمعية قلم العلمية"><span>حساب جمعية قلم العلمية (آيبان)</span><b>SA51 8000 0532 6080 1666 4663</b><em id="copyNote">المس الرقم لنسخه</em></button>
+<figure class="bank" id="bank">
+<div class="bphone" aria-hidden="true">
+<div class="bstat"><span>٩:٤١</span><span class="bsig"><i></i><i></i><i></i></span></div>
+<div class="bhead"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><b>تحويل إلى مستفيد</b><span></span></div>
+<div class="bbody">
+<div class="bben"><img src="about/qalam-dark.png" alt="" width="38" height="50"><div><small>المستفيد</small><b>جمعية قلم العلمية</b><em>حساب موثّق</em></div></div>
+<div class="bf" data-k="0"><small>رقم الآيبان</small><b class="blur" dir="ltr">SA51 8000 0532 6080 1666 4663</b></div>
+<div class="bf big" data-k="1"><small>المبلغ</small><b><span id="bAmt">٥٠</span> <em>ر.س</em></b></div>
+<div class="bf" data-k="2"><small>نوع التحويل</small><b id="bType">دوري، كل شهر</b></div>
+<div class="bf" data-k="3"><small>الملاحظة</small><b>دعم مَسار</b></div>
+<div class="bgo">تأكيد التحويل</div>
+</div>
+<div class="bdone"><span class="bchk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b id="bDone">أُنشئ التحويل الشهري</b><small>جزاك الله خيرًا، وجعله في ميزانك</small></div>
+</div>
+<figcaption>مثال توضيحي لخطوات التحويل في تطبيق بنكك.</figcaption>
+</figure>
+</div>
+<button class="plaque" type="button" id="copy" aria-label="انسخ رقم حساب جمعية قلم العلمية"><span>حساب جمعية قلم العلمية (آيبان)</span><b class="blur">SA51 8000 0532 6080 1666 4663</b><em id="copyNote">يظهر الرقم بعد اعتماد الجمعية، ويمكنك نسخه الآن بلمسة</em></button>
 <div class="steps2">
-<p><b>١</b>انسخ رقم الحساب</p>
+<p><b>١</b>المس اللوح لنسخ رقم الحساب</p>
 <p><b>٢</b>حوّل من تطبيق بنكك، مرة أو شهريًا</p>
 <p><b>٣</b>اكتب في الملاحظة «دعم مَسار»</p>
 </div>
@@ -597,10 +654,28 @@ setStatic(RM.matches);
 RM.addEventListener&&RM.addEventListener('change',()=>setStatic(RM.matches));
 
 /* vellum header state */
-const hdr=document.querySelector('header.top');const hs=()=>hdr.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',hs,{passive:true});hs();
+const hdr=document.querySelector('header.top'),lights=[...document.querySelectorAll('.feats,.inst,.charter2,footer')];
+const hs=()=>{const y=40;hdr.classList.toggle('light',lights.some(el=>{const r=el.getBoundingClientRect();return r.top<=y&&r.bottom>y;}));};addEventListener('scroll',hs,{passive:true});addEventListener('resize',hs);hs();
+/* bank simulation */
+const BK={m:[['١٠','ريالات'],['٥٠','ريالًا'],['٢٠٠','ريال']],o:[['٢٥','ريالًا'],['١٠٠','ريال'],['٥٠٠','ريال']]};
+const cells=[...document.querySelectorAll('.lgrid button.v')],bfs=[...document.querySelectorAll('.bf')],bgo=document.querySelector('.bgo'),bdone=document.querySelector('.bdone');
+const bAmt=document.getElementById('bAmt'),bType=document.getElementById('bType'),bDone=document.getElementById('bDone');
+let sel={m:'m',i:1},timers=[];
+function setSel(){cells.forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===sel.m&&+c.dataset.i===sel.i));bAmt.textContent=BK[sel.m][sel.i][0];bType.textContent=sel.m==='m'?'دوري، كل شهر':'مرة واحدة';bDone.textContent=sel.m==='m'?'أُنشئ التحويل الشهري':'تمّ التحويل';}
+function runSim(){timers.forEach(clearTimeout);timers=[];bdone.classList.remove('on');bgo.classList.remove('press');
+  if(RM.matches){bfs.forEach(f=>f.classList.add('on'));return;}
+  bfs.forEach(f=>f.classList.remove('on','act'));
+  bfs.forEach((f,k)=>{timers.push(setTimeout(()=>{bfs.forEach(x=>x.classList.remove('act'));f.classList.add('on','act');},350+k*520));});
+  const t=350+bfs.length*520;
+  timers.push(setTimeout(()=>{bfs.forEach(x=>x.classList.remove('act'));bgo.classList.add('press');},t+150));
+  timers.push(setTimeout(()=>{bgo.classList.remove('press');bdone.classList.add('on');},t+450));
+}
+cells.forEach(c=>c.addEventListener('click',()=>{sel={m:c.dataset.m,i:+c.dataset.i};setSel();runSim();}));
+setSel();bfs.forEach(f=>f.classList.add('on'));
+if('IntersectionObserver' in window){const bio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){bio.disconnect();runSim();}},{threshold:.5});bio.observe(document.getElementById('bank'));}
 /* copy IBAN */
 const cp=document.getElementById('copy'),cn=document.getElementById('copyNote');
-cp.onclick=async()=>{const v='SA5180000532608016664663';try{await navigator.clipboard.writeText(v)}catch(e){}cn.textContent='نُسخ الرقم، جزاك الله خيرًا';setTimeout(()=>cn.textContent='المس الرقم لنسخه',3500);};
+cp.onclick=async()=>{const v='SA5180000532608016664663';try{await navigator.clipboard.writeText(v)}catch(e){}cn.textContent='نُسخ الرقم، جزاك الله خيرًا';setTimeout(()=>cn.textContent='يظهر الرقم بعد اعتماد الجمعية، ويمكنك نسخه الآن بلمسة',3500);};
 })();
 </script>
 </body>
