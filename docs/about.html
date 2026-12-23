@@ -128,6 +128,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px}
 .ghost{position:absolute;inset:auto 0 40%;text-align:center;font-family:'Amiri',serif;font-size:clamp(96px,30vw,220px);line-height:1;color:var(--g);opacity:.08;z-index:0;direction:ltr}
 .vis .ph{position:relative;z-index:1}
 .callout{position:absolute;z-index:2;top:30%;right:max(0px,calc(50% - min(30vw,140px) - 28px));background:var(--gold);color:var(--ink);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(0,0,0,.3)}
+.callout.cp{top:24%;right:max(0px,calc(50% - min(42vw,230px) - 20px))}
 .split{position:relative}
 .split img{display:block;width:100%}
 .split img+img{position:absolute;inset:0;clip-path:polygon(0 0,45% 0,55% 100%,0 100%)}
@@ -161,6 +162,9 @@ header .btn{min-height:44px;padding:0 20px;font-size:15px}
 .card h3{font-size:clamp(26px,7vw,34px);color:#fff}
 .card p{color:#D8DED9;font-size:clamp(15px,4vw,17px)}
 .card .ph{width:min(62vw,250px);margin:14px auto -110px;border-color:#0B231C}
+.cards.c3{grid-template-columns:1fr}
+@media (min-width:700px){.cards.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c3 .card:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:28px;align-items:start}.cards.c3 .card:last-child .ph{grid-column:2;grid-row:1/3;margin:0 0 -110px}}
+@media (min-width:1000px){.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.c3 .card:last-child{grid-column:auto;display:flex}.cards.c3 .card:last-child .ph{margin:14px auto -110px}}
 /* trust */
 .trust{padding-block:clamp(64px,12vw,110px) 20px}
 .nots{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
@@ -414,7 +418,7 @@ body{background:#0C2A21}
 
 <p class="forline" style="margin-top:18px">مجاني<i></i>بلا حساب<i></i>يعمل دون اتصال<i></i>بياناتك على جهازك</p>
 <div class="stage">
-<span class="ph side" style="transform:rotate(4deg)"><img src="about/gauge.jpg" alt="مؤشر الإنجاز اليومي" width="780" height="1688"></span>
+<span class="ph side" style="transform:rotate(4deg)"><img src="about/gauge.jpg" alt="عدّاد الوِرد" width="780" height="1688"></span>
 <span class="ph main"><img src="about/glass.jpg" alt="زجاجة وِرد اليوم في مَسار" width="780" height="1688" fetchpriority="high"></span>
 <span class="ph side" style="transform:rotate(-4deg)"><img src="about/focus.jpg" alt="ساعة التركيز" width="780" height="1688"></span>
 </div>
@@ -457,34 +461,38 @@ body{background:#0C2A21}
 
 <section class="wrap feats" aria-label="المزايا">
 <div class="feat">
-<div class="txt"><p class="kick">الزجاجة والمؤشر</p><h2 class="h2">وِرد اليوم أمام عينك.</h2><p class="sub">زجاجة تمتلئ بما كتبت، أو مؤشر يضيء. المسها لتسجّل.</p></div>
-<div class="vis"><div class="pair"><span class="ph"><img src="about/glass.jpg" alt="الزجاجة" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/gauge.jpg" alt="المؤشر" width="780" height="1688" loading="lazy"></span></div></div>
+<div class="txt"><p class="kick">الزجاجة والعدّاد</p><h2 class="h2">وِرد اليوم أمام عينك.</h2><p class="sub">زجاجة تمتلئ بما كتبت، أو عدّاد تتقدّم إبرته ورقةً ورقة. المسه أو اسحب عليه لتسجّل.</p></div>
+<div class="vis"><div class="pair"><span class="ph"><img src="about/glass.jpg" alt="الزجاجة" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/gauge.jpg" alt="عدّاد الوِرد" width="780" height="1688" loading="lazy"></span></div></div>
 </div>
 <div class="feat rev">
 <div class="txt"><p class="kick">ساعة التركيز</p><h2 class="h2">أغلق المشتتات، وافتح الرسالة.</h2><p class="sub">٢٥ دقيقة لك ولرسالتك، وما حولك يغبش.</p></div>
 <div class="vis"><span class="ph"><img src="about/focus.jpg" alt="ساعة التركيز" width="780" height="1688" loading="lazy"></span></div>
 </div>
 <div class="feat">
-<div class="txt"><p class="kick">منحنى التقدم</p><h2 class="h2">منحنى يقول لك الحقيقة.</h2><p class="sub">أيام نشاطك وانقطاعك، وموعد وصولك المتوقع، بلا لوم.</p></div>
-<div class="vis"><span class="ph"><img src="about/report.jpg" alt="تقرير التقدم ومنحناه" width="780" height="1688" loading="lazy"></span><span class="callout">موعد الوصول المتوقع</span></div>
+<div class="txt"><p class="kick">الخطة ومنحنى التقدم</p><h2 class="h2">منحنى يقول لك الحقيقة.</h2><p class="sub">خطتك بأبوابها ومراحلها ومهامها، تتلوّن وحدها كلما قرب موعد. ومنحنى يريك أيام نشاطك وانقطاعك، وموعد وصولك المتوقع، بلا لوم.</p></div>
+<div class="vis"><div class="pair"><span class="ph"><img src="about/report.jpg" alt="تقرير التقدم ومنحناه" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/plan.jpg" alt="خطة البحث وأبوابها" width="780" height="1688" loading="lazy"></span></div><span class="callout cp">موعد الوصول المتوقع</span></div>
 </div>
 <div class="feat rev">
-<div class="txt"><p class="kick">الجذاذات</p><h2 class="h2">كل فائدة في مكانها من رسالتك.</h2><p class="sub">الجذاذة: معلومة واحدة من مصدر واحد، تُحفظ في مبحثها، وتُصدَّر إلى Word.</p></div>
+<div class="txt"><p class="kick">الجذاذات</p><h2 class="h2">كل فائدة في مكانها من رسالتك.</h2><p class="sub">الجذاذة: معلومة واحدة من مصدر واحد، تُحفظ في مبحثها. تُدرج فيها الآية بالرسم العثماني، وتبحث في كتب التراث، ثم تُصدَّر إلى Word بحواشيها.</p></div>
 <div class="vis"><span class="ph"><img src="about/juth.jpg" alt="الجذاذات" width="780" height="1688" loading="lazy"></span></div>
-</div>
-<div class="feat">
-<div class="txt"><p class="kick">حارس العزو والمناقشة التجريبية</p><h2 class="h2">الآية تُطابَق بالمصحف قبل أن تُطبع.</h2><p class="sub">يعرف الحديث الذي لا تخريج بعده، ويذكّرك بملاحظات مشرفك قبل الإرسال، ثم يجلسك أمام لجنة تجريبية: موافق ومعترض ومنهجي.</p></div>
-<div class="vis"><div class="pair"><span class="ph"><img src="about/guard.jpg" alt="حارس العزو يطابق الآيات بالمصحف" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/viva.jpg" alt="المناقشة التجريبية" width="780" height="1688" loading="lazy"></span></div></div>
-</div>
-<div class="feat rev">
-<div class="txt"><p class="kick">الوِرد الرحيم ومجلس الكتابة</p><h2 class="h2">خطوة أخف خير من توقف.</h2><p class="sub">إن رأى مَسار سهرك أو انقطاعك بعد إجهاد، خفّف وِردك أسبوعًا. وفي ساعة التركيز ترى كم باحثًا يكتب معك الآن.</p></div>
-<div class="vis"><div class="pair"><span class="ph"><img src="about/ease.jpg" alt="عرض تخفيف الوِرد أسبوعًا" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/council.jpg" alt="ساعة التركيز ومجلس الكتابة" width="780" height="1688" loading="lazy"></span></div></div>
 </div>
 <div class="feat">
 <div class="txt"><p class="kick">مصادرك بين مَسْنَد ومَسار</p><h2 class="h2">مراجعك تنتقل معك، وحواشيك على الصيغة التراثية.</h2><p class="sub">استورد مراجعك من مَسْنَد أو Zotero أو EndNote بملف RIS أو BibTeX، وصدّرها إليها. وتخرج جذاذاتك إلى Word بحاشية كاملة أول مرة: المؤلف. العنوان، تحقيق، الناشر، السنة، الجزء والصفحة.</p></div>
 <div class="vis"><span class="ph"><img src="about/refs.jpg" alt="مصادري: الاستيراد والتصدير مع مَسْنَد" width="780" height="1688" loading="lazy"></span></div>
 </div>
 <div class="feat rev">
+<div class="txt"><p class="kick">المشرف المساعد</p><h2 class="h2">الآية تُطابَق بالمصحف قبل أن تُطبع.</h2><p class="sub">يقيّم مبحثك بسبعة معايير قبل أن تسلّمه، ويعرف الحديث الذي لا تخريج بعده، ويذكّرك بملاحظات مشرفك. ثم يجلسك أمام لجنة تجريبية: موافق ومعترض ومنهجي. بحسابك أنت، ولا يمر نصك بخادم مَسار.</p></div>
+<div class="vis"><div class="pair"><span class="ph"><img src="about/guard.jpg" alt="حارس العزو يطابق الآيات بالمصحف" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/viva.jpg" alt="المناقشة التجريبية" width="780" height="1688" loading="lazy"></span></div></div>
+</div>
+<div class="feat">
+<div class="txt"><p class="kick">بينك وبين مشرفك</p><h2 class="h2">ما يُقال في اللقاء لا يضيع.</h2><p class="sub">أرسل تقريرك برابط أو رمز، فيصل إلى لوحة مشرفك. ويعود إليك محضره، فيصير ما طلبه مهمةً بموعدها. ولا تغادر جذاذاتك ونصوصك جهازك.</p></div>
+<div class="vis"><span class="ph"><img src="about/notes.jpg" alt="ملاحظات المشرف: ما عليك وما على مشرفك" width="780" height="1688" loading="lazy"></span></div>
+</div>
+<div class="feat rev">
+<div class="txt"><p class="kick">الوِرد الرحيم ومجلس الكتابة</p><h2 class="h2">خطوة أخف خير من توقف.</h2><p class="sub">إن رأى مَسار سهرك أو انقطاعك بعد إجهاد، خفّف وِردك أسبوعًا. وفي ساعة التركيز ترى كم باحثًا يكتب معك الآن.</p></div>
+<div class="vis"><div class="pair"><span class="ph"><img src="about/ease.jpg" alt="عرض تخفيف الوِرد أسبوعًا" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/council.jpg" alt="ساعة التركيز ومجلس الكتابة" width="780" height="1688" loading="lazy"></span></div></div>
+</div>
+<div class="feat">
 <div class="txt"><p class="kick">نهاري وليلي</p><h2 class="h2">لسهر الليل وبكور الصباح.</h2><p class="sub">مظهر هادئ في النهار، وآخر يريح عينيك في الليل.</p></div>
 <div class="vis"><span class="ph split"><img src="about/glass.jpg" alt="المظهر النهاري" width="780" height="1688" loading="lazy"><img src="about/glass-dark.jpg" alt="المظهر الليلي" width="780" height="1688" loading="lazy"></span></div>
 </div>
@@ -523,10 +531,20 @@ body{background:#0C2A21}
 <div class="wrap">
 <span class="pill">للمشرفين</span>
 <h2 id="suph">مشرفك يرى الطريق معك.</h2>
-<p class="sub">طلابك في مدار واحد، وفحص لقوة الفكرة قبل البدء.</p>
-<div class="cards">
-<div class="card"><h3>مسارك الإشرافي</h3><p>من اقترب موعده، ومن طال انقطاعه، وموجز قبل كل لقاء.</p><span class="ph"><img src="about/orbit.jpg" alt="مدار الطلاب" width="780" height="1688" loading="lazy"></span></div>
+<p class="sub">طلابك في مدار واحد، وموجز قبل كل لقاء، وفحص لقوة الفكرة قبل البدء.</p>
+<div class="cards c3">
+<div class="card"><h3>مسارك الإشرافي</h3><p>من اقترب موعده، ومن طال انقطاعه، ومن ينتظر كلمتك.</p><span class="ph"><img src="about/orbit.jpg" alt="مدار الطلاب" width="780" height="1688" loading="lazy"></span></div>
+<div class="card"><h3>موجز قبل اللقاء</h3><p>نصف دقيقة: ما طلبتَه منه، وما أنجزه، وسؤال يناسب مرحلته.</p><span class="ph"><img src="about/brief.jpg" alt="موجز ما قبل اللقاء" width="780" height="1688" loading="lazy"></span></div>
 <div class="card"><h3>فحص الفكرة البحثية</h3><p>ثمانية أسئلة بسيطة تقيس قوة الفكرة، وتدل على ما يحسّنها أولًا.</p><span class="ph"><img src="about/check.jpg" alt="نتيجة فحص الفكرة" width="780" height="1688" loading="lazy"></span></div>
+</div>
+<div class="also">
+<h3 class="foil">وللمشرف أيضًا</h3>
+<p>تقرير الطالب يصلك برابط أو رمز، بلا بريد ولا ملفات</p>
+<p>محضر اللقاء يصل إلى الطالب، وما طلبته يصير مهمة عنده</p>
+<p>طلاب الإرشاد، ومتابعة اعتماد الخطة خطوة خطوة</p>
+<p>خزانة أفكار جديرة بالبحث تقترحها على طلابك</p>
+<p>حصاد الفصل: تقرير مطبوع لإشرافك كله</p>
+<p>قالب للقسم، ومؤشرات لرئيس القسم بلا أسماء</p>
 </div>
 </div>
 </section>
@@ -559,10 +577,10 @@ body{background:#0C2A21}
 </ul>
 <div class="also">
 <h3 class="foil">وفيه أيضًا</h3>
-<p>تذكير يومي في تقويمك أو على واتساب</p>
-<p>ملاحظات المشرف وتقاريره في مكان واحد</p>
-<p>مراحل الرسالة بمددها، ومهام بمواعيدها</p>
-<p>نسخة احتياطية في Google Drive الخاص بك</p>
+<p>تذكير في تقويمك، ورسالة واتساب جاهزة لكل بند متأخر</p>
+<p>نسخة احتياطية في مجلد تختاره، أو في Google Drive الخاص بك</p>
+<p>تواريخ هجرية بتقويم أم القرى، وحواشٍ بالصيغة العربية</p>
+<p>صفحات يومك الباقية رقمٌ على أيقونة مَسار، حيث يدعمه جهازك</p>
 <p>خلفيات لجوالك وحاسبك تذكّرك بهدفك</p>
 <p>مثال تجريبي تتعرف به على كل شيء</p>
 </div>
@@ -643,7 +661,7 @@ body{background:#0C2A21}
 </main>
 
 <footer><div class="wrap">
-<div style="display:flex;align-items:center;gap:10px"><img src="mark.svg" alt="" width="30" height="26"><span>بياناتك على جهازك. لا خادم لمَسار.</span></div>
+<div style="display:flex;align-items:center;gap:10px"><img src="mark.svg" alt="" width="30" height="26"><span>بياناتك على جهازك. لا خادم يحفظها.</span></div>
 <nav aria-label="روابط"><a href="./">التطبيق</a><a href="guide.html">دليل الاستخدام</a><a href="privacy.html">الخصوصية</a></nav>
 </div></footer>
 
