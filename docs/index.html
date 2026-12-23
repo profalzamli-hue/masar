@@ -3299,6 +3299,13 @@ function finishTimer() {
   try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
   toast(`أحسنت. سُجّلت ${cw(T.duration, W.minute)} من العمل المركّز.`);
   closeFocus(`سُجّلت ${cw(T.duration, W.minute)} من العمل المركّز. بارك الله في وقتك.`);
+  remWrote(); remInvite();
+}
+/* دعوة التذكير مرة واحدة، بعد أول جلسة مكتملة، على جهاز يدعم الإشعارات */
+function remInvite() {
+  const r = remGet(); if (r.on || state.role !== 'researcher' || !pushOK() || (isIOSdev() && !isStandalone()) || Notification.permission === 'denied') return;
+  try { if (localStorage.getItem('masar_rem_asked')) return; localStorage.setItem('masar_rem_asked', '1'); } catch (e) { return; }
+  setTimeout(() => { if (!document.querySelector('.overlay')) A.remOpen({ invite: 1 }); }, 2600);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state.timer.startedAt) { if (timerRemaining() <= 0) finishTimer(); else updateTimerUI(); } });
 
@@ -3684,7 +3691,7 @@ function settingsBody() {
   <div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div></div>`)}
 
   ${sup ? '' : acc(`${ic('spark', 'sm')} المشرف المساعد`, c.provider ? 'مربوط بمفتاحك في ' + aiProviders[c.provider] : 'بلا مفتاح: يُنسخ الطلب إلى مساعدك', `<div class="small muted" style="margin-bottom:10px">المفتاح على هذا الجهاز وحده، ولا يدخل في النسخ الاحتياطية.</div><button class="btn soft" data-act="aiSetup">${c.provider ? 'إدارة المفتاح' : 'اربط مفتاحك'}</button>`)}
-  ${acc(`${ic('bell', 'sm')} التذكير والتنبيهات`, (sup ? 'متى يصير البند برتقاليًا، والمدد النظامية' : 'تذكير يومي بوردك، ومتى يصير البند برتقاليًا'), `${!sup && p ? `<button type="button" class="btn soft sm" data-act="dailyRemind" style="margin-bottom:12px">${ic('bell', 'sm')} ذكّرني بوردي في أيام عملي</button>` : ''}<div class="field"><label for="wDays">يتحوّل البند إلى البرتقالي قبل موعده بـ (أيام)</label><input class="input" id="wDays" type="number" inputmode="numeric" min="1" max="60" value="${st.warnDays || 7}" /><div class="hint">الأخضر في الموعد، والبرتقالي اقترب موعده، والأحمر تجاوزه.</div></div>
+  ${acc(`${ic('bell', 'sm')} التذكير والتنبيهات`, (sup ? 'متى يصير البند برتقاليًا، والمدد النظامية' : 'تذكير يومي بوردك، ومتى يصير البند برتقاليًا'), `${!sup && p ? remRow() : ''}<div class="field"><label for="wDays">يتحوّل البند إلى البرتقالي قبل موعده بـ (أيام)</label><input class="input" id="wDays" type="number" inputmode="numeric" min="1" max="60" value="${st.warnDays || 7}" /><div class="hint">الأخضر في الموعد، والبرتقالي اقترب موعده، والأحمر تجاوزه.</div></div>
     ${sup ? `<div class="field"><label for="sRh">إيقاع التواصل المعتاد مع كل طالب (بالأيام)</label><input class="input" id="sRh" type="number" inputmode="numeric" min="7" max="120" value="${rhythm()}" /><div class="xs muted" style="margin-top:4px">يُعدّ الطالب «على تواصل» ما دام بينكما لقاء أو تقرير خلال هذه المدة. اتفقا عليها في أول لقاء.</div></div>` : ''}
     ${sup ? `<div class="grid g2" style="gap:10px"><div class="field"><label for="aDays">نبّهني قبل الموعد بـ (أيام)</label><input class="input" id="aDays" type="number" inputmode="numeric" min="1" value="${st.alertDays}" /></div><div class="field"><label for="aPct">إذا كان الإنجاز دون (٪)</label><input class="input" id="aPct" type="number" inputmode="numeric" min="1" max="100" value="${st.alertPct}" /></div><div class="field"><label for="dM">المدة النظامية للماجستير (سنوات)</label><input class="input" id="dM" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.master ?? ''}" placeholder="حسب لائحة جامعتك" /></div><div class="field"><label for="dP">المدة النظامية للدكتوراه (سنوات)</label><input class="input" id="dP" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.phd ?? ''}" placeholder="حسب لائحة جامعتك" /></div></div>` : ''}`)}
   ${acc(`${ic('cap', 'sm')} للقسم والجامعة`, 'قالب المراحل والحواشي' + (sup ? '، ومؤشرات القسم' : ''), `${tplCard()}${sup ? `<div class="row" style="margin-top:12px"><button class="btn soft" data-act="deptView">مؤشرات القسم بلا أسماء</button><button class="btn soft" data-act="reportFileBtn">استيراد تقرير من ملف</button></div>` : ''}`)}
@@ -4256,6 +4263,41 @@ const A = {
   },
   previewStart(d, el, e) { e?.preventDefault(); location.hash = 'start'; location.reload(); },
   dailyRemind() { dailyRemind(); },
+  remOpen(d = {}) {
+    if (!pushOK() || (isIOSdev() && !isStandalone())) {
+      const ios = isIOSdev() && !isStandalone();
+      return openSheet('تذكير مَسار', `<p class="small" style="color:var(--ink2)">${ios ? 'تصل إشعارات مَسار إلى التطبيق المثبّت على الشاشة الرئيسية. ثبّته أولًا من زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتحه من أيقونته، ثم عد إلى هنا.' : 'هذا المتصفح لا يدعم الإشعارات. تستطيع إضافة تذكير إلى تقويم جوالك بدلًا منها.'}</p>`, `${!ios && activeProject() ? `<button class="btn primary" data-act="dailyRemind">${ic('bell', 'sm')} تذكير في التقويم</button>` : ''}<button class="btn soft" data-act="closeSheet">حسنًا</button>`);
+    }
+    vapidKey().catch(() => {});
+    const r = remGet();
+    openSheet(d.invite ? 'تذكير لطيف؟' : 'تذكير مَسار', remBody(!!d.invite), `<button class="btn primary" data-act="remSave">${ic('bell', 'sm')} ${r.on ? 'احفظ' : 'فعّل التذكير'}</button>${r.on ? '<button class="btn ghost" data-act="remOff">أوقف التذكير</button>' : `<button class="btn soft" data-act="closeSheet">${d.invite ? 'ليس الآن' : 'إلغاء'}</button>`}`);
+  },
+  remMode(d, el) { A.segPick(d, el); const f = $('#remTimeF'); if (f) f.style.display = d.v === 'clock' ? '' : 'none'; },
+  async remSave() {
+    const r = remReadForm(remGet());
+    let perm = Notification.permission;
+    if (perm !== 'granted') { try { perm = await Notification.requestPermission(); } catch (e) {} }
+    if (perm !== 'granted') return toast('لم يُسمح بالإشعارات. تستطيع السماح بها من إعدادات الجهاز ثم المحاولة');
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(await vapidKey()) });
+      const s = remSchedule(r), j = await remPost({ t: 'sub', id: r.id, sub: sub.toJSON(), sched: s.sched, fb: s.fb, news: r.news });
+      const first = !r.on; r.id = j.id; r.on = true; remPut(r); remCtx();
+      try { localStorage.setItem('masar_rem_seen', today()); } catch (e) {}
+      if (first) ping('notif_on');
+      closeSheet(); haptic();
+      toast(s.sched[0] ? `فُعّل التذكير. موعدك القادم ${remNextText(s.sched[0])}` : 'حُفظ التذكير');
+      if ($('#remRow')) $('#remRow').outerHTML = remRow();
+    } catch (e) { toast('تعذّر تفعيل التذكير الآن، تأكد من الاتصال وحاول مرة أخرى'); }
+  },
+  async remOff() {
+    const r = remGet();
+    try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {}
+    if (r.id) hqSend({ t: 'unsub', id: r.id });
+    r.on = false; r.id = ''; remPut(r); closeSheet(); toast('أُوقف التذكير');
+    if ($('#remRow')) $('#remRow').outerHTML = remRow();
+  },
   logPick(d) { logPicker(d.k); },
   compassGo(d) {
     const p = activeProject(); haptic();
@@ -4591,7 +4633,7 @@ const A = {
   timerReset() { Object.assign(state.timer, { startedAt: null, elapsedMs: 0 }); clearInterval(timerTick); closeFocus(); save(); render(); },
   manualSession() {
     const ov = openSheet('تسجيل جلسة يدويًا', `<div class="field"><label for="msMin">مدة الجلسة بالدقائق</label><input class="input" id="msMin" type="number" inputmode="numeric" min="1" value="30" /></div><div class="hint">تظهر في سجلك أنها مسجّلة يدويًا.</div>`, `<button class="btn primary" data-ok>حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
-    $('[data-ok]', ov).onclick = () => { const m = Math.round(num(val('msMin'))); if (m < 1) return; activeProject().sessions.push({ id: uid('ss'), date: today(), minutes: m, manual: true }); save(); closeSheet(); render(); toast(`سُجّلت ${cw(m, W.minute)}`); };
+    $('[data-ok]', ov).onclick = () => { const m = Math.round(num(val('msMin'))); if (m < 1) return; activeProject().sessions.push({ id: uid('ss'), date: today(), minutes: m, manual: true }); save(); closeSheet(); render(); remWrote(); toast(`سُجّلت ${cw(m, W.minute)}`); };
   },
   reportSheet() {
     const p = activeProject(); if (!p) return;
@@ -5049,6 +5091,7 @@ function hqBody() {
     ${hqTile(t.demo || 0, 'جرّبوا المثال')}
     ${hqTile(t.about || 0, 'زيارات صفحة التعريف')}
     ${hqTile(t.iban_copy || 0, 'نسخوا رقم التبرع')}
+    ${hqTile(s.subs || 0, 'مفعّلو التذكير', 'أجهزة يصلها تذكير مَسار')}
     ${hqTile(Object.keys(tz).length, 'البلدان', tzTop.map(([c, n]) => `${c} ${ar(n)}`).join('، ') || '—')}
   </div>
   <div class="card" style="margin-top:12px"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>
@@ -5088,10 +5131,134 @@ function hqActivate() {
 }
 (function hqBoot() {
   hqActivate(); window.addEventListener('hashchange', hqActivate);
-  pingDaily(); hqFlush();
+  pingDaily(); hqFlush(); setTimeout(remRefresh, 1500);
   window.addEventListener('online', hqFlush);
   window.addEventListener('appinstalled', () => ping('pwa'));
 })();
+
+/* ===================== تذكير مَسار (إشعار بلا محتوى) =====================
+   الجهاز يحسب المواعيد (الوقت المختار، وأوقات الصلاة، والجمعة، والليل، والعيد)، ويرسل إلى الخادم أوقاتًا فقط.
+   والعبارة تُختار على الجهاز في عامل الخدمة، فلا يعرف الخادم شيئًا عن البحث. الإعداد خاص بهذا الجهاز. */
+const REMK = 'masar_rem', VAPK = 'masar_vapid';
+const CITIES = {
+  riyadh: ['الرياض', 24.7136, 46.6753, 3], makkah: ['مكة المكرمة', 21.4225, 39.8262, 3], madinah: ['المدينة المنورة', 24.4672, 39.6111, 3],
+  jeddah: ['جدة', 21.4858, 39.1925, 3], dammam: ['الدمام والخبر', 26.4207, 50.0888, 3], ahsa: ['الأحساء', 25.3833, 49.5867, 3],
+  qassim: ['القصيم', 26.326, 43.975, 3], hail: ['حائل', 27.5114, 41.7208, 3], tabuk: ['تبوك', 28.3838, 36.555, 3],
+  taif: ['الطائف', 21.2703, 40.4158, 3], abha: ['أبها وخميس مشيط', 18.2164, 42.5053, 3], jazan: ['جازان', 16.8892, 42.5511, 3],
+  najran: ['نجران', 17.5656, 44.2289, 3], jouf: ['الجوف', 29.9697, 40.2064, 3], kuwait: ['الكويت', 29.3759, 47.9774, 3],
+  manama: ['المنامة', 26.2285, 50.586, 3], doha: ['الدوحة', 25.2854, 51.531, 3], dubai: ['دبي والشارقة', 25.2048, 55.2708, 4],
+  abudhabi: ['أبوظبي', 24.4539, 54.3773, 4], muscat: ['مسقط', 23.588, 58.3829, 4], amman: ['عمّان', 31.9454, 35.9284, 3]
+};
+const REM_MODES = [['fajr', 'بعد الفجر'], ['asr', 'بعد العصر'], ['isha', 'بعد العشاء'], ['clock', 'ساعة أختارها']];
+function remGet() { try { return Object.assign({ on: false, mode: 'fajr', time: '05:30', days: [0, 2, 4], city: 'riyadh', news: false, id: '' }, JSON.parse(localStorage.getItem(REMK) || '{}')); } catch (e) { return { on: false, mode: 'fajr', time: '05:30', days: [0, 2, 4], city: 'riyadh', news: false, id: '' }; } }
+function remPut(r) { try { localStorage.setItem(REMK, JSON.stringify(r)); } catch (e) {} }
+function pushOK() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+const isIOSdev = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+/* أوقات الصلاة بتقويم أم القرى: الفجر 18.5 درجة، والعشاء بعد المغرب بتسعين دقيقة (ومئة وعشرين في رمضان)، والعصر بظل المثل */
+function prayerDay(y, m, d, c, ramadan) {
+  const R = Math.PI / 180, sin = x => Math.sin(x * R), cos = x => Math.cos(x * R), tan = x => Math.tan(x * R);
+  const asin = x => Math.asin(x) / R, acos = x => Math.acos(Math.max(-1, Math.min(1, x))) / R, atan2 = (a, b) => Math.atan2(a, b) / R;
+  const fx = (a, b) => { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a; };
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  const jd0 = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5 - c[2] / (15 * 24);
+  const sun = jd => { const D = jd - 2451545, g = fx(357.529 + .98560028 * D, 360), q = fx(280.459 + .98564736 * D, 360), L = fx(q + 1.915 * sin(g) + .02 * sin(2 * g), 360), e = 23.439 - .00000036 * D; return { decl: asin(sin(e) * sin(L)), eqt: q / 15 - fx(atan2(cos(e) * sin(L), cos(L)) / 15, 24) }; };
+  const mid = t => fx(12 - sun(jd0 + t).eqt, 24);
+  const ang = (a, t, ccw) => { const s = sun(jd0 + t), T = acos((-sin(a) - sin(s.decl) * sin(c[1])) / (cos(s.decl) * cos(c[1]))) / 15; return mid(t) + (ccw ? -T : T); };
+  const asr = t => { const s = sun(jd0 + t); return ang(-Math.atan(1 / (1 + tan(Math.abs(c[1] - s.decl)))) / R, t, false); };
+  let f = 5, dh = 12, as = 15, mg = 18;
+  for (let i = 0; i < 2; i++) { f = ang(18.5, f / 24, true); dh = mid(dh / 24); as = asr(as / 24); mg = ang(.833, mg / 24, false); }
+  const adj = c[3] - c[2] / 15, mn = h => Math.round((h + adj) * 60);
+  return { fajr: mn(f), dhuhr: mn(dh), asr: mn(as), maghrib: mn(mg), isha: mn(mg) + (ramadan ? 120 : 90) };
+}
+function hijriMD(ms) { try { const p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { month: 'numeric', day: 'numeric', timeZone: 'UTC' }).formatToParts(new Date(ms)); return [+p.find(x => x.type === 'month').value, +p.find(x => x.type === 'day').value]; } catch (e) { return [0, 0]; } }
+/* مواعيد الأيام الأربعة عشر القادمة، بعد قواعد الصمت في الميثاق */
+function remSchedule(r, now = Date.now()) {
+  const c = CITIES[r.city], tz = c ? c[3] : -new Date().getTimezoneOffset() / 60, out = [];
+  const [hh, mm] = String(r.time || '05:30').split(':').map(Number), wrote = remWroteToday();
+  const loc0 = new Date(now + tz * 3600e3); let fbMin = hh * 60 + mm;
+  for (let i = 0; i < 14 && out.length < 14; i++) {
+    const day0 = Date.UTC(loc0.getUTCFullYear(), loc0.getUTCMonth(), loc0.getUTCDate() + i), wd = new Date(day0).getUTCDay();
+    if (!r.days.includes(wd)) continue;
+    const [hm, hd] = hijriMD(day0 + 12 * 3600e3);
+    if ((hm === 10 && hd <= 3) || (hm === 12 && hd >= 10 && hd <= 13)) continue;           // العيدان: لا تذكير
+    const dt = new Date(day0), pt = c ? prayerDay(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), c, hm === 9) : null;
+    let min = r.mode === 'clock' || !pt ? hh * 60 + mm : pt[r.mode] + (r.mode === 'isha' ? 35 : 40);   // بعد انقضاء الصلاة
+    if (pt) for (const k of ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) if (min >= pt[k] - 3 && min < pt[k] + 35) min = pt[k] + 35;
+    if (wd === 5 && min >= 9 * 60 && min < (pt ? pt.asr + 20 : 15.5 * 60)) min = pt ? pt.asr + 40 : 16 * 60;   // الجمعة
+    if (min < (r.mode === 'fajr' ? 180 : 240) || min >= 22 * 60) continue;                // الليل
+    const t = day0 + (min - tz * 60) * 60e3;
+    if (t <= now + 60e3 || (i === 0 && wrote)) continue;
+    out.push(t); if (out.length === 1) fbMin = min;
+  }
+  return { sched: out, fb: { h: Math.floor(fbMin / 60), m: fbMin % 60, days: r.days, tz } };
+}
+function remCityDay(r = remGet()) { const c = CITIES[r.city], tz = c ? c[3] : -new Date().getTimezoneOffset() / 60; return new Date(Date.now() + tz * 3600e3).toISOString().slice(0, 10); }
+function remWroteToday() { const p = activeProject(); return !!(p && p.sessions.some(s => s.date === today())); }
+/* سياق العبارة لعامل الخدمة: أرقام عامة فقط، لا عنوان ولا نص */
+function remCtx() {
+  if (!('caches' in window)) return;
+  const p = activeProject(), ss = p ? p.sessions : [], last = ss.reduce((a, s) => s.date > a ? s.date : a, '');
+  const hours = Math.round(sum(ss, s => s.minutes) / 60);
+  caches.open('masar-ctx').then(c => c.put('./__ctx', new Response(JSON.stringify({ last, hours, today: today() }), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
+}
+const b64uBytes = s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)); return Uint8Array.from(b, ch => ch.charCodeAt(0)); };
+async function vapidKey() {
+  let k = ''; try { k = localStorage.getItem(VAPK) || ''; } catch (e) {}
+  if (k) return k;
+  const j = await fetch(HQ.url + '?action=vapid').then(x => x.json());
+  if (j && j.key) { try { localStorage.setItem(VAPK, j.key); } catch (e) {} return j.key; }
+  throw new Error('no key');
+}
+async function remPost(obj) {
+  const j = await fetch(HQ.url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(obj) }).then(x => x.json());
+  if (!j || !j.ok) throw new Error('server');
+  return j;
+}
+/* عند فتح التطبيق (مرة في اليوم): حدّث المواعيد، وأخبر الخادم أن الباحث حاضر فيعود العدد الطبيعي */
+async function remRefresh() {
+  const r = remGet(); if (!r.on || !HQ.url || !pushOK()) return;
+  remCtx();
+  try {
+    const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    if (!sub || Notification.permission !== 'granted') { r.on = false; remPut(r); return; }
+    const k = 'masar_rem_seen', d = today(); if (localStorage.getItem(k) === d) return;
+    const s = remSchedule(r); await remPost({ t: 'sub', id: r.id, sub: sub.toJSON(), sched: s.sched, fb: s.fb, news: r.news });
+    localStorage.setItem(k, d);
+  } catch (e) {}
+}
+/* بعد جلسة كتابة: لا تذكير اليوم */
+function remWrote() { const r = remGet(); remCtx(); if (r.on && r.id) hqSend({ t: 'skip', id: r.id, day: remCityDay(r) }); }
+function remNextText(t) { if (!t) return ''; const d = new Date(t), days = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5); return `${days === 0 ? 'اليوم' : days === 1 ? 'غدًا' : DAY_NAME[d.getDay()]} ${d.toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' })}`; }
+function remBody(invite) {
+  const r = remGet(), modes = REM_MODES.map(([k, l]) => `<button type="button" data-act="remMode" data-v="${k}" aria-pressed="${r.mode === k}">${l}</button>`).join('');
+  const wd = [6, 0, 1, 2, 3, 4, 5].map(d => `<button type="button" data-act="toggleDay" data-d="${d}" aria-pressed="${r.days.includes(d)}">${DAY_NAME[d]}</button>`).join('');
+  const cities = Object.entries(CITIES).map(([k, c]) => `<option value="${k}" ${r.city === k ? 'selected' : ''}>${c[0]}</option>`).join('') + `<option value="" ${!r.city ? 'selected' : ''}>غير ذلك (بساعة جهازي)</option>`;
+  const nx = r.on ? remSchedule(r).sched[0] : 0;
+  return `<div class="stack" style="gap:14px">
+  <p class="small" style="margin:0;color:var(--ink2)">${invite ? 'أحسنت في جلستك الأولى. ' : ''}سطر واحد في الوقت الذي تختاره، ولا يزورك يومًا كتبتَ فيه. يصمت وقت الصلاة والجمعة والليل، وتوقفه متى شئت.</p>
+  ${r.on && nx ? `<div class="xs" style="color:var(--forest)">${ic('bell', 'sm')} التذكير يعمل. الموعد القادم: ${remNextText(nx)}</div>` : ''}
+  <div class="field" style="margin:0"><span class="lbl">الموعد</span><div class="seg" id="remMode">${modes}</div></div>
+  <div class="field" style="margin:0;${r.mode === 'clock' ? '' : 'display:none'}" id="remTimeF"><label for="remTime">الساعة</label><input class="input" id="remTime" type="time" min="04:00" max="21:45" value="${esc(r.time)}"></div>
+  <div class="field" style="margin:0"><span class="lbl">الأيام</span><div class="days" id="remDays">${wd}</div><div class="hint">ثلاثة أيام في الأسبوع بداية حسنة، وتستطيع الزيادة.</div></div>
+  <div class="field" style="margin:0"><label for="remCity">مدينتك (لأوقات الصلاة)</label><select class="input" id="remCity">${cities}</select></div>
+  <label class="chk"><input type="checkbox" id="remNews" ${r.news ? 'checked' : ''}> أخبار مَسار: رسالتان في الشهر على الأكثر</label>
+  <p class="xs muted" style="margin:0">يحسب جهازك المواعيد، ولا يصل إلى الخادم إلا أوقاتها وعنوان اشتراك مجهول. ولا يظهر في الإشعار شيء من بحثك.</p>
+  </div>`;
+}
+function remRow() {
+  const r = remGet(), nx = r.on ? remSchedule(r).sched[0] : 0;
+  return `<div id="remRow" class="between" style="gap:10px;margin-bottom:12px;flex-wrap:wrap"><div class="small"><b>${ic('bell', 'sm')} تذكير مَسار</b><div class="xs muted">${r.on ? (nx ? 'يعمل. الموعد القادم ' + remNextText(nx) : 'يعمل') : 'سطر واحد في وقتك، ويصمت يومًا كتبتَ فيه'}</div></div><div class="row" style="gap:6px"><button type="button" class="btn soft sm" data-act="remOpen">${r.on ? 'عدّل' : 'فعّل'}</button><button type="button" class="btn ghost sm" data-act="dailyRemind">أو في التقويم</button></div></div>`;
+}
+function remReadForm(r) {
+  r.mode = segVal('remMode') || r.mode;
+  r.time = val('remTime') || r.time;
+  const ds = $$('#remDays [aria-pressed="true"]').map(b => +b.dataset.d); r.days = ds.length ? ds : [0, 2, 4];
+  r.city = $('#remCity') ? $('#remCity').value : r.city; r.news = !!$('#remNews')?.checked;
+  if (!CITIES[r.city] && r.mode !== 'clock') r.mode = 'clock';
+  return r;
+}
 
 /* ===================== التشغيل ===================== */
 window.addEventListener('resize', () => renderChrome());
