@@ -968,7 +968,7 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
     </div>
     <h3 style="font-size:21px;margin-top:20px">الوِرد الرحيم</h3>
     <p>إذا رأى مَسار أنك تكتب بعد منتصف الليل مرارًا، أو أن يوم إجهاد تبعته أيام انقطاع، عرض عليك أن يخفّف وِردك أسبوعًا. فإن قبلتَ نقص الوِرد اليومي، ثم عاد بعد الأسبوع موزّعًا على ما بقي من أيامك. ولا يعرضه عليك ثانية قبل أسبوعين إن قلت «لا، شكرًا».</p>
-    <div class="note"><b>ويتعلّم مَسار من مستخدميه:</b> يعرف المنظِّم أي الأقسام أكثر استعمالًا، وأي عبارات التذكير تُفتح أكثر، فيميل التذكير إليها. كل ذلك أرقام عامة بلا هوية، وتوقفه من الإعدادات.</div>
+    <div class="note"><b>ويتعلّم مَسار من مستخدميه:</b> يميل التذكير إلى العبارات التي تُفتح أكثر، ويتحسّن التطبيق بما يُستعمل منه. كل ذلك من أرقام عامة بلا هوية، وتوقفه من الإعدادات.</div>
   </section>
 
   <!-- ================= الألوان ================= -->
@@ -1038,5 +1038,8 @@ footer .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5
   </div>
 </footer>
 <script>try{localStorage.setItem("masar_guide_seen","1")}catch(e){}</script>
+<script>/* عدّ مجهول لزيارة الدليل مرة في اليوم، بالخادم نفسه وبشرط الإحصاء نفسه */
+try{const U='https://script.google.com/macros/s/AKfycbwycj4ML58KEfw4fqNAdoU1goB58hRMu3SbavR4TceI8Uk_vYf3hZ4VkCZ3lpIcHNgI-Q/exec',st=JSON.parse(localStorage.getItem('masar_research_lab_v2')||'{}'),t=new Date().toISOString().slice(0,10);
+if(!localStorage.getItem('masar_hq_key')&&!(st.settings&&st.settings.stats===false)&&localStorage.getItem('masar_guide_day')!==t&&navigator.sendBeacon){localStorage.setItem('masar_guide_day',t);navigator.sendBeacon(U,new Blob([JSON.stringify({t:'ev',ev:'guide',tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'',role:st.role||'',dev:innerWidth<761?'phone':'desk',v:'guide',app:'web'})],{type:'text/plain'}));}}catch(e){}</script>
 </body>
 </html>

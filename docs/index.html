@@ -1169,6 +1169,35 @@ body.dark .hq-t{background:rgba(0,0,0,.18)}
 .hl-r{display:grid;grid-template-columns:minmax(92px,auto) 1fr auto;gap:10px;align-items:center;font-size:13.5px;padding:4px 0}
 .hl-r i{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--forest) var(--w),var(--soft) var(--w));transform:scaleX(-1)}
 .hl-r b{font-size:13px}.hl-r small{color:var(--muted);font-weight:400}
+.hl-r.old i{background:linear-gradient(90deg,#B4532A var(--w),var(--soft) var(--w))}
+/* ===== المحلل ===== */
+.hq-an{border-radius:var(--r-md);padding:14px 16px;background:linear-gradient(135deg,#FBF4E2,#F2E3BC 55%,#E9D39C);border:1px solid #D4BC85;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -16px rgba(125,100,49,.6);color:#2A2414}
+body.dark .hq-an{background:linear-gradient(135deg,#2B2618,#3A3120 60%,#4A3D22);border-color:#7D6431;color:#F1E6C8}
+.hq-anh{display:flex;gap:10px;align-items:flex-start}.hq-anh .i{color:#7D6431;flex:none;margin-top:3px}.hq-anh b{display:block;font-size:17px}.hq-anh span{font-size:13px;line-height:1.75;opacity:.85}
+body.dark .hq-anh .i{color:#D9BE88}
+.hq-recs{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hq-rec{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.78);border:1px solid rgba(125,100,49,.18);border-inline-start:4px solid var(--gold);border-radius:14px;padding:10px 12px;color:var(--ink);min-width:0}
+body.dark .hq-rec{background:rgba(0,0,0,.22)}
+.hq-rec.warn{border-inline-start-color:#B4532A}.hq-rec.good{border-inline-start-color:var(--forest)}
+.hq-rn{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.hq-rn b{font-family:'Amiri',serif;font-size:22px;line-height:1.15;color:var(--forest);white-space:nowrap}
+.hq-rec.warn .hq-rn b{color:#9A4422}body.dark .hq-rec.warn .hq-rn b{color:#E08A62}
+.hq-rn span{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--muted)}.hq-rn .i{width:13px;height:13px}
+.hq-rt{min-width:0;flex:1}.hq-rt p{margin:0;font-weight:700;font-size:14.5px;line-height:1.7}
+.hq-rt small{display:block;margin-top:3px;font-size:13px;line-height:1.75;color:var(--ink2,inherit)}.hq-rt small b{color:var(--gold-ink)}
+.hq-rt .linkbtn{margin-top:4px;font-size:13px}
+.hq-more{margin-top:8px}.hq-more summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--gold-ink);padding:6px 2px;list-style-position:inside}
+.hq-anf{margin-top:10px;line-height:1.7;opacity:.85}
+.hq-roles .hq-spark{height:90px}.hq-roles polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.hq-roles .l-all{stroke:var(--muted);stroke-width:1.5;opacity:.55}.hq-roles .l-r{stroke:var(--forest);stroke-width:2.5}.hq-roles .l-s{stroke:var(--gold-ink);stroke-width:2.5;stroke-dasharray:6 4}
+.hq-hit rect{fill:transparent}.hq-hit rect:hover{fill:var(--gold-soft)}
+.hq-rr{display:grid;grid-template-columns:22px 1fr 82px 62px;gap:8px;align-items:center;font-size:13.5px;padding:5px 0;border-top:1px solid var(--border)}
+.hq-rr b{font-family:'Amiri',serif;font-size:19px;color:var(--forest);text-align:center}.hq-rr small{color:var(--muted);text-align:center;font-size:13px}
+.hq-rrh{border-top:0;margin-top:8px;font-size:12px;color:var(--muted)}.hq-rrh b{font:inherit;font-size:12px;color:var(--muted)}.hq-rrh small{font-size:12px}
+.hq-rr i{display:block;height:0;border-top:3px solid var(--muted)}.hq-rr i.l-r{border-top-color:var(--forest)}.hq-rr i.l-s{border-top:3px dashed var(--gold-ink)}.hq-rr i.l-n{border-top:2px dotted var(--muted)}.hq-rrh i{border:0}
+.hq-tw{overflow-x:auto;margin-top:8px}
+.hq-tb{width:100%;border-collapse:collapse;font-size:13.5px}.hq-tb th,.hq-tb td{padding:6px 4px;text-align:center;border-bottom:1px solid var(--border)}
+.hq-tb thead th{font-size:12px;color:var(--muted);font-weight:600}.hq-tb tbody th{text-align:start;font-weight:600}.hq-tb td{font-variant-numeric:tabular-nums}
 .refx{display:grid;gap:8px;margin-bottom:10px;padding:12px 14px;border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--forest) 22%,transparent);background:var(--forest-soft)}
 .refx b{display:block;font-size:14.5px;color:var(--ink)}.refx span{font-size:13px;color:var(--ink2);line-height:1.7}
 .g-oil{position:absolute;left:14%;right:14%;bottom:4%;height:calc(min(var(--lvl), 93%) - 9%);z-index:1;pointer-events:none;transition:height 1.4s cubic-bezier(.22,1,.36,1)}
@@ -3687,7 +3716,7 @@ function findStudentFor(r) {
 }
 function applyReport(r) {
   let s = findStudentFor(r), isNew = !s;
-  if (!s) { s = normStudent({ studentName: r.n, thesisTitle: r.t, stage: STAGES[2] }); state.students.push(s); }
+  if (!s) { s = normStudent({ studentName: r.n, thesisTitle: r.t, stage: STAGES[2] }); state.students.push(s); markStart('report'); }
   s.key = r.k || s.key; s.thesisTitle = r.t || s.thesisTitle;
   if (validIso(r.d)) s.deadline = r.d;
   s.progress = clamp(num(r.pr), 0, 100);
@@ -4651,7 +4680,7 @@ const A = {
     if (!(pages > 0)) { toast('اكتب عدد الصفحات'); return; }
     if (val('qsName')) state.profile.name = val('qsName');
     const p = normProject({ title, type: 'رسالة علمية', startDate: today(), deadline: dl, totalPages: pages, workDays: DEFAULT_WORKDAYS.slice() });
-    state.projects.push(p); state.activeProjectId = p.id;
+    state.projects.push(p); state.activeProjectId = p.id; markStart('project');
     Object.assign(state, { role: 'researcher', onboarded: true }); Object.assign(state.ui, { ob: '', tab: 'today', firstTip: true });
     save(); render(); window.scrollTo(0, 0);
     const c = calc(p); toast(c.quotaW ? `وردك اليوم ${cw(c.quotaW, W.page)}. بالتوفيق.` : 'أُنشئ مشروعك');
@@ -4905,6 +4934,7 @@ const A = {
   },
   hqLoad() { HQS = null; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); hqLoad(); },
   hqFilter(d) { HQF = d.v; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); },
+  hqGoInbox() { HQF = 'new'; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); $('#hqInbox')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   async hqStatus(d) {
     const f = HQS && (HQS.feedback || []).find(x => x.id === d.id); if (!f) return;
     const prev = f.status; f.status = d.s; const b = $('#hqBody'); if (b) b.innerHTML = hqBody();
@@ -4936,7 +4966,7 @@ const A = {
   createProject() {
     const o = readProjectForm(null); if (!o) return;
     const p = normProject(o);
-    state.projects.push(p); state.activeProjectId = p.id; state.ui.tab = 'today';
+    state.projects.push(p); state.activeProjectId = p.id; state.ui.tab = 'today'; markStart('project');
     save(); closeSheet(); render(); toast('أُنشئ المشروع، وحُسب وردك اليومي');
   },
   editProject(d) {
@@ -5323,7 +5353,7 @@ const A = {
     const o = { rel, studentName: name, thesisTitle: thesis, degree: val('sDeg'), stage: val('sStage'), progress: clamp(num(val('sProg')), 0, 100), deadline: readH('sDl'), registrationDate: readH('sReg'), notes: val('sNotes') };
     state.ui.srel = rel;
     if (d.id) { const s = state.students.find(x => x.id === d.id); Object.assign(s, o); state.supervisionLogs.forEach(l => { if (l.studentId === s.id) l.studentName = s.studentName; }); }
-    else { const s = normStudent(o); state.students.push(s); state.ui.studentId = s.id; }
+    else { const s = normStudent(o); state.students.push(s); state.ui.studentId = s.id; markStart('student'); }
     save(); closeSheet(); render(); toast('حُفظت بيانات الطالب');
   },
   archiveStudent(d) { const s = state.students.find(x => x.id === d.id); withUndo(s.archived ? 'أُعيد الطالب من الأرشيف' : 'نُقل الطالب إلى الأرشيف', () => { s.archived = !s.archived; }); },
@@ -5530,7 +5560,7 @@ window.addEventListener('appinstalled', () => { $('#installBar').classList.add('
 let VT = [];
 const HQ = { url: 'https://script.google.com/macros/s/AKfycbwycj4ML58KEfw4fqNAdoU1goB58hRMu3SbavR4TceI8Uk_vYf3hZ4VkCZ3lpIcHNgI-Q/exec' }; /* رابط خادم مَسار الصغير (Google Apps Script)؛ يُملأ بعد الإعداد */
 const HQK = 'masar_hq_key', HQQ = 'masar_hq_queue', HQD = 'masar_hq_days';
-const TZC = { 'Asia/Riyadh': 'السعودية', 'Asia/Dubai': 'الإمارات', 'Asia/Kuwait': 'الكويت', 'Asia/Qatar': 'قطر', 'Asia/Bahrain': 'البحرين', 'Asia/Muscat': 'عُمان', 'Asia/Aden': 'اليمن', 'Asia/Baghdad': 'العراق', 'Asia/Amman': 'الأردن', 'Asia/Damascus': 'سوريا', 'Asia/Beirut': 'لبنان', 'Asia/Gaza': 'فلسطين', 'Asia/Hebron': 'فلسطين', 'Africa/Cairo': 'مصر', 'Africa/Khartoum': 'السودان', 'Africa/Tripoli': 'ليبيا', 'Africa/Tunis': 'تونس', 'Africa/Algiers': 'الجزائر', 'Africa/Casablanca': 'المغرب', 'Africa/Nouakchott': 'موريتانيا', 'Europe/Istanbul': 'تركيا', 'Asia/Kuala_Lumpur': 'ماليزيا', 'Asia/Jakarta': 'إندونيسيا', 'Asia/Karachi': 'باكستان', 'Europe/London': 'بريطانيا' };
+const TZC = { 'Asia/Riyadh': 'السعودية', 'Asia/Dubai': 'الإمارات', 'Asia/Kuwait': 'الكويت', 'Asia/Qatar': 'قطر', 'Asia/Bahrain': 'البحرين', 'Asia/Muscat': 'عُمان', 'Asia/Aden': 'اليمن', 'Asia/Baghdad': 'العراق', 'Asia/Amman': 'الأردن', 'Asia/Damascus': 'سوريا', 'Asia/Beirut': 'لبنان', 'Asia/Gaza': 'فلسطين', 'Asia/Hebron': 'فلسطين', 'Africa/Cairo': 'مصر', 'Africa/Khartoum': 'السودان', 'Africa/Tripoli': 'ليبيا', 'Africa/Tunis': 'تونس', 'Africa/Algiers': 'الجزائر', 'Africa/Casablanca': 'المغرب', 'Africa/Nouakchott': 'موريتانيا', 'Europe/Istanbul': 'تركيا', 'Asia/Kuala_Lumpur': 'ماليزيا', 'Asia/Jakarta': 'إندونيسيا', 'Asia/Karachi': 'باكستان', 'Europe/London': 'بريطانيا', 'Asia/Jerusalem': 'فلسطين', 'Africa/Mogadishu': 'الصومال', 'Africa/Djibouti': 'جيبوتي', 'Indian/Comoro': 'جزر القمر', 'Asia/Tehran': 'إيران', 'Asia/Kabul': 'أفغانستان', 'Asia/Dhaka': 'بنغلاديش', 'Asia/Kolkata': 'الهند', 'Asia/Calcutta': 'الهند', 'Asia/Singapore': 'سنغافورة', 'Asia/Brunei': 'بروناي', 'Africa/Lagos': 'نيجيريا', 'Africa/Dakar': 'السنغال', 'Africa/Ndjamena': 'تشاد', 'Africa/Addis_Ababa': 'إثيوبيا', 'Africa/Nairobi': 'كينيا', 'Europe/Paris': 'فرنسا', 'Europe/Berlin': 'ألمانيا', 'Europe/Amsterdam': 'هولندا', 'Europe/Brussels': 'بلجيكا', 'Europe/Stockholm': 'السويد', 'Europe/Madrid': 'إسبانيا', 'Europe/Rome': 'إيطاليا', 'America/New_York': 'أمريكا', 'America/Chicago': 'أمريكا', 'America/Denver': 'أمريكا', 'America/Los_Angeles': 'أمريكا', 'America/Detroit': 'أمريكا', 'America/Toronto': 'كندا', 'America/Vancouver': 'كندا', 'Australia/Sydney': 'أستراليا', 'Australia/Melbourne': 'أستراليا' };
 const hqKey = () => { try { return localStorage.getItem(HQK) || ''; } catch (e) { return ''; } };
 const hqTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
 const hqDev = () => (document.documentElement.classList.contains('is-desk') ? 'desk' : innerWidth >= 761 ? 'tablet' : 'phone');
@@ -5755,8 +5785,18 @@ function pingDaily() {
   let m = {}; try { m = JSON.parse(localStorage.getItem(HQD) || '{}'); } catch (e) {}
   const t = today();
   if (!m.first) { m.first = t; ping('install'); }
-  if (m.open !== t) { m.open = t; ping('open'); }
+  if (!m.st && (state.projects.some(p => !p.demo) || state.students.some(x => !x.demo))) m.st = 'pre';   // بدأ قبل هذا الإصدار: لا يُعدّ بدءًا جديدًا
+  /* عمر الاستعمال بفئات واسعة فقط (الأسبوع الأول، الشهر الأول، بعده)، ليُعرف من يعود دون أي معرّف */
+  const age = validIso(m.first) ? dnum(t) - dnum(m.first) : 0;
+  if (m.open !== t) { m.open = t; ping('open', age <= 0 ? '' : age <= 7 ? 'a1' : age <= 30 ? 'a8' : 'a31'); }
   try { localStorage.setItem(HQD, JSON.stringify(m)); } catch (e) {}
+}
+/* أول عمل حقيقي على هذا الجهاز (مشروع أو طالب أو تقرير طالب)، مرة واحدة فقط: ليُعرف هل تجاوز الجديد شاشة البداية */
+function markStart(k) {
+  if (PREVIEW) return;
+  let m = {}; try { m = JSON.parse(localStorage.getItem(HQD) || '{}'); } catch (e) {}
+  if (m.st) return; m.st = k; try { localStorage.setItem(HQD, JSON.stringify(m)); } catch (e) {}
+  ping('start', k);
 }
 function hqFlush() {
   if (!HQ.url || !navigator.onLine) return;
@@ -5787,7 +5827,7 @@ function hqBox() {
 function hqSpark(byDay) {
   const days = []; for (let i = 29; i >= 0; i--) days.push(addDays(today(), -i));
   const v = days.map(d => (byDay || {})[d] || 0), mx = Math.max(1, ...v), W = 300, H = 70;
-  const pts = v.map((x, i) => `${(i / 29 * W).toFixed(1)},${(H - 6 - x / mx * (H - 14)).toFixed(1)}`).join(' ');
+  const pts = v.map((x, i) => `${((29 - i) / 29 * W).toFixed(1)},${(H - 6 - x / mx * (H - 14)).toFixed(1)}`).join(' ');
   return `<svg class="hq-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="الأجهزة النشطة في آخر ٣٠ يومًا"><polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="hq-ax"><span>قبل ٣٠ يومًا</span><span>اليوم</span></div>`;
 }
 const FB_L = Object.fromEntries(FB_T), ST_L = { new: 'جديدة', doing: 'قيد العمل', done: 'تمّت', archived: 'مؤرشفة' };
@@ -5801,7 +5841,8 @@ function hqBody() {
   const tz = Object.entries(s.tz || {}).reduce((m, [k, n]) => { const c = TZC[k] || 'أخرى'; m[c] = (m[c] || 0) + n; return m; }, {});
   const tzTop = Object.entries(tz).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const list = fb.filter(f => HQF === 'all' ? f.status !== 'archived' : f.status === HQF);
-  return `<div class="hq-grid">
+  return `${hqAnalystCard(s)}
+  <div class="hq-grid" style="margin-top:12px">
     ${hqTile(t.install || 0, 'التثبيتات', 'أجهزة فتحته أول مرة')}
     ${hqTile(s.todayOpen || 0, 'نشطون اليوم', 'جهاز فتحه اليوم')}
     ${hqTile(s.weekOpen || 0, 'نشاط الأسبوع', 'فتحات يومية في ٧ أيام')}
@@ -5810,16 +5851,18 @@ function hqBody() {
     ${hqTile(t.role_supervisor || 0, 'اختاروا: مشرف')}
     ${hqTile(t.demo || 0, 'جرّبوا المثال')}
     ${hqTile(t.about || 0, 'زيارات صفحة التعريف')}
+    ${hqTile(t.guide || 0, 'زيارات الدليل', 'مرة في اليوم لكل جهاز')}
     ${hqTile(t.iban_copy || 0, 'نسخوا رقم التبرع')}
     ${hqTile(s.subs || 0, 'مفعّلو التذكير', 'أجهزة يصلها تذكير مَسار')}
     ${hqTile(s.council || 0, 'يكتبون الآن', 'في جلسة تركيز هذه اللحظة')}
     ${hqTile(t.ease_on || 0, 'خفّفوا الوِرد', 'قبلوا عرض الوِرد الرحيم')}
     ${hqTile(Object.keys(tz).length, 'البلدان', tzTop.map(([c, n]) => `${c} ${ar(n)}`).join('، ') || '—')}
   </div>
-  <div class="card" style="margin-top:12px"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>
+  ${s.a ? hqRoles(s) : `<div class="card" style="margin-top:12px"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>`}
+  ${s.a ? hqGeo(s) + hqVer(s) : ''}
   ${hqLearn(s)}
-  <div class="hq-inbox"><div class="hq-ih"><b>الرسائل</b><div class="seg" id="hqF">${[['new', 'جديدة'], ['doing', 'قيد العمل'], ['done', 'تمّت'], ['all', 'الكل']].map(([k, l]) => `<button type="button" data-act="hqFilter" data-v="${k}" aria-pressed="${HQF === k}">${l} <small>${ar(k === 'all' ? fb.filter(f => f.status !== 'archived').length : cnt(k))}</small></button>`).join('')}</div></div>
-  ${list.length ? list.map(f => `<article class="hq-msg ${f.type}"><div class="hq-mh"><span class="hq-tag">${FB_L[f.type] || f.type}</span><span class="small">${fmtShort(isoOf(new Date(f.at)))}${f.v ? ' · إصدار ' + ar(String(f.v)) : ''}${f.dev ? ' · ' + esc(f.dev) : ''}${f.tz ? ' · ' + (TZC[f.tz] || esc(f.tz)) : ''}</span></div>
+  <div class="hq-inbox" id="hqInbox"><div class="hq-ih"><b>الرسائل</b><div class="seg" id="hqF">${[['new', 'جديدة'], ['doing', 'قيد العمل'], ['done', 'تمّت'], ['all', 'الكل']].map(([k, l]) => `<button type="button" data-act="hqFilter" data-v="${k}" aria-pressed="${HQF === k}">${l} <small>${ar(k === 'all' ? fb.filter(f => f.status !== 'archived').length : cnt(k))}</small></button>`).join('')}</div></div>
+  ${list.length ? list.map(f => `<article class="hq-msg ${f.type}"><div class="hq-mh"><span class="hq-tag">${FB_L[f.type] || f.type}</span><span class="small">${fmtShort(isoOf(new Date(f.at)))}${f.v ? ' · إصدار ' + verAr(f.v) : ''}${f.dev ? ' · ' + esc(f.dev) : ''}${f.tz ? ' · ' + (TZC[f.tz] || esc(f.tz)) : ''}</span></div>
     <p>${esc(f.text)}</p>
     ${f.contact ? `<div class="small">للرد: ${/@/.test(f.contact) ? `<a href="mailto:${esc(f.contact)}">${esc(f.contact)}</a>` : /^[+\d\s-]{8,}$/.test(f.contact) ? `<a href="https://wa.me/${esc(f.contact.replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(f.contact)}</a>` : esc(f.contact)}</div>` : ''}
     <div class="row hq-act">${['new', 'doing', 'done', 'archived'].filter(k => k !== f.status).map(k => `<button class="btn ghost sm" data-act="hqStatus" data-id="${esc(f.id)}" data-s="${k}">${k === 'archived' ? 'أرشف' : 'اجعلها: ' + ST_L[k]}</button>`).join('')}</div></article>`).join('') : `<div class="empty">لا رسائل هنا.</div>`}
@@ -5828,14 +5871,160 @@ function hqBody() {
 }
 const TAB_L = { today: 'اليوم', plan: 'الخطة', juth: 'الجذاذات', ai: 'المساعد', sup: 'المشرف', students: 'الطلاب', ideas: 'الأفكار', meetings: 'المحاضر' };
 const PHR_L = { daily0: 'موعدك مع رسالتك', daily1: 'الصفحة بانتظارك', daily2: 'سطرٌ ثم سطر', daily3: 'قلمك أولى بوقتك', daily4: 'مجلسك مع العلم', dawn0: 'بعد الفجر', dawn1: 'بركة البكور', back30: 'القلم حيث تركته', back31: 'الطريق ما زال لك', back140: 'ما كتبته باقٍ', back300: 'رسالتك محفوظة', done0: 'ما كُتب لا يضيع' };
+/* الأقسام لكل دور: في كم من أيام نشاط هذا الدور فُتح القسم (آخر ٣٠ يومًا) */
+function hqTabRole(s) {
+  const A = hqStats(s), T = s.a.tabR;
+  return [[0, 'الباحثون'], [1, 'المشرفون']].map(([i, who]) => {
+    const base = A.r30[i], rows = Object.keys(TAB_L).filter(k => k !== 'today').map(k => [k, (T[k] || [0, 0, 0])[i]]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+    if (!rows.length || !base) return '';
+    return `<div class="xs muted" style="margin:10px 0 4px">${who}: في كم من أيام نشاطهم (${ar(base)}) فُتح كل قسم</div>${rows.map(([k, n]) => `<div class="hl-r"><span>${TAB_L[k]}</span><i style="--w:${Math.min(100, Math.round(n / base * 100))}%"></i><b>${pct(Math.min(100, n / base * 100))}</b></div>`).join('')}`;
+  }).join('');
+}
 function hqLearn(s) {
   const t = s.totals || {}, tabs = Object.keys(TAB_L).map(k => [k, t['tab_' + k] || 0]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
   const mx = Math.max(1, ...tabs.map(x => x[1]));
   const ph = Object.entries(s.phr || {}).map(([k, v]) => [k, v.s || 0, v.o || 0]).filter(x => x[1]).sort((a, b) => (b[2] + 1) / (b[1] + 2) - (a[2] + 1) / (a[1] + 2));
   if (!tabs.length && !ph.length) return `<div class="card" style="margin-top:12px"><b class="small">ما يتعلّمه مَسار</b><div class="xs muted" style="margin-top:6px">تظهر هنا الأقسام الأكثر استعمالًا، وأنجح عبارات التذكير، متى تجمّعت بيانات كافية.</div></div>`;
   return `<div class="card hq-learn" style="margin-top:12px"><b class="small">ما يتعلّمه مَسار</b>
-    ${tabs.length ? `<div class="xs muted" style="margin:8px 0 4px">الأقسام: أيام استعمال كل قسم</div>${tabs.map(([k, n]) => `<div class="hl-r"><span>${TAB_L[k]}</span><i style="--w:${Math.round(n / mx * 100)}%"></i><b>${ar(n)}</b></div>`).join('')}` : ''}
-    ${ph.length ? `<div class="xs muted" style="margin:12px 0 4px">عبارات التذكير: من فتح الإشعار من كل مئة وصلتهم</div>${ph.map(([k, sh, o]) => `<div class="hl-r"><span>${PHR_L[k] || k}</span><i style="--w:${Math.round(o / Math.max(1, sh) * 100)}%"></i><b>${ar(Math.round(o / Math.max(1, sh) * 100))}٪ <small>من ${ar(sh)}</small></b></div>`).join('')}<div class="xs muted" style="margin-top:6px">يميل عامل الخدمة إلى العبارات التي تُفتح أكثر، ويُبقي لغيرها نصيبًا لتُجرَّب.</div>` : ''}</div>`;
+    ${s.a && s.a.tabR && Object.keys(s.a.tabR).length ? hqTabRole(s) : tabs.length ? `<div class="xs muted" style="margin:8px 0 4px">الأقسام: أيام استعمال كل قسم</div>${tabs.map(([k, n]) => `<div class="hl-r"><span>${TAB_L[k]}</span><i style="--w:${Math.round(n / mx * 100)}%"></i><b>${ar(n)}</b></div>`).join('')}` : ''}
+    ${ph.length ? `<div class="xs muted" style="margin:12px 0 4px">عبارات التذكير: من فتح الإشعار من كل مئة وصلتهم</div>${ph.map(([k, sh, o]) => `<div class="hl-r"><span>${PHR_L[k] || k}</span><i style="--w:${Math.min(100, Math.round(o / Math.max(1, sh) * 100))}%"></i><b>${ar(Math.min(100, Math.round(o / Math.max(1, sh) * 100)))}٪ <small>من ${ar(sh)}</small></b></div>`).join('')}<div class="xs muted" style="margin-top:6px">يميل عامل الخدمة إلى العبارات التي تُفتح أكثر، ويُبقي لغيرها نصيبًا لتُجرَّب.</div>` : ''}</div>`;
+}
+/* ===================== المحلل: توصيات للمنظِّم تُحسب على جهازه من الأعداد المجمّعة، بلا ذكاء اصطناعي ولا أي هوية ===================== */
+const HW = {
+  bug: { one: 'بلاغ عطل واحد', two: 'بلاغا عطل', few: 'بلاغات أعطال', many: 'بلاغَ عطل', sing: 'بلاغ عطل' },
+  q: { one: 'سؤال واحد', two: 'سؤالان', few: 'أسئلة', many: 'سؤالًا', sing: 'سؤال' },
+  idea: { one: 'اقتراح واحد', two: 'اقتراحان', few: 'اقتراحات', many: 'اقتراحًا', sing: 'اقتراح' },
+  dev: { one: 'جهاز واحد', two: 'جهازان', few: 'أجهزة', many: 'جهازًا', sing: 'جهاز' }
+};
+const TZ_CITY = ['Asia/Riyadh', 'Asia/Kuwait', 'Asia/Bahrain', 'Asia/Qatar', 'Asia/Dubai', 'Asia/Muscat', 'Asia/Amman'];   // بلدان لها مدن في أوقات الصلاة للتذكير
+const verCmp = (x, y) => { const p = String(x).split('.').map(Number), q = String(y).split('.').map(Number); for (let i = 0; i < Math.max(p.length, q.length); i++) { const d = (p[i] || 0) - (q[i] || 0); if (d) return d; } return 0; };
+const verAr = v => String(v).split('.').map(x => /^\d+$/.test(x) ? ar(+x) : esc(x)).join('.');
+const s3 = v => v ? v[0] + v[1] + v[2] : 0;
+const ageDays = iso => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 864e5));
+const dShort = d => d === 0 ? 'اليوم' : d === 1 ? 'يوم' : d === 2 ? 'يومان' : ar(d) + '\u00A0' + (d % 100 >= 3 && d % 100 <= 10 ? 'أيام' : 'يومًا');
+const ratio = (a, b) => b > 0 ? a / b : 0;
+/* أرقام المحلل من الملخص: كل شيء «أيام أجهزة» أو أحداث، لا أشخاص */
+function hqStats(s) {
+  const a = s.a || {}, d0 = a.d0 || today(), od = a.od || {}, e = a.e30 || {}, p = a.p30 || {};
+  const week = k => { const o = [0, 0, 0]; for (let i = k * 7; i < k * 7 + 7; i++) (od[addDays(d0, -i)] || [0, 0, 0]).forEach((n, j) => { o[j] += n; }); return o; };
+  const r30 = [0, 0, 0]; Object.values(a.geo || {}).forEach(v => v.forEach((n, j) => { r30[j] += n; }));
+  const geo = {}; Object.entries(a.geo || {}).forEach(([z, v]) => { const c = TZC[z] || 'أخرى'; const g = geo[c] = geo[c] || { r: 0, s: 0, n: 0, i: 0, z: [] }; g.r += v[0]; g.s += v[1]; g.n += v[2]; if (!g.z.includes(z)) g.z.push(z); });
+  Object.entries(a.gi || {}).forEach(([z, n]) => { const c = TZC[z] || 'أخرى'; (geo[c] = geo[c] || { r: 0, s: 0, n: 0, i: 0, z: [] }).i += n; });
+  const v7 = a.v7 || {}, vTot = Object.values(v7).reduce((t, n) => t + n, 0), vOld = Object.entries(v7).filter(([v]) => /^\d/.test(v) && verCmp(v, APP_VERSION) < 0);
+  return { a, d0, od, e, p, w0: week(0), w1: week(1), r30, open30: e.open || 0, inst30: e.install || 0, chosen30: (e.role_researcher || 0) + (e.role_supervisor || 0), geo, v7, vTot, vOld, vOldN: vOld.reduce((t, x) => t + x[1], 0) };
+}
+function hqAnalyst(s) {
+  const A = hqStats(s), fb = s.feedback || [], R = [];
+  const add = (p, tone, num, title, act, btn) => R.push({ p, tone, num, title, act, btn });
+  const fresh = t => fb.filter(f => f.status === 'new' && f.type === t).sort((x, y) => new Date(x.at) - new Date(y.at));
+  /* ١) الرسائل: أوضح ما يحتاج يدًا */
+  const bugs = fresh('bug');
+  if (bugs.length) { const d = ageDays(bugs[0].at); add(d >= 3 ? 100 + d : 80, d >= 3 ? 'warn' : 'info', dShort(d), `${cw(bugs.length, HW.bug)} بلا معالجة، ${bugs.length > 1 ? 'أقدمها' : 'وصل'} منذ ${cw(d, W.day)}`, 'ابدأ بالأقدم، وانقله إلى «قيد العمل» حين تبدأ فيه، ثم «تمّت» بعد الإصلاح.', 'bug'); }
+  const qs = fresh('question'), qc = qs.filter(f => f.contact);
+  if (qs.length && ageDays(qs[0].at) >= 2) add(88, 'warn', dShort(ageDays(qs[0].at)), `${cw(qs.length, HW.q)} بلا رد، ${qs.length > 1 ? 'أقدمها' : 'وصل'} منذ ${cw(ageDays(qs[0].at), W.day)}${qc.length ? (qs.length === 1 ? '، ومعه وسيلة للرد' : `، ومع ${qc.length === 1 ? 'واحد' : ar(qc.length)} منها وسيلة للرد`) : ''}`, 'ردّ ثم اجعلها «تمّت». وما تكرر من الأسئلة فمكانه دليل الاستخدام.', 'question');
+  const ideas = fresh('idea').filter(f => ageDays(f.at) >= 14);
+  if (ideas.length) add(40, 'info', ar(ideas.length), `${cw(ideas.length, HW.idea)} بلا قرار منذ أكثر من أسبوعين`, 'قرّر في كل منها: «قيد العمل» أو أرشفها، فالقائمة الصافية أسهل للمتابعة.', 'idea');
+  const little = A.open30 < 30;
+  /* ٢) البداية: من الجهاز الجديد إلى اختيار الدور، ثم إلى أول عمل حقيقي */
+  if (A.inst30 >= 10) {
+    const r = ratio(A.chosen30, A.inst30);
+    if (r < .6) add(85, 'warn', pct((1 - r) * 100), `${pct((1 - r) * 100)} من الأجهزة الجديدة (${cw(A.inst30, HW.dev)} في ٣٠ يومًا) لم تتجاوز سؤال الدور`, 'اجعل زرّي «أنا باحث» و«أنا مشرف» أول ما يُرى في شاشة الترحيب بلا تمرير، واختصر ما قبلهما.');
+  }
+  if (A.chosen30 >= 8) {
+    if (A.e.start == null && !Object.keys(A.a.st || {}).length && !(s.totals || {}).start) add(20, 'info', '—', 'لا يُعرف بعد كم ممن اختاروا دورًا بدؤوا عملًا حقيقيًا', 'يبدأ عدّ «أول مشروع أو أول طالب» بعد نشر هذا الإصدار، فيظهر هنا خلال أسبوعين.');
+    else {
+      const st = A.e.start || 0, r = ratio(st, A.chosen30), dm = ratio(A.e.demo || 0, A.chosen30);
+      if (r < .4) add(78, 'warn', pct(r * 100), `${pct(r * 100)} فقط ممن اختاروا دورًا أنشؤوا مشروعهم أو أضافوا طالبًا (${ar(st)} من ${ar(A.chosen30)})${dm >= .4 ? `، وجرّب ${pct(dm * 100)} منهم المثال` : ''}`, dm >= .4 ? 'المثال يجذب ثم يتوقف عنده الناس: أضف في شريطه زرًا واحدًا واضحًا «ابدأ رسالتي الآن» أو «أضف طالبي الأول».' : 'اختصر نموذج البدء إلى العنوان والموعد فقط، وأجّل الباقي إلى ما بعد أول يوم.');
+    }
+  }
+  /* ٣) العودة: كم يعود الجهاز الجديد في أسبوعه الأول (من فئات العمر الواسعة، تقريبًا) */
+  const age = A.a.age || {};
+  if (A.inst30 >= 10 && (age.a1 || age.a8 || age.a31)) {
+    const back = ratio(age.a1 || 0, A.inst30);
+    if (back < 1) add(70, 'warn', ar(back, 1), `يعود الجهاز الجديد في أسبوعه الأول نحو ${ar(back, 1)} من الأيام في المتوسط`, 'اعرض تفعيل التذكير بعد أول ورد ينجزه، لا في البداية، واقترح عليه موعدًا ثابتًا.');
+    else if (back >= 2) add(25, 'good', ar(back, 1), `يعود الجهاز الجديد في أسبوعه الأول نحو ${ar(back, 1)} من الأيام في المتوسط`, 'بداية جيدة: حافظ على شاشة «اليوم» خفيفة كما هي.');
+  }
+  /* ٤) اتجاه الأسبوع */
+  const T0 = s3(A.w0), T1 = s3(A.w1);
+  if (T1 >= 15) {
+    const ch = (T0 - T1) / T1;
+    if (ch <= -.2) add(75, 'warn', pct(-ch * 100), `نشاط هذا الأسبوع أقل بـ${pct(-ch * 100)} من سابقه (الفتحات اليومية: ${ar(T0)} مقابل ${ar(T1)})`, 'انظر هل صدر إصدار جديد أو وصلت بلاغات أعطال هذا الأسبوع، ثم أرسل خبرًا قصيرًا لمفعّلي التذكير.');
+    else if (ch >= .2) add(30, 'good', pct(ch * 100), `ارتفع النشاط ${pct(ch * 100)} عن الأسبوع الماضي (الفتحات اليومية: ${ar(T0)} مقابل ${ar(T1)})`, 'اعرف مصدر الزيادة (مجموعة أو قسم علمي أو منشور) وكرّره.');
+  }
+  /* ٥) المشرفون: هم باب الطلاب */
+  const known = A.r30[0] + A.r30[1];
+  if (known >= 40) { const sh = ratio(A.r30[1], known); if (sh < .1) add(50, 'info', pct(sh * 100), `المشرفون ${pct(sh * 100)} فقط من أيام النشاط المعروف دورها`, 'المشرف يجلب طلابه: أرسل صفحة التعريف إلى مشرفين تعرفهم، مع صورة «لوحة الطلاب».'); }
+  /* ٦) الإصدارات */
+  if (A.vTot >= 15) { const sh = ratio(A.vOldN, A.vTot); if (sh >= .25) add(65, 'warn', pct(sh * 100), `${pct(sh * 100)} من فتحات الأسبوع على إصدار أقدم من ${verAr(APP_VERSION)} (${A.vOld.map(([v, n]) => `${verAr(v)}: ${ar(n)}`).join('، ')})`, 'طبيعي أيامًا بعد كل إصدار. فإن بقي بعد أسبوع فهي أجهزة لا تتحدّث: اطلب في خبر التذكير إغلاق مَسار وفتحه من جديد.'); }
+  /* ٧) الأقسام: أضعف قسم لكل دور، نسبةً إلى أيام نشاط ذلك الدور */
+  const tabR = A.a.tabR || {};
+  [[0, 'الباحثين', ['plan', 'juth', 'ai', 'ideas', 'sup']], [1, 'المشرفين', ['students', 'meetings', 'ai']]].forEach(([i, who, keys]) => {
+    const base = A.r30[i]; if (base < 40) return;
+    const low = keys.map(k => [k, ratio((tabR[k] || [0, 0, 0])[i], base)]).sort((x, y) => x[1] - y[1])[0];
+    if (low && low[1] < .05) add(45, 'info', pct(low[1] * 100), `قسم «${TAB_L[low[0]]}» لا يُفتح إلا في ${pct(low[1] * 100)} من أيام نشاط ${who}`, low[0] === 'ai' ? 'عرّف به في مكانه: بطاقة صغيرة تقول ماذا يصنع المساعد ومتى ينفع، أو اسأل المستخدمين في خبر التذكير لماذا لا يفتحونه.' : 'اجعل الوصول إليه أوضح من «اليوم»، أو اسأل في خبر قصير هل يحتاجونه.');
+  });
+  /* ٨) التذكير */
+  const ph = Object.values(s.phr || {}), shown = ph.reduce((t, x) => t + (x.s || 0), 0), opened = ph.reduce((t, x) => t + (x.o || 0), 0), sub = A.a.sub || {};
+  if (shown >= 30 && ratio(opened, shown) < .1) add(55, 'warn', pct(ratio(opened, shown) * 100), `لا يُفتح إلا ${pct(ratio(opened, shown) * 100)} من التذكيرات التي تظهر (${ar(opened)} من ${ar(shown)})`, 'استبدل أضعف العبارات في «ما يتعلّمه مَسار» بعبارات أقصر، وجرّبها أسبوعين.');
+  else if (sub.n >= 5 && ratio(sub.ign, sub.n) >= .4) add(52, 'info', `${ar(sub.ign)}/${ar(sub.n)}`, `${ar(sub.ign)} من ${cw(sub.n, HW.dev)} مفعّلة للتذكير تتجاهله (٣ مرات متتالية فأكثر)`, 'الخادم يقلّل الإرسال لها تلقائيًا. أضف عند التفعيل خيار «مرتين في الأسبوع» لمن يريد أقل.');
+  else if (A.chosen30 >= 10 && ratio(A.e.notif_on || 0, A.chosen30) < .15) add(48, 'info', pct(ratio(A.e.notif_on || 0, A.chosen30) * 100), A.e.notif_on ? `${ar(A.e.notif_on)} فقط فعّلوا التذكير، من ${cw(A.chosen30, HW.dev)} اختارت دورًا في ٣٠ يومًا` : `لم يفعّل التذكير أحد ممن اختاروا دورًا في ٣٠ يومًا (${cw(A.chosen30, HW.dev)})`, 'اعرض التذكير بعد أول جلسة كتابة ناجحة، فهو أنفع ما يعيدهم.');
+  /* ٩) التثبيت على الشاشة */
+  if (A.inst30 >= 15) { const r = ratio(A.e.pwa || 0, A.inst30); if (r < .15) add(42, 'info', pct(r * 100), `${pct(r * 100)} فقط من الأجهزة الجديدة ثبّتت مَسار على الشاشة`, 'على iPhone لا يصل التذكير إلا بعد التثبيت: اعرض شرح التثبيت بعد أول يوم ناجح، لا عند الفتح الأول.'); }
+  /* ١٠) البلدان */
+  if (A.open30 >= 30) {
+    const G = Object.entries(A.geo).map(([c, g]) => [c, g.r + g.s + g.n, g]).sort((x, y) => y[1] - x[1]);
+    const oth = G.find(x => x[0] === 'أخرى'), oSh = oth ? ratio(oth[1], A.open30) : 0;
+    const top = G.find(([c, n, g]) => c !== 'أخرى' && ratio(n, A.open30) >= .1 && !g.z.some(z => TZ_CITY.includes(z)));
+    if (top) add(44, 'info', pct(ratio(top[1], A.open30) * 100), `${top[0]}: ${pct(ratio(top[1], A.open30) * 100)} من أيام النشاط، ولا مدينة لها في مواعيد الصلاة للتذكير`, `أضف أكبر مدنها إلى قائمة المدن في التذكير، ليصلهم بعد الفجر أو العصر بتوقيتهم.`);
+    if (oSh >= .1) add(22, 'info', pct(oSh * 100), `${pct(oSh * 100)} من النشاط من مناطق زمنية لا تعرف اللوحة بلدها`, `أضفها إلى جدول البلدان في التطبيق: ${oth[2].z.slice(0, 3).map(esc).join('، ')}.`);
+  }
+  R.sort((x, y) => y.p - x.p);
+  return { recs: R.slice(0, little ? 4 : 6), little, A };
+}
+const HQ_TONE = { warn: ['alert', 'يحتاج عناية'], info: ['spark', 'فرصة'], good: ['check', 'جيد'] };
+function hqAnalystCard(s) {
+  if (!s.a) return `<div class="hq-an"><div class="hq-anh">${ic('spark')}<div><b>المحلل</b><span>يحتاج نسخة الخادم الجديدة ليقرأ الأدوار والبلدان والإصدارات.</span></div></div></div>`;
+  const { recs, little, A } = hqAnalyst(s);
+  const nums = `الفتحات اليومية: ${ar(A.open30)}، والأجهزة الجديدة: ${ar(A.inst30)}`, head = little ? `البيانات قليلة بعد (${nums} في ٣٠ يومًا). النسب تتضح بعد نحو ثلاثين فتحة، فلا تبنِ عليها قرارًا الآن.` : `قرأ أعداد آخر ٣٠ يومًا (${nums})، ورتّب ما يستحق وقتك أولًا.`;
+  return `<section class="hq-an" aria-label="المحلل"><div class="hq-anh">${ic('spark')}<div><b>المحلل</b><span>${head}</span></div></div>
+  ${recs.length ? `<ol class="hq-recs">${recs.map((r, i) => `${i === 3 ? `</ol><details class="hq-more"><summary>${recs.length - 3 === 1 ? 'توصية أخرى' : recs.length - 3 === 2 ? 'توصيتان أخريان' : ar(recs.length - 3) + ' توصيات أخرى'} أقل إلحاحًا</summary><ol class="hq-recs">` : ''}<li class="hq-rec ${r.tone}"><div class="hq-rn"><b>${r.num}</b><span>${ic(HQ_TONE[r.tone][0], 'sm')}${HQ_TONE[r.tone][1]}</span></div><div class="hq-rt"><p>${r.title}</p><small><b>الخطوة:</b> ${r.act}</small>${r.btn ? `<button class="linkbtn" data-act="hqGoInbox" data-v="${r.btn}">اعرض الرسائل ←</button>` : ''}</div></li>`).join('')}</ol>${recs.length > 3 ? '</details>' : ''}`
+    : `<div class="hq-rec good"><div class="hq-rt"><p>لا شيء عاجل الآن.</p><small>${little ? 'تظهر التوصيات حين تتجمّع أرقام كافية.' : 'الأرقام في حدودها المعتادة. عُد إليه بعد أسبوع.'}</small></div></div>`}
+  <div class="xs muted hq-anf">يحسب على جهازك من أعداد مجمّعة بلا هوية. «الفتحة اليومية» جهاز فتح مَسار في يوم، فالشخص الواحد بجهازين يُعدّ مرتين، ومن أوقف الإحصاء لا يُعدّ.</div></section>`;
+}
+/* الباحثون والمشرفون يوميًا، آخر ٣٠ يومًا: ثلاثة خطوط بمقياس واحد */
+function hqRoles(s) {
+  const A = hqStats(s), days = []; for (let i = 29; i >= 0; i--) days.push(addDays(A.d0, -i));
+  const v = days.map(d => A.od[d] || [0, 0, 0]), tot = v.map(s3), mx = Math.max(1, ...tot), Wd = 300, H = 90;
+  const xy = (n, i) => `${((29 - i) / 29 * Wd).toFixed(1)},${(H - 6 - n / mx * (H - 16)).toFixed(1)}`;
+  const line = (arr, cls) => `<polyline class="${cls}" points="${arr.map(xy).join(' ')}"/>`;
+  const hit = days.map((d, i) => `<rect x="${((29 - i) / 29 * Wd - 5).toFixed(1)}" y="0" width="10" height="${H}"><title>${fmtShort(d)}: الكل ${ar(tot[i])}، باحثون ${ar(v[i][0])}، مشرفون ${ar(v[i][1])}</title></rect>`).join('');
+  const avg = (w, j) => ar(w[j] / 7, 1);
+  const row = (j, l, c) => `<div class="hq-rr"><i class="${c}"></i><span>${l}</span><b>${avg(A.w0, j)}</b><small>${avg(A.w1, j)}</small></div>`;
+  return `<div class="card hq-roles" style="margin-top:12px"><b class="small">الباحثون والمشرفون: الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>
+  <svg class="hq-spark" viewBox="0 0 ${Wd} ${H}" preserveAspectRatio="none" role="img" aria-label="الأجهزة النشطة يوميًا حسب الدور">${line(tot, 'l-all')}${line(v.map(x => x[0]), 'l-r')}${line(v.map(x => x[1]), 'l-s')}<g class="hq-hit">${hit}</g></svg><div class="hq-ax"><span>قبل ٣٠ يومًا</span><span>اليوم</span></div>
+  <div class="hq-rr hq-rrh"><i></i><span>متوسط يومي</span><b>هذا الأسبوع</b><small>الماضي</small></div>
+  ${row(0, 'باحثون', 'l-r')}${row(1, 'مشرفون', 'l-s')}${row(2, 'لم يختاروا بعد', 'l-n')}</div>`;
+}
+/* البلدان (من المنطقة الزمنية) × الدور، آخر ٣٠ يومًا */
+function hqGeo(s) {
+  const A = hqStats(s), G = Object.entries(A.geo).sort((x, y) => (y[1].r + y[1].s + y[1].n) - (x[1].r + x[1].s + x[1].n));
+  if (!G.length) return '';
+  const top = G.slice(0, 8), rest = G.slice(8).reduce((o, [, g]) => { o.r += g.r; o.s += g.s; o.n += g.n; o.i += g.i; return o; }, { r: 0, s: 0, n: 0, i: 0 });
+  const tr = (c, g) => `<tr><th scope="row">${esc(c)}</th><td>${ar(g.r)}</td><td>${ar(g.s)}</td><td>${ar(g.n)}</td><td>${ar(g.i)}</td></tr>`;
+  return `<div class="card" style="margin-top:12px"><b class="small">البلدان والأدوار، آخر ٣٠ يومًا</b>
+  <div class="hq-tw"><table class="hq-tb"><thead><tr><th scope="col">البلد</th><th scope="col">باحث</th><th scope="col">مشرف</th><th scope="col">بلا دور</th><th scope="col">جديدة</th></tr></thead><tbody>${top.map(([c, g]) => tr(c, g)).join('')}${G.length > 8 ? tr('بقية البلدان', rest) : ''}</tbody></table></div>
+  <div class="xs muted" style="margin-top:6px">الأعمدة الثلاثة الأولى فتحات يومية، و«جديدة» أجهزة فُتح عليها مَسار أول مرة. والبلد مقدَّر من المنطقة الزمنية للجهاز، لا من الجنسية ولا الموقع.</div></div>`;
+}
+/* الإصدارات والأجهزة، آخر ٧ أيام */
+function hqVer(s) {
+  const A = hqStats(s), V = Object.entries(A.v7).sort((x, y) => verCmp(y[0], x[0])), dv = (s.a && s.a.dv7) || {};
+  if (!A.vTot) return '';
+  const D = {}; let pwa = 0, dT = 0; Object.entries(dv).forEach(([k, n]) => { const [d, ap] = k.split('|'); D[d] = (D[d] || 0) + n; dT += n; if (ap === 'pwa') pwa += n; });
+  const DL = { phone: 'جوال', tablet: 'لوحي', desk: 'حاسب' };
+  const bar = (l, n, t, old) => `<div class="hl-r${old ? ' old' : ''}"><span>${l}</span><i style="--w:${Math.round(n / Math.max(1, t) * 100)}%"></i><b>${pct(n / Math.max(1, t) * 100)}</b></div>`;
+  return `<div class="card hq-learn" style="margin-top:12px"><b class="small">الإصدارات والأجهزة، آخر ٧ أيام</b>
+  <div class="xs muted" style="margin:8px 0 4px">الإصدار الذي فُتح به مَسار (الأحدث ${verAr(APP_VERSION)})</div>${V.map(([v, n]) => bar(/^\d/.test(v) ? 'إصدار ' + verAr(v) : esc(v), n, A.vTot, /^\d/.test(v) && verCmp(v, APP_VERSION) < 0)).join('')}
+  ${dT ? `<div class="xs muted" style="margin:12px 0 4px">نوع الجهاز، ومنها ${pct(pwa / dT * 100)} مثبّت على الشاشة</div>${Object.entries(D).sort((x, y) => y[1] - x[1]).map(([d, n]) => bar(DL[d] || esc(d), n, dT)).join('')}` : ''}</div>`;
 }
 async function hqLoad(quiet) {
   if (!HQ.url || !hqKey()) return;
