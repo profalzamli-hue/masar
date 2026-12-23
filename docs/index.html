@@ -1218,6 +1218,22 @@ body.dark .hq-rec{background:rgba(0,0,0,.22)}
 .dev b{display:block;font-size:14.5px}.dev b small{font-weight:600;color:var(--forest);font-size:12px;margin-inline-start:4px}.dev span{font-size:12.5px;color:var(--muted)}
 .devs-empty{padding:10px 12px;border:1px dashed var(--border-strong);border-radius:14px}
 .gdbtn{gap:8px}.gdbtn img{width:22px;height:20px;padding:3px;border-radius:6px;background:#fff;box-sizing:content-box}
+.labbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:900;background:#7A2E1F;color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:0 0 12px 12px;pointer-events:none;opacity:.92}
+.qa-top{display:grid;gap:10px}.qa-ready{display:grid;gap:2px;padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--border)}.qa-ready span{font-size:12.5px;color:var(--muted)}.qa-ready b{font-size:22px}.qa-ready small{font-size:12px;color:var(--muted)}
+.qa-ready.ok{background:rgba(25,75,60,.09);border-color:rgba(25,75,60,.3)}.qa-ready.ok b{color:var(--forest)}.qa-ready.okish b{color:#5E7E55}.qa-ready.warn{background:rgba(194,87,26,.08);border-color:rgba(194,87,26,.3)}.qa-ready.warn b{color:#C2571A}.qa-ready.bad{background:rgba(179,38,30,.08);border-color:rgba(179,38,30,.35)}.qa-ready.bad b{color:#B3261E}
+.qa-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.qa-kpi div{display:grid;justify-items:center;padding:8px 4px;border-radius:12px;background:var(--paper);border:1px solid var(--border)}.qa-kpi b{font-size:19px}.qa-kpi span{font-size:11.5px;color:var(--muted);text-align:center}
+.qa-act{margin:12px 0 6px}.qa-prog[hidden]{display:none}.qa-prog{display:grid;gap:4px;margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--forest-soft)}.qa-pb{height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.qa-pb i{display:block;height:100%;background:var(--forest);transition:width .3s}
+.qa-sec{margin-top:16px}.qa-sec>b{display:block;font-size:16px;margin-bottom:8px}
+.qa-ag{display:grid;gap:6px}.qa-ag>div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--paper)}.qa-ag b{display:block;font-size:14.5px}.qa-ag small{display:block;font-size:12px;color:var(--muted)}.qa-ag span{font-size:12.5px;color:var(--ink2)}
+.qa-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}.qa-av svg{stroke:#fff;color:#fff}.qa-av.r{background:#194B3C}.qa-av.s{background:#9A7B2F}.qa-av.x{background:#3E4741}
+.qa-sevs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.qa-sevs span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);font-size:12.5px;color:var(--c)}.qa-sevs b{font-size:14px}
+.qa-sev{display:inline-block;min-width:28px;text-align:center;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-size:11.5px;font-weight:700}
+.qa-iss{display:grid;gap:6px}.qa-i{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--paper)}.qa-i b{display:block;font-size:13.5px}.qa-i span{display:block;font-size:12.5px;color:var(--ink2)}.qa-i small{font-size:11.5px;color:var(--muted)}.qa-i.verified{opacity:.7}.qa-ia{display:grid;gap:2px}
+.qa-r{border:1px solid var(--border);border-radius:12px;background:var(--paper);margin-bottom:6px}.qa-r summary{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px;align-items:center;padding:9px 10px;cursor:pointer;list-style:none;font-size:13.5px}.qa-r summary::-webkit-details-marker{display:none}
+.qa-dot{width:10px;height:10px;border-radius:50%}.qa-r.pass .qa-dot{background:#2E7D5B}.qa-r.fail .qa-dot{background:#B3261E}.qa-r.skip .qa-dot{background:#B0A58C}.qa-r.fail{border-color:rgba(179,38,30,.4)}
+.qa-log{margin:0 12px 6px;padding-inline-start:18px;font-size:12.5px;color:var(--ink2)}.qa-ck{width:calc(100% - 20px);margin:0 10px 8px;border-collapse:collapse;font-size:12px}.qa-ck th,.qa-ck td{border-top:1px solid var(--border);padding:4px;text-align:right;vertical-align:top}.qa-ck tr.n td{color:#B3261E}.qa-ck td:first-child{width:14px}
+.qa-err{margin:0 10px 8px;padding:6px 8px;border-radius:8px;background:rgba(179,38,30,.08);color:#B3261E;font-size:12px}.qa-r>.xs{padding:0 10px 8px}
+.qa-hist{width:100%;border-collapse:collapse;font-size:12px}.qa-hist th,.qa-hist td{border-top:1px solid var(--border);padding:5px 4px;text-align:right}.qa-pick{display:flex;align-items:center;gap:8px;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -1232,6 +1248,15 @@ body.dark .hq-rec{background:rgba(0,0,0,.22)}
   </div>
   <div class="sp-bar"><span></span></div>
 </div>
+<script id="labInit">/* مختبر مَسار التجريبي: ?lab=r (الباحث) أو ?lab=s (المشرف). تخزين معزول ببادئة، ولا شبكة، وساعة قابلة للتحريك */
+(function () { var m = /[?&]lab=([rs])\b/.exec(location.search); if (!m) return; var P = 'masarlab:' + m[1] + ':', L = window.localStorage;
+  var own = function () { var a = []; for (var j = 0; j < L.length; j++) { var k = L.key(j); if (k && k.indexOf(P) === 0) a.push(k); } return a; };
+  var S = { getItem: function (k) { return L.getItem(P + k); }, setItem: function (k, v) { L.setItem(P + k, String(v)); }, removeItem: function (k) { L.removeItem(P + k); },
+    key: function (i) { var a = own(); return a[i] == null ? null : a[i].slice(P.length); }, clear: function () { own().forEach(function (k) { L.removeItem(k); }); } };
+  Object.defineProperty(S, 'length', { get: function () { return own().length; } });
+  try { Object.defineProperty(window, 'localStorage', { value: S, configurable: true }); } catch (e) {}
+  window.__LAB = m[1]; window.__labShift = +(L.getItem(P + '__shift') || 0);
+})();</script>
 <script id="spInit">(function () {
   var Q = [
     ['﴿وَقُل رَّبِّ زِدۡنِي عِلۡمٗا﴾', 'سورة طه: ١١٤', 1],
@@ -1289,6 +1314,7 @@ body.dark .hq-rec{background:rgba(0,0,0,.22)}
 <script>
 'use strict';
 /* ===================== أدوات عامة ===================== */
+const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
 const APP_VERSION = '6.2';
 const $ = (s, r = document) => r.querySelector(s);
@@ -1297,7 +1323,7 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const uid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const pad = n => String(n).padStart(2, '0');
 const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const today = () => isoOf(new Date());
+const today = () => isoOf(new Date(Date.now() + (LAB ? (window.__labShift || 0) * 864e5 : 0)));
 const dnum = iso => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5;
 const isoFromNum = n => new Date(n * 864e5).toISOString().slice(0, 10);
 const addDays = (iso, k) => isoFromNum(dnum(iso) + k);
@@ -2301,6 +2327,7 @@ function slogHtml(p, c) {
 }
 function addPages(k, n) {
   const p = activeProject(); if (!p || !n) return;
+  if (n < 0) { const f = k === 'w' ? 'written' : 'read', have = sum(dayLog(p, today()), e => e[f]); n = Math.max(n, -have); if (!n) { toast('لا صفحات مسجّلة اليوم لتُنقص'); return; } }
   const lbl = k === 'w' ? 'كتابة' : 'قراءة';
   const _r = () => { const sh = $('#slogSheet'); if (sh) { sh.innerHTML = slogHtml(p, calc(p)); bindSlog(); } };
   setTimeout(_r, 0);
@@ -3676,6 +3703,7 @@ function finishTimer() {
 }
 /* دعوة التذكير مرة واحدة، بعد أول جلسة مكتملة، على جهاز يدعم الإشعارات */
 function remInvite() {
+  if (LAB) return;
   const r = remGet(); if (r.on || state.role !== 'researcher' || !pushOK() || (isIOSdev() && !isStandalone()) || Notification.permission === 'denied') return;
   try { if (localStorage.getItem('masar_rem_asked')) return; localStorage.setItem('masar_rem_asked', '1'); } catch (e) { return; }
   setTimeout(() => { if (!document.querySelector('.overlay')) A.remOpen({ invite: 1 }); }, 2600);
@@ -4078,7 +4106,7 @@ const IDB = {
   _db: null,
   open() {
     if (this._db) return Promise.resolve(this._db);
-    return new Promise((res, rej) => { try { const r = indexedDB.open('masar', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { this._db = r.result; res(r.result); }; r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
+    return new Promise((res, rej) => { try { const r = indexedDB.open(LAB ? 'masarlab-' + LAB : 'masar', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { this._db = r.result; res(r.result); }; r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
   },
   async get(k) { const db = await this.open(); return new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
   async set(k, v) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); },
@@ -4091,6 +4119,7 @@ async function refreshStorage() {
   try { if (navigator.storage?.persisted) STOR.persisted = await navigator.storage.persisted(); } catch (e) {}
   try { if (navigator.storage?.estimate) STOR.usage = (await navigator.storage.estimate()).usage || 0; } catch (e) {}
   try { STOR.snaps = (await IDB.get('snaps')) || []; } catch (e) { STOR.snaps = []; }
+  if (LAB) return;
   try { STOR.folder = (await IDB.get('dir')) || null; STOR.folderOk = STOR.folder ? (await STOR.folder.queryPermission({ mode: 'readwrite' })) === 'granted' : false; } catch (e) { STOR.folderOk = false; }
 }
 async function snapshotDaily() {
@@ -4552,7 +4581,7 @@ function aiSetupBody() {
 /* ===================== Google Drive الخاص بالمستخدم ===================== */
 const GOOGLE = { clientId: '1034052812948-i6k5h57jcbl2csijb2cu4fn2elh3195l.apps.googleusercontent.com', apiKey: 'AIzaSyAh3Z8LxL3-Tz5zsmNoeBIusKU8zSNT9bc', appId: '1034052812948' };
 const DRV = { token: '', exp: 0, folderId: '' };
-const driveReady = () => !!GOOGLE.clientId;
+const driveReady = () => !LAB && !!GOOGLE.clientId;
 async function driveAuth(interactive) {
   if (DRV.token && Date.now() < DRV.exp - 60e3) return DRV.token;
   if (!interactive) return '';
@@ -4707,7 +4736,7 @@ function devName() {
 }
 function tokSave() { try { localStorage.setItem(SYNC_TOK, JSON.stringify({ t: DRV.token, e: DRV.exp })); } catch (e) {} }
 (function tokLoad() { try { const o = JSON.parse(localStorage.getItem(SYNC_TOK) || 'null'); if (o && o.t && o.e > Date.now() + 60e3) { DRV.token = o.t; DRV.exp = o.e; } } catch (e) {} })();
-const syncLinked = () => !!(state.settings.drive && state.settings.drive.sync);
+const syncLinked = () => !LAB && !!(state.settings.drive && state.settings.drive.sync);
 const tokOk = () => !!(DRV.token && Date.now() < DRV.exp - 60e3);
 /* المزامنة: اسحب، ادمج، طبّق، ارفع */
 async function syncRun(interactive, opts = {}) {
@@ -5082,6 +5111,16 @@ const A = {
     if (!HQ.url || !navigator.onLine) { let q = []; try { q = JSON.parse(localStorage.getItem(HQQ) || '[]'); } catch (e) {} q.push(msg); try { localStorage.setItem(HQQ, JSON.stringify(q.slice(-20))); } catch (e) {} closeSheet(); return; }
     hqSend(msg); haptic(); closeSheet(); toast('وصلت رسالتك، شكرًا لك. يقرؤها المنظِّم بنفسه');
   },
+  qaOpen() { if (!hqKey()) return; openSheet('مركز ضمان الجودة', `<div id="qaBody">${qaBody()}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
+  qaRunAll() { qaRun(null); const b = $('#qaBody'); if (b) b.querySelectorAll('.qa-act button').forEach(x => x.disabled = true); },
+  qaCustom() { openSheet('فحص مخصص', `<div class="xs muted" style="margin-bottom:8px">اختر ما تريد فحصه. ويُضاف دائمًا فحص عزل المختبر وفحص أخطاء التشغيل.</div><div class="stack">${QA_SUITES.map(([k, l]) => `<label class="qa-pick"><input type="checkbox" value="${k}" checked> ${l} <span class="xs muted">(${ar(QA_TESTS.filter(t => t.su === k).length)})</span></label>`).join('')}</div>`, `<button class="btn primary" data-act="qaCustomGo">ابدأ</button>`); },
+  qaCustomGo() { const ks = $$('.qa-pick input:checked').map(x => x.value); closeSheet(); if (!ks.length) return; qaRun(ks); },
+  qaStop() { QX.stop = true; toast('يتوقف بعد الاختبار الحالي'); },
+  qaIss(d) { const o = qaGet(), x = o.issues[d.id]; if (!x) return; x.st = d.s; x.hist.push({ at: Date.now(), s: d.s === 'wont' ? 'أُجّلت بقرار المسؤول' : 'بدأ إصلاحها' }); qaPut(o); const b = $('#qaBody'); if (b) b.innerHTML = qaBody(); },
+  qaReport() { const o = qaGet(); if (!o.last) return; deliverFile(new Blob([qaReportHtml()], { type: 'text/html' }), `تقرير الجاهزية - مسار ${o.last.v} - ${isoOf(new Date(o.last.at))}.html`).then(ok => ok && toast('صُدّر تقرير الجاهزية')); },
+  async labSeed() { toast('يجهّز المختبر…'); await labOpen('r'); const reps = qe('r', '(__qa.seed(), JSON.parse(JSON.stringify(__qa.reports())))'); await labOpen('s'); qe('s', "__qa.reset('supervisor')"); reps.forEach(r => qe('s', `applyReport(${JSON.stringify(r)})`)); qe('s', "(()=>{state.students.forEach((s,i)=>{const l=normLog({studentId:s.id,studentName:s.studentName,date:addDays(today(),-7-i),supervisorDecision:'مراجعة الخطة الزمنية وتوزيع الفصول',nextAction:'إرسال الفصل الحالي',nextDue:addDays(today(), i===2?-3:10)}); state.supervisionLogs.push(l);}); save();})()"); Object.values(QX.fr).forEach(f => f.remove()); QX.fr = {}; toast('جاهز: خمسة باحثين ومشرف يتابعهم'); },
+  labView(d) { window.open(`./?lab=${d.k}`, '_blank', 'noopener'); },
+  async labReset() { if (!await confirmBox('أعد ضبط المختبر', 'تُمحى بيانات المختبر التجريبية وحدها، ولا تُمس بياناتك الحقيقية ولا سجل الفحوص.', 'أعد الضبط', true)) return; labClear('r'); labClear('s'); await A.labSeed(); },
   hqOpen() {
     openSheet('لوحة المنظِّم', `<div id="hqBody">${hqBody()}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
     hqLoad();
@@ -5717,13 +5756,13 @@ window.addEventListener('appinstalled', () => { $('#installBar').classList.add('
 
 /* ===================== المنظِّم: إحصاء مجهول، وبلاغات، ولوحة ===================== */
 let VT = [];
-const HQ = { url: 'https://script.google.com/macros/s/AKfycbwycj4ML58KEfw4fqNAdoU1goB58hRMu3SbavR4TceI8Uk_vYf3hZ4VkCZ3lpIcHNgI-Q/exec' }; /* رابط خادم مَسار الصغير (Google Apps Script)؛ يُملأ بعد الإعداد */
+const HQ = { url: LAB ? '' : 'https://script.google.com/macros/s/AKfycbwycj4ML58KEfw4fqNAdoU1goB58hRMu3SbavR4TceI8Uk_vYf3hZ4VkCZ3lpIcHNgI-Q/exec' }; /* رابط خادم مَسار الصغير (Google Apps Script)؛ يُملأ بعد الإعداد */
 const HQK = 'masar_hq_key', HQQ = 'masar_hq_queue', HQD = 'masar_hq_days';
 const TZC = { 'Asia/Riyadh': 'السعودية', 'Asia/Dubai': 'الإمارات', 'Asia/Kuwait': 'الكويت', 'Asia/Qatar': 'قطر', 'Asia/Bahrain': 'البحرين', 'Asia/Muscat': 'عُمان', 'Asia/Aden': 'اليمن', 'Asia/Baghdad': 'العراق', 'Asia/Amman': 'الأردن', 'Asia/Damascus': 'سوريا', 'Asia/Beirut': 'لبنان', 'Asia/Gaza': 'فلسطين', 'Asia/Hebron': 'فلسطين', 'Africa/Cairo': 'مصر', 'Africa/Khartoum': 'السودان', 'Africa/Tripoli': 'ليبيا', 'Africa/Tunis': 'تونس', 'Africa/Algiers': 'الجزائر', 'Africa/Casablanca': 'المغرب', 'Africa/Nouakchott': 'موريتانيا', 'Europe/Istanbul': 'تركيا', 'Asia/Kuala_Lumpur': 'ماليزيا', 'Asia/Jakarta': 'إندونيسيا', 'Asia/Karachi': 'باكستان', 'Europe/London': 'بريطانيا', 'Asia/Jerusalem': 'فلسطين', 'Africa/Mogadishu': 'الصومال', 'Africa/Djibouti': 'جيبوتي', 'Indian/Comoro': 'جزر القمر', 'Asia/Tehran': 'إيران', 'Asia/Kabul': 'أفغانستان', 'Asia/Dhaka': 'بنغلاديش', 'Asia/Kolkata': 'الهند', 'Asia/Calcutta': 'الهند', 'Asia/Singapore': 'سنغافورة', 'Asia/Brunei': 'بروناي', 'Africa/Lagos': 'نيجيريا', 'Africa/Dakar': 'السنغال', 'Africa/Ndjamena': 'تشاد', 'Africa/Addis_Ababa': 'إثيوبيا', 'Africa/Nairobi': 'كينيا', 'Europe/Paris': 'فرنسا', 'Europe/Berlin': 'ألمانيا', 'Europe/Amsterdam': 'هولندا', 'Europe/Brussels': 'بلجيكا', 'Europe/Stockholm': 'السويد', 'Europe/Madrid': 'إسبانيا', 'Europe/Rome': 'إيطاليا', 'America/New_York': 'أمريكا', 'America/Chicago': 'أمريكا', 'America/Denver': 'أمريكا', 'America/Los_Angeles': 'أمريكا', 'America/Detroit': 'أمريكا', 'America/Toronto': 'كندا', 'America/Vancouver': 'كندا', 'Australia/Sydney': 'أستراليا', 'Australia/Melbourne': 'أستراليا' };
 const hqKey = () => { try { return localStorage.getItem(HQK) || ''; } catch (e) { return ''; } };
 const hqTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
 const hqDev = () => (document.documentElement.classList.contains('is-desk') ? 'desk' : innerWidth >= 761 ? 'tablet' : 'phone');
-const statsOn = () => state.settings.stats !== false;
+const statsOn = () => !LAB && state.settings.stats !== false;
 function hqSend(obj) {
   if (!HQ.url) return false;
   const body = JSON.stringify(obj);
@@ -5975,13 +6014,429 @@ function feedbackForm() {
 }
 function hqTile(n, label, sub) { return `<div class="hq-t"><span>${label}</span><b>${typeof n === 'number' ? ar(n.toLocaleString('en')) : n}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 let HQS = null, HQF = 'new';
+/* ===================== مركز ضمان الجودة | MASAR Quality Assurance Center =====================
+   لمسؤول النظام وحده (يظهر مع مفتاح المنظِّم). يشغّل التطبيق الحقيقي في إطار مخفي بوضع «المختبر»:
+   تخزين معزول ببادئة masarlab، ولا شبكة، وساعة يمكن تحريكها للمحاكاة. ثلاثة وكلاء مبرمجون
+   (الباحث، والمشرف، والمدقق المستقل) ينفّذون مسارات فعلية في التطبيق ويقارنون النتائج بحساب مستقل.
+   لا يصلح المركز شيئًا تلقائيًا: يكتشف ويوثّق ويعيد الفحص فقط. */
+const QA_KEY = 'masar_qa_v1';
+const QA_AG = { r: ['الباحث', 'طالب دكتوراه يكتب رسالته، ويتأخر أحيانًا'], s: ['المشرف', 'أستاذ يتابع خمسة طلاب بوقت محدود'], x: ['المدقق المستقل', 'يراقب ويعيد الحساب ويختبر الحدود والصلاحيات'] };
+const QA_SEV = { P0: ['حرجة', '#B3261E'], P1: ['مرتفعة', '#C2571A'], P2: ['متوسطة', '#9A7B2F'], P3: ['منخفضة', '#5E7E55'] };
+const QA_SUITES = [['r', 'الباحث'], ['s', 'المشرف'], ['x', 'المدقق: المؤشرات والحدود'], ['p', 'الخصوصية والصلاحيات'], ['u', 'الواجهة والأداء']];
+const QX = { fr: {}, errs: [], running: false, stop: false, cur: '' };
+function qaGet() { try { const o = JSON.parse(localStorage.getItem(QA_KEY) || 'null'); if (o && Array.isArray(o.runs)) return o; } catch (e) {} return { runs: [], issues: {}, last: null }; }
+function qaPut(o) { try { localStorage.setItem(QA_KEY, JSON.stringify(o)); } catch (e) { if (o.last) o.last.results.forEach(r => { r.log = r.log.slice(-4); }); try { localStorage.setItem(QA_KEY, JSON.stringify(o)); } catch (x) {} } }
+const qsleep = ms => new Promise(r => setTimeout(r, ms));
+function labClear(k) { const P = 'masarlab:' + k + ':'; for (let j = localStorage.length - 1; j >= 0; j--) { const x = localStorage.key(j); if (x && x.startsWith(P)) localStorage.removeItem(x); } try { indexedDB.deleteDatabase('masarlab-' + k); } catch (e) {} }
+/* يفتح التطبيق الحقيقي في إطار مخفي بوضع المختبر */
+async function labOpen(k, w = 390, h = 844) {
+  let fr = QX.fr[k];
+  if (fr) fr.remove();
+  fr = document.createElement('iframe'); fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
+  fr.style.cssText = `position:fixed;left:-20000px;top:0;width:${w}px;height:${h}px;border:0;pointer-events:none`;
+  fr.src = `./?lab=${k}&q=${Date.now()}`; document.body.appendChild(fr); QX.fr[k] = fr;
+  await new Promise(res => { fr.onload = res; setTimeout(res, 15000); });
+  for (let i = 0; i < 60; i++) { try { if (fr.contentWindow.eval("typeof A === 'object' && typeof state === 'object'")) break; } catch (e) {} await qsleep(100); }
+  const cw = fr.contentWindow;
+  cw.addEventListener('error', e => QX.errs.push(`[${k}] ${e.message}`));
+  cw.addEventListener('unhandledrejection', e => QX.errs.push(`[${k}] ${String(e.reason && e.reason.message || e.reason)}`));
+  cw.eval(QA_LAB_HELPERS);
+  return fr;
+}
+const qe = (k, code) => QX.fr[k].contentWindow.eval(code);
+function labShift(k, days) { try { localStorage.setItem('masarlab:' + k + ':__shift', String(days)); } catch (e) {} if (QX.fr[k]) QX.fr[k].contentWindow.__labShift = days; }
+/* أدوات تُحقن داخل المختبر نفسه، فتعمل على حالة التطبيق مباشرة */
+const QA_LAB_HELPERS = `window.__qa = {
+  confirmYes() { confirmBox = async () => true; },
+  reset(role) { localStorage.removeItem(STORAGE_KEY); state = migrate(null); if (role) { state.role = role; state.onboarded = true; state.ui.tab = role === 'supervisor' ? 'students' : 'today'; state.profile.name = role === 'supervisor' ? 'أ. د. مشرف المختبر' : 'باحث المختبر'; } save(); closeAllSheets(); render(); },
+  proj(o) { const p = normProject(Object.assign({ type: 'رسالة دكتوراه', workDays: DEFAULT_WORKDAYS.slice() }, o)); state.projects.push(p); state.activeProjectId = p.id; save(); return p.id; },
+  P(id) { return state.projects.find(p => p.id === id); },
+  log(id, date, w, r, hour) { const p = this.P(id); const at = new Date(date + 'T' + String(hour == null ? 10 : hour).padStart(2, '0') + ':15:00').getTime(); p.log.push({ id: uid('lg'), date, written: w || 0, read: r || 0, chapterId: '', at }); },
+  sess(id, date, m) { this.P(id).sessions.push({ id: uid('ss'), date, minutes: m, manual: false }); },
+  persona(k) {
+    const t = today(), D = n => addDays(t, n), cfg = {
+      ahead: { title: 'منهج ابن تيمية في الاستدلال بالإجماع', start: -60, dl: 300, pages: 320, rate: 1.6, gap: [] , nm: 'سلمان (متقدّم)' },
+      ontrack: { title: 'قواعد الترجيح عند المفسرين', start: -45, dl: 330, pages: 300, rate: 1, gap: [], nm: 'هدى (ملتزمة)' },
+      stuck: { title: 'أثر علم الكلام في أصول الفقه', start: -50, dl: 160, pages: 280, rate: .35, gap: [-20, -6], late: true, nm: 'عمر (متعثّر)' },
+      gone: { title: 'الاستشراق والسنة النبوية', start: -70, dl: 240, pages: 260, rate: .8, gap: [-24, 0], nm: 'خالد (منقطع)' },
+      final: { title: 'الإيمان بالقدر عند الماتريدية', start: -400, dl: 20, pages: 240, rate: 1, base: 214, gap: [], nm: 'مريم (المرحلة الأخيرة)' }
+    }[k];
+    const id = this.proj({ title: cfg.title, startDate: D(cfg.start), deadline: D(cfg.dl), totalPages: cfg.pages, baselinePages: cfg.base || 0 });
+    const p = this.P(id); const mt = this.meta(); mt[id] = { k, nm: cfg.nm }; localStorage.setItem('qa_meta', JSON.stringify(mt));
+    ['الفصل الأول: المفاهيم', 'الفصل الثاني: الأصول', 'الفصل الثالث: التطبيقات'].forEach((ti, i) => p.chapters.push({ id: uid('ch'), level: 'فصل', title: ti, target: Math.round(cfg.pages / 3), baseline: 0, status: i === 0 ? 'قيد الكتابة' : 'لم يبدأ' }));
+    let acc = 0;
+    for (let d = cfg.start; d < 0; d++) {
+      const iso = D(d); if (!p.workDays.includes(weekday(iso))) continue;
+      if (cfg.gap.length && d >= cfg.gap[0] && d < cfg.gap[1]) continue;
+      acc += cfg.rate; const w = Math.floor(acc); acc -= w;
+      if (w > 0) { this.log(id, iso, w, k === 'stuck' ? 0 : 2, cfg.late && d > -30 ? 1 : 10); this.sess(id, iso, 25 + w * 10); }
+    }
+    p.juthadat.push({ id: uid('j'), category: 'نقل حرفي', text: 'نصّ نقلٍ في جذاذة المختبر ' + k, source: 'كتاب المختبر', sourceId: '', location: 'ج1، ص10', chapterIds: [p.chapters[0].id], createdAt: Date.now() });
+    p.milestones.push({ id: uid('ms'), title: 'تسليم الفصل الأول للمشرف', done: k === 'final' || k === 'ahead', due: D(k === 'stuck' ? -5 : 14), noteId: '' });
+    save(); return id;
+  },
+  meta() { try { return JSON.parse(localStorage.getItem('qa_meta') || '{}'); } catch (e) { return {}; } },
+  pp() { const m = this.meta(); return state.projects.filter(p => m[p.id]).map(p => Object.assign(JSON.parse(JSON.stringify(p)), { labPersona: m[p.id].k, labName: m[p.id].nm })); },
+  seed() { localStorage.removeItem('qa_meta'); this.reset('researcher'); state.profile.name = 'مختبر مَسار'; const ids = ['ahead', 'ontrack', 'stuck', 'gone', 'final'].map(k => this.persona(k)); state.activeProjectId = ids[1]; save(); render(); return ids; },
+  reports() { const m = this.meta(); return state.projects.filter(p => m[p.id]).map(p => Object.assign(buildReport(p), { n: m[p.id].nm })); },
+  num(x) { return Number.isFinite(x); }
+};`;
+/* حساب مستقل للمؤشرات من البيانات الخام (لا يستعمل دوال التطبيق) */
+function qaIndep(p, t) {
+  const dn = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+  const wdays = p.workDays.length ? p.workDays : [0, 1, 2, 3, 4];
+  const cnt = (a, b) => { let n = 0; for (let d = dn(a); d <= dn(b); d++) if (wdays.includes(new Date(d * 864e5).getUTCDay())) n++; return n; };
+  const iso = n => new Date(n * 864e5).toISOString().slice(0, 10);
+  const written = p.baselinePages + p.log.reduce((a, e) => a + (+e.written || 0), 0);
+  const target = p.totalPages, daysLeft = dn(p.deadline) - dn(t);
+  const wdLeft = daysLeft >= 0 ? cnt(t, p.deadline) : 0, totalWd = Math.max(1, cnt(p.startDate, p.deadline));
+  const elapsed = dn(t) <= dn(p.startDate) ? 0 : cnt(p.startDate, iso(dn(t) - 1));
+  const tw = p.log.filter(e => e.date === t).reduce((a, e) => a + (+e.written || 0), 0);
+  const remainBefore = Math.max(0, target - written) + tw;
+  const wk = p.log.filter(e => dn(e.date) > dn(t) - 7 && dn(e.date) <= dn(t)).reduce((a, e) => a + (+e.written || 0), 0);
+  return { written, donePct: Math.min(100, Math.max(0, written / Math.max(1, target) * 100)), expectedPct: Math.min(100, elapsed / totalWd * 100), daysLeft, wdLeft, quotaW: remainBefore <= 0 ? 0 : Math.ceil(remainBefore / Math.max(1, wdLeft)), week: wk, hours: p.sessions.reduce((a, s) => a + (+s.minutes || 0), 0) / 60 };
+}
+/* ===== الاختبارات ===== */
+const QA_TESTS = [
+  { id: 'R01', ag: 'r', su: 'r', sev: 'P0', t: 'إنشاء مشروع من شاشة البداية كما يفعل باحث جديد', run: async c => {
+    qe('r', "localStorage.removeItem(STORAGE_KEY); state = migrate(null); save(); render();"); await qsleep(250);
+    c.step('فتح التطبيق أول مرة، ثم اختيار «باحث»'); qe('r', "document.querySelector('[data-role=researcher]').click()"); await qsleep(300);
+    c.ok(qe('r', "!!document.querySelector('#qsTitle')"), 'ظهرت خانات البداية', 'نموذج البداية ظاهر');
+    qe('r', `document.querySelector('#qsTitle').value='تحقيق القول في مسألة الصفات'; document.querySelector('#qsPages').value='280'; (()=>{const el=document.querySelector('[data-hf="qsDl"]'); if(el.tagName==='INPUT') el.value=addDays(today(),420); else { const y=el.querySelector('[data-part="y"]'); const opts=[...y.options].map(o=>o.value); y.value=opts[Math.min(opts.length-1, opts.indexOf(y.value)+1)]; }})();`);
+    c.step('كتابة العنوان وعدد الصفحات وموعد بعد سنة، ثم «ابدأ»'); qe('r', 'A.obStart()'); await qsleep(300);
+    const r = qe('r', "(()=>{const p=activeProject(); return p ? {t:p.title, pages:p.totalPages, dl:p.deadline, on:state.onboarded, role:state.role, q:calc(p).quotaW} : null})()");
+    c.ok(!!r, 'أُنشئ المشروع', r ? r.t : 'لا مشروع');
+    if (r) { c.ok(r.pages === 280, 'عدد الصفحات محفوظ', r.pages, 280); c.ok(r.on && r.role === 'researcher', 'دخل صفحة «اليوم» باحثًا', `${r.role}`); c.ok(r.q > 0, 'ظهر وِرد يومي موجب', r.q); }
+  } },
+  { id: 'R02', ag: 'r', su: 'r', sev: 'P1', t: 'تسجيل صفحات اليوم وتحدّث الإنجاز', run: async c => {
+    const pid = qe('r', "__qa.reset('researcher'), __qa.proj({ title: 'مشروع التسجيل', startDate: addDays(today(), -10), deadline: addDays(today(), 200), totalPages: 200 })");
+    const b = qe('r', 'calc(activeProject()).written'); c.step('تسجيل ٣ صفحات كتابة وصفحتين قراءة');
+    qe('r', "addPages('w', 3); addPages('r', 2)"); await qsleep(150);
+    const a = qe('r', '(()=>{const c=calc(activeProject());return {w:c.written,tw:c.tw,tr:c.tr,d:c.donePct}})()');
+    c.ok(a.w === b + 3, 'زاد المكتوب ٣ صفحات', a.w, b + 3); c.ok(a.tw === 3 && a.tr === 2, 'سُجّل ما كُتب وما قُرئ اليوم', `${a.tw}/${a.tr}`, '3/2');
+    c.ok(Math.abs(a.d - 3 / 200 * 100) < .01, 'نسبة الإنجاز صحيحة', a.d.toFixed(2), (1.5).toFixed(2));
+    c.ok(qe('r', "JSON.parse(localStorage.getItem(STORAGE_KEY)).projects[0].log.length") === 2, 'حُفظ في التخزين فورًا', 'سجلّان');
+  } },
+  { id: 'R03', ag: 'r', su: 'x', sev: 'P1', t: 'تجاوز المستهدف: الإنجاز لا يتعدى ١٠٠٪ ويظهر «فضل»', run: async c => {
+    qe('r', "__qa.reset('researcher'); __qa.proj({ title: 'مشروع التجاوز', startDate: addDays(today(), -5), deadline: addDays(today(), 60), totalPages: 20 })");
+    const q = qe('r', 'calc(activeProject()).quotaW'); c.step(`الوِرد ${q}؛ تسجيل ${q + 3} ثم ${25} صفحة`);
+    qe('r', `addPages('w', ${q + 3})`); const d1 = qe('r', '(()=>{const d=wgData(calc(activeProject()));return {done:d.done,extra:d.extra,f:d.f}})()');
+    c.ok(d1.done && d1.extra === 3, 'تمّ الوِرد وثلاث صفحات فضل', JSON.stringify(d1));
+    qe('r', "addPages('w', 25)"); const c2 = qe('r', '(()=>{const c=calc(activeProject());return {d:c.donePct,r:c.remainW,q:c.quotaW}})()');
+    c.ok(c2.d === 100 && c2.r === 0, 'الإنجاز ١٠٠٪ ولا باقي', JSON.stringify(c2));
+  } },
+  { id: 'R04', ag: 'r', su: 'x', sev: 'P0', t: 'قيم سالبة أو غير منطقية لا تجعل الإنجاز سالبًا', run: async c => {
+    qe('r', "__qa.reset('researcher'); __qa.proj({ title: 'مشروع الحدود', startDate: addDays(today(), -5), deadline: addDays(today(), 60), totalPages: 100 })");
+    c.step('تسجيل ٢ ثم إنقاص ٥٠ صفحة (كمن يخطئ في الإدخال)'); qe('r', "addPages('w', 2); addPages('w', -50)");
+    const r = qe('r', '(()=>{const c=calc(activeProject());return {w:c.written,tw:c.tw,d:c.donePct,q:c.quotaW}})()');
+    c.ok(r.w >= 0, 'مجموع المكتوب لا يصير سالبًا', r.w, '≥ ٠'); c.ok(r.tw >= 0, 'صفحات اليوم لا تصير سالبة', r.tw, '≥ ٠'); c.ok(r.d >= 0, 'نسبة الإنجاز لا تصير سالبة', r.d.toFixed(1), '≥ ٠');
+    c.step('موعد تسليم قبل البداية، وصفحات صفر'); qe('r', "(()=>{const p=activeProject(); p.deadline=addDays(p.startDate,-3); p.totalPages=0; save();})()");
+    const z = qe('r', '(()=>{const c=calc(normProject(activeProject())); return Object.values(c).filter(v=>typeof v==="number").every(Number.isFinite)})()');
+    c.ok(z, 'لا قيم غير عددية (NaN أو ∞) في المؤشرات', z);
+  } },
+  { id: 'R05', ag: 'r', su: 'r', sev: 'P2', t: 'تكرار تسجيل الجلسة: الساعات تساوي مجموع الجلسات', run: async c => {
+    qe('r', "__qa.reset('researcher'); __qa.proj({ title: 'مشروع الجلسات', startDate: addDays(today(), -5), deadline: addDays(today(), 60), totalPages: 100 })");
+    c.step('تسجيل جلسة يدوية ٣٠ دقيقة مرتين متتاليتين'); for (let i = 0; i < 2; i++) { qe('r', 'A.manualSession()'); await qsleep(150); qe('r', "document.querySelector('#msMin').value='30'; document.querySelector('.overlay:last-child [data-ok]').click()"); await qsleep(200); }
+    const m = qe('r', 'minutesTotal(activeProject())'); c.ok(m === 60, 'مجموع الدقائق يساوي ما سُجّل', m, 60);
+  } },
+  { id: 'R06', ag: 'r', su: 'r', sev: 'P1', t: 'جذاذة بمصدرها وتصديرها إلى Word بحاشية تراثية', run: async c => {
+    qe('r', "__qa.reset('researcher'); __qa.proj({ title: 'مشروع الجذاذات', startDate: addDays(today(), -5), deadline: addDays(today(), 90), totalPages: 100 })");
+    qe('r', "state.sources.push({ id: 'src-lab', title: 'مجموع الفتاوى', author: 'ابن تيمية', editor: 'ابن قاسم', publisher: 'مجمع الملك فهد', place: 'المدينة', edition: '', year: '1416' }); const p=activeProject(); p.juthadat.push({ id: 'j-lab', category: 'نقل حرفي', text: 'الاستواء معلوم', source: '', sourceId: 'src-lab', location: 'ج5، ص220', chapterIds: [], createdAt: Date.now() }); save();");
+    c.step('توليد ملف Word للجذاذات');
+    const cite = qe('r', "tradCite(state.sources[0], 'ج5، ص220')");
+    c.ok(/^ابن تيمية\. مجموع الفتاوى، تحقيق: ابن قاسم، المدينة: مجمع الملك فهد، 1416هـ، ج5، ص220$/.test(cite), 'الحاشية التراثية بترتيبها', cite);
+    const size = await qe('r', 'juthDocx(activeProject()).arrayBuffer().then(b=>b.byteLength)');
+    c.ok(size > 2000, 'خرج ملف Word', size + ' بايت');
+  } },
+  { id: 'R07', ag: 'r', su: 'x', sev: 'P1', t: 'تغيير موعد التسليم ومستهدف الصفحات يعيد حساب الوِرد صحيحًا', run: async c => {
+    qe('r', "__qa.reset('researcher'); __qa.proj({ title: 'مشروع التعديل', startDate: addDays(today(), -30), deadline: addDays(today(), 100), totalPages: 200, baselinePages: 20 })");
+    for (const [dl, tp] of [[100, 200], [40, 200], [40, 350], [7, 350]]) {
+      qe('r', `(()=>{const p=activeProject(); p.deadline=addDays(today(), ${dl}); p.totalPages=${tp}; save();})()`);
+      const p = qe('r', 'JSON.parse(JSON.stringify(activeProject()))'), t = qe('r', 'today()'), app = qe('r', 'calc(activeProject())'), ind = qaIndep(p, t);
+      c.ok(app.quotaW === ind.quotaW && Math.abs(app.donePct - ind.donePct) < .01, `الموعد بعد ${dl} يومًا والمستهدف ${tp}`, `${app.quotaW} / ${app.donePct.toFixed(1)}٪`, `${ind.quotaW} / ${ind.donePct.toFixed(1)}٪`);
+    }
+  } },
+  { id: 'R08', ag: 'r', su: 'r', sev: 'P0', t: 'البيانات تبقى بعد إغلاق التطبيق وفتحه', run: async c => {
+    qe('r', "__qa.seed()"); const before = qe('r', 'JSON.stringify(migrate(JSON.parse(JSON.stringify(state))).projects)');
+    c.step('إغلاق التطبيق وإعادة فتحه'); await labOpen('r'); const after = qe('r', 'JSON.stringify(state.projects)');
+    c.ok(before === after, 'المشاريع والسجلات كما هي', `${after.length} حرفًا`, `${before.length} حرفًا`);
+  } },
+  { id: 'R09', ag: 'r', su: 'r', sev: 'P1', t: 'إغلاق التطبيق والمؤقت يعمل', run: async c => {
+    qe('r', "__qa.reset('researcher'); __qa.proj({ title: 'مشروع المؤقت', startDate: addDays(today(), -5), deadline: addDays(today(), 60), totalPages: 100 })");
+    c.step('بدء جلسة ٢٥ دقيقة ثم إغلاق التطبيق'); qe('r', 'A.timerToggle()'); await qsleep(400); qe('r', 'closeFocus && closeFocus()');
+    const st = qe('r', 'state.timer.startedAt'); await labOpen('r');
+    const r = qe('r', '({s: state.timer.startedAt, rem: timerRemaining(), d: state.timer.duration})');
+    c.ok(!!st && r.s === st, 'بدء الجلسة محفوظ بعد الفتح', r.s ? 'محفوظ' : 'ضائع');
+    c.ok(r.rem > 0 && r.rem <= r.d * 60000, 'الوقت الباقي معقول', Math.round(r.rem / 1000) + ' ث');
+    qe('r', 'A.timerReset && A.timerReset()');
+  } },
+  { id: 'R10', ag: 'r', su: 'r', sev: 'P1', t: 'محاكاة ثلاثين يومًا: انتظام ثم تعثر ثم تدخل ثم استعادة', run: async c => {
+    labShift('r', 0); qe('r', "__qa.reset('researcher')");
+    const pid = qe('r', "__qa.proj({ title: 'رسالة المحاكاة', startDate: today(), deadline: addDays(today(), 120), totalPages: 150 })");
+    let strainDay = -1, easeQ = null, baseQ = null, recovered = false;
+    for (let d = 0; d < 30; d++) {
+      labShift('r', d); const work = qe('r', `activeProject().workDays.includes(weekday(today()))`);
+      if (work) {
+        if (d < 9) qe('r', `__qa.log('${pid}', today(), calc(activeProject()).quotaW, 1, 10)`);
+        else if (d < 16) { if (d % 2) qe('r', `__qa.log('${pid}', today(), 1, 0, 2)`); }
+        else qe('r', `__qa.log('${pid}', today(), calc(activeProject()).quotaW, 1, 11)`);
+        qe('r', 'save()');
+      }
+      if (d >= 12 && strainDay < 0 && qe('r', 'strainSigns(activeProject())')) { strainDay = d; baseQ = qe('r', 'calc(activeProject()).quotaW'); qe('r', 'A.easeOn()'); easeQ = qe('r', 'calc(activeProject()).quotaW'); c.step(`اليوم ${d}: ظهرت علامات الإنهاك، فقبل تخفيف الوِرد (${baseQ} ← ${easeQ})`); }
+      if (d === 17) { qe('r', `applyNote(activeProject(), { id: 'n-sim', d: today(), sn: 'المشرف', sup: 'أعد ترتيب الفصل الأول', nx: 'تسليم الفصل الأول معدّلًا', nd: addDays(today(), 7) }); save();`); c.step('اليوم ١٧: وصلت ملاحظة المشرف بمطلوب وموعد'); }
+      if (d === 20) { qe('r', "activeProject().deadline = addDays(activeProject().deadline, 30); save();"); c.step('اليوم ٢٠: عُدّلت الخطة ومُدّ الموعد ٣٠ يومًا'); }
+      if (d === 29) recovered = qe('r', 'calc(activeProject()).pace') !== 'late';
+    }
+    c.ok(strainDay >= 0, 'اكتشف التطبيق الإنهاك في أيام التعثر', strainDay >= 0 ? 'اليوم ' + strainDay : 'لم يكتشفه', 'بين ١٢ و١٦');
+    if (strainDay >= 0) c.ok(easeQ < baseQ || baseQ <= 1, 'التخفيف خفّض الوِرد فعلًا', `${baseQ} ← ${easeQ}`);
+    c.ok(qe('r', "activeProject().milestones.some(m => m.noteId === 'n-sim' && m.due)"), 'صار مطلوب المشرف بندًا بموعد', 'بند الملاحظة');
+    const p = qe('r', 'JSON.parse(JSON.stringify(activeProject()))'), t = qe('r', 'today()'), app = qe('r', 'calc(activeProject())'), ind = qaIndep(p, t);
+    c.ok(app.written === ind.written, 'مجموع الصفحات بعد ٣٠ يومًا', app.written, ind.written);
+    const rep = qe('r', 'buildReport(activeProject())'); c.ok(rep.pr === Math.round(ind.donePct), 'نسبة التقرير الشهري تطابق الحساب المستقل', rep.pr, Math.round(ind.donePct));
+    c.ok(rep.wk[0] === ind.week, 'صفحات الأسبوع في التقرير', rep.wk[0], ind.week);
+    c.ok(recovered, 'عاد إلى المسار بعد التدخل', recovered ? 'ليس متأخرًا' : 'متأخر');
+    labShift('r', 0);
+  } },
+  { id: 'S01', ag: 's', su: 's', sev: 'P1', t: 'إضافة خمسة طلاب من النموذج كما يفعل المشرف', run: async c => {
+    qe('s', "__qa.reset('supervisor')");
+    const names = [['سلمان', 70], ['هدى', 40], ['عمر', 12], ['خالد', 30], ['مريم', 92]];
+    for (const [n, pr] of names) {
+      qe('s', 'A.newStudent()'); await qsleep(150);
+      qe('s', `document.querySelector('#sName').value='${n}'; document.querySelector('#sThesis').value='رسالة ${n}'; document.querySelector('#sProg').value='${pr}'; document.querySelector('.overlay:last-child [data-act=saveStudent]').click()`); await qsleep(150);
+    }
+    const r = qe('s', 'state.students.map(s=>[s.studentName,s.progress])');
+    c.ok(r.length === 5, 'خمسة طلاب في اللوحة', r.length, 5); c.ok(r.every((x, i) => x[1] === names[i][1]), 'نسب الإنجاز كما أُدخلت', r.map(x => x[1]).join('، '));
+  } },
+  { id: 'S02', ag: 's', su: 's', sev: 'P0', t: 'تقارير الباحثين تصل إلى المشرف بأرقام صحيحة ولا تتكرر', run: async c => {
+    qe('r', '__qa.seed()'); const reps = qe('r', 'JSON.parse(JSON.stringify(__qa.reports()))');
+    qe('s', "__qa.reset('supervisor')"); c.step('استقبال خمسة تقارير من مختبر الباحث');
+    reps.forEach(r => qe('s', `applyReport(${JSON.stringify(r)}); save();`));
+    const st = qe('s', 'state.students.map(s=>({n:s.studentName,p:s.progress,k:s.key}))');
+    c.ok(st.length === 5, 'أُضيف خمسة طلاب', st.length, 5);
+    c.ok(st.every(s => reps.some(r => r.k === s.k && r.pr === s.p)), 'نسبة كل طالب تطابق تقريره', st.map(s => s.p).join('، '));
+    c.step('إعادة إرسال التقارير نفسها'); reps.forEach(r => qe('s', `applyReport(${JSON.stringify(r)}); save();`));
+    c.ok(qe('s', 'state.students.length') === 5, 'لم يتكرر طالب', qe('s', 'state.students.length'), 5);
+  } },
+  { id: 'S03', ag: 's', su: 's', sev: 'P1', t: 'المشرف يعرف المتعثر والمنقطع من أول نظرة', run: async c => {
+    if (qe('s', 'state.students.length') !== 5) { qe('r', '__qa.seed()'); const reps = qe('r', 'JSON.parse(JSON.stringify(__qa.reports()))'); qe('s', "__qa.reset('supervisor')"); reps.forEach(r => qe('s', `applyReport(${JSON.stringify(r)}); save();`)); }
+    qe('s', "(()=>{const s=state.students.find(x=>/عمر/.test(x.studentName)); s.deadline=addDays(today(),-3); s.reportHistory=[]; const g=state.students.find(x=>/خالد/.test(x.studentName)); g.lastReport.receivedAt=addDays(today(),-45); save(); render();})()");
+    const st = qe('s', "state.students.map(s=>({n:s.studentName, k:studentStatus(s).k, need:(needOf(s)||{}).why||''}))");
+    const g = n => st.find(x => x.n.includes(n)) || {};
+    c.ok(g('عمر').k === 'late', 'المتعثر (موعده مضى) يظهر متأخرًا', g('عمر').k, 'late');
+    c.ok(g('سلمان').k === 'ok', 'المتقدّم يظهر منتظمًا', g('سلمان').k, 'ok');
+    c.ok(qe('s', "sortedStudents(state.students)[0].studentName").includes('عمر'), 'المتعثر في أول القائمة', qe('s', "sortedStudents(state.students)[0].studentName"));
+    c.ok(!!g('خالد').need, 'المنقطع ٤٥ يومًا له تنبيه تواصل', g('خالد').need || 'لا تنبيه');
+  } },
+  { id: 'S04', ag: 's', su: 's', sev: 'P1', t: 'محضر اللقاء يصل إلى الباحث بندًا بموعد', run: async c => {
+    qe('r', '__qa.seed()'); const rep = qe('r', 'JSON.parse(JSON.stringify(__qa.reports()[2]))');
+    qe('s', "__qa.reset('supervisor')"); qe('s', `applyReport(${JSON.stringify(rep)}); save();`);
+    c.step('المشرف يكتب محضرًا: توجيه ومطلوب بموعد بعد أسبوع');
+    const note = qe('s', "(()=>{const s=state.students[0]; const l=normLog({studentId:s.id,studentName:s.studentName,date:today(),supervisorDecision:'حرّر محل النزاع في المبحث الثاني',nextAction:'إرسال المبحث الثاني معدّلًا',nextDue:addDays(today(),7)}); state.supervisionLogs.push(l); save(); return JSON.parse(JSON.stringify(buildNote(l)));})()");
+    c.step('الباحث يستقبل الملاحظة'); const res = qe('r', `(()=>{const p=projectForNote(${JSON.stringify(note)}); if(!p) return null; applyNote(p, ${JSON.stringify(note)}); applyNote(p, ${JSON.stringify(note)}); save(); return {t:p.title, ms:p.milestones.filter(m=>m.noteId===${JSON.stringify(note.id)}).map(m=>[m.title,m.due]), n:p.supNotes.length}})()`);
+    c.ok(!!res, 'عُرف مشروع الباحث من الملاحظة تلقائيًا', res ? res.t : 'لم يُعرف');
+    if (res) { c.ok(res.ms.length === 1 && res.ms[0][1] === note.nd, 'صار المطلوب بندًا واحدًا بموعده (ولو وصل مرتين)', JSON.stringify(res.ms)); }
+  } },
+  { id: 'S05', ag: 's', su: 'u', sev: 'P2', t: 'الانتقال بين الطلاب بلمسة واحدة', run: async c => {
+    if (!qe('s', 'state.students.length')) { qe('s', "__qa.reset('supervisor')"); qe('s', "state.students.push(normStudent({studentName:'طالب', thesisTitle:'بحث'})); save(); render();"); }
+    let ok = 0; const ids = qe('s', 'state.students.map(s=>s.id)');
+    for (const id of ids) { qe('s', `A.openStudent({id:'${id}'})`); await qsleep(180); if (qe('s', `document.body.textContent.includes(state.students.find(s=>s.id==='${id}').studentName)`)) ok++; qe('s', 'state.ui.studentId=null; render()'); await qsleep(60); }
+    c.ok(ok === ids.length, 'تفتح صفحة كل طالب بلمسة', `${ok} من ${ids.length}`);
+  } },
+  { id: 'S06', ag: 's', su: 's', sev: 'P3', t: 'تقرير إشرافي مطبوع لكل طالب', run: async c => { c.skip('يفتح نافذة الطباعة في المتصفح، ولا يمكن التحقق منها آليًا داخل المركز'); } },
+  { id: 'X01', ag: 'x', su: 'x', sev: 'P0', t: 'إعادة حساب المؤشرات من البيانات الخام للشخصيات الخمس', run: async c => {
+    qe('r', '__qa.seed()'); const ps = qe('r', "JSON.parse(JSON.stringify(__qa.pp()))"), t = qe('r', 'today()');
+    for (const p of ps) {
+      const app = qe('r', `calc(state.projects.find(x=>x.id==='${p.id}'))`), ind = qaIndep(p, t), hrs = qe('r', `minutesTotal(state.projects.find(x=>x.id==='${p.id}'))/60`);
+      const bad = ['written', 'daysLeft', 'wdLeft', 'quotaW'].filter(k => app[k] !== ind[k]).concat(['donePct', 'expectedPct'].filter(k => Math.abs(app[k] - ind[k]) > .01));
+      if (Math.abs(hrs - ind.hours) > .01) bad.push('hours');
+      c.ok(!bad.length, p.labName, bad.length ? 'اختلف: ' + bad.join('، ') : `إنجاز ${app.donePct.toFixed(1)}٪، متوقع ${app.expectedPct.toFixed(1)}٪، وِرد ${app.quotaW}`, 'مطابق');
+    }
+    const on = ps.find(p => p.labPersona === 'ontrack'), wk = qe('r', `weekDays(state.projects.find(x=>x.id==='${on.id}')).reduce((a,d)=>a+d.w,0)`), ind = qaIndep(on, t).week;
+    c.ok(wk === ind, 'صفحات الأسبوع (الملتزمة)', wk, ind);
+  } },
+  { id: 'X02', ag: 'x', su: 'x', sev: 'P1', t: 'انتهاء المدة دون اكتمال المشروع', run: async c => {
+    qe('r', "__qa.reset('researcher'); __qa.proj({ title: 'مشروع منتهٍ', startDate: addDays(today(), -200), deadline: addDays(today(), -10), totalPages: 200, baselinePages: 120 })");
+    const r = qe('r', '(()=>{const c=calc(activeProject());return {pace:c.pace, dl:c.daysLeft, q:c.quotaW, wd:c.wdLeft}})()');
+    c.ok(r.pace === 'late', 'يُعرض متأخرًا', r.pace, 'late'); c.ok(r.dl === -10 && r.wd === 0, 'الأيام الباقية سالبة وأيام العمل صفر', `${r.dl} / ${r.wd}`);
+    c.ok(Number.isFinite(r.q), 'الوِرد عدد معرّف', r.q);
+    qe('r', 'render()'); await qsleep(150); c.ok(qe('r', "document.body.textContent.includes('تأخّر')"), 'تقول صفحة «اليوم» إنه تأخّر', 'نص التأخر');
+  } },
+  { id: 'X03', ag: 'x', su: 'x', sev: 'P1', t: 'حذف فصل مرتبط بجذاذات لا يترك روابط معلّقة', run: async c => {
+    qe('r', '__qa.seed(); __qa.confirmYes();'); const ch = qe('r', 'activeProject().chapters[0].id');
+    c.step('حذف الفصل الأول وفيه جذاذة'); qe('r', `A.delCh({id:'${ch}'})`); await qsleep(150);
+    const r = qe('r', `(()=>{const p=activeProject(); return {left:p.chapters.some(x=>x.id==='${ch}'), dangling:p.juthadat.some(j=>(j.chapterIds||[]).includes('${ch}')), kept:p.juthadat.length}})()`);
+    c.ok(!r.left, 'حُذف الفصل', r.left ? 'باقٍ' : 'محذوف'); c.ok(!r.dangling, 'لا جذاذة تشير إلى فصل محذوف', r.dangling ? 'روابط معلّقة' : 'سليم'); c.ok(r.kept > 0, 'بقيت الجذاذة نفسها', r.kept);
+  } },
+  { id: 'X04', ag: 'x', su: 'x', sev: 'P1', t: 'النسخ الاحتياطي والاستعادة بلا فقد', run: async c => {
+    qe('r', '__qa.seed()'); const r = qe('r', "(()=>{const a=JSON.parse(backupJson()); const b=migrate(a); const pick=s=>JSON.stringify(s.projects.map(p=>[p.id,p.log.length,p.juthadat.length,p.chapters.length,writtenTotal(p)])); return {a:pick(state), b:pick(b)}})()");
+    c.ok(r.a === r.b, 'الاستعادة تعيد المشاريع والسجلات كما هي', r.b.length + ' حرفًا');
+  } },
+  { id: 'X05', ag: 'x', su: 'x', sev: 'P1', t: 'مزامنة الأجهزة: تفكيك البيانات وتركيبها لا يفقد شيئًا', run: async c => {
+    qe('r', '__qa.seed()'); const r = qe('r', "(()=>{const pick=s=>JSON.stringify(s.projects.filter(p=>!p.demo).map(p=>[p.id,p.title,p.log.map(e=>e.id).sort(),p.juthadat.map(j=>j.id),p.chapters.map(x=>x.title)]).concat([s.sources.length])); return {a:pick(state), b:pick(syncBuild(syncFlat(state)))}})()");
+    c.ok(r.a === r.b, 'الحالة بعد التفكيك والتركيب مطابقة', r.a === r.b ? 'مطابقة' : 'مختلفة');
+    c.skip('المزامنة الفعلية بين جهازين تحتاج Google Drive، وتُختبر خارج المركز بمحاكاة Drive');
+  } },
+  { id: 'X06', ag: 'x', su: 'x', sev: 'P2', t: 'الحفظ لا ينتظر الإنترنت', run: async c => {
+    qe('r', "__qa.reset('researcher'); __qa.proj({ title: 'مشروع بلا إنترنت', startDate: addDays(today(), -3), deadline: addDays(today(), 60), totalPages: 60 })");
+    const id = qe('r', "(addPages('w', 1), activeProject().log.slice(-1)[0].id)");
+    c.ok(qe('r', `localStorage.getItem(STORAGE_KEY).includes('${id}')`), 'التسجيل محفوظ على الجهاز في اللحظة نفسها', 'محفوظ');
+  } },
+  { id: 'P01', ag: 'x', su: 'p', sev: 'P0', t: 'المختبر معزول عن بيانات المستخدم الحقيقية', run: async c => {
+    const now = fnv(localStorage.getItem(STORAGE_KEY) || '');
+    c.ok(now === QX.realHash, 'بيانات هذا الجهاز الحقيقية لم تتغير طوال الفحص', now === QX.realHash ? 'لم تتغير' : 'تغيّرت');
+    const stray = []; for (let j = 0; j < localStorage.length; j++) { const k = localStorage.key(j); if (!QX.realKeys.has(k) && !k.startsWith('masarlab:') && k !== QA_KEY) stray.push(k); }
+    c.ok(!stray.length, 'لم يكتب المختبر أي مفتاح خارج مساحته', stray.join('، ') || 'لا شيء');
+  } },
+  { id: 'P02', ag: 'x', su: 'p', sev: 'P0', t: 'لا يتصل المختبر بأي خادم', run: async c => {
+    const urls = Object.values(QX.fr).flatMap(f => { try { return f.contentWindow.performance.getEntriesByType('resource').map(e => e.name); } catch (e) { return []; } }).filter(u => /script\.google|googleapis|alquran|crossref|turath/.test(u));
+    c.ok(!urls.length, 'لا طلبات إلى خادم مَسار أو Google', urls.length ? urls.slice(0, 3).join(' ') : 'لا شيء');
+    c.ok(qe('r', '!statsOn() && !HQ.url && !driveReady() && !syncLinked()'), 'الإحصاء والخادم وDrive معطّلة في المختبر', 'معطّلة');
+  } },
+  { id: 'P03', ag: 'x', su: 'p', sev: 'P0', t: 'لوحة المنظِّم ومركز الجودة محجوبان دون المفتاح', run: async c => {
+    qe('r', "state.ui.tab='today'; render()"); await qsleep(100);
+    c.ok(qe('r', "hqKey() === '' && hqBox() === '' && !document.querySelector('.hq-box')"), 'لا تظهر اللوحة في تطبيق بلا مفتاح', 'محجوبة');
+  } },
+  { id: 'P04', ag: 'x', su: 'p', sev: 'P0', t: 'تقرير الباحث للمشرف لا يحمل نصوص بحثه', run: async c => {
+    qe('r', '__qa.seed()'); qe('r', "(()=>{const p=activeProject(); p.supNotes.push({id:'n1',date:today(),supervisor:'',sup:'سرّ إشرافي خاص',std:'',nx:'',nd:''}); p.aiOut={eval:{at:Date.now(),text:'نص تقييم المساعد الخاص'}}; save();})()");
+    const r = qe('r', 'JSON.stringify(buildReport(activeProject()))');
+    c.ok(!/نصّ نقلٍ في جذاذة المختبر|سرّ إشرافي خاص|نص تقييم المساعد الخاص/.test(r), 'لا جذاذات ولا ملاحظات ولا نصوص المساعد في التقرير', r.length + ' حرفًا فقط');
+  } },
+  { id: 'P05', ag: 'x', su: 'p', sev: 'P2', t: 'لا يدخل تقرير إلى لوحة المشرف دون موافقته', run: async c => {
+    qe('s', "__qa.reset('supervisor')"); const r = qe('r', '(__qa.seed(), JSON.parse(JSON.stringify(__qa.reports()[0])))');
+    qe('s', `importReportFlow(${JSON.stringify(r)})`); await qsleep(150);
+    c.ok(qe('s', 'state.students.length') === 0, 'التقرير ينتظر ضغطة «أضف» ولا يُحفظ وحده', qe('s', 'state.students.length'));
+    qe('s', 'closeAllSheets()');
+    c.skip('لا حسابات في مَسار ولا خادم يحفظ البيانات؛ فلا يوجد «مستخدم آخر» يمكن الوصول إلى بياناته من التطبيق');
+  } },
+  { id: 'U01', ag: 'x', su: 'u', sev: 'P2', t: 'الواجهة العربية: الاتجاه والأرقام', run: async c => {
+    qe('r', "__qa.seed(); state.ui.tab='today'; render()"); await qsleep(250);
+    c.ok(qe('r', "document.documentElement.dir === 'rtl' && document.documentElement.lang.startsWith('ar')"), 'الصفحة من اليمين إلى اليسار وبالعربية', qe('r', "document.documentElement.dir + ' / ' + document.documentElement.lang"));
+    const big = qe('r', "(document.querySelector('#orbBig, .wg-big')||{}).textContent || ''");
+    c.ok(!/[0-9]/.test(big), 'الأرقام في قلب الصفحة بالأرقام العربية', big.trim() || '—');
+  } },
+  { id: 'U02', ag: 'x', su: 'u', sev: 'P2', t: 'لا يخرج شيء عن الشاشة على الجوال والآيباد', run: async c => {
+    for (const [w, h] of [[390, 844], [820, 1180]]) {
+      await labOpen('r', w, h); qe('r', '__qa.seed()');
+      for (const tab of ['today', 'plan', 'juth', 'ai', 'sup']) { qe('r', `state.ui.tab='${tab}'; render(); scrollTo(0,0)`); await qsleep(220); const o = qe('r', 'document.documentElement.scrollWidth - innerWidth'); c.ok(o <= 1, `${tab} على عرض ${w}`, o > 1 ? `يفيض ${o}px` : 'سليم'); }
+    }
+    await labOpen('r');
+  } },
+  { id: 'U03', ag: 'x', su: 'u', sev: 'P2', t: 'الأداء ببيانات كثيرة جدًا', run: async c => {
+    qe('r', "__qa.reset('researcher'); (()=>{const id=__qa.proj({ title: 'مشروع ضخم', startDate: addDays(today(), -900), deadline: addDays(today(), 200), totalPages: 2000 }); const p=__qa.P(id); for(let i=0;i<3000;i++) p.log.push({id:'lg'+i,date:addDays(today(),-(i%900)),written:1,read:1,chapterId:'',at:0}); for(let i=0;i<800;i++) p.juthadat.push({id:'j'+i,category:'تلخيص',text:'جذاذة رقم '+i,source:'مصدر',sourceId:'',location:'',chapterIds:[],createdAt:i}); for(let i=0;i<60;i++) p.chapters.push({id:'c'+i,level:'مبحث',title:'مبحث '+i,target:10,baseline:0,status:'لم يبدأ'}); save();})()");
+    for (const tab of ['today', 'juth', 'plan']) { const ms = qe('r', `(()=>{state.ui.tab='${tab}'; const t=performance.now(); render(); return performance.now()-t})()`); c.ok(ms < 1500, `عرض «${tab}» مع ٣٠٠٠ تسجيل و٨٠٠ جذاذة`, Math.round(ms) + ' م.ث', '< ١٥٠٠'); }
+    const kb = qe('r', 'Math.round(localStorage.getItem(STORAGE_KEY).length/1024)'); c.ok(kb < 4000, 'حجم البيانات المحفوظة في حدود المتصفح', kb + ' ك.ب');
+  } },
+  { id: 'U04', ag: 'x', su: 'u', sev: 'P2', t: 'بيانات قليلة جدًا: كل الأقسام تعمل بلا مشروع', run: async c => {
+    qe('r', "__qa.reset('researcher')");
+    for (const tab of ['today', 'plan', 'juth', 'ai', 'sup']) { let ok = true; try { qe('r', `state.ui.tab='${tab}'; render()`); } catch (e) { ok = false; } c.ok(ok && qe('r', "document.querySelector('main,#app,body').textContent.length > 20"), `«${tab}» بلا مشروع`, ok ? 'يعرض' : 'خطأ'); }
+  } },
+  { id: 'U05', ag: 'x', su: 'u', sev: 'P2', t: 'المهام الرئيسة بأقل خطوات', run: async c => {
+    qe('r', '__qa.seed()'); qe('r', "state.ui.tab='today'; render()"); await qsleep(150);
+    qe('r', "document.querySelector('#orb').click()"); await qsleep(250);
+    const btn = qe('r', "!!document.querySelector('.overlay:last-child .sl-track')");
+    c.ok(btn, 'تسجيل صفحات اليوم: لمسة على الزجاجة ثم سحبة واحدة على المسطرة', btn ? 'لمسة وسحبة' : 'أكثر');
+    qe('r', 'closeAllSheets()');
+    c.ok(qe('r', "!!document.querySelector('[data-act=timerToggle]')"), 'بدء جلسة تركيز: لمسة واحدة من «اليوم»', 'لمسة');
+  } },
+  { id: 'X99', ag: 'x', su: 'x', sev: 'P1', t: 'لا أخطاء تشغيل في التطبيق طوال الفحص', run: async c => { c.ok(!QX.errs.length, 'أخطاء ظهرت في وحدة التحكم', QX.errs.slice(0, 3).join(' | ') || 'لا شيء'); } }
+];
+/* ===== المشغّل ===== */
+async function qaRun(suites) {
+  if (QX.running) return; QX.running = true; QX.stop = false; QX.errs = [];
+  QX.realHash = fnv(localStorage.getItem(STORAGE_KEY) || ''); QX.realKeys = new Set(); for (let j = 0; j < localStorage.length; j++) QX.realKeys.add(localStorage.key(j));
+  const list = QA_TESTS.filter(t => !suites || suites.includes(t.su) || t.id === 'X99' || t.id === 'P01'), t0 = Date.now();
+  const run = { id: 'run' + t0, at: t0, v: APP_VERSION, scope: suites ? suites.map(k => (QA_SUITES.find(x => x[0] === k) || [k, k])[1]).join('، ') : 'فحص شامل', results: [] };
+  qaProg(0, list.length, 'يجهّز المختبر…');
+  try { await labOpen('r'); await labOpen('s'); } catch (e) { QX.running = false; qaProg(); toast('تعذّر تشغيل المختبر'); return; }
+  for (let i = 0; i < list.length && !QX.stop; i++) {
+    const t = list[i], ctx = { checks: [], log: [], skipped: '' }, ts = Date.now(), e0 = QX.errs.length;
+    ctx.step = m => ctx.log.push(m);
+    ctx.ok = (cond, label, actual, expected) => ctx.checks.push({ ok: !!cond, label, a: actual == null ? '' : String(actual).slice(0, 160), e: expected == null ? '' : String(expected) });
+    ctx.skip = why => { ctx.skipped = why; };
+    qaProg(i, list.length, `${QA_AG[t.ag][0]}: ${t.t}`);
+    let err = '';
+    try { await Promise.race([t.run(ctx), qsleep(45000).then(() => { throw new Error('تجاوز الوقت'); })]); } catch (e) { err = String(e && e.message || e).slice(0, 200); }
+    const newErr = QX.errs.slice(e0);
+    const st = err || ctx.checks.some(x => !x.ok) ? 'fail' : ctx.checks.length ? 'pass' : ctx.skipped ? 'skip' : 'fail';
+    run.results.push({ id: t.id, ag: t.ag, su: t.su, sev: t.sev, t: t.t, st, err: err || (newErr.length && t.id !== 'X99' ? 'خطأ تشغيل: ' + newErr[0] : ''), checks: ctx.checks, log: ctx.log, skip: ctx.skipped, ms: Date.now() - ts });
+    await qsleep(30);
+  }
+  Object.values(QX.fr).forEach(f => f.remove()); QX.fr = {};
+  run.dur = Date.now() - t0; run.stopped = QX.stop;
+  const o = qaGet(); qaIssues(o, run); o.last = run;
+  o.runs.unshift({ id: run.id, at: run.at, v: run.v, scope: run.scope, dur: run.dur, n: run.results.length, pass: run.results.filter(r => r.st === 'pass').length, fail: run.results.filter(r => r.st === 'fail').length, skip: run.results.filter(r => r.st === 'skip').length, ready: qaReady(run, o).k });
+  o.runs = o.runs.slice(0, 30); qaPut(o); QX.running = false; qaProg();
+  const b = $('#qaBody'); if (b) b.innerHTML = qaBody();
+  toast(`انتهى الفحص: ${ar(o.runs[0].pass)} نجح، و${ar(o.runs[0].fail)} فشل`);
+}
+/* سجل المشكلات: يُفتح من كل اختبار فشل، ولا يُغلق إلا إذا نجح الاختبار نفسه في فحص لاحق */
+function qaIssues(o, run) {
+  run.results.forEach(r => {
+    const is = o.issues[r.id];
+    if (r.st === 'fail') {
+      const why = r.err || (r.checks.find(x => !x.ok) || {}).label || '';
+      if (!is || is.st === 'verified') o.issues[r.id] = { id: r.id, t: r.t, sev: r.sev, why, first: run.at, last: run.at, n: 1, st: is && is.st === 'verified' ? 'reopened' : 'open', hist: [{ at: run.at, s: 'فُتحت' }] };
+      else { Object.assign(is, { why, last: run.at, n: is.n + 1 }); if (is.st === 'fixing') is.hist.push({ at: run.at, s: 'ما زالت بعد الإصلاح' }); }
+    } else if (r.st === 'pass' && is && is.st !== 'verified' && is.st !== 'wont') { is.st = 'verified'; is.hist.push({ at: run.at, s: 'تحقق: نجح الاختبار نفسه' }); is.fixedRun = run.id; }
+  });
+}
+function qaReady(run, o) {
+  if (!run) return { k: 'none', t: 'لم يُفحص بعد', c: 'none' };
+  const R = run.results, fail = s => R.some(r => r.st === 'fail' && r.sev === s), skipped = R.filter(r => r.st === 'skip').length;
+  if (run.v !== APP_VERSION) return { k: 'stale', t: 'يحتاج إعادة فحص: تغيّر الإصدار', c: 'warn' };
+  if (fail('P0')) return { k: 'no', t: 'غير جاهز', c: 'bad' };
+  if (fail('P1') || R.length < QA_TESTS.length * .8 || run.stopped) return { k: 'cond', t: 'جاهز بشروط', c: 'warn' };
+  if (fail('P2') || skipped) return { k: 'cond2', t: 'جاهز، مع ملاحظات', c: 'okish' };
+  return { k: 'ok', t: 'جاهز', c: 'ok' };
+}
+function qaProg(i, n, txt) {
+  const el = $('#qaProg'); if (!el) return;
+  if (n == null) { el.hidden = true; return; }
+  el.hidden = false; el.innerHTML = `<div class="qa-pb"><i style="width:${Math.round(i / Math.max(1, n) * 100)}%"></i></div><div class="xs">${esc(txt)} <span class="muted">(${ar(i)} من ${ar(n)})</span></div><button class="linkbtn" data-act="qaStop">أوقف</button>`;
+}
+/* ===== الواجهة ===== */
+function qaBody() {
+  const o = qaGet(), run = o.last, rd = qaReady(run, o), R = run ? run.results : [];
+  const cnt = s => R.filter(r => r.st === s).length, iss = Object.values(o.issues);
+  const open = iss.filter(x => x.st === 'open' || x.st === 'reopened' || x.st === 'fixing');
+  const bySev = Object.keys(QA_SEV).map(k => [k, open.filter(x => x.sev === k).length]);
+  const ag = k => { const a = R.filter(r => r.ag === k); return a.length ? `${ar(a.filter(r => r.st === 'pass').length)} نجح، ${ar(a.filter(r => r.st === 'fail').length)} فشل${a.some(r => r.st === 'skip') ? '، ' + ar(a.filter(r => r.st === 'skip').length) + ' لم يُختبر' : ''}` : 'لم يعمل بعد'; };
+  const when = t => new Date(t).toLocaleString('ar-SA-u-nu-arab', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  const resRow = r => `<details class="qa-r ${r.st}"><summary><span class="qa-dot"></span><b>${r.id}</b><span class="qa-t">${esc(r.t)}</span><span class="qa-sev" style="--c:${QA_SEV[r.sev][1]}">${r.sev}</span></summary>
+    ${r.log.length ? `<ol class="qa-log">${r.log.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}
+    ${r.checks.length ? `<table class="qa-ck"><tr><th></th><th>التحقق</th><th>الفعلي</th><th>المتوقع</th></tr>${r.checks.map(x => `<tr class="${x.ok ? 'y' : 'n'}"><td>${x.ok ? '✓' : '✗'}</td><td>${esc(x.label)}</td><td>${esc(x.a)}</td><td>${esc(x.e)}</td></tr>`).join('')}</table>` : ''}
+    ${r.err ? `<div class="qa-err">${esc(r.err)}</div>` : ''}${r.skip ? `<div class="xs muted">لم يُختبر: ${esc(r.skip)}</div>` : ''}<div class="xs muted">${ar(r.ms)} م.ث · ${QA_AG[r.ag][0]}</div></details>`;
+  return `<div class="qa-top"><div class="qa-ready ${rd.c}"><span>الجاهزية التشغيلية</span><b>${rd.t}</b><small>${run ? `آخر فحص ${when(run.at)} · الإصدار ${run.v} · ${esc(run.scope)}` : 'شغّل فحصًا شاملًا لتظهر النتيجة'}</small></div>
+    <div class="qa-kpi">${[[R.length ? ar(QA_TESTS.length) : '—', 'سيناريو مخطط'], [ar(R.length), 'نُفّذ'], [ar(cnt('pass')), 'نجح'], [ar(cnt('fail')), 'فشل'], [ar(cnt('skip') + Math.max(0, R.length ? QA_TESTS.length - R.length : 0)), 'لم يُختبر']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div></div>
+  <div class="row qa-act"><button class="btn primary" data-act="qaRunAll" ${QX.running ? 'disabled' : ''}>${ic('check', 'sm')} فحص شامل</button><button class="btn soft" data-act="qaCustom" ${QX.running ? 'disabled' : ''}>فحص مخصص</button><button class="btn ghost" data-act="qaReport" ${run ? '' : 'disabled'}>تقرير الجاهزية</button></div>
+  <div id="qaProg" class="qa-prog" hidden></div>
+  <div class="qa-sec"><b>الوكلاء</b><div class="qa-ag">${Object.entries(QA_AG).map(([k, a]) => `<div><span class="qa-av ${k}">${ic({ r: 'pen', s: 'cap', x: 'shield' }[k], 'sm')}</span><div><b>${a[0]}</b><small>${a[1]}</small><span>${ag(k)}</span></div></div>`).join('')}</div></div>
+  <div class="qa-sec"><b>المشكلات المفتوحة</b><div class="qa-sevs">${bySev.map(([k, n]) => `<span style="--c:${QA_SEV[k][1]}"><b>${ar(n)}</b>${k} ${QA_SEV[k][0]}</span>`).join('')}</div>
+    ${iss.length ? `<div class="qa-iss">${iss.sort((a, b) => (a.st === 'verified') - (b.st === 'verified') || a.sev.localeCompare(b.sev)).map(x => `<div class="qa-i ${x.st}"><span class="qa-sev" style="--c:${QA_SEV[x.sev][1]}">${x.sev}</span><div><b>${x.id}: ${esc(x.t)}</b><span>${esc(x.why)}</span><small>${{ open: 'مفتوحة', reopened: 'عادت بعد التحقق', fixing: 'قيد الإصلاح', verified: 'أُصلحت وتحقّق منها فحص لاحق', wont: 'مؤجلة بقرار' }[x.st]} · ظهرت ${ar(x.n)} ${x.n > 2 ? 'مرات' : 'مرة'}</small></div>${x.st === 'verified' ? '' : `<div class="qa-ia"><button class="linkbtn" data-act="qaIss" data-id="${x.id}" data-s="fixing">قيد الإصلاح</button><button class="linkbtn" data-act="qaIss" data-id="${x.id}" data-s="wont">أجّلها</button></div>`}</div>`).join('')}</div>` : '<div class="xs muted">لا مشكلات مسجّلة بعد.</div>'}
+    <div class="xs muted" style="margin-top:6px">لا يُصلح المركز شيئًا تلقائيًا. المشكلة لا تُغلق إلا إذا نجح الاختبار نفسه في فحص لاحق.</div></div>
+  ${run ? `<div class="qa-sec"><b>نتائج آخر فحص</b>${['fail', 'skip', 'pass'].map(s => R.filter(r => r.st === s).map(resRow).join('')).join('')}</div>` : ''}
+  <div class="qa-sec"><b>سجل الفحوص</b>${o.runs.length ? `<table class="qa-hist"><tr><th>الوقت</th><th>الإصدار</th><th>النطاق</th><th>نجح</th><th>فشل</th><th>لم يُختبر</th></tr>${o.runs.map(x => `<tr><td>${when(x.at)}</td><td>${x.v}</td><td>${esc(x.scope)}</td><td>${ar(x.pass)}</td><td>${ar(x.fail)}</td><td>${ar(x.skip)}</td></tr>`).join('')}</table>` : '<div class="xs muted">لا فحوص بعد.</div>'}</div>
+  <div class="qa-sec"><b>مختبر مَسار التجريبي</b><div class="xs muted" style="margin:4px 0 8px">بيئة معزولة على هذا الجهاز: خمسة باحثين (متقدّم، وملتزمة، ومتعثّر، ومنقطع، وفي المرحلة الأخيرة)، ومشرف يتابعهم. لا تمس بياناتك ولا تتصل بأي خادم.</div>
+    <div class="row"><button class="btn soft sm" data-act="labSeed">جهّز المختبر</button><button class="btn ghost sm" data-act="labView" data-k="r">افتحه باحثًا</button><button class="btn ghost sm" data-act="labView" data-k="s">افتحه مشرفًا</button><button class="btn ghost sm danger" data-act="labReset">أعد ضبطه</button></div></div>`;
+}
+function qaReportHtml() {
+  const o = qaGet(), run = o.last, rd = qaReady(run, o), R = run.results, iss = Object.values(o.issues);
+  const row = r => `<tr><td>${r.id}</td><td>${esc(r.t)}</td><td>${QA_AG[r.ag][0]}</td><td>${r.sev}</td><td>${{ pass: 'نجح', fail: 'فشل', skip: 'لم يُختبر' }[r.st]}</td><td>${r.checks.map(x => `${x.ok ? '✓' : '✗'} ${esc(x.label)}: ${esc(x.a)}${x.e ? ' (المتوقع ' + esc(x.e) + ')' : ''}`).join('<br>')}${r.err ? '<br>' + esc(r.err) : ''}${r.skip ? esc(r.skip) : ''}</td></tr>`;
+  return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير الجاهزية التشغيلية: مَسار</title><style>body{font:15px/1.8 system-ui,'IBM Plex Sans Arabic',sans-serif;color:#1C2420;max-width:980px;margin:30px auto;padding:0 18px}h1{color:#194B3C}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #ddd;padding:6px;vertical-align:top;text-align:right}th{background:#F2EFE8}.k{display:inline-block;padding:4px 12px;border-radius:99px;background:#F2EFE8;margin-inline-end:6px}</style></head><body>
+  <h1>تقرير الجاهزية التشغيلية لمَسار</h1><p>الإصدار ${run.v} · ${new Date(run.at).toLocaleString('ar-SA-u-nu-arab')} · ${esc(run.scope)} · المدة ${ar(Math.round(run.dur / 1000))} ثانية</p>
+  <h2>القرار: ${rd.t}</h2><p><span class="k">نُفّذ ${ar(R.length)} من ${ar(QA_TESTS.length)}</span><span class="k">نجح ${ar(R.filter(r => r.st === 'pass').length)}</span><span class="k">فشل ${ar(R.filter(r => r.st === 'fail').length)}</span><span class="k">لم يُختبر ${ar(R.filter(r => r.st === 'skip').length)}</span></p>
+  <p>طريقة الفحص: يُشغَّل التطبيق الحقيقي في مختبر معزول (تخزين منفصل، بلا شبكة، وساعة تُحرَّك للمحاكاة). ينفّذ ثلاثة وكلاء مبرمجين مسارات فعلية: الباحث والمشرف والمدقق المستقل، ويُعاد حساب المؤشرات من البيانات الخام بحساب مستقل وتُقارن بما يعرضه التطبيق.</p>
+  <h2>المشكلات</h2>${iss.length ? `<table><tr><th>الرمز</th><th>المشكلة</th><th>الخطورة</th><th>الحالة</th><th>السبب الظاهر</th></tr>${iss.map(x => `<tr><td>${x.id}</td><td>${esc(x.t)}</td><td>${x.sev}</td><td>${{ open: 'مفتوحة', reopened: 'عادت', fixing: 'قيد الإصلاح', verified: 'أُصلحت وتحقّق منها', wont: 'مؤجلة' }[x.st]}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>` : '<p>لا مشكلات مسجّلة.</p>'}
+  <h2>مصفوفة الاختبارات والأدلة</h2><table><tr><th>الرمز</th><th>السيناريو</th><th>الوكيل</th><th>الخطورة</th><th>النتيجة</th><th>الأدلة</th></tr>${R.map(row).join('')}</table>
+  <h2>ما لم يُختبر</h2><ul>${R.filter(r => r.st === 'skip' || r.skip).map(r => `<li>${r.id}: ${esc(r.skip)}</li>`).join('') || '<li>لا شيء</li>'}</ul></body></html>`;
+}
 function hqBox() {
   if (!hqKey()) return '';
   const s = HQS, t = (s && s.totals) || {};
   const fresh = s ? (s.feedback || []).filter(f => f.status === 'new').length : null;
   return `<div class="hq-box"><div class="hq-h">${ic('chart')}<div><b>لوحة المنظِّم</b><span>${HQ.url ? (s ? 'آخر تحديث ' + new Date(s.at).toLocaleTimeString('ar-SA-u-nu-arab', { hour: 'numeric', minute: '2-digit' }) : 'تظهر لك وحدك، ولمن منحته المفتاح') : 'لم يُربط الخادم بعد: أضف رابطه في الإعداد'}</span></div></div>
   ${s ? `<div class="hq-mini">${hqTile(t.install || 0, 'التثبيتات')}${hqTile(s.todayOpen || 0, 'نشطون اليوم')}${hqTile(fresh, 'رسائل جديدة')}</div>` : ''}
-  <div class="row" style="margin-top:10px"><button class="btn primary" data-act="hqOpen">${ic('chart', 'sm')} افتح اللوحة</button><button class="btn soft" data-act="hqShare">امنح الصلاحية</button></div></div>`;
+  <div class="row" style="margin-top:10px"><button class="btn primary" data-act="hqOpen">${ic('chart', 'sm')} افتح اللوحة</button><button class="btn soft" data-act="hqShare">امنح الصلاحية</button><button class="btn soft" data-act="qaOpen">${ic('shield', 'sm')} مركز ضمان الجودة</button></div></div>`;
 }
 function hqSpark(byDay) {
   const days = []; for (let i = 29; i >= 0; i--) days.push(addDays(today(), -i));
@@ -6280,6 +6735,7 @@ function remCityDay(r = remGet()) { const c = CITIES[r.city], tz = c ? c[3] : -n
 function remWroteToday() { const p = activeProject(); return !!(p && p.sessions.some(s => s.date === today())); }
 /* سياق العبارة لعامل الخدمة: أرقام عامة فقط، لا عنوان ولا نص */
 function remCtx() {
+  if (LAB) return;
   if (!('caches' in window)) return;
   const p = activeProject(), ss = p ? p.sessions : [], last = ss.reduce((a, s) => s.date > a ? s.date : a, '');
   const hours = Math.round(sum(ss, s => s.minutes) / 60);
@@ -6300,6 +6756,7 @@ async function remPost(obj) {
 }
 /* عند فتح التطبيق (مرة في اليوم): حدّث المواعيد، وأخبر الخادم أن الباحث حاضر فيعود العدد الطبيعي */
 async function remRefresh() {
+  if (LAB) return;
   const r = remGet(); if (!r.on || !HQ.url || !pushOK()) return;
   remCtx();
   try {
@@ -6395,7 +6852,8 @@ if (PREVIEW) document.body.insertAdjacentHTML('afterbegin', `<div class="pv-bar"
 handleHash();
 window.addEventListener('hashchange', handleHash);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  if (!LAB) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  if (LAB) window.addEventListener('load', () => { document.body.insertAdjacentHTML('beforeend', `<div class="labbar">${LAB === 's' ? 'مختبر مَسار: المشرف' : 'مختبر مَسار: الباحث'} · بيانات تجريبية معزولة</div>`); });
   // حين تصل نسخة جديدة: تُحمَّل فورًا إن كان التطبيق في الخلفية، وإلا يُعرض زر «حدّث الآن»
   let hadCtrl = !!navigator.serviceWorker.controller, reloading = false;
   const reloadNow = () => { if (reloading) return; reloading = true; saveQuiet(); location.reload(); };
