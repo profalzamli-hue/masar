@@ -1210,6 +1210,13 @@ body.dark .hq-rec{background:rgba(0,0,0,.22)}
 @keyframes oilWob{0%{transform:translateX(calc(var(--w) * -1)) scale(1.06,.92)}50%{transform:translateX(0) scale(.95,1.06)}100%{transform:translateX(var(--w)) scale(1.04,.94)}}
 .orb.glass[data-lvl="0"] .g-oil{display:none}
 @media (prefers-reduced-motion:reduce){.g-oil{display:none}}
+.syncpill{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:10px 0 0;padding:9px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--forest) 26%,transparent);background:var(--forest-soft);color:var(--ink2);font:inherit;font-size:13.5px;cursor:pointer}
+.syncpill b{color:var(--forest)}.syncpill.on{cursor:default;opacity:.85}.syncpill svg{color:var(--forest)}
+.devs{display:grid;gap:6px}.dev{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--paper)}
+.dev.me{border-color:color-mix(in srgb,var(--forest) 40%,transparent);background:var(--forest-soft)}
+.dev-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--forest)}
+.dev b{display:block;font-size:14.5px}.dev b small{font-weight:600;color:var(--forest);font-size:12px;margin-inline-start:4px}.dev span{font-size:12.5px;color:var(--muted)}
+.devs-empty{padding:10px 12px;border:1px dashed var(--border-strong);border-radius:14px}
 </style>
 </head>
 <body>
@@ -1567,6 +1574,7 @@ function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   catch (e) { toast('تعذّر الحفظ: مساحة المتصفح ممتلئة. احفظ نسخة احتياطية الآن.'); }
   if (window.__v4) scheduleAutoBackup();
+  if (window.__v4 && !SYNC.applying && syncLinked()) syncSoon(8000);
 }
 save();
 
@@ -3012,6 +3020,7 @@ function viewToday() {
   const reviewMsg = wkW >= c.quotaW * wkPlanned && wkW > 0 ? 'أسبوع على الخطة. استمر.' : wkW > 0 ? 'دون الورد المطلوب هذا الأسبوع. عدّل الخطة إن تغيّرت ظروفك، أو زد الورد قليلًا.' : 'لا إنجاز مسجّل هذا الأسبوع بعد.';
   return `${projectChips()}
   ${dayHero(p, c)}
+  ${syncPillHtml()}
   ${easeCard(p)}
   ${firstTip()}
   ${backupNudge}
@@ -4113,7 +4122,7 @@ function scheduleAutoBackup() {
   clearTimeout(autoTimer);
   autoTimer = setTimeout(async () => {
     if (STOR.folder && STOR.folderOk && Date.now() - (state.settings.folderBackupAt || 0) > 10 * 60e3) await writeFolderBackup(false);
-    if (driveReady() && DRV.token && Date.now() - (state.settings.drive?.at || 0) > 10 * 60e3) driveSync(false);
+    if (driveReady() && DRV.token && !syncLinked() && Date.now() - (state.settings.drive?.at || 0) > 10 * 60e3) driveSync(false);
   }, 20000);
 }
 function saveQuiet() { if (PREVIEW) return; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -4125,7 +4134,7 @@ function trustRows() {
     row(STOR.persisted === true, 'shield', 'على هذا الجهاز', STOR.persisted ? 'محمية: لا يحذفها المتصفح من تلقاء نفسه.' : 'قد يحذفها المتصفح إذا لم تفتح التطبيق مدة طويلة، ولا سيما على iPhone.', STOR.persisted ? '' : `<button class="btn soft sm" data-act="persistNow">احمها</button>`),
     fs ? row(STOR.folder ? STOR.folderOk : null, 'archive', 'نسخ تلقائي إلى مجلد تملكه', STOR.folder ? (STOR.folderOk ? `يُنسخ تلقائيًا إلى مجلد «${esc(STOR.folder.name)}»${st.folderBackupAt ? '، آخرها ' + fmtShort(isoOf(new Date(st.folderBackupAt))) : ''}. اختر مجلدًا في OneDrive أو Google Drive أو iCloud ليُحفظ خارج جهازك أيضًا.` : `اختير مجلد «${esc(STOR.folder.name)}»، ويحتاج إذنك من جديد.`) : 'اختر مجلدًا مرة واحدة، فيحفظ مَسار فيه نسخة تلقائيًا كلما عملت.', STOR.folder && STOR.folderOk ? `<button class="btn ghost sm" data-act="unsetFolder">إلغاء</button>` : `<button class="btn soft sm" data-act="${STOR.folder ? 'regrantFolder' : 'chooseFolder'}">${STOR.folder ? 'اسمح' : 'اختر مجلدًا'}</button>`)
        : row(last && Date.now() - last < 8 * 864e5, 'archive', 'نسخة أسبوعية بضغطة', `${last ? 'آخر نسخة ' + fmtShort(isoOf(new Date(last))) + '.' : 'لم تحفظ نسخة بعد.'} يذكّرك مَسار كل أسبوع، فتحفظها بضغطة في «الملفات» أو iCloud أو Google Drive.`, ''),
-    driveReady() ? row(st.drive?.at ? true : null, 'cloud', 'Google Drive الخاص بك', st.drive?.at ? `آخر مزامنة ${fmtShort(isoOf(new Date(st.drive.at)))}. في مجلد «مَسار» في حسابك، ولا يرى مَسار غير ملفاته.` : 'احفظ نسخك في حسابك أنت على Google Drive، في مجلد لا يرى مَسار غيره.', `<button class="btn soft sm" data-act="driveSheet">${st.drive?.at ? 'إدارة' : 'اربط'}</button>`) : '',
+    driveReady() ? row(st.drive?.sync ? true : null, 'cloud', 'أجهزتي وGoogle Drive', st.drive?.sync ? `${cw(Object.keys(st.drive.devs || {}).length, { one: 'جهاز واحد', two: 'جهازان', few: 'أجهزة', many: 'جهازًا', sing: 'جهاز' })} متزامنة، آخرها ${fmtShort(isoOf(new Date(st.drive.at)))}. في مجلد «مَسار» في حسابك، ولا يرى مَسار غير ملفاته.` : 'اربط جوالك وآيبادك وحاسبك فيصل ما تكتبه في أحدها إلى الباقي، مع نسخة في حسابك أنت على Google Drive.', `<button class="btn soft sm" data-act="driveSheet">${st.drive?.sync ? 'أجهزتي' : 'اربط'}</button>`) : '',
     row(STOR.snaps.length ? true : null, 'clock', 'نسخ داخلية للاستعادة', STOR.snaps.length ? `يحتفظ مَسار بنسخة يومية لآخر ${cw(STOR.snaps.length, W.day)}، لتتراجع عن خطأ وقع.` : 'تُحفظ نسخة يومية داخلية بعد أن تبدأ العمل.', STOR.snaps.length ? `<button class="btn ghost sm" data-act="snapSheet">استعد</button>` : '')
   ].join('');
   return rows;
@@ -4548,7 +4557,7 @@ async function driveAuth(interactive) {
   if (!interactive) return '';
   await loadScript('https://accounts.google.com/gsi/client');
   return new Promise((res, rej) => {
-    const tc = google.accounts.oauth2.initTokenClient({ client_id: GOOGLE.clientId, scope: 'https://www.googleapis.com/auth/drive.file', callback: r => { if (r.error) return rej(new Error(r.error)); DRV.token = r.access_token; DRV.exp = Date.now() + (r.expires_in || 3600) * 1000; res(DRV.token); }, error_callback: e => rej(new Error(e?.type || 'auth')) });
+    const tc = google.accounts.oauth2.initTokenClient({ client_id: GOOGLE.clientId, scope: 'https://www.googleapis.com/auth/drive.file', callback: r => { if (r.error) return rej(new Error(r.error)); DRV.token = r.access_token; DRV.exp = Date.now() + (r.expires_in || 3600) * 1000; try { localStorage.setItem('masar_drv_tok', JSON.stringify({ t: DRV.token, e: DRV.exp })); } catch (e) {} res(DRV.token); }, error_callback: e => rej(new Error(e?.type || 'auth')) });
     tc.requestAccessToken({ prompt: state.settings.drive?.linked ? '' : 'consent' });
   });
 }
@@ -4630,11 +4639,155 @@ async function drivePull(interactive) {
     toast(n ? `حُدّثت تقارير ${cw(n, W.student)} من Drive` : 'لم يُعثر على تقارير جديدة');
   } catch (e) { toast('تعذّر التحديث من Drive.'); }
 }
+/* ===================== أجهزتي: مزامنة حقيقية بين أجهزة الباحث عبر Google Drive =====================
+   كل عنصر (مشروع، فصل، جذاذة، مصدر، تسجيل صفحات، ملاحظة، طالب…) سجلٌّ مستقل له وقت آخر تعديل.
+   عند المزامنة يُجمع ما في الجهاز وما في الملف، ويُؤخذ من كل سجل أحدثه، والمحذوف يبقى علامة حتى لا يعود.
+   الملف في مجلد «مَسار» في Drive الباحث نفسه، ولا يمر بخادم مَسار. */
+const SYNC_FILE = 'مَسار - مزامنة الأجهزة.json', SYNC_META = 'masar_sync_meta', SYNC_TOK = 'masar_drv_tok';
+const SYNC_SET = ['alertDays', 'alertPct', 'warnDays', 'durations', 'tpl', 'dayFrom', 'dayTo', 'supRhythm'];
+const SYNC_COLS = ['projects', 'sources', 'students', 'ideas', 'supervisionLogs'];
+const SYNC = { busy: false, last: 0, applying: false, err: '' };
+function fnv(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + s.length.toString(36); }
+function syncMeta() { try { const m = JSON.parse(localStorage.getItem(SYNC_META) || 'null'); if (m && m.t && m.h) return m; } catch (e) {} return { t: {}, h: {}, dirty: false, init: false }; }
+function syncMetaPut(m) { try { localStorage.setItem(SYNC_META, JSON.stringify(m)); } catch (e) {} }
+const isRecArr = v => Array.isArray(v) && v.length > 0 && v.every(x => x && typeof x === 'object' && !Array.isArray(x) && x.id);
+/* الحالة ← سجلات مسطّحة */
+function syncFlat(st) {
+  const out = {};
+  out.profile = { name: st.profile?.name || '', role: st.profile?.role || '' };
+  if (st.role) out.role = { role: st.role };
+  const se = {}; SYNC_SET.forEach(k => { if (st.settings[k] != null) se[k] = st.settings[k]; }); out.settings = se;
+  SYNC_COLS.forEach(col => (st[col] || []).forEach((it, i) => {
+    if (!it || !it.id || it.demo) return;
+    const shell = { _o: i, _a: [] };
+    Object.keys(it).forEach(f => {
+      const v = it[f];
+      if (isRecArr(v)) { shell._a.push(f); v.forEach((c, j) => { out[`${col}/${it.id}/${f}/${c.id}`] = Object.assign({ _o: j }, c); }); }
+      else if (Array.isArray(v) && !v.length && (col === 'projects' || col === 'students')) shell._a.push(f), shell[f] = [];
+      else shell[f] = v;
+    });
+    out[`${col}/${it.id}`] = shell;
+  }));
+  return out;
+}
+/* سجلات مسطّحة ← الحالة (مع إبقاء ما يخص هذا الجهاز: المظهر والمؤقت والواجهة والمثال) */
+function syncBuild(flat) {
+  const st = JSON.parse(JSON.stringify(state));
+  if (flat.profile) st.profile = Object.assign({}, st.profile, flat.profile);
+  if (flat.role && flat.role.role) st.role = flat.role.role;
+  if (flat.settings) Object.assign(st.settings, flat.settings);
+  const byO = (a, b) => (a[1]._o ?? 0) - (b[1]._o ?? 0) || (a[0] < b[0] ? -1 : 1);
+  SYNC_COLS.forEach(col => {
+    const demo = (st[col] || []).filter(x => x && x.demo);
+    const tops = Object.entries(flat).filter(([k]) => k.startsWith(col + '/') && k.split('/').length === 2).sort(byO);
+    st[col] = tops.map(([k, sh]) => {
+      const it = Object.assign({}, sh); delete it._o; const arrs = it._a || []; delete it._a;
+      arrs.forEach(f => { it[f] = Object.entries(flat).filter(([kk]) => kk.startsWith(`${k}/${f}/`)).sort(byO).map(([, v]) => { const c = Object.assign({}, v); delete c._o; return c; }); });
+      return it;
+    }).concat(demo);
+  });
+  if (!st.projects.some(p => p.id === st.activeProjectId)) st.activeProjectId = st.projects.find(p => !p.demo)?.id || st.projects[0]?.id || null;
+  return migrate(st);
+}
+/* يختم كل سجل تغيّر منذ آخر مرة بوقت الآن، ويعلّم المحذوف */
+function syncStamp() {
+  if (PREVIEW) return null;
+  const m = syncMeta(), cur = syncFlat(state), now = Date.now(), first = !m.init; let ch = false;
+  Object.keys(cur).forEach(k => { const h = fnv(JSON.stringify(cur[k])); if (m.h[k] !== h) { m.h[k] = h; m.t[k] = first ? 1 : now; ch = true; } });
+  Object.keys(m.h).forEach(k => { if (!(k in cur) && m.h[k] !== '-') { m.h[k] = '-'; m.t[k] = now; ch = true; } });
+  m.init = true; if (ch && !first) m.dirty = true; if (first && Object.keys(cur).length > 3) m.dirty = true;
+  syncMetaPut(m); return { m, cur };
+}
+function devName() {
+  const u = navigator.userAgent;
+  if (/iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'آيباد';
+  if (/iPhone/.test(u)) return 'آيفون'; if (/Android/.test(u)) return /Mobile/.test(u) ? 'جوال أندرويد' : 'لوحي أندرويد';
+  if (/Mac/.test(u)) return 'ماك'; if (/Windows/.test(u)) return 'حاسب ويندوز'; return 'جهاز';
+}
+function tokSave() { try { localStorage.setItem(SYNC_TOK, JSON.stringify({ t: DRV.token, e: DRV.exp })); } catch (e) {} }
+(function tokLoad() { try { const o = JSON.parse(localStorage.getItem(SYNC_TOK) || 'null'); if (o && o.t && o.e > Date.now() + 60e3) { DRV.token = o.t; DRV.exp = o.e; } } catch (e) {} })();
+const syncLinked = () => !!(state.settings.drive && state.settings.drive.sync);
+const tokOk = () => !!(DRV.token && Date.now() < DRV.exp - 60e3);
+/* المزامنة: اسحب، ادمج، طبّق، ارفع */
+async function syncRun(interactive, opts = {}) {
+  if (PREVIEW || SYNC.busy || !driveReady()) return false;
+  SYNC.busy = true; syncPill();
+  try {
+    if (!await driveAuth(interactive)) { SYNC.busy = false; syncPill(); return false; }
+    tokSave();
+    const d = state.settings.drive = Object.assign({}, state.settings.drive);
+    const { m } = syncStamp();
+    if (!d.syncId) { const f = await driveFind(SYNC_FILE); d.syncId = f ? f.id : ''; }
+    let remote = { kind: 'masar-sync', v: 1, recs: {}, devs: {} };
+    if (d.syncId) {
+      try { const j = await (await gapiFetch(`https://www.googleapis.com/drive/v3/files/${d.syncId}?alt=media`)).json(); if (j && j.kind === 'masar-sync') remote = j; }
+      catch (e) { if (String(e.message).includes('404')) d.syncId = ''; else throw e; }
+    }
+    const flat = syncFlat(state); let took = 0;
+    Object.keys(remote.recs || {}).forEach(k => {
+      const r = remote.recs[k], lt = m.t[k] || 0;
+      if (r.t > lt) { if (r.d == null) { if (k in flat) { delete flat[k]; took++; } m.h[k] = '-'; } else { flat[k] = r.d; m.h[k] = fnv(JSON.stringify(r.d)); took++; } m.t[k] = r.t; }
+    });
+    if (took) {
+      SYNC.applying = true;
+      const keepDev = state.deviceId, ui = state.ui, timer = state.timer;
+      state = syncBuild(flat); state.deviceId = keepDev; state.ui = ui; state.timer = timer;
+      if (opts.join) { state.onboarded = true; if (!state.role) state.role = 'researcher'; }
+      saveQuiet(); SYNC.applying = false;
+      const again = syncFlat(state); Object.keys(again).forEach(k => { m.h[k] = fnv(JSON.stringify(again[k])); });
+    }
+    /* ما يُرفع: كل السجلات الحية، والمحذوف في آخر ٩٠ يومًا */
+    const now = Date.now(), cur = syncFlat(state), recs = {};
+    Object.keys(m.t).forEach(k => {
+      if (k in cur) recs[k] = { t: m.t[k], d: cur[k] };
+      else if (m.h[k] === '-' && now - m.t[k] < 90 * 864e5) recs[k] = { t: m.t[k], d: null };
+      else if (m.h[k] === '-') { delete m.t[k]; delete m.h[k]; }
+    });
+    const devs = Object.assign({}, remote.devs || {});
+    devs[state.deviceId] = { n: d.devName || devName(), at: now, me: 0 };
+    Object.keys(devs).forEach(id => { if (now - (devs[id].at || 0) > 120 * 864e5) delete devs[id]; });
+    d.syncId = await driveWrite(SYNC_FILE, JSON.stringify({ kind: 'masar-sync', v: 1, at: now, recs, devs }), d.syncId);
+    m.dirty = false; syncMetaPut(m);
+    d.sync = true; d.linked = true; d.at = now; d.devs = devs;
+    /* نسخة احتياطية كاملة كل ست ساعات، وملخصات المشرف كما كانت */
+    if (now - (d.bakAt || 0) > 6 * 3600e3) { if (!d.fileId) { const f = await driveFind(DRIVE_BACKUP); d.fileId = f ? f.id : ''; } d.fileId = await driveWrite(DRIVE_BACKUP, backupJson(), d.fileId); d.bakAt = now; }
+    for (const p of state.projects) { if (!p.share?.fileId) continue; await driveWrite('', JSON.stringify(Object.assign(buildReport(p), { src: 'drive' })), p.share.fileId).catch(() => {}); }
+    saveQuiet(); SYNC.last = now; SYNC.err = ''; SYNC.busy = false;
+    if (took) { render(); if (opts.toast !== false) toast(opts.join ? 'وصلت بياناتك من أجهزتك الأخرى' : `وصل من أجهزتك الأخرى ${cw(took, { one: 'تحديث واحد', two: 'تحديثان', few: 'تحديثات', many: 'تحديثًا', sing: 'تحديث' })}`); }
+    syncPill(); const sh = $('#devList'); if (sh) sh.outerHTML = devListHtml();
+    return true;
+  } catch (e) {
+    SYNC.busy = false; SYNC.applying = false; SYNC.err = String(e.message || e);
+    if (SYNC.err === 'auth') { DRV.token = ''; try { localStorage.removeItem(SYNC_TOK); } catch (x) {} }
+    syncPill(); if (interactive) toast('تعذّرت المزامنة الآن. أعد المحاولة بعد قليل.');
+    return false;
+  }
+}
+/* سطر صغير في «اليوم» حين تحتاج المزامنة لمسة (انتهت صلاحية Google على هذا الجهاز) */
+function syncPillHtml() {
+  if (!syncLinked() || PREVIEW) return '';
+  if (SYNC.busy) return `<div class="syncpill on" id="syncPill">${ic('cloud', 'sm')} يزامن أجهزتك…</div>`;
+  if (tokOk()) return '<div id="syncPill" hidden></div>';
+  const m = syncMeta(), old = Date.now() - (state.settings.drive.at || 0) > 3 * 3600e3;
+  if (!m.dirty && !old) return '<div id="syncPill" hidden></div>';
+  return `<button class="syncpill" id="syncPill" data-act="syncNow">${ic('cloud', 'sm')} ${m.dirty ? 'تغييراتك لم تصل إلى أجهزتك الأخرى' : 'قد يكون في أجهزتك الأخرى جديد'} · <b>زامن</b></button>`;
+}
+function syncPill() { const el = $('#syncPill'); if (el) el.outerHTML = syncPillHtml(); }
+function devListHtml() {
+  const d = state.settings.drive || {}, devs = Object.entries(d.devs || {}).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
+  if (!d.sync) return `<div id="devList" class="devs-empty small muted">لم تُربط أجهزتك بعد. اربط هذا الجهاز، ثم افتح مَسار على جهازك الآخر واربطه بحساب Google نفسه.</div>`;
+  const ago = t => { const m = Math.round((Date.now() - t) / 60e3); return m < 2 ? 'الآن' : m < 60 ? `قبل ${cw(m, W.minute || { one: 'دقيقة', two: 'دقيقتين', few: 'دقائق', many: 'دقيقة', sing: 'دقيقة' })}` : m < 1440 ? `قبل ${cw(Math.round(m / 60), { one: 'ساعة', two: 'ساعتين', few: 'ساعات', many: 'ساعة', sing: 'ساعة' })}` : fmtShort(isoOf(new Date(t))); };
+  return `<div id="devList" class="devs">${devs.map(([id, v]) => `<div class="dev ${id === state.deviceId ? 'me' : ''}"><span class="dev-ic">${ic(/آيفون|جوال/.test(v.n) ? 'today' : /آيباد|لوحي/.test(v.n) ? 'cards' : 'plan', 'sm')}</span><div><b>${esc(v.n || 'جهاز')}${id === state.deviceId ? ' <small>هذا الجهاز</small>' : ''}</b><span>آخر مزامنة ${ago(v.at || 0)}</span></div>${id === state.deviceId ? `<button class="linkbtn" data-act="devRename">سمّه</button>` : ''}</div>`).join('')}</div>`;
+}
+function syncSoon(ms) { clearTimeout(SYNC.t); SYNC.t = setTimeout(() => { if (syncLinked() && tokOk() && !document.hidden) syncRun(false); else { syncStamp(); syncPill(); } }, ms); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && syncLinked() && Date.now() - SYNC.last > 60e3) { if (tokOk()) syncRun(false); else syncPill(); } });
+setTimeout(() => { if (syncLinked() && state.onboarded) { if (tokOk()) syncRun(false); else { syncStamp(); syncPill(); } } }, 1500);
 function driveSheetBody() {
   const d = state.settings.drive || {}, p = activeProject(), sup = state.role === 'supervisor';
   return `<div class="trust" style="margin-bottom:12px"><div class="trust-h">${ic('shield')}<div><b>في حسابك أنت، لا عندنا</b><span>يحفظ مَسار ملفاته في مجلد «مَسار» في Google Drive الخاص بك. ولا يستطيع أن يرى أي ملف آخر في حسابك، لأنه يطلب صلاحية ملفاته هو فقط. ولا تمر بياناتك بأي خادم لمَسار.</span></div></div></div>
   <div class="stack">
-    <div><div class="sec-title" style="font-size:17px">نسختك الاحتياطية</div><div class="small muted" style="margin:4px 0 8px">${d.at ? 'آخر مزامنة ' + fmtShort(isoOf(new Date(d.at))) + '. وتتجدد تلقائيًا ما دام التطبيق مفتوحًا.' : 'لم تُزامن بعد.'}</div><div class="row"><button class="btn primary" data-act="driveNow">${ic('cloud', 'sm')} زامن الآن</button><button class="btn soft" data-act="driveRestore">استعد من Drive</button></div></div>
+    <div><div class="sec-title" style="font-size:17px">أجهزتي</div><div class="small muted" style="margin:4px 0 8px">اربط جوالك وآيبادك وحاسبك بحساب Google نفسه، فيصل ما تكتبه في أحدها إلى الباقي وحده. يُجمع ما في كل جهاز ولا يمحو جهازٌ جهازًا.</div>${devListHtml()}<div class="row" style="margin-top:10px"><button class="btn primary" data-act="driveNow">${ic('cloud', 'sm')} ${d.sync ? 'زامن الآن' : 'اربط هذا الجهاز'}</button>${d.sync ? `<button class="btn ghost" data-act="syncOff">افصل هذا الجهاز</button>` : ''}</div></div>
+    <div><div class="sec-title" style="font-size:17px">نسختك الاحتياطية</div><div class="small muted" style="margin:4px 0 8px">${d.bakAt || d.at ? 'آخر نسخة ' + fmtShort(isoOf(new Date(d.bakAt || d.at))) + '. تتجدد مع المزامنة.' : 'تُحفظ مع أول مزامنة.'} والاستعادة منها تضع النسخة محل بيانات هذا الجهاز كلها.</div><div class="row"><button class="btn soft" data-act="driveRestore">استعد من Drive</button></div></div>
     ${!sup && p ? `<div><div class="sec-title" style="font-size:17px">شارك ملخصك مع مشرفك</div><div class="small muted" style="margin:4px 0 8px">يُشارك ملف الملخص وحده مع بريد مشرفك: نسبة الإنجاز، والمراحل، والمطلوبات، والمعوقات. لا نصوص بحثك ولا جذاذاتك. ويتحدّث مع كل مزامنة، فيرى مشرفك تقدمك أولًا بأول.</div>${p.share?.email ? `<div class="box">مُشارك مع <b>${esc(p.share.email)}</b></div>` : `<div class="field"><label for="dEmail">بريد مشرفك في Google</label><input class="input" id="dEmail" type="email" dir="ltr" placeholder="name@gmail.com" /></div><button class="btn soft" data-act="driveShare">${ic('share', 'sm')} شارك الملخص</button>`}</div>` : ''}
     ${sup ? `<div><div class="sec-title" style="font-size:17px">تقارير طلابك المشتركة معك</div><div class="small muted" style="margin:4px 0 8px">إذا شاركك طالب ملخصه من Drive، اختره مرة واحدة، ثم يتحدّث في لوحتك متى ضغطت «حدّث».</div><div class="row"><button class="btn soft" data-act="drivePick">اختر تقارير من Drive</button>${(d.files || []).length ? `<button class="btn soft" data-act="drivePull">حدّث ${cw(d.files.length, W.student)}</button>` : ''}</div></div>` : ''}
   </div>`;
@@ -4690,8 +4843,8 @@ const A = {
   obSup(d) { if (val('qsName')) state.profile.name = val('qsName'); Object.assign(state, { role: 'supervisor', onboarded: true }); Object.assign(state.ui, { ob: '', tab: 'students' }); save(); render(); if (d.k === 'add') A.newStudent(); else A.receiveSheet(); },
   obRestore() {
     if (!driveReady()) return A.restore();
-    const ov = openSheet('استعد بياناتك', `<div class="pick"><button data-k="file">${ic('archive')}<span><b>من ملف نسخة احتياطية</b><small>حفظته من مَسار في «الملفات» أو iCloud أو غيرها</small></span></button><button data-k="drive">${ic('cloud')}<span><b>من Google Drive الخاص بك</b><small>إن كنت زامنت بياناتك من قبل</small></span></button></div>`, '');
-    $$('.pick button', ov).forEach(b => b.onclick = () => { closeSheet(); b.dataset.k === 'file' ? A.restore() : driveRestore(); });
+    const ov = openSheet('استعد بياناتك', `<div class="pick"><button data-k="file">${ic('archive')}<span><b>من ملف نسخة احتياطية</b><small>حفظته من مَسار في «الملفات» أو iCloud أو غيرها</small></span></button><button data-k="drive">${ic('cloud')}<span><b>من أجهزتي في Google Drive</b><small>إن كنت ربطت جهازًا آخر من قبل، تصل بياناتك إلى هنا وتبقى متزامنة</small></span></button></div>`, '');
+    $$('.pick button', ov).forEach(b => b.onclick = () => { closeSheet(); b.dataset.k === 'file' ? A.restore() : A.syncJoin(); });
   },
   previewStart(d, el, e) { e?.preventDefault(); location.hash = 'start'; location.reload(); },
   dailyRemind() { dailyRemind(); },
@@ -5102,8 +5255,13 @@ const A = {
     openSheet('النسخ الداخلية', `<p class="small" style="color:var(--ink2);margin-bottom:8px">نسخة لكل يوم عملت فيه، آخر ثلاثة أيام. تنفعك إن حذفت شيئًا خطأً. ولا تغني عن نسخة خارج الجهاز.</p><div class="list">${L}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
   },
   restoreSnap(d) { const x = STOR.snaps[num(d.i)]; if (!x) return; closeSheet(); restoreFromObject(JSON.parse(x.data), 'داخلية'); },
-  driveSheet() { if (!driveReady()) return; openSheet('Google Drive الخاص بك', driveSheetBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
-  async driveNow() { const ok = await driveSync(true); if (ok) { toast('زُومنت بياناتك مع Drive'); closeSheet(); render(); } },
+  driveSheet() { if (!driveReady()) return; openSheet('أجهزتي وGoogle Drive', driveSheetBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
+  async driveNow() { const was = syncLinked(), ok = await syncRun(true); if (ok) { toast(was ? 'زُومنت أجهزتك' : 'رُبط هذا الجهاز. افتح مَسار على جهازك الآخر واربطه بحساب Google نفسه.'); const b = $('#devList'); if (b) b.outerHTML = devListHtml(); render(); } },
+  async syncNow() { const ok = await syncRun(true); if (ok) { syncPill(); toast('زُومنت أجهزتك'); } },
+  async syncJoin() { closeSheet(); const ok = await syncRun(true, { join: true }); if (ok && !state.onboarded) driveRestore(); else if (ok) render(); },
+  devRename() { openSheet('اسم هذا الجهاز', `<div class="field"><label for="devN">يظهر في قائمة أجهزتك</label><input class="input" id="devN" value="${esc(state.settings.drive?.devName || devName())}" maxlength="24" /></div>`, `<button class="btn primary" data-act="devSave">حفظ</button>`); },
+  devSave() { const n = val('devN').trim().slice(0, 24); if (!n) return; state.settings.drive = Object.assign({}, state.settings.drive, { devName: n }); saveQuiet(); closeSheet(); if (tokOk()) syncRun(false); const b = $('#devList'); if (b) b.outerHTML = devListHtml(); },
+  async syncOff() { if (!await confirmBox('افصل هذا الجهاز', 'يبقى كل ما على هذا الجهاز كما هو، لكن لن تصل إليه تحديثات أجهزتك الأخرى، ولن يصل منه إليها.', 'افصل', true)) return; state.settings.drive = Object.assign({}, state.settings.drive, { sync: false }); DRV.token = ''; try { localStorage.removeItem(SYNC_TOK); } catch (e) {} saveQuiet(); closeSheet(); render(); toast('فُصل هذا الجهاز عن أجهزتك'); },
   driveRestore() { closeSheet(); driveRestore(); },
   async driveShare() { const e = val('dEmail'); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { toast('اكتب بريد مشرفك صحيحًا'); return; } try { await driveShareReport(e); closeSheet(); } catch (er) { toast('تعذّرت المشاركة عبر Drive'); } },
   drivePick() { closeSheet(); drivePickReports(); },
