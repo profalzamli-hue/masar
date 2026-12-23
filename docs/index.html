@@ -4442,9 +4442,11 @@ const A = {
     openSheet('اقترح أو بلّغ عن عطل', feedbackForm(), `<button class="btn primary" data-act="sendFeedback">${ic('send', 'sm')} أرسل</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
     setTimeout(() => $('#fbText')?.focus(), 120);
   },
-  sendFeedback() {
+  async sendFeedback() {
     const text = val('fbText').trim();
     if (text.length < 3) { toast('اكتب رسالتك أولًا'); $('#fbText')?.focus(); return; }
+    const km = !hqKey() && text.match(/^(?:\S*#hq=)?([A-Za-z0-9]{16,64})$/);
+    if (km && await hqTryKey(km[1])) return;
     const info = $('#fbInfo')?.checked;
     const msg = { t: 'fb', type: segVal('fbType') || 'idea', text, contact: val('fbContact').trim(), v: info ? APP_VERSION : '', dev: info ? `${hqDev()} · ${isStandalone() ? 'مثبّت' : 'متصفح'} · ${(navigator.userAgent.match(/iPhone|iPad|Android|Windows|Mac OS X|Linux/) || [''])[0]}` : '', role: info ? state.role : '', tz: info ? hqTz() : '' };
     if (!HQ.url) { toast('استقبال الرسائل لم يُفعَّل بعد، فحُفظت رسالتك وتُرسل لاحقًا'); }
@@ -4476,13 +4478,8 @@ const A = {
     openSheet('مفتاح المنظِّم', `<p class="muted">الصق المفتاح أو رابط الإدارة كاملًا لتفعيل لوحة المنظِّم على هذا الجهاز.</p><input id="hqKeyIn" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="المفتاح أو الرابط">`, `<button class="btn primary" data-act="hqSetKey">فعّل</button><button class="btn ghost" data-act="closeSheet">إلغاء</button>`);
   },
   async hqSetKey() {
-    const raw = val('hqKeyIn').trim(), m = raw.match(/([A-Za-z0-9]{12,64})\s*$/);
-    if (!m) return toast('المفتاح غير صحيح');
-    let ok = false;
-    try { const r = await fetch(HQ.url + '?key=' + encodeURIComponent(m[1])); const j = await r.json(); ok = !!(j && j.totals); } catch (e) {}
-    if (!ok) return toast('لم يُقبل المفتاح، تأكد منه ومن الاتصال');
-    try { localStorage.setItem(HQK, m[1]); } catch (e) {}
-    closeAllSheets(); toast('فُعّلت لوحة المنظِّم على هذا الجهاز'); A.settings && A.settings();
+    const m = val('hqKeyIn').trim().match(/([A-Za-z0-9]{12,64})\s*$/);
+    if (!m || !(await hqTryKey(m[1]))) toast('لم يُقبل المفتاح، تأكد منه ومن الاتصال');
   },
   hqForget() { try { localStorage.removeItem(HQK); } catch (e) {} HQS = null; closeAllSheets(); toast('أُزيلت اللوحة من هذا الجهاز'); },
   segPick(d, el) { $$('button', el.parentElement).forEach(b => b.setAttribute('aria-pressed', String(b === el))); if (el.parentElement.id === 'jCat') {} },
@@ -5072,6 +5069,15 @@ async function hqLoad(quiet) {
   } catch (e) { HQS = { error: true }; }
   const b = $('#hqBody'); if (b) b.innerHTML = hqBody();
   const w = $('#hqWrap'); if (w) w.innerHTML = hqBox();
+}
+async function hqTryKey(k) {
+  if (!HQ.url) return false;
+  let ok = false;
+  try { const r = await fetch(HQ.url + '?key=' + encodeURIComponent(k)); const j = await r.json(); ok = !!(j && j.totals); } catch (e) {}
+  if (!ok) return false;
+  try { localStorage.setItem(HQK, k); } catch (e) {}
+  closeAllSheets(); toast('فُعّلت لوحة المنظِّم على هذا الجهاز'); A.settings();
+  return true;
 }
 function hqActivate() {
   const m = location.hash.match(/^#hq=([A-Za-z0-9]{12,64})$/);
