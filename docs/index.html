@@ -1381,6 +1381,27 @@ button.dtl-n{border:0;background:none;font:inherit;cursor:pointer;color:inherit}
 .jvo{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--gold-ink);font-weight:700}
 .id-t[data-act]{cursor:pointer}
 svg.i.flip{transform:scaleX(-1)}
+#micFab{position:fixed;left:16px;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(150deg,#2c6a55,#173f33);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(18,63,53,.7),inset 0 1px 0 rgba(255,255,255,.22);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#micFab[hidden]{display:none}
+#micFab svg{stroke:#fff;width:24px;height:24px}
+#micFab:active{transform:scale(.94)}
+#micFab span{position:absolute;bottom:calc(100% + 8px);background:#B6452C;color:#fff;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
+#micFab span:empty{display:none}
+#micFab.rec{background:#B6452C;transform:scale(1.12)}
+#micFab.rec::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(182,69,44,.55);animation:micp 1.2s ease-out infinite}
+@keyframes micp{from{transform:scale(.92);opacity:1}to{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){#micFab.rec::before{animation:none}}
+html.is-desk #micFab{left:28px;bottom:28px}
+body.fab-on .toast{bottom:calc(var(--nav-h) + 86px + env(safe-area-inset-bottom))}
+body.fab-on{padding-bottom:calc(var(--nav-h) + 86px + env(safe-area-inset-bottom))}
+.qrec{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;border-radius:22px;background:var(--soft)}
+.qrec .dc-wave{width:100%;height:48px;justify-content:center}
+.qrec-b{width:74px;height:74px;border-radius:50%;border:0;background:linear-gradient(150deg,#2c6a55,#173f33);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 24px -12px rgba(18,63,53,.8)}
+.qrec-b svg{stroke:#fff;width:30px;height:30px}
+.qrec-b.on{background:#B6452C}
+.qrec-b .rec-dot{width:18px;height:18px;border-radius:5px;animation:none}
+.qrec b{font-size:15px}
+.dgr .st.lk{border:0;color:#fff;font:inherit;font-size:12px;cursor:pointer;margin-inline-start:6px;background:rgba(255,255,255,.28)}
 </style>
 </head>
 <body>
@@ -1463,7 +1484,7 @@ svg.i.flip{transform:scaleX(-1)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.3';
+const APP_VERSION = '6.4';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1666,7 +1687,7 @@ function normProject(p) {
     stages: (p.stages || []).map(normStage),
     reportAt: validIso(p.reportAt) ? p.reportAt : '',
     obstacles: (p.obstacles || []).map(normObs),
-    chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ' })),
+    chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ', voice: normVoice(c.voice) })),
     juthadat: (p.juthadat || []).map(j => ({ id: j.id || uid('j'), category: CATS.includes(j.category) ? j.category : 'نقل حرفي', text: String(j.text || ''), source: String(j.source || ''), sourceId: j.sourceId || '', location: String(j.location || ''), chapterIds: Array.isArray(j.chapterIds) ? j.chapterIds.filter(Boolean) : (j.chapterId ? [j.chapterId] : []), createdAt: j.createdAt || Date.now(), voice: normVoice(j.voice), note: String(j.note || '') })),
     evals: Array.isArray(p.evals) ? p.evals.slice(-60) : [], share: p.share && p.share.fileId ? p.share : null,
     ease: p.ease && validIso(p.ease.until) ? { until: p.ease.until, f: clamp(num(p.ease.f) || .6, .3, 1), from: validIso(p.ease.from) ? p.ease.from : '' } : null,
@@ -1681,6 +1702,7 @@ function normStudent(s) {
     deadline: validIso(s.deadline) ? s.deadline : '', registrationDate: validIso(s.registrationDate) ? s.registrationDate : '',
     notes: String(s.notes || ''), reportSeen: validIso(s.reportSeen) ? s.reportSeen : '', archived: !!s.archived, rel: s.rel === 'adv' ? 'adv' : 'sup', plan: (s.plan || []).map(normPStep), stages: (s.stages || []).map(normStage), obstacles: (s.obstacles || []).map(normObs), lastReport: s.lastReport || null, reportHistory: Array.isArray(s.reportHistory) ? s.reportHistory.slice(-20) : [],
     ideaChecks: (s.ideaChecks || []).filter(c => validIso(c.date)).map(c => ({ date: c.date, title: String(c.title || ''), pct: clamp(num(c.pct), 0, 100), sc: c.sc || {} })),
+    voice: normVoice(s.voice),
     demo: !!s.demo
   };
 }
@@ -1792,6 +1814,7 @@ function closeSheet() {
   const ov = sheetStack.pop();
   if (!ov) return;
   if (typeof DASH !== 'undefined' && DASH && ov === DASH.ov) { DASH.ov = null; voiceStop(); voicePause(); }
+  if (ov.dataset.mic && typeof VO !== 'undefined' && VO.rec && VO.owner && VO.owner.sheet) voiceStop();
   ov.classList.remove('open');
   setTimeout(() => ov.remove(), 200);
 }
@@ -3080,6 +3103,7 @@ function render() {
   html = html.replace(/<div class="page-title">([^<]+)<\/div>/, (m, t) => PAGE_SUB[t] ? `<div class="ph-t"><h1 class="page-title">${t}</h1><div class="page-sub">${PAGE_SUB[t]}</div></div>` : m);
   app.innerHTML = demoBanner() + html;
   if (typeof DASH !== 'undefined' && DASH && DASH.ov) dashRefresh();
+  if (typeof FAB !== 'undefined' && FAB) { micInit(); micSync(); }
   updateTimerUI();
   bindSlog();
   if (state.onboarded && state.role === 'researcher' && state.ui.tab === 'today') setTimeout(checkWins, 120);
@@ -3249,7 +3273,7 @@ function viewPlan() {
   const chapters = p.chapters.length ? p.chapters.map((ch, i) => {
     const w = chapterWritten(p, ch), pr = ch.target ? clamp(w / ch.target * 100, 0, 100) : 0;
     const scls = ch.status === 'مكتمل' ? 'b-good' : ch.status === 'لم يبدأ' ? 'b-neutral' : ch.status === 'قيد المراجعة' ? 'b-gold' : 'b-warn';
-    return `<div class="item wrapm tap lvl-${LEVEL_DEPTH[ch.level] || 0}" data-act="editCh" data-id="${ch.id}" role="button" tabindex="0" aria-label="تعديل «${esc(ch.title)}»"><div class="item-main"><div class="row" style="gap:6px"><span class="badge b-neutral">${ch.level}</span><span class="item-t">${esc(ch.title)}</span></div><div class="row xs muted" style="margin-top:4px"><span class="badge ${scls}">${ch.status}</span>${ch.target ? `<span>${ar(w)} من ${cw(ch.target, W.page)}</span>` : (w ? `<span>${cw(w, W.page)}</span>` : '')}${ch.level === 'باب' ? '' : (() => { const n = jCount(p, ch.id); return `<span class="jcount ${n ? '' : 'none'}">${n ? cw(n, W.juth) : 'لا جذاذات بعد'}</span>`; })()}</div>${ch.target ? `<div class="bar thin"><div class="fill" style="width:${pr}%"></div></div>` : ''}</div></div>`;
+    return `<div class="item wrapm tap lvl-${LEVEL_DEPTH[ch.level] || 0}" data-act="${ch.level === 'باب' ? 'editCh' : 'chOpen'}" data-id="${ch.id}" role="button" tabindex="0" aria-label="${ch.level === 'باب' ? 'تعديل' : 'لوحة'} «${esc(ch.title)}»"><div class="item-main"><div class="row" style="gap:6px"><span class="badge b-neutral">${ch.level}</span><span class="item-t">${esc(ch.title)}</span></div><div class="row xs muted" style="margin-top:4px"><span class="badge ${scls}">${ch.status}</span>${ch.target ? `<span>${ar(w)} من ${cw(ch.target, W.page)}</span>` : (w ? `<span>${cw(w, W.page)}</span>` : '')}${ch.level === 'باب' ? '' : (() => { const n = jCount(p, ch.id); return `<span class="jcount ${n ? '' : 'none'}">${n ? cw(n, W.juth) : 'لا جذاذات بعد'}</span>`; })()}</div>${ch.target ? `<div class="bar thin"><div class="fill" style="width:${pr}%"></div></div>` : ''}</div></div>`;
   }).join('') : `<div class="empty small">قسّم رسالتك إلى أبواب وفصول ومباحث، وحدّد لكل منها عدد صفحاته.</div>`;
   const ms = p.milestones.length ? p.milestones.map((m, i) => {
     const late = !m.done && validIso(m.due) && dnum(m.due) < dnum(today());
@@ -3332,7 +3356,7 @@ function viewJuth() {
   if (q) items = items.filter(j => (plainInline(j.text) + ' ' + citeOf(j)).includes(q));
   const chOpts = `<option value="">كل المباحث</option>` + p.chapters.map(c => `<option value="${c.id}" ${u.jch === c.id ? 'selected' : ''}>${esc(c.level + ': ' + c.title)}</option>`).join('');
   const srcOpts = `<option value="">كل المصادر</option>` + state.sources.map(s => `<option value="${s.id}" ${u.jsrc === s.id ? 'selected' : ''}>${esc(s.title)}</option>`).join('');
-  const jcard = j => { const chs = p.chapters.filter(c => jIn(j, c.id)), chTxt = chs.length ? esc(chs[0].title) + (chs.length > 1 ? ` <b>و${ar(chs.length - 1)} ${chs.length - 1 === 1 ? 'موضع آخر' : 'مواضع أخرى'}</b>` : '') : ''; return `<div class="jcard" data-cat="${esc(j.category)}"><div class="between"><div class="row" style="gap:6px"><span class="jnum" title="رقم الجذاذة">${ar(jNum(p, j))}</span><span class="badge ${j.category === 'نقل حرفي' ? 'b-good' : j.category === 'تلخيص' ? 'b-gold' : 'b-neutral'}">${j.category}</span>${chTxt ? `<span class="xs muted jch-t">${ic('plan', 'sm')} ${chTxt}</span>` : ''}${(j.voice || []).length ? `<span class="jvo" title="تأملات مسجّلة">${ic('mic', 'sm')}${ar(j.voice.length)}</span>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="copyJ" data-id="${j.id}" aria-label="نسخ مع التوثيق">${ic('copy', 'sm')}</button><button class="btn icon ghost" data-act="editJ" data-id="${j.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delJ" data-id="${j.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div><div class="jtext" data-act="jOpen" data-id="${j.id}" role="button" tabindex="0" title="افتح لوحتها">${j.category === 'نقل حرفي' ? '«' + fmtInline(j.text) + '»' : fmtInline(j.text)}</div>${j.category !== 'تعليق الباحث' || j.source || j.sourceId ? `<div class="jcite"><b>المصدر:</b> ${esc(citeOf(j))}</div>` : ''}</div>`; };
+  const jcard = j => { const chs = p.chapters.filter(c => jIn(j, c.id)), chTxt = chs.length ? esc(chs[0].title) + (chs.length > 1 ? ` <b>و${ar(chs.length - 1)} ${chs.length - 1 === 1 ? 'موضع آخر' : 'مواضع أخرى'}</b>` : '') : ''; return `<div class="jcard" data-cat="${esc(j.category)}"><div class="between"><div class="row" style="gap:6px"><span class="jnum" title="رقم الجذاذة">${ar(jNum(p, j))}</span><span class="badge ${j.category === 'نقل حرفي' ? 'b-good' : j.category === 'تلخيص' ? 'b-gold' : 'b-neutral'}">${j.category}</span>${chTxt ? `<span class="xs muted jch-t">${ic('plan', 'sm')} ${chTxt}</span>` : ''}${(j.voice || []).length ? `<span class="jvo" title="تأملات مسجّلة">${ic('mic', 'sm')}${ar(j.voice.length)}</span>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="copyJ" data-id="${j.id}" aria-label="نسخ مع التوثيق">${ic('copy', 'sm')}</button><button class="btn icon ghost" data-act="editJ" data-id="${j.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delJ" data-id="${j.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div><div class="jtext" data-act="jOpen" data-id="${j.id}" role="button" tabindex="0" title="افتح لوحتها">${!plainInline(j.text).trim() && (j.voice || []).length ? `<span class="muted">${ic('mic', 'sm')} تأمل صوتي (${mmss(j.voice[0].dur)})، المسه لتستمع إليه وتكتبه</span>` : j.category === 'نقل حرفي' ? '«' + fmtInline(j.text) + '»' : fmtInline(j.text)}</div>${j.category !== 'تعليق الباحث' || j.source || j.sourceId ? `<div class="jcite"><b>المصدر:</b> ${esc(citeOf(j))}</div>` : ''}</div>`; };
   const wait = !u.jch && p.chapters.length ? items.filter(j => !(j.chapterIds || []).some(id => p.chapters.some(c => c.id === id))) : [], rest = items.filter(j => !wait.includes(j));
   const list = items.length ? (wait.length ? `<div class="jwait"><div class="jw-h"><b>تنتظر موضعها في خطتك</b><span>${cw(wait.length, W.juth)} لم تحدّد أين ستستعملها. المس ${ic('edit', 'sm')} واختر موضعها.</span></div>${wait.map(jcard).join('<div style="height:10px"></div>')}</div>` : '') + rest.map(jcard).join('<div style="height:10px"></div>') : `<div class="empty">${p.juthadat.length ? 'لا جذاذات تطابق البحث.' : 'لا جذاذات بعد. احفظ هنا ما تنقله وما تلخصه وما تعلّق به، مفصولًا بعضه عن بعض.'}</div>`;
   return `${projectChips()}
@@ -3458,7 +3482,10 @@ var VO = { rec: null, chunks: [], stream: null, ctx: null, an: null, t0: 0, pk: 
 function voiceOwner(o) {
   if (!o) return null;
   if (o.k === 'j') { for (const p of state.projects) { const j = p.juthadat.find(x => x.id === o.id); if (j) return j; } return null; }
-  return state.ideas.find(x => x.id === o.id) || null;
+  if (o.k === 'c') return chFind(o.id)[1];
+  if (o.k === 's') return state.students.find(x => x.id === o.id) || null;
+  if (o.k === 'i') return state.ideas.find(x => x.id === o.id) || null;
+  return null;
 }
 function downsample(a, n) { if (!a.length) return []; const out = []; for (let i = 0; i < n; i++) { const s = Math.floor(i * a.length / n), e = Math.max(s + 1, Math.floor((i + 1) * a.length / n)); let m = 0; for (let k = s; k < e && k < a.length; k++) m = Math.max(m, a[k]); out.push(clamp(Math.round(m), 1, 9)); } return out; }
 async function voiceStart(o) {
@@ -3480,9 +3507,15 @@ async function voiceStart(o) {
     VO.pk.push(lv);
     const el = $('#voLive'); if (el) el.innerHTML = VO.pk.slice(-44).map(v => `<i style="--h:${Math.round(v)}"></i>`).join('');
     const tm = $('#voTime'); if (tm) tm.textContent = mmss((Date.now() - VO.t0) / 1000);
+    const mt = $('#micT'); if (mt && VO.owner && VO.owner.fab) mt.textContent = mmss((Date.now() - VO.t0) / 1000);
     if (Date.now() - VO.t0 > 600000) voiceStop();
   }, 130);
-  haptic(); dashRefresh();
+  haptic(); voUi();
+}
+function voUi() {
+  dashRefresh(); if (typeof micSync === 'function') micSync();
+  const q = $('.qrec'); if (q) q.outerHTML = qrecHtml();
+  if (!dashAlive() && state.role === 'supervisor' && state.ui.studentId) { const y = scrollY; render(); scrollTo(0, y); }
 }
 function voiceStop() { if (!VO.rec) return; clearInterval(VO.tick); try { if (VO.rec.state !== 'inactive') VO.rec.stop(); else voiceSave(); } catch (e) { voiceSave(); } }
 async function voiceSave() {
@@ -3491,30 +3524,32 @@ async function voiceSave() {
   if (VO.stream) VO.stream.getTracks().forEach(t => t.stop()); try { VO.ctx && VO.ctx.close(); } catch (e) {}
   const blob = new Blob(VO.chunks, { type }), pk = downsample(VO.pk, 40);
   Object.assign(VO, { rec: null, chunks: [], stream: null, ctx: null, an: null, owner: null });
-  if (dur < 1 || !blob.size) { toast('التسجيل أقصر من أن يُحفظ'); dashRefresh(); return; }
+  if (dur < 1 || !blob.size) { toast('التسجيل أقصر من أن يُحفظ'); voUi(); return; }
   const id = uid('vo');
-  try { await IDB.set('aud:' + id, blob); } catch (e) { toast('تعذّر حفظ التسجيل على هذا الجهاز'); dashRefresh(); return; }
-  const it = voiceOwner(o); if (!it) { dashRefresh(); return; }
-  it.voice = (it.voice || []).concat([{ id, at: Date.now(), dur: Math.round(dur), pk }]);
-  save(); haptic('success'); toast('حُفظ تسجيلك على جهازك'); render();
+  try { await IDB.set('aud:' + id, blob); } catch (e) { toast('تعذّر حفظ التسجيل على هذا الجهاز'); voUi(); return; }
+  const it = voiceAttach(o, { id, at: Date.now(), dur: Math.round(dur), pk }); if (!it) { voUi(); return; }
+  save(); haptic('success');
+  if (o.sheet) { const top = sheetStack[sheetStack.length - 1]; if (top && top.dataset.mic) closeSheet(); }
+  render(); voUi();
+  if (o.after) o.after(it); else toast('حُفظ تسجيلك على جهازك');
 }
 async function voicePlay(id) {
   if (VO.rec) return;
-  if (VO.playing === id && VO.audio) { if (VO.audio.paused) VO.audio.play().catch(() => {}); else VO.audio.pause(); dashRefresh(); return; }
+  if (VO.playing === id && VO.audio) { if (VO.audio.paused) VO.audio.play().catch(() => {}); else VO.audio.pause(); voUi(); return; }
   voicePause();
   let b = null; try { b = await IDB.get('aud:' + id); } catch (e) {}
   if (!b) { toast('هذا التسجيل محفوظ على جهاز آخر، فاستمع إليه هناك'); return; }
   VO.url = URL.createObjectURL(b); VO.audio = new Audio(VO.url); VO.playing = id;
   VO.audio.ontimeupdate = () => { const el = $(`[data-vo="${id}"] .vo-bar`); if (el && VO.audio && VO.audio.duration > 0 && isFinite(VO.audio.duration)) el.style.setProperty('--p', (VO.audio.currentTime / VO.audio.duration).toFixed(3)); };
-  VO.audio.onended = () => { voicePause(); dashRefresh(); };
-  VO.audio.onpause = () => dashRefresh();
+  VO.audio.onended = () => { voicePause(); voUi(); };
+  VO.audio.onpause = () => voUi();
   try { await VO.audio.play(); } catch (e) { toast('تعذّر تشغيل التسجيل'); voicePause(); }
-  dashRefresh();
+  voUi();
 }
 function voicePause() { if (VO.audio) { VO.audio.onpause = VO.audio.onended = VO.audio.ontimeupdate = null; try { VO.audio.pause(); } catch (e) {} } if (VO.url) URL.revokeObjectURL(VO.url); Object.assign(VO, { audio: null, url: '', playing: '' }); }
 async function voiceGc() {
   try {
-    const keep = new Set(); state.projects.forEach(p => p.juthadat.forEach(j => (j.voice || []).forEach(v => keep.add('aud:' + v.id)))); state.ideas.forEach(x => (x.voice || []).forEach(v => keep.add('aud:' + v.id)));
+    const keep = new Set(); state.projects.forEach(p => p.juthadat.forEach(j => (j.voice || []).forEach(v => keep.add('aud:' + v.id)))); state.ideas.forEach(x => (x.voice || []).forEach(v => keep.add('aud:' + v.id))); state.projects.forEach(p => p.chapters.forEach(c => (c.voice || []).forEach(v => keep.add('aud:' + v.id)))); state.students.forEach(x => (x.voice || []).forEach(v => keep.add('aud:' + v.id)));
     const ks = await IDB.keys(); for (const k of ks) if (String(k).startsWith('aud:') && !keep.has(k)) await IDB.del(k);
   } catch (e) {}
 }
@@ -3549,8 +3584,8 @@ function dashLine(pts, opt = {}) { // pts: [{x:0..1, y:0..1, lab?}]
   return `<svg class="ln" viewBox="0 0 ${Wd} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dgFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${[0, .5, 1].map(g => `<line class="g" x1="0" x2="${Wd}" y1="${(8 + g * (H - 22)).toFixed(1)}" y2="${(8 + g * (H - 22)).toFixed(1)}"/>`).join('')}<path class="a" d="${area}"/><path class="l" d="${line}"/>${m ? `<circle class="m" cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5"/><rect class="tag" x="${clamp(mx - 26, 0, Wd - 52).toFixed(1)}" y="${Math.max(0, my - 26).toFixed(1)}" width="52" height="17" rx="8.5"/><text class="tagt" x="${clamp(mx, 26, Wd - 26).toFixed(1)}" y="${(Math.max(0, my - 26) + 12).toFixed(1)}" text-anchor="middle">${opt.markLab || ''}</text>` : ''}${(opt.xl || []).map(l => `<text x="${(l.x * Wd).toFixed(1)}" y="${H - 2}" text-anchor="middle">${l.t}</text>`).join('')}</svg>`;
 }
 function dashOpen(k, id) {
-  voicePause(); DASH.note = false;
-  const ov = openSheet(k === 'j' ? 'لوحة الجذاذة' : 'لوحة الفكرة', '<div class="dg"></div>', '<div class="ddock"></div>');
+  voicePause(); DASH.note = false; DASH.back = null;
+  const ov = openSheet(k === 'j' ? 'لوحة الجذاذة' : k === 'c' ? 'لوحة المبحث' : 'لوحة الفكرة', '<div class="dg"></div>', '<div class="ddock"></div>');
   ov.classList.add('dashov'); $('.sheet', ov).classList.add('dash');
   Object.assign(DASH, { ov, k, id }); dashRefresh();
   const sb = $('.sheet', ov); if (sb) sb.scrollTop = 0;
@@ -3559,7 +3594,7 @@ function dashAlive() { return DASH.ov && document.body.contains(DASH.ov) && shee
 function dashRefresh() {
   if (!dashAlive()) return;
   const body = $('.sheet-body', DASH.ov), foot = $('.ddock', DASH.ov);
-  const r = DASH.k === 'j' ? jDash(DASH.id) : ideaDash(DASH.id);
+  const r = DASH.k === 'j' ? jDash(DASH.id) : DASH.k === 'c' ? chDash(DASH.id) : ideaDash(DASH.id);
   if (!r) { closeSheet(); return; }
   body.innerHTML = r.body; if (foot) foot.innerHTML = r.dock;
   const t = $('.sheet-title', DASH.ov); if (t) t.textContent = r.title;
@@ -3609,7 +3644,7 @@ function jDash(id) {
     const pts = Array.from({ length: N + 1 }, (_, i) => { const t = t0 + span * i / N; return { x: i / N, y: inCh.filter(x => x.createdAt <= t).length / inCh.length }; });
     const mi = Math.round((j.createdAt - t0) / span * N);
     const vs = inCh.flatMap(x => x.voice || []).sort((a, b) => a.at - b.at).slice(-36), mxd = Math.max(1, ...vs.map(v => v.dur));
-    green = `<div class="dgr"><div><small class="e">موضعها في رسالتك${chs.length > 1 ? '، ولها ' + cw(chs.length - 1, { one: 'موضع آخر', two: 'موضعان آخران', few: 'مواضع أخرى', many: 'موضعًا آخر', sing: 'موضع' }) : ''}</small><h3>${esc(ch.level)}: ${esc(ch.title)}</h3><span class="st">${esc(ch.status)}</span></div>
+    green = `<div class="dgr"><div><small class="e">موضعها في رسالتك${chs.length > 1 ? '، ولها ' + cw(chs.length - 1, { one: 'موضع آخر', two: 'موضعان آخران', few: 'مواضع أخرى', many: 'موضعًا آخر', sing: 'موضع' }) : ''}</small><h3>${esc(ch.level)}: ${esc(ch.title)}</h3><span class="st">${esc(ch.status)}</span><button class="st lk" data-act="dashTo" data-k="c" data-id="${ch.id}">لوحة المبحث</button></div>
       <div class="nums"><div><b>${ar(inCh.length)}</b><span>${inCh.length === 1 ? 'جذاذة في هذا الموضع' : 'جذاذات في هذا الموضع'}</span></div><div><b>${ar(same)}</b><span>غيرها من المصدر نفسه</span></div></div>
       <div class="chart"><div class="ch-h"><span>نمو مادة الموضع</span><span>${fmtShort(isoMs(t0))} ← اليوم</span></div>${dashLine(pts, { mark: clamp(mi, 0, N), markLab: 'هذه' })}</div>
       <div class="acts"><button class="btn" data-act="dashChJ" data-id="${ch.id}">اعرض مادة الموضع</button><button class="dc-rnd" data-act="exportChJ" data-id="${ch.id}" aria-label="صدّر مادة الموضع إلى Word" title="صدّر مادة الموضع إلى Word">${ic('word', 'sm')}</button></div>
@@ -3619,7 +3654,7 @@ function jDash(id) {
     green = `<div class="dgr"><div><small class="e">موضعها في رسالتك</small><h3>لم تحدّد موضعها بعد</h3></div><p>اختر المبحث الذي ستستعملها فيه، فتظهر هنا مادة ذلك الموضع ونموّها، وتصدّرها إلى Word حين تبدأ الكتابة.</p><div class="acts"><button class="btn" data-act="editJ" data-id="${j.id}">اختر موضعها</button></div></div>`;
   }
   const L = p.juthadat.slice().sort((a, b) => b.createdAt - a.createdAt), i = L.indexOf(j);
-  const dock = `<button data-act="dashGo" data-id="${i > 0 ? L[i - 1].id : ''}" ${i > 0 ? '' : 'disabled'}>${ic('back', 'sm')} الأحدث</button><span>${ar(i + 1)} من ${ar(L.length)}</span><button data-act="dashGo" data-id="${i < L.length - 1 ? L[i + 1].id : ''}" ${i < L.length - 1 ? '' : 'disabled'}>الأقدم ${ic('back', 'sm flip')}</button>`;
+  const dock = DASH.back ? `<button data-act="dashBack">${ic('back', 'sm')} رجوع إلى لوحة المبحث</button>` : `<button data-act="dashGo" data-id="${i > 0 ? L[i - 1].id : ''}" ${i > 0 ? '' : 'disabled'}>${ic('back', 'sm')} الأحدث</button><span>${ar(i + 1)} من ${ar(L.length)}</span><button data-act="dashGo" data-id="${i < L.length - 1 ? L[i + 1].id : ''}" ${i < L.length - 1 ? '' : 'disabled'}>الأقدم ${ic('back', 'sm flip')}</button>`;
   return { title: 'الجذاذة ' + ar(n), dock, body: `<div class="dg"><div class="dg-l">${idc}${voiceCard({ k: 'j', id: j.id }, j, 'تأمّلك بصوتك', 'قل لماذا نقلتها، وأين تضعها')}${cite}</div><div class="dg-c">${stats}${stage}${tl}</div><div class="dg-r">${green}</div></div>` };
 }
 
@@ -3659,6 +3694,155 @@ function ideaDash(id) {
   const L = state.ideas.slice().sort((a, b) => b.createdAt - a.createdAt), i = L.indexOf(x);
   const dock = `<button data-act="dashGo" data-id="${i > 0 ? L[i - 1].id : ''}" ${i > 0 ? '' : 'disabled'}>${ic('back', 'sm')} الأحدث</button><span>${ar(i + 1)} من ${ar(L.length)}</span><button data-act="dashGo" data-id="${i < L.length - 1 ? L[i + 1].id : ''}" ${i < L.length - 1 ? '' : 'disabled'}>الأقدم ${ic('back', 'sm flip')}</button>`;
   return { title: 'لوحة الفكرة', dock, body: `<div class="dg"><div class="dg-l">${idc}${voiceCard({ k: 'i', id: x.id }, x, 'اشرحها بصوتك', 'سجّل ما في ذهنك عنها قبل أن يفوت')}${prob}</div><div class="dg-c">${stats}${stage}${tl}</div><div class="dg-r">${green}</div></div>` };
+}
+
+
+/* ---------- لوحة المبحث ---------- */
+function chFind(id) { for (const p of state.projects) { const c = p.chapters.find(x => x.id === id); if (c) return [p, c]; } return [null, null]; }
+const chWritten = (p, c) => num(c.baseline) + sum(p.log.filter(e => e.chapterId === c.id), e => e.written);
+function chChecks(p, c) {
+  const J = p.juthadat.filter(j => jIn(j, c.id)), srcs = new Set(J.map(j => j.sourceId || j.source).filter(Boolean)), w = chWritten(p, c);
+  const hasC = J.some(j => j.category === 'تعليق الباحث' || (j.voice || []).length || (j.note || '').trim()) || (c.voice || []).length > 0;
+  const started = c.status !== 'لم يبدأ' || w > 0, reached = c.status === 'قيد المراجعة' || c.status === 'مكتمل' || (c.target > 0 && w >= c.target);
+  return [
+    { k: 'mat', t: 'جذاذاته', ok: J.length >= 3, v: J.length ? ar(J.length) : '—', act: 'chJuthNew', id: c.id, tip: 'ثلاث جذاذات على الأقل' },
+    { k: 'src', t: 'مصادره', ok: srcs.size >= 2, v: srcs.size ? ar(srcs.size) : '—', act: 'chJuthNew', id: c.id, tip: 'مصدران فأكثر' },
+    { k: 'thk', t: 'رأيك فيه', ok: hasC, v: hasC ? 'مقيّد' : '—', act: 'voRec', id: '', tip: 'تعليقك أو تأملك المسجّل' },
+    { k: 'wr', t: 'كتابته', ok: started, v: w ? ar(w) + ' ص' : 'لم تبدأ', act: 'exportChJ', id: c.id },
+    { k: 'tg', t: 'المستهدف', ok: reached, v: c.target ? ar(Math.min(100, Math.round(w / c.target * 100))) + '٪' : 'غير محدد', act: 'editCh', id: c.id }
+  ];
+}
+function chDash(id) {
+  const [p, c] = chFind(id); if (!c) return null;
+  const J = p.juthadat.filter(j => jIn(j, c.id)).sort((a, b) => b.createdAt - a.createdAt), K = chChecks(p, c), w = chWritten(p, c);
+  const pc = c.status === 'مكتمل' ? 100 : Math.round(K.filter(x => x.ok).length / K.length * 100), miss = K.find(x => !x.ok);
+  const fix = { mat: 'اجمع له ثلاث جذاذات', src: 'انقل له من مصدر ثانٍ', thk: 'سجّل رأيك في مادته', wr: 'ابدأ كتابته من مادته', tg: 'أكمل صفحاته المستهدفة' };
+  const verdict = pc === 100 ? 'مكتمل' : !K[0].ok ? 'يجمع مادته' : !K[3].ok ? 'مادته تكاد تكفي للكتابة' : 'يُكتب الآن';
+  const vAll = J.flatMap(j => j.voice || []).concat(c.voice || []), cats = CATS.map(k => [k, J.filter(j => j.category === k).length]).filter(x => x[1]);
+  const lastLog = p.log.filter(e => e.chapterId === c.id).sort((a, b) => a.date < b.date ? 1 : -1)[0];
+  const idc = `<div class="dc dc-idc"><div class="dc-id"><div class="dc-av">${ic('plan')}</div><div style="min-width:0"><div class="dc-nm">${esc(c.title)}</div><div class="dc-sub">${esc(c.level)}</div></div></div>
+    <div class="dc-tags"><span>${esc(c.status)}</span><span>${c.target ? 'المستهدف ' + cw(c.target, W.page) : 'بلا مستهدف'}</span></div>
+    <div class="dc-meta"><div><small>آخر صفحات له</small><b>${lastLog ? fmtShort(lastLog.date) : '—'}</b></div><div><small>حاله</small><b style="color:${pc === 100 ? 'var(--forest)' : 'var(--gold-ink)'}">${verdict}</b></div></div></div>`;
+  const rows = J.slice(0, 6).map(j => `<button class="vo-row" style="border:0;width:100%;text-align:right;cursor:pointer;font:inherit;color:inherit" data-act="dashSub" data-id="${j.id}"><span class="vo-pl" style="background:var(--paper)">${(j.voice || []).length ? ic('mic', 'sm') : ar(jNum(p, j))}</span><span class="vo-m"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(plainInline(j.text).slice(0, 60)) || 'تأمل صوتي'}</b><span class="vo-off">${esc(j.category)}</span></span></button>`).join('');
+  const mat = `<div class="dc dc-cite"><div class="dc-h"><div><b>جذاذاته</b><small>${cats.length ? cats.map(([k, n]) => k + ' ' + ar(n)).join(' · ') : 'لم تقيّد له جذاذة بعد'}</small></div><button class="dc-rnd" data-act="exportChJ" data-id="${c.id}" ${J.length ? '' : 'disabled'} aria-label="صدّر مادته إلى Word">${ic('word', 'sm')}</button></div>
+    ${rows ? `<div class="vo-list">${rows}</div>${J.length > 6 ? `<button class="linkbtn" data-act="chJuth" data-id="${c.id}" style="margin-top:6px">وغيرها ${cw(J.length - 6, W.juth)}</button>` : ''}` : ''}
+    <div class="dc-act"><button class="btn soft" style="flex:1" data-act="chJuthNew" data-id="${c.id}">${ic('plus', 'sm')} جذاذة له</button></div></div>`;
+  const stats = `<div class="ds"><div><small>جذاذاته</small><b>${ar(J.length)}</b></div><div><small>مصادره</small><b>${ar(new Set(J.map(j => j.sourceId || j.source).filter(Boolean)).size)}</b></div><div><small>صفحاته</small><b>${ar(w)}</b>${c.target ? `<span>من ${ar(c.target)}</span>` : ''}</div><div><small>تأملاته</small><b>${ar(vAll.length)}</b></div></div>`;
+  const inner = `<small>نضج المبحث</small><b>${ar(pc)}٪</b><span>${verdict}</span>${miss && pc < 100 ? `<button class="lnk" data-act="${miss.act}" data-id="${miss.id}">${fix[miss.k]}</button>` : ''}`;
+  const tools = [{ act: 'editCh', id: c.id, i: 'edit', t: 'عدّله' }, { act: 'chJuthNew', id: c.id, i: 'plus', t: 'جذاذة له' }, { act: 'exportChJ', id: c.id, i: 'word', t: 'صدّر مادته إلى Word' }, { act: 'chJuth', id: c.id, i: 'cards', t: 'اعرض جذاذاته في الحقيبة' }];
+  const stage = `<div class="dc dc-stage" style="padding:10px"><div class="dstage">${dashRing(pc, inner)}${dashBubs(K)}${dashTools(tools)}</div></div>`;
+  const tl = dashTl('مسيرة المبحث', [
+    { t: 'جُمعت مادته', ok: K[0].ok || c.status === 'مكتمل', d: J.length ? cw(J.length, W.juth) : '', act: K[0].ok ? '' : 'chJuthNew', id: c.id },
+    { t: 'بدأت كتابته', ok: K[3].ok || c.status === 'مكتمل', d: w ? cw(w, W.page) : '', act: K[3].ok ? '' : 'exportChJ', id: c.id },
+    { t: 'بلغ المستهدف', ok: K[4].ok || c.status === 'مكتمل', d: c.target ? ar(c.target) + ' ص' : '', act: K[4].ok ? '' : 'editCh', id: c.id },
+    { t: 'في المراجعة', ok: c.status === 'قيد المراجعة' || c.status === 'مكتمل', act: 'editCh', id: c.id },
+    { t: 'اكتمل', ok: c.status === 'مكتمل', act: c.status === 'مكتمل' ? '' : 'editCh', id: c.id }
+  ]);
+  const L0 = p.log.filter(e => e.chapterId === c.id && e.written).sort((a, b) => a.date < b.date ? -1 : 1);
+  let chart = `<p>اختر هذا المبحث حين تسجّل صفحاتك في «اليوم»، فيظهر هنا منحنى كتابته يومًا بيوم.</p>`;
+  if (L0.length) {
+    const d0 = dnum(L0[0].date), d1 = Math.max(d0 + 1, dnum(today())), top = Math.max(c.target || 0, w, 1); let acc = num(c.baseline);
+    const pts = [{ x: 0, y: acc / top }].concat(L0.map(e => { acc += e.written; return { x: (dnum(e.date) - d0) / (d1 - d0), y: acc / top }; }));
+    if (pts[pts.length - 1].x < 1) pts.push({ x: 1, y: acc / top });
+    chart = `<div class="chart"><div class="ch-h"><span>صفحاته يومًا بيوم</span><span>${c.target ? 'من ' + cw(c.target, W.page) : ''}</span></div>${dashLine(pts, { mark: pts.length - 1, markLab: ar(w) + ' ص', xl: [{ x: .08, t: fmtShort(L0[0].date) }, { x: .92, t: 'اليوم' }] })}</div>`;
+  }
+  const wk = Array.from({ length: 12 }, (_, i) => { const a = Date.now() - (12 - i) * 7 * 864e5, b = a + 7 * 864e5; return J.filter(j => j.createdAt >= a && j.createdAt < b).length; }), mx = Math.max(1, ...wk);
+  const green = `<div class="dgr"><div><small class="e">صفحات المبحث</small><h3>${ar(w)}${c.target ? ' من ' + ar(c.target) : ''} ${w === 1 ? 'صفحة' : 'صفحات'}</h3><span class="st">${esc(c.status)}</span></div>
+    <div class="nums"><div><b>${c.target ? ar(Math.min(100, Math.round(w / c.target * 100))) + '٪' : '—'}</b><span>من المستهدف</span></div><div><b>${ar(J.length)}</b><span>${J.length === 1 ? 'جذاذة تنتظرك' : 'جذاذات تنتظرك'}</span></div></div>
+    ${chart}
+    <div class="acts"><button class="btn" data-act="exportChJ" data-id="${c.id}" ${J.length ? '' : 'disabled'}>ابدأ الكتابة من مادته</button><button class="dc-rnd" data-act="chJuth" data-id="${c.id}" aria-label="اعرض جذاذاته" title="اعرض جذاذاته">${ic('cards', 'sm')}</button></div>
+    <div class="bh"><span>جذاذاته في اثني عشر أسبوعًا</span><em>${ar(sum(wk, x => x))} حديثة</em></div>
+    <div class="bars">${wk.map((v, i) => `<i class="${i === 11 ? 'hi' : ''}" style="--h:${v ? Math.max(10, Math.round(v / mx * 100)) : 4}"></i>`).join('')}</div></div>`;
+  const CH = p.chapters.filter(x => x.level !== 'باب'), i = CH.indexOf(c);
+  const dock = `<button data-act="dashGo" data-id="${i > 0 ? CH[i - 1].id : ''}" ${i > 0 ? '' : 'disabled'}>${ic('back', 'sm')} السابق</button><span>${ar(i + 1)} من ${ar(CH.length)}</span><button data-act="dashGo" data-id="${i < CH.length - 1 ? CH[i + 1].id : ''}" ${i < CH.length - 1 ? '' : 'disabled'}>التالي ${ic('back', 'sm flip')}</button>`;
+  return { title: 'لوحة المبحث', dock, body: `<div class="dg"><div class="dg-l">${idc}${voiceCard({ k: 'c', id: c.id }, c, 'خواطرك عن المبحث', 'كيف ستبنيه، وبمَ تبدأ')}${mat}</div><div class="dg-c">${stats}${stage}${tl}</div><div class="dg-r">${green}</div></div>` };
+}
+
+/* ---------- ميكروفون مَسار العائم ---------- */
+var FAB = { el: null, t: 0, held: false, pressing: false };
+function voiceAttach(o, rec) {
+  let it = voiceOwner(o);
+  if (!it && o.k === 'qj') {
+    const p = activeProject(); if (!p) return null;
+    it = { id: uid('j'), category: 'تعليق الباحث', text: String(o.text ? o.text() : '').trim(), source: '', sourceId: '', location: '', chapterIds: o.ch ? o.ch() : [], createdAt: Date.now(), voice: [], note: '' };
+    p.juthadat.push(it);
+  } else if (!it && o.k === 'qi') {
+    const t = String(o.text ? o.text() : '').trim();
+    it = normIdea({ title: t || 'فكرة مسجّلة بصوتي · ' + fmtShort(today()) }); state.ideas.push(it);
+  }
+  if (!it) return null;
+  it.voice = (it.voice || []).concat([rec]);
+  return it;
+}
+function micOwner() {
+  if (state.role === 'supervisor') return state.ui.studentId && state.students.some(s => s.id === state.ui.studentId) ? { k: 's', id: state.ui.studentId, fab: true } : { k: 'qi', fab: true };
+  const p = activeProject(); if (!p) return null;
+  const ch = state.ui.tab === 'juth' && state.ui.jch && p.chapters.some(c => c.id === state.ui.jch) ? [state.ui.jch] : [];
+  return { k: 'qj', fab: true, ch: () => ch };
+}
+function micAfter(o, it) {
+  if (o.k === 'qj') {
+    const p = activeProject();
+    toast((it.chapterIds || []).length ? 'حُفظت فكرتك جذاذةً في موضعها' : 'حُفظت فكرتك في الجذاذات', (it.chapterIds || []).length || !p || !p.chapters.length ? { label: 'افتحها', fn: () => { state.ui.tab = 'juth'; render(); dashOpen('j', it.id); } } : { label: 'ضعها في موضعها', fn: () => A.qPlace({ id: it.id }) });
+  } else if (o.k === 'qi') toast('حُفظت فكرتك في خزانة الأفكار', { label: 'سمّها', fn: () => A.ideaEdit({ id: it.id }) });
+  else if (o.k === 's') toast('حُفظت ملاحظتك الصوتية في صفحة الطالب، ولا تصل إليه');
+}
+function micSync() {
+  const f = FAB.el; if (!f) return;
+  const rec = !!(VO.rec && VO.owner && VO.owner.fab);
+  const show = rec || (state.onboarded && !PREVIEW && (state.role === 'supervisor' || (state.role === 'researcher' && activeProject())) && !document.querySelector('.overlay') && !$('#focusOv'));
+  f.hidden = !show; f.classList.toggle('rec', rec); document.body.classList.toggle('fab-on', !!show);
+  const ib = document.querySelector('.install-bar'); f.style.bottom = ib && ib.offsetHeight ? `calc(var(--nav-h) + ${ib.offsetHeight + 24}px + env(safe-area-inset-bottom))` : '';
+  f.setAttribute('aria-label', rec ? 'أوقف التسجيل واحفظه' : state.role === 'supervisor' ? (state.ui.studentId ? 'ملاحظة صوتية عن الطالب: اضغط مطوّلًا وتكلّم، أو المس' : 'فكرة صوتية: اضغط مطوّلًا وتكلّم، أو المس') : 'سجّل فكرة: اضغط مطوّلًا وتكلّم، أو المس');
+  if (!rec) { const t = $('#micT', f); if (t) t.textContent = ''; }
+}
+async function micStart(hold) {
+  const o = micOwner(); if (!o) return;
+  o.after = it => micAfter(o, it);
+  await voiceStart(o);
+  micSync();
+  if (hold && !FAB.pressing && VO.rec) toast('يسجّل الآن. المس الميكروفون لتوقفه وتحفظه');
+}
+function micInit() {
+  if (FAB.el || PREVIEW) return;
+  const b = document.createElement('button'); b.id = 'micFab'; b.type = 'button'; b.hidden = true;
+  b.innerHTML = `${ic('mic')}<span id="micT"></span>`;
+  document.body.appendChild(b); FAB.el = b;
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('pointerdown', e => {
+    if (e.button > 0) return; FAB.pressing = true;
+    if (VO.rec) return;
+    FAB.held = false; clearTimeout(FAB.t);
+    FAB.t = setTimeout(() => { FAB.held = true; haptic(); micStart(true); }, 320);
+    try { b.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  const up = e => {
+    if (!FAB.pressing) return; FAB.pressing = false; clearTimeout(FAB.t);
+    if (VO.rec) { if (VO.owner && VO.owner.fab) { const held = FAB.held; FAB.held = false; if (held && Date.now() - VO.t0 < 700) { toast('واصل الضغط وأنت تتكلم، أو المس الزر لتسجّل دون ضغط'); } voiceStop(); } return; }
+    if (FAB.held) { FAB.held = false; return; }
+    if (e.type === 'pointerup') A.micSheet();
+  };
+  b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+  new MutationObserver(() => micSync()).observe(document.body, { childList: true });
+  micSync();
+}
+function micSheetBody() {
+  const sup = state.role === 'supervisor', stu = sup && state.ui.studentId ? state.students.find(s => s.id === state.ui.studentId) : null, p = activeProject();
+  const pre = !sup && p ? (state.ui.tab === 'juth' && state.ui.jch ? state.ui.jch : (p.chapters.find(c => c.status === 'قيد الكتابة' && c.level !== 'باب') || {}).id) : '';
+  const rec = VO.rec && VO.owner && VO.owner.sheet;
+  return `<p class="small muted" style="margin:0 0 10px">${stu ? `ملاحظة لك عن ${esc(stu.studentName)}، تبقى على جهازك ولا تصل إليه.` : sup ? 'فكرة بحثية تخطر لك، تُحفظ في خزانة الأفكار.' : 'فكرة تخطر لك أثناء القراءة، تُحفظ جذاذةً من نوع «تعليق الباحث».'} وفي أي شاشة: اضغط مطوّلًا على الميكروفون وتكلّم، ثم ارفع إصبعك.</p>
+    ${qrecHtml()}
+    ${stu ? '' : `<div class="field" style="margin-top:12px"><label for="qText">${sup ? 'عنوان الفكرة (اختياري)' : 'أو اكتبها'}</label>${sup ? `<input class="input" id="qText" placeholder="مثال: أثر السياق في تقرير مسائل الاعتقاد" />` : `<textarea class="input" id="qText" rows="3" placeholder="اكتب فكرتك كما خطرت لك"></textarea>`}</div>`}
+    ${!sup && p && p.chapters.length ? `<div class="field"><span class="lbl">أين تضعها؟ <small class="muted">اختياري</small></span><div class="jch-pick">${p.chapters.filter(c => c.level !== 'باب').map(c => `<button type="button" class="chip jch-o" data-act="jChTog" data-cid="${c.id}" aria-pressed="${c.id === pre}">${esc(c.title)}</button>`).join('')}</div></div>` : ''}`;
+}
+function qrecHtml() {
+  const rec = VO.rec && VO.owner && VO.owner.sheet;
+  return `<div class="qrec"><div class="dc-wave ${rec ? 'live' : 'dim'}" id="voLive">${(rec ? VO.pk.slice(-44) : Array.from({ length: 36 }, (_, i) => 2 + Math.abs(Math.sin(i * .7)) * 3)).map(v => `<i style="--h:${Math.round(v)}"></i>`).join('')}</div>
+    <button class="qrec-b ${rec ? 'on' : ''}" data-act="qRec" aria-label="${rec ? 'أوقف واحفظ' : 'ابدأ التسجيل'}">${rec ? '<span class="rec-dot"></span>' : ic('mic')}</button><b id="voTime">${rec ? mmss((Date.now() - VO.t0) / 1000) : VO.rec ? 'يسجّل الميكروفون العائم الآن' : 'المس لتسجّل'}</b></div>`;
+}
+function stuVoice(s) {
+  const L = (s.voice || []).slice().sort((a, b) => b.at - a.at); if (!L.length) return '';
+  return `<div class="card" style="margin-bottom:14px"><div class="between"><div class="sec-title" style="margin:0">ملاحظاتك الصوتية عنه</div><span class="xs muted">على جهازك، ولا تصل إليه</span></div><div class="vo-list">${L.map(v => { const on = VO.playing === v.id && VO.audio && !VO.audio.paused; return `<div class="vo-row" data-vo="${v.id}"><button class="vo-pl ${on ? 'on' : ''}" data-act="voPlay" data-id="${v.id}" aria-label="استمع">${ic(on ? 'pause' : 'play', 'sm')}</button><div class="vo-m"><b>${fmtShort(isoMs(v.at))} · ${mmss(v.dur)}</b><div class="vo-bar"><i></i></div></div><button class="vo-x" data-act="voDel" data-ok="s" data-oid="${s.id}" data-id="${v.id}" aria-label="احذف">${ic('trash', 'sm')}</button></div>`; }).join('')}</div></div>`;
 }
 
 /* ===================== المشرف: الطلاب ===================== */
@@ -3954,7 +4138,7 @@ function viewStudent() {
   const ssec = secOf('ssec', SSECS, 'items');
   if (ssec === 'report' && s.lastReport && s.reportSeen !== today()) { s.reportSeen = today(); saveQuiet(); }
   return `<div class="page-head"><button class="btn ghost" data-act="backStudents">${ic('back')} الطلاب</button><div class="row"><button class="btn soft" data-act="brief" data-id="${s.id}">${ic('notes', 'sm')} موجز قبل اللقاء</button><button class="btn soft" data-act="printStudent" data-id="${s.id}">${ic('print', 'sm')} تقرير للطباعة</button></div></div>
-  <div class="lay2"><aside><div class="card stack">
+  ${stuVoice(s)}<div class="lay2"><aside><div class="card stack">
     <div class="between" style="align-items:flex-start"><div><div class="page-title" style="font-size:24px">${esc(s.studentName)}</div><div class="muted">${esc(s.thesisTitle)}</div></div><span class="badge ${st.cls}">${st.label}</span></div>
     <div class="grid g3 g3k" style="gap:10px">
       <div><div class="xs muted">الدرجة</div><div class="small" style="font-weight:600">${s.degree || '—'}</div></div>
@@ -4228,8 +4412,8 @@ function juthDocx(p, cid) {
   let body = wPara(wRun(only ? `مادة ${only.level}: ${only.title}` : 'جذاذات: ' + p.title), 'Title', 'center') + wPara(wRun(`صُدّرت من مَسار في ${fmtDual(today())}`), 'Meta', 'center');
   const notes = [], seen = new Set(), mode = TPL().cite, full = mode === 'full' || mode === 'trad';
   const cite = j => { const src = state.sources.find(s => s.id === j.sourceId); if (!full || !src) return citeOf(j); if (seen.has(src.id)) return [src.title, j.location].filter(Boolean).join('، '); seen.add(src.id); return mode === 'trad' ? tradCite(src, j.location) : bibOf(src).replace(/\.$/, '') + (j.location ? '، ' + j.location : ''); };
-  const groups = (only ? [only] : p.chapters).map(c => ({ title: `${c.level}: ${c.title}`, items: p.juthadat.filter(j => jIn(j, c.id)) })).filter(g => g.items.length);
-  const loose = only ? [] : p.juthadat.filter(j => !(j.chapterIds || []).some(id => p.chapters.some(c => c.id === id)));
+  const has = j => !!plainInline(j.text).trim(), groups = (only ? [only] : p.chapters).map(c => ({ title: `${c.level}: ${c.title}`, items: p.juthadat.filter(j => jIn(j, c.id) && has(j)) })).filter(g => g.items.length);
+  const loose = only ? [] : p.juthadat.filter(j => has(j) && !(j.chapterIds || []).some(id => p.chapters.some(c => c.id === id)));
   if (loose.length) groups.push({ title: groups.length ? 'جذاذات غير مسندة إلى مبحث' : 'الجذاذات', items: loose });
   for (const g of groups) {
     body += wPara(wRun(g.title), 'Heading1', 'both');
@@ -5462,12 +5646,42 @@ const A = {
     if (role && role !== state.role) { state.role = role; state.ui.tab = role === 'researcher' ? 'today' : 'students'; state.ui.studentId = null; if ((demoHas('supervisor') || demoHas('researcher')) && !demoHas(role)) loadDemoFor(role); }
     save(); closeSheet(); render(); toast('حُفظت الإعدادات');
   },
+  chOpen(d) { dashOpen('c', d.id); },
+  dashTo(d) { if (!dashAlive()) return; voiceStop(); voicePause(); Object.assign(DASH, { k: d.k, id: d.id, back: null, note: false }); dashRefresh(); const s = $('.sheet', DASH.ov); if (s) s.scrollTop = 0; },
+  dashSub(d) { if (!dashAlive()) return; voiceStop(); voicePause(); DASH.back = { k: DASH.k, id: DASH.id }; Object.assign(DASH, { k: 'j', id: d.id, note: false }); dashRefresh(); const s = $('.sheet', DASH.ov); if (s) s.scrollTop = 0; },
+  dashBack() { if (!dashAlive() || !DASH.back) return; voiceStop(); voicePause(); Object.assign(DASH, { k: DASH.back.k, id: DASH.back.id, back: null }); dashRefresh(); },
+  micSheet() {
+    if (VO.rec) return;
+    const sup = state.role === 'supervisor', stu = sup && state.ui.studentId;
+    const ov = openSheet(stu ? 'ملاحظة صوتية' : 'فكرة سريعة', micSheetBody(), stu ? `<button class="btn soft" data-act="closeSheet">إغلاق</button>` : `<button class="btn primary" data-act="qSave">احفظها</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    ov.dataset.mic = '1';
+  },
+  qRec() {
+    if (VO.rec) { if (VO.owner && VO.owner.sheet) voiceStop(); return; }
+    const sup = state.role === 'supervisor', stu = sup && state.ui.studentId;
+    const o = stu ? { k: 's', id: stu, sheet: true } : sup ? { k: 'qi', sheet: true, text: () => val('qText') } : { k: 'qj', sheet: true, text: () => val('qText'), ch: () => $$('.qrec ~ .field .jch-o[aria-pressed="true"], [data-mic] .jch-o[aria-pressed="true"]').map(b => b.dataset.cid).filter((v, i, a) => a.indexOf(v) === i) };
+    o.after = it => micAfter(o, it);
+    voiceStart(o);
+  },
+  qSave() {
+    if (VO.rec && VO.owner && VO.owner.sheet) { voiceStop(); return; }
+    const t = val('qText'); if (!t) { toast('سجّل فكرتك أو اكتبها أولًا'); return; }
+    let it;
+    if (state.role === 'supervisor') { it = normIdea({ title: t }); state.ideas.push(it); }
+    else { const p = activeProject(); if (!p) return; it = { id: uid('j'), category: 'تعليق الباحث', text: t, source: '', sourceId: '', location: '', chapterIds: $$('[data-mic] .jch-o[aria-pressed="true"]').map(b => b.dataset.cid), createdAt: Date.now(), voice: [], note: '' }; p.juthadat.push(it); }
+    save(); closeSheet(); render(); micAfter(state.role === 'supervisor' ? { k: 'qi' } : { k: 'qj' }, it);
+  },
+  qPlace(d) {
+    const p = activeProject(), j = p && p.juthadat.find(x => x.id === d.id); if (!j) return;
+    openSheet('أين تضعها؟', `<p class="small muted" style="margin:0 0 10px">المس موضعًا أو أكثر، فالفكرة الواحدة قد تنفعك في أكثر من مبحث.</p><div class="jch-pick">${p.chapters.filter(c => c.level !== 'باب').map(c => `<button type="button" class="chip jch-o" data-act="jChTog" data-cid="${c.id}" aria-pressed="${(j.chapterIds || []).includes(c.id)}">${esc(c.title)}</button>`).join('')}</div>`, `<button class="btn primary" data-act="qPlaceSave" data-id="${j.id}">احفظ</button><button class="btn soft" data-act="closeSheet">لاحقًا</button>`);
+  },
+  qPlaceSave(d) { const p = activeProject(), j = p && p.juthadat.find(x => x.id === d.id); if (!j) return; const sh = sheetStack[sheetStack.length - 1]; j.chapterIds = $$('.jch-o[aria-pressed="true"]', sh).map(b => b.dataset.cid); save(); closeSheet(); render(); toast(j.chapterIds.length ? 'وُضعت في موضعها' : 'تبقى في «تنتظر موضعها»'); },
   jOpen(d) { dashOpen('j', d.id); },
   ideaOpen(d) { dashOpen('i', d.id); },
   dashGo(d) { if (!d.id || !dashAlive()) return; voiceStop(); voicePause(); DASH.id = d.id; DASH.note = false; dashRefresh(); const s = $('.sheet', DASH.ov); if (s) s.scrollTop = 0; },
   voRec() { if (!dashAlive()) return; voiceStart({ k: DASH.k, id: DASH.id }); },
   voPlay(d) { if (d.id) voicePlay(d.id); },
-  voDel(d) { const it = voiceOwner({ k: DASH.k, id: DASH.id }); if (!it) return; if (VO.playing === d.id) voicePause(); withUndo('حُذف التسجيل', () => { it.voice = (it.voice || []).filter(v => v.id !== d.id); }); },
+  voDel(d) { const it = voiceOwner(d.ok ? { k: d.ok, id: d.oid } : { k: DASH.k, id: DASH.id }); if (!it) return; if (VO.playing === d.id) voicePause(); withUndo('حُذف التسجيل', () => { it.voice = (it.voice || []).filter(v => v.id !== d.id); }); },
   dashNoteTog() { DASH.note = !DASH.note; dashRefresh(); if (DASH.note) setTimeout(() => { const t = $('.dashov .dc-note'); if (t) t.focus(); }, 60); },
   dashDel(d) { closeSheet(); A.delJ(d); },
   dashIdeaDel(d) { closeSheet(); A.ideaDel(d); },
@@ -6637,6 +6851,24 @@ const QA_TESTS = [
     c.ok(qe('r', "normProject(JSON.parse(JSON.stringify(activeProject()))).juthadat.some(j=>j.voice.length===1)"), 'بيانات التسجيل تبقى بعد التطبيع والنسخ الاحتياطي', 'تبقى');
     qe('r', 'closeAllSheets()');
   } },
+  { id: 'R12', ag: 'r', su: 'r', sev: 'P1', t: 'لوحة المبحث تفتح من الخطة، وتحسب نضجه، وتنتقل إلى جذاذاته وتعود', run: async c => {
+    qe('r', '__qa.seed()'); qe('r', "state.ui.tab='plan'; render()"); await qsleep(150);
+    c.step('لمس أول مبحث في الخطة'); qe('r', "document.querySelector('.item[data-act=chOpen]').click()"); await qsleep(250);
+    c.ok(qe('r', "document.querySelector('.dashov .sheet-title')?.textContent") === 'لوحة المبحث', 'فُتحت لوحة المبحث', qe('r', "document.querySelector('.dashov .sheet-title')?.textContent") || '—');
+    c.ok(qe('r', "document.querySelectorAll('.dashov .bub').length") === 5, 'خمسة عناصر حول الدائرة', qe('r', "document.querySelectorAll('.dashov .bub').length"));
+    const sub = qe('r', "(()=>{const b=document.querySelector('.dashov [data-act=dashSub]'); if(!b) return ''; b.click(); return document.querySelector('.dashov [data-act=dashBack]') ? 'رجوع' : ''})()");
+    c.ok(sub === 'رجوع', 'لمس جذاذة يفتح لوحتها ومعها زر الرجوع إلى المبحث', sub || 'لا جذاذة');
+    qe('r', 'closeAllSheets()');
+  } },
+  { id: 'R13', ag: 'r', su: 'r', sev: 'P1', t: 'ميكروفون مَسار العائم: يظهر في الشاشات، ويختفي فوق النوافذ، ويحفظ الفكرة جذاذةً', run: async c => {
+    qe('r', '__qa.seed()'); qe('r', "state.ui.tab='today'; render()"); await qsleep(150);
+    c.ok(qe('r', "!document.querySelector('#micFab').hidden"), 'الميكروفون ظاهر في «اليوم»', 'ظاهر');
+    qe('r', 'A.logOpen ? A.logOpen() : A.newJ()'); await qsleep(200);
+    c.ok(qe('r', "document.querySelector('#micFab').hidden"), 'يختفي حين تُفتح نافذة', 'مخفي');
+    qe('r', 'closeAllSheets()'); await qsleep(250);
+    const r = qe('r', "(()=>{const n=activeProject().juthadat.length; const it=voiceAttach({k:'qj'}, {id:'vo-qa2',at:Date.now(),dur:7,pk:[2,4]}); save(); return [activeProject().juthadat.length-n, it.category, it.voice.length]})()");
+    c.ok(r[0] === 1 && r[1] === 'تعليق الباحث' && r[2] === 1, 'التسجيل يصير جذاذة «تعليق الباحث» بتسجيلها', JSON.stringify(r));
+  } },
   { id: 'S07', ag: 's', su: 's', sev: 'P2', t: 'لوحة الفكرة تعرض قوتها ومعاييرها الثمانية ومسارها', run: async c => {
     qe('s', "__qa.reset('supervisor'); state.ideas.push(normIdea({title:'فكرة المختبر', checks:[{date:addDays(today(),-9),pct:50,sc:{prob:1,new:2,need:1,src:2,size:1,fit:2,scope:1,cap:2}},{date:today(),pct:78,sc:{prob:2,new:2,need:2,src:3,size:2,fit:3,scope:2,cap:2}}]})); state.ui.tab='ideas'; save(); render()"); await qsleep(150);
     c.step('لمس عنوان الفكرة في الخزانة'); qe('s', "document.querySelector('.idea .id-t').click()"); await qsleep(250);
@@ -6644,6 +6876,14 @@ const QA_TESTS = [
     c.ok(qe('s', "document.querySelector('.dring-in b').textContent") === '٧٨٪', 'الدائرة تعرض آخر فحص', qe('s', "document.querySelector('.dring-in b').textContent"));
     c.ok(qe('s', "!!document.querySelector('.dgr svg.ln')"), 'منحنى قوتها من فحص إلى فحص', 'ظاهر');
     qe('s', 'closeAllSheets()');
+  } },
+  { id: 'S08', ag: 's', su: 's', sev: 'P2', t: 'ملاحظة المشرف الصوتية تُحفظ في صفحة الطالب ولا تدخل تقرير الطالب', run: async c => {
+    qe('s', "__qa.reset('supervisor')"); qe('s', "state.students.push(normStudent({studentName:'طالب المختبر'})); save(); render()");
+    const r = qe('s', "(()=>{const s=state.students[0]; voiceAttach({k:'s', id:s.id}, {id:'vo-qa3',at:Date.now(),dur:9,pk:[3]}); save(); state.ui.studentId=s.id; render(); return [s.voice.length, !!document.querySelector('[data-oid]')]})()");
+    c.ok(r[0] === 1 && r[1], 'الملاحظة محفوظة وظاهرة في صفحة الطالب', JSON.stringify(r));
+    const q = qe('s', "(()=>{const n=state.ideas.length; voiceAttach({k:'qi'}, {id:'vo-qa4',at:Date.now(),dur:4,pk:[]}); return state.ideas.length-n})()");
+    c.ok(q === 1, 'خارج صفحة الطالب تصير فكرة في الخزانة', q);
+    qe('s', "state.ui.studentId=null; render()");
   } },
   { id: 'S06', ag: 's', su: 's', sev: 'P3', t: 'تقرير إشرافي مطبوع لكل طالب', run: async c => { c.skip('يفتح نافذة الطباعة في المتصفح، ولا يمكن التحقق منها آليًا داخل المركز'); } },
   { id: 'X01', ag: 'x', su: 'x', sev: 'P0', t: 'إعادة حساب المؤشرات من البيانات الخام للشخصيات الخمس', run: async c => {
@@ -7283,7 +7523,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '6.3';
+  const V = '6.4';
   if (PREVIEW || LAB || state.seenVer === V) return;
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
@@ -7291,13 +7531,13 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
     state.seenVer = V; saveQuiet();
     const r = state.role === 'researcher' && activeProject();
     const li = (state.role === 'supervisor' ? [
+      ['mic', 'ميكروفون مَسار', 'في زاوية الشاشة: اضغط مطوّلًا وتكلّم ثم ارفع إصبعك. في صفحة الطالب تُحفظ ملاحظة لك عنه لا تصل إليه، وفي غيرها فكرة في خزانتك.'],
       ['spark', 'لوحة الفكرة', 'في خزانة الأفكار المس عنوان أي فكرة فتفتح لوحتها: قوتها، ومعاييرها الثمانية، ومسيرتها من التقييد إلى الإسناد.'],
-      ['mic', 'اشرحها بصوتك', 'سجّل ما في ذهنك عن الفكرة قبل أن يفوت، ويبقى التسجيل على جهازك وحده.'],
       ['chart', 'مسار قوتها', 'منحنى يريك كيف قويت الفكرة من فحص إلى فحص، وأنت تعدّلها مع الطالب.']
     ] : [
-      ['cards', 'لوحة الجذاذة', 'المس نص أي جذاذة فتفتح لوحتها: نضجها، وعزوها، وموضعها في رسالتك، ونمو مادة ذلك الموضع.'],
-      ['mic', 'تأمّلك بصوتك', 'سجّل لماذا نقلت الجذاذة وأين تضعها، ويُحفظ التسجيل على جهازك وحده.'],
-      ['plus', 'جذاذة من المصدر نفسه', 'زر في اللوحة يفتح جذاذة جديدة بمصدرها وموضعها جاهزين، فتكتب النص وحده.']
+      ['mic', 'ميكروفون مَسار', 'في زاوية الشاشة: اضغط مطوّلًا وتكلّم ثم ارفع إصبعك، فتُحفظ فكرتك جذاذةً. أو المسه لمرة لتكتبها أو تسجّلها.'],
+      ['plan', 'لوحة المبحث', 'في الخطة المس أي مبحث فتفتح لوحته: نضجه، ومادته ومصادره، وصفحاته يومًا بيوم، وزر يبدأ كتابته من مادته.'],
+      ['cards', 'لوحة الجذاذة', 'المس نص أي جذاذة فتفتح لوحتها: نضجها، وعزوها، وموضعها في رسالتك، وتأمّلك المسجّل.']
     ]).map(([i, t, d]) => `<div class="wn">${ic(i)}<div><b>${t}</b><div class="small muted">${d}</div></div></div>`).join('');
     const ov = openSheet('الجديد في مَسار', `<div class="wn-list">${li}</div>`, `${r ? `<button class="btn soft" data-rem>${ic('bell', 'sm')} ذكّرني يوميًا</button>` : ''}<button class="btn primary" data-act="closeSheet">ابدأ</button>`);
     $('[data-rem]', ov)?.addEventListener('click', () => { closeSheet(); dailyRemind(); });
