@@ -1072,6 +1072,30 @@ body.dark .me-av{color:#123A2E}
   html:not(.is-desk) .topbar .brand{pointer-events:auto}
   html:not(.is-desk) .topbar .top-actions{pointer-events:auto}
 }
+
+/* المنظِّم */
+.hq-box{border-radius:var(--r-md);padding:14px 16px;background:linear-gradient(135deg,#FBF4E2,#F2E3BC 55%,#E9D39C);border:1px solid #D4BC85;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -16px rgba(125,100,49,.6);color:#2A2414}
+body.dark .hq-box{background:linear-gradient(135deg,#2B2618,#3A3120 60%,#4A3D22);border-color:#7D6431;color:#F1E6C8}
+.hq-h{display:flex;gap:10px;align-items:flex-start}.hq-h .i{color:#7D6431;flex:none;margin-top:2px}.hq-h b{display:block;font-size:16px}.hq-h span{font-size:12.5px;opacity:.8}
+.hq-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.hq-mini .hq-t{padding:8px 10px}
+.hq-t{background:rgba(255,255,255,.75);border:1px solid rgba(125,100,49,.18);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+body.dark .hq-t{background:rgba(0,0,0,.18)}
+.hq-t span{font-size:12.5px;color:var(--muted)}.hq-t b{font-family:'Amiri',serif;font-size:28px;line-height:1.1;color:var(--forest)}.hq-t small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.hq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.hq-grid .hq-t{background:var(--paper);border-color:var(--border)}
+.hq-spark{display:block;width:100%;height:70px;margin-top:8px}.hq-ax{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.hq-inbox{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.hq-ih{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hq-msg{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:12px 14px;border-inline-start:4px solid var(--gold)}
+.hq-msg.bug{border-inline-start-color:#B4532A}.hq-msg.idea{border-inline-start-color:var(--forest)}.hq-msg.thanks{border-inline-start-color:#C9A866}
+.hq-mh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hq-tag{font-size:12px;font-weight:700;background:var(--soft);border-radius:999px;padding:2px 10px}
+.hq-msg p{margin:8px 0;white-space:pre-wrap;line-height:1.8}
+.hq-act{gap:6px;margin-top:6px}.btn.sm{min-height:34px;padding:4px 12px;font-size:13px}
+.hq-link{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;word-break:break-all}
+.fb-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--paper);border:1px dashed color-mix(in srgb,var(--forest) 40%,transparent);border-radius:var(--r-md);padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer}
+.fb-cta .i{color:var(--forest);flex:none}.fb-cta b{display:block}.fb-cta small{color:var(--muted);font-size:12.5px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.7;color:var(--ink2,inherit)}.chk input{margin-top:5px;accent-color:var(--forest)}
 </style>
 </head>
 <body>
@@ -3650,6 +3674,8 @@ function settingsBody() {
   return `<div class="stack">
   <div class="me"><div class="me-av" aria-hidden="true">${esc(nm ? nm.replace(/^(د\.|أ\.د\.|أ\.)\s*/, '').charAt(0) : 'م')}</div><div style="min-width:0"><div class="me-n">${nm ? esc(nm) : 'أهلًا بك'}</div><div class="me-r">${sup ? 'مشرف' : 'باحث'}${state.profile.role ? ' · ' + esc(state.profile.role) : ''}${!sup && p ? ' · ' + esc(p.title) : ''}</div></div></div>
   <div id="trustWrap">${trustCard()}</div>
+  <div id="hqWrap">${hqBox()}</div>
+  <button class="fb-cta" data-act="feedback">${ic('send')}<span><b>اقترح أو بلّغ عن عطل</b><small>رسالتك تصل إلى المنظِّم مباشرة</small></span></button>
   <div class="accs">
   ${acc(`${ic('users', 'sm')} حسابك ووضعك`, 'اسمك وصفتك، وباحث أو مشرف', `<div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div><div style="margin-top:12px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div></div>`)}
   ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><button type="button" class="btn soft" data-act="wallpapers" style="width:100%;justify-content:center">${ic('image', 'sm')} خلفيات مَسار لشاشتك</button></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gauge', 'المؤشر']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div><div class="xs muted" style="margin-top:4px">وتتنقل بينهما أيضًا بسحب الشكل يمينًا أو يسارًا.</div></div>
@@ -3662,7 +3688,7 @@ function settingsBody() {
     ${sup ? `<div class="field"><label for="sRh">إيقاع التواصل المعتاد مع كل طالب (بالأيام)</label><input class="input" id="sRh" type="number" inputmode="numeric" min="7" max="120" value="${rhythm()}" /><div class="xs muted" style="margin-top:4px">يُعدّ الطالب «على تواصل» ما دام بينكما لقاء أو تقرير خلال هذه المدة. اتفقا عليها في أول لقاء.</div></div>` : ''}
     ${sup ? `<div class="grid g2" style="gap:10px"><div class="field"><label for="aDays">نبّهني قبل الموعد بـ (أيام)</label><input class="input" id="aDays" type="number" inputmode="numeric" min="1" value="${st.alertDays}" /></div><div class="field"><label for="aPct">إذا كان الإنجاز دون (٪)</label><input class="input" id="aPct" type="number" inputmode="numeric" min="1" max="100" value="${st.alertPct}" /></div><div class="field"><label for="dM">المدة النظامية للماجستير (سنوات)</label><input class="input" id="dM" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.master ?? ''}" placeholder="حسب لائحة جامعتك" /></div><div class="field"><label for="dP">المدة النظامية للدكتوراه (سنوات)</label><input class="input" id="dP" type="number" inputmode="decimal" min="0" step="0.5" value="${st.durations.phd ?? ''}" placeholder="حسب لائحة جامعتك" /></div></div>` : ''}`)}
   ${acc(`${ic('cap', 'sm')} للقسم والجامعة`, 'قالب المراحل والحواشي' + (sup ? '، ومؤشرات القسم' : ''), `${tplCard()}${sup ? `<div class="row" style="margin-top:12px"><button class="btn soft" data-act="deptView">مؤشرات القسم بلا أسماء</button><button class="btn soft" data-act="reportFileBtn">استيراد تقرير من ملف</button></div>` : ''}`)}
-  ${acc(`${ic('help', 'sm')} عن مَسار`, 'الدليل، والتعريف والدعم، والخصوصية', `<div class="row"><a class="btn soft" href="guide.html">دليل الاستخدام</a><a class="btn soft" href="about.html">عرّف غيرك بمَسار وادعمه</a><button class="btn soft" data-act="loadDemo">جرّب بمثال</button><a class="btn ghost" href="privacy.html">سياسة الخصوصية</a></div><div style="margin-top:10px"><a class="linkbtn" href="#start" data-act="previewStart">اعرض شاشة البداية كما يراها مستخدم جديد</a></div><div class="xs muted" style="margin-top:10px">مَسار ${APP_VERSION}، وقف معرفي مفتوح المصدر برخصة MIT.</div>`)}
+  ${acc(`${ic('help', 'sm')} عن مَسار`, 'الدليل، والتعريف والدعم، والخصوصية', `<div class="row"><a class="btn soft" href="guide.html">دليل الاستخدام</a><a class="btn soft" href="about.html">عرّف غيرك بمَسار وادعمه</a><button class="btn soft" data-act="loadDemo">جرّب بمثال</button><a class="btn ghost" href="privacy.html">سياسة الخصوصية</a></div><label class="chk" style="margin-top:12px"><input type="checkbox" data-change="statsToggle" ${state.settings.stats !== false ? 'checked' : ''}> شارك في الإحصاء المجهول: عدّ فتح التطبيق مرة في اليوم، بلا اسم ولا شيء من بحثك</label><div style="margin-top:10px"><a class="linkbtn" href="#start" data-act="previewStart">اعرض شاشة البداية كما يراها مستخدم جديد</a></div><div class="xs muted" style="margin-top:10px">مَسار ${APP_VERSION}، وقف معرفي مفتوح المصدر برخصة MIT.</div>`)}
   </div></div>`;
 }
 
@@ -3735,7 +3761,7 @@ function trustRows() {
   return rows;
 }
 function trustCard() {
-  return `<div class="trust"><div class="trust-h">${ic('shield')}<div><b>بياناتك ملكك وحدك</b><span>لا يملك مَسار خادمًا، ولا حسابات، ولا يرى بياناتك أحد. تبقى على جهازك وفي المكان الذي تختاره أنت.</span></div></div>${trustRows()}
+  return `<div class="trust"><div class="trust-h">${ic('shield')}<div><b>بياناتك ملكك وحدك</b><span>لا حسابات، ولا يرى بحثك أحد. يبقى على جهازك وفي المكان الذي تختاره أنت. ولا يُرسَل إلا عدّ مجهول لفتح التطبيق، وتستطيع إيقافه.</span></div></div>${trustRows()}
   <div class="row" style="margin-top:10px"><button class="btn primary" data-act="backup">${ic('copy', 'sm')} احفظ نسخة الآن</button><button class="btn soft" data-act="restore">استعد نسخة من ملف</button></div></div>`;
 }
 
@@ -4204,7 +4230,7 @@ const A = {
     if (state.ui.tab === d.tab && !state.ui.studentId) { window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); return; }
     haptic(); vt(() => { state.ui.tab = d.tab; state.ui.studentId = null; save(); render(); window.scrollTo(0, 0); });
   },
-  obRole(d) { haptic(); state.ui.ob = d.role; state.role = d.role; save(); vt(render); window.scrollTo(0, 0); setTimeout(() => $('#qsTitle')?.focus(), 80); },
+  obRole(d) { haptic(); state.ui.ob = d.role; state.role = d.role; save(); ping('role_' + d.role); vt(render); window.scrollTo(0, 0); setTimeout(() => $('#qsTitle')?.focus(), 80); },
   obBack() { state.ui.ob = ''; save(); vt(render); },
   obTheme(d) { state.theme = d.v; save(); render(); },
   obFont(d) { state.font = d.v; save(); render(); },
@@ -4220,7 +4246,7 @@ const A = {
     save(); render(); window.scrollTo(0, 0);
     const c = calc(p); toast(c.quotaW ? `وردك اليوم ${cw(c.quotaW, W.page)}. بالتوفيق.` : 'أُنشئ مشروعك');
   },
-  obDemo() { if (val('qsName')) state.profile.name = val('qsName'); Object.assign(state, { onboarded: true }); state.ui.ob = ''; state.ui.tab = state.role === 'supervisor' ? 'students' : 'today'; save(); loadDemo(); },
+  obDemo() { ping('demo'); if (val('qsName')) state.profile.name = val('qsName'); Object.assign(state, { onboarded: true }); state.ui.ob = ''; state.ui.tab = state.role === 'supervisor' ? 'students' : 'today'; save(); loadDemo(); },
   obSkip() { if (val('qsName')) state.profile.name = val('qsName'); state.onboarded = true; state.ui.ob = ''; state.ui.tab = state.role === 'supervisor' ? 'students' : 'today'; save(); render(); },
   obSup(d) { if (val('qsName')) state.profile.name = val('qsName'); Object.assign(state, { role: 'supervisor', onboarded: true }); Object.assign(state.ui, { ob: '', tab: 'students' }); save(); render(); if (d.k === 'add') A.newStudent(); else A.receiveSheet(); },
   obRestore() {
@@ -4389,6 +4415,7 @@ const A = {
   settings() {
     const ov = openSheet('الإعدادات', settingsBody(), `<button class="btn primary" data-act="saveSettings">حفظ</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
     refreshStorage().then(() => { const w = $('#trustWrap', ov); if (w) w.innerHTML = trustCard(); });
+    if (hqKey()) hqLoad(true);
   },
   saveSettings() {
     state.profile.name = val('pName'); state.profile.role = val('pRole');
@@ -4411,6 +4438,39 @@ const A = {
     save(); closeSheet(); render(); toast('حُفظت الإعدادات');
   },
   closeSheet() { closeSheet(); },
+  feedback() {
+    openSheet('اقترح أو بلّغ عن عطل', feedbackForm(), `<button class="btn primary" data-act="sendFeedback">${ic('send', 'sm')} أرسل</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+    setTimeout(() => $('#fbText')?.focus(), 120);
+  },
+  sendFeedback() {
+    const text = val('fbText').trim();
+    if (text.length < 3) { toast('اكتب رسالتك أولًا'); $('#fbText')?.focus(); return; }
+    const info = $('#fbInfo')?.checked;
+    const msg = { t: 'fb', type: segVal('fbType') || 'idea', text, contact: val('fbContact').trim(), v: info ? APP_VERSION : '', dev: info ? `${hqDev()} · ${isStandalone() ? 'مثبّت' : 'متصفح'} · ${(navigator.userAgent.match(/iPhone|iPad|Android|Windows|Mac OS X|Linux/) || [''])[0]}` : '', role: info ? state.role : '', tz: info ? hqTz() : '' };
+    if (!HQ.url) { toast('استقبال الرسائل لم يُفعَّل بعد، فحُفظت رسالتك وتُرسل لاحقًا'); }
+    else if (!navigator.onLine) { toast('لا اتصال الآن، فحُفظت رسالتك وتُرسل عند الاتصال'); }
+    if (!HQ.url || !navigator.onLine) { let q = []; try { q = JSON.parse(localStorage.getItem(HQQ) || '[]'); } catch (e) {} q.push(msg); try { localStorage.setItem(HQQ, JSON.stringify(q.slice(-20))); } catch (e) {} closeSheet(); return; }
+    hqSend(msg); haptic(); closeSheet(); toast('وصلت رسالتك، شكرًا لك. يقرؤها المنظِّم بنفسه');
+  },
+  hqOpen() {
+    openSheet('لوحة المنظِّم', `<div id="hqBody">${hqBody()}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    hqLoad();
+  },
+  hqLoad() { HQS = null; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); hqLoad(); },
+  hqFilter(d) { HQF = d.v; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); },
+  async hqStatus(d) {
+    const f = HQS && (HQS.feedback || []).find(x => x.id === d.id); if (!f) return;
+    const prev = f.status; f.status = d.s; const b = $('#hqBody'); if (b) b.innerHTML = hqBody();
+    try { const r = await fetch(`${HQ.url}?key=${encodeURIComponent(hqKey())}&action=status&id=${encodeURIComponent(d.id)}&s=${d.s}`, { cache: 'no-store' }); const j = await r.json(); if (!j.ok) throw 0; toast('تغيّرت حالة الرسالة'); }
+    catch (e) { f.status = prev; if (b) b.innerHTML = hqBody(); toast('تعذّر الحفظ، حاول مرة أخرى'); }
+  },
+  hqShare() {
+    const link = location.origin + location.pathname + '#hq=' + hqKey();
+    openSheet('امنح صلاحية اللوحة', `<div class="stack" style="gap:10px"><p class="small" style="margin:0">أرسل هذا الرابط لمن تريد أن يرى لوحة المنظِّم. يفتحه مرة واحدة على جهازه، فتظهر له اللوحة في الإعدادات. ولسحب الصلاحية من الجميع، غيّر المفتاح في الخادم (الدالة rotateKey).</p><div class="hq-link" dir="ltr">${esc(link)}</div></div>`,
+      `<a class="btn primary" href="https://wa.me/?text=${encodeURIComponent('رابط لوحة منظِّم مَسار (لا تشاركه): ' + link)}" target="_blank" rel="noopener">${ic('send', 'sm')} واتساب</a><button class="btn soft" data-act="hqCopy">انسخ الرابط</button><button class="btn ghost" data-act="closeSheet">إغلاق</button>`);
+  },
+  async hqCopy() { try { await navigator.clipboard.writeText(location.origin + location.pathname + '#hq=' + hqKey()); toast('نُسخ الرابط'); } catch (e) { toast('انسخ الرابط من المربع'); } },
+  hqForget() { try { localStorage.removeItem(HQK); } catch (e) {} HQS = null; closeAllSheets(); toast('أُزيلت اللوحة من هذا الجهاز'); },
   segPick(d, el) { $$('button', el.parentElement).forEach(b => b.setAttribute('aria-pressed', String(b === el))); if (el.parentElement.id === 'jCat') {} },
   toggleDay(d, el) { el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true')); },
   selectProject(d) { state.activeProjectId = d.id; save(); render(); },
@@ -4793,6 +4853,7 @@ const A = {
   dismissInstall() { dismissInstall(); }
 };
 const C = {
+  statsToggle(d, el) { state.settings.stats = el.checked; save(); toast(el.checked ? 'شكرًا لك، يساعدنا هذا على تحسين مَسار' : 'أوقفت الإحصاء المجهول على هذا الجهاز'); },
   aiCh(d, el) { AID.chId = el.value; AID.text = ($('#aiText')?.value || AID.text); },
   async docxFile(d, el) {
     const f = el.files && el.files[0]; el.value = ''; if (!f) return;
@@ -4893,6 +4954,122 @@ window.addEventListener('appinstalled', () => { $('#installBar').classList.add('
   const safari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line|Snapchat|Twitter|WhatsApp/i.test(ua);
   const shareIc = '<svg class="i sm" viewBox="0 0 24 24" aria-label="زر المشاركة" style="vertical-align:-3px"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>';
   setTimeout(() => showInstall(safari ? `اضغط زر المشاركة ${shareIc} أسفل الشاشة، ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.` : 'افتح هذا الرابط في متصفح <b>Safari</b>، ثم اضغط زر المشاركة واختر «إضافة إلى الشاشة الرئيسية».', false), 1500);
+})();
+
+
+/* ===================== المنظِّم: إحصاء مجهول، وبلاغات، ولوحة ===================== */
+const HQ = { url: 'https://script.google.com/macros/s/AKfycbwycj4ML58KEfw4fqNAdoU1goB58hRMu3SbavR4TceI8Uk_vYf3hZ4VkCZ3lpIcHNgI-Q/exec' }; /* رابط خادم مَسار الصغير (Google Apps Script)؛ يُملأ بعد الإعداد */
+const HQK = 'masar_hq_key', HQQ = 'masar_hq_queue', HQD = 'masar_hq_days';
+const TZC = { 'Asia/Riyadh': 'السعودية', 'Asia/Dubai': 'الإمارات', 'Asia/Kuwait': 'الكويت', 'Asia/Qatar': 'قطر', 'Asia/Bahrain': 'البحرين', 'Asia/Muscat': 'عُمان', 'Asia/Aden': 'اليمن', 'Asia/Baghdad': 'العراق', 'Asia/Amman': 'الأردن', 'Asia/Damascus': 'سوريا', 'Asia/Beirut': 'لبنان', 'Asia/Gaza': 'فلسطين', 'Asia/Hebron': 'فلسطين', 'Africa/Cairo': 'مصر', 'Africa/Khartoum': 'السودان', 'Africa/Tripoli': 'ليبيا', 'Africa/Tunis': 'تونس', 'Africa/Algiers': 'الجزائر', 'Africa/Casablanca': 'المغرب', 'Africa/Nouakchott': 'موريتانيا', 'Europe/Istanbul': 'تركيا', 'Asia/Kuala_Lumpur': 'ماليزيا', 'Asia/Jakarta': 'إندونيسيا', 'Asia/Karachi': 'باكستان', 'Europe/London': 'بريطانيا' };
+const hqKey = () => { try { return localStorage.getItem(HQK) || ''; } catch (e) { return ''; } };
+const hqTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
+const hqDev = () => (document.documentElement.classList.contains('is-desk') ? 'desk' : innerWidth >= 761 ? 'tablet' : 'phone');
+const statsOn = () => state.settings.stats !== false;
+function hqSend(obj) {
+  if (!HQ.url) return false;
+  const body = JSON.stringify(obj);
+  try { if (navigator.sendBeacon && navigator.sendBeacon(HQ.url, new Blob([body], { type: 'text/plain' }))) return true; } catch (e) {}
+  try { fetch(HQ.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body }); return true; } catch (e) { return false; }
+}
+/* إشارة مجهولة: اسم الحدث، والمنطقة الزمنية، ونوع الجهاز، والإصدار. لا اسم ولا عنوان ولا شيء من البحث. */
+function ping(ev) {
+  if (!statsOn() || hqKey() || PREVIEW) return;
+  hqSend({ t: 'ev', ev, tz: hqTz(), role: state.role || '', dev: hqDev(), v: APP_VERSION, app: isStandalone() ? 'pwa' : 'web' });
+}
+function pingDaily() {
+  if (!statsOn() || hqKey() || PREVIEW || !HQ.url) return;
+  let m = {}; try { m = JSON.parse(localStorage.getItem(HQD) || '{}'); } catch (e) {}
+  const t = today();
+  if (!m.first) { m.first = t; ping('install'); }
+  if (m.open !== t) { m.open = t; ping('open'); }
+  try { localStorage.setItem(HQD, JSON.stringify(m)); } catch (e) {}
+}
+function hqFlush() {
+  if (!HQ.url || !navigator.onLine) return;
+  let q = []; try { q = JSON.parse(localStorage.getItem(HQQ) || '[]'); } catch (e) {}
+  if (!q.length) return;
+  q.forEach(hqSend); try { localStorage.removeItem(HQQ); } catch (e) {}
+}
+const FB_T = [['idea', 'اقتراح تطوير'], ['bug', 'عطل أو خلل'], ['question', 'سؤال'], ['thanks', 'شكر']];
+function feedbackForm() {
+  return `<div class="stack" style="gap:12px">
+  <p class="small" style="margin:0">رسالتك تصل إلى منظِّم مَسار مباشرة، ويقرؤها بنفسه. لا يُرسَل معها شيء من بحثك.</p>
+  <div class="field"><span class="lbl">نوع الرسالة</span><div class="seg" id="fbType">${FB_T.map(([k, l], i) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
+  <label class="field"><span class="lbl">رسالتك</span><textarea id="fbText" rows="5" maxlength="4000" placeholder="اكتب فكرتك أو صف ما حدث: ماذا فعلت، وماذا توقعت، وماذا ظهر لك"></textarea></label>
+  <label class="field"><span class="lbl">وسيلة للرد عليك (اختياري)</span><input id="fbContact" maxlength="120" inputmode="email" placeholder="بريد أو رقم جوال، إن أحببت أن نرد عليك"></label>
+  <label class="chk"><input type="checkbox" id="fbInfo" checked> أرفق الإصدار ونوع الجهاز، ليسهل تتبع العطل</label>
+  </div>`;
+}
+function hqTile(n, label, sub) { return `<div class="hq-t"><span>${label}</span><b>${typeof n === 'number' ? ar(n.toLocaleString('en')) : n}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
+let HQS = null, HQF = 'new';
+function hqBox() {
+  if (!hqKey()) return '';
+  const s = HQS, t = (s && s.totals) || {};
+  const fresh = s ? (s.feedback || []).filter(f => f.status === 'new').length : null;
+  return `<div class="hq-box"><div class="hq-h">${ic('chart')}<div><b>لوحة المنظِّم</b><span>${HQ.url ? (s ? 'آخر تحديث ' + new Date(s.at).toLocaleTimeString('ar-SA-u-nu-arab', { hour: 'numeric', minute: '2-digit' }) : 'تظهر لك وحدك، ولمن منحته المفتاح') : 'لم يُربط الخادم بعد: أضف رابطه في الإعداد'}</span></div></div>
+  ${s ? `<div class="hq-mini">${hqTile(t.install || 0, 'التثبيتات')}${hqTile(s.todayOpen || 0, 'نشطون اليوم')}${hqTile(fresh, 'رسائل جديدة')}</div>` : ''}
+  <div class="row" style="margin-top:10px"><button class="btn primary" data-act="hqOpen">${ic('chart', 'sm')} افتح اللوحة</button><button class="btn soft" data-act="hqShare">امنح الصلاحية</button></div></div>`;
+}
+function hqSpark(byDay) {
+  const days = []; for (let i = 29; i >= 0; i--) days.push(addDays(today(), -i));
+  const v = days.map(d => (byDay || {})[d] || 0), mx = Math.max(1, ...v), W = 300, H = 70;
+  const pts = v.map((x, i) => `${(i / 29 * W).toFixed(1)},${(H - 6 - x / mx * (H - 14)).toFixed(1)}`).join(' ');
+  return `<svg class="hq-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="الأجهزة النشطة في آخر ٣٠ يومًا"><polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="hq-ax"><span>قبل ٣٠ يومًا</span><span>اليوم</span></div>`;
+}
+const FB_L = Object.fromEntries(FB_T), ST_L = { new: 'جديدة', doing: 'قيد العمل', done: 'تمّت', archived: 'مؤرشفة' };
+function hqBody() {
+  const s = HQS;
+  if (!HQ.url) return `<div class="empty">لم يُربط خادم مَسار الصغير بعد. بعد إعداده يُكتب رابطه في التطبيق، فتظهر هنا الإحصاءات والرسائل.</div>`;
+  if (!s) return `<div class="empty">${ic('clock')} يجلب الأرقام…</div>`;
+  if (s.error) return `<div class="empty">تعذّر الاتصال بالخادم، أو المفتاح غير صحيح. <button class="btn soft" data-act="hqLoad">أعد المحاولة</button></div>`;
+  const t = s.totals || {}, fb = s.feedback || [];
+  const cnt = k => fb.filter(f => f.status === k).length;
+  const tz = Object.entries(s.tz || {}).reduce((m, [k, n]) => { const c = TZC[k] || 'أخرى'; m[c] = (m[c] || 0) + n; return m; }, {});
+  const tzTop = Object.entries(tz).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const list = fb.filter(f => HQF === 'all' ? f.status !== 'archived' : f.status === HQF);
+  return `<div class="hq-grid">
+    ${hqTile(t.install || 0, 'التثبيتات', 'أجهزة فتحته أول مرة')}
+    ${hqTile(s.todayOpen || 0, 'نشطون اليوم', 'جهاز فتحه اليوم')}
+    ${hqTile(s.weekOpen || 0, 'نشاط الأسبوع', 'فتحات يومية في ٧ أيام')}
+    ${hqTile(t.pwa || 0, 'ثُبّت على الشاشة', 'من زر التثبيت')}
+    ${hqTile(t.role_researcher || 0, 'اختاروا: باحث')}
+    ${hqTile(t.role_supervisor || 0, 'اختاروا: مشرف')}
+    ${hqTile(t.demo || 0, 'جرّبوا المثال')}
+    ${hqTile(t.about || 0, 'زيارات صفحة التعريف')}
+    ${hqTile(t.iban_copy || 0, 'نسخوا رقم التبرع')}
+    ${hqTile(Object.keys(tz).length, 'البلدان', tzTop.map(([c, n]) => `${c} ${ar(n)}`).join('، ') || '—')}
+  </div>
+  <div class="card" style="margin-top:12px"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>
+  <div class="hq-inbox"><div class="hq-ih"><b>الرسائل</b><div class="seg" id="hqF">${[['new', 'جديدة'], ['doing', 'قيد العمل'], ['done', 'تمّت'], ['all', 'الكل']].map(([k, l]) => `<button type="button" data-act="hqFilter" data-v="${k}" aria-pressed="${HQF === k}">${l} <small>${ar(k === 'all' ? fb.filter(f => f.status !== 'archived').length : cnt(k))}</small></button>`).join('')}</div></div>
+  ${list.length ? list.map(f => `<article class="hq-msg ${f.type}"><div class="hq-mh"><span class="hq-tag">${FB_L[f.type] || f.type}</span><span class="small">${fmtShort(isoOf(new Date(f.at)))}${f.v ? ' · إصدار ' + ar(String(f.v)) : ''}${f.dev ? ' · ' + esc(f.dev) : ''}${f.tz ? ' · ' + (TZC[f.tz] || esc(f.tz)) : ''}</span></div>
+    <p>${esc(f.text)}</p>
+    ${f.contact ? `<div class="small">للرد: ${/@/.test(f.contact) ? `<a href="mailto:${esc(f.contact)}">${esc(f.contact)}</a>` : /^[+\d\s-]{8,}$/.test(f.contact) ? `<a href="https://wa.me/${esc(f.contact.replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(f.contact)}</a>` : esc(f.contact)}</div>` : ''}
+    <div class="row hq-act">${['new', 'doing', 'done', 'archived'].filter(k => k !== f.status).map(k => `<button class="btn ghost sm" data-act="hqStatus" data-id="${esc(f.id)}" data-s="${k}">${k === 'archived' ? 'أرشف' : 'اجعلها: ' + ST_L[k]}</button>`).join('')}</div></article>`).join('') : `<div class="empty">لا رسائل هنا.</div>`}
+  </div>
+  <div class="row" style="margin-top:12px"><a class="btn soft" href="${esc(s.sheet || '#')}" target="_blank" rel="noopener">افتح الجدول في Drive</a><button class="btn ghost" data-act="hqLoad">حدّث</button><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div>`;
+}
+async function hqLoad(quiet) {
+  if (!HQ.url || !hqKey()) return;
+  try {
+    const r = await fetch(HQ.url + '?key=' + encodeURIComponent(hqKey()) + '&_=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    HQS = j && j.totals ? j : { error: true };
+  } catch (e) { HQS = { error: true }; }
+  const b = $('#hqBody'); if (b) b.innerHTML = hqBody();
+  const w = $('#hqWrap'); if (w) w.innerHTML = hqBox();
+}
+function hqActivate() {
+  const m = location.hash.match(/^#hq=([A-Za-z0-9]{12,64})$/);
+  if (!m) return;
+  try { localStorage.setItem(HQK, m[1]); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search);
+  setTimeout(() => toast('فُعّلت لوحة المنظِّم على هذا الجهاز. تجدها في الإعدادات'), 600);
+}
+(function hqBoot() {
+  hqActivate(); window.addEventListener('hashchange', hqActivate);
+  pingDaily(); hqFlush();
+  window.addEventListener('online', hqFlush);
+  window.addEventListener('appinstalled', () => ping('pwa'));
 })();
 
 /* ===================== التشغيل ===================== */

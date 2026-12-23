@@ -679,9 +679,13 @@ function runSim(){timers.forEach(clearTimeout);timers=[];bdone.classList.remove(
 cells.forEach(c=>c.addEventListener('click',()=>{sel={m:c.dataset.m,i:+c.dataset.i};setSel();runSim();}));
 setSel();bfs.forEach(f=>f.classList.add('on'));
 if('IntersectionObserver' in window){const bio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){bio.disconnect();runSim();}},{threshold:.5});bio.observe(document.getElementById('bank'));}
+/* anonymous count (same tiny server as the app) */
+const HQ_URL='https://script.google.com/macros/s/AKfycbwycj4ML58KEfw4fqNAdoU1goB58hRMu3SbavR4TceI8Uk_vYf3hZ4VkCZ3lpIcHNgI-Q/exec';
+const hqPing=ev=>{if(!HQ_URL)return;try{if(localStorage.getItem('masar_hq_key'))return;const b=JSON.stringify({t:'ev',ev,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'',dev:innerWidth<761?'phone':'desk',v:'about',app:'web'});navigator.sendBeacon(HQ_URL,new Blob([b],{type:'text/plain'}));}catch(e){}};
+try{const t=new Date().toISOString().slice(0,10);if(localStorage.getItem('masar_about_day')!==t){localStorage.setItem('masar_about_day',t);hqPing('about');}}catch(e){}
 /* copy IBAN */
 const cp=document.getElementById('copy'),cn=document.getElementById('copyNote');
-cp.onclick=async()=>{const v='SA5180000532608016664663';try{await navigator.clipboard.writeText(v)}catch(e){}cn.textContent='نُسخ الرقم، جزاك الله خيرًا';setTimeout(()=>cn.textContent='يظهر الرقم بعد اعتماد الجمعية، ويمكنك نسخه الآن بلمسة',3500);};
+cp.onclick=async()=>{hqPing('iban_copy');const v='SA5180000532608016664663';try{await navigator.clipboard.writeText(v)}catch(e){}cn.textContent='نُسخ الرقم، جزاك الله خيرًا';setTimeout(()=>cn.textContent='يظهر الرقم بعد اعتماد الجمعية، ويمكنك نسخه الآن بلمسة',3500);};
 })();
 </script>
 </body>
