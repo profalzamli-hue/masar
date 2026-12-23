@@ -1,5 +1,5 @@
 // مَسار: يحفظ ملفات التطبيق ليفتح بلا إنترنت. بيانات المستخدم لا تمر هنا؛ هي في ذاكرة المتصفح على الجهاز.
-const CACHE = 'masar-v53';
+const CACHE = 'masar-v54';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png', './guide.html', './pilot.html', './privacy.html', './mark.svg', './vendor/qrcode.min.js', './vendor/jsQR.min.js',
   './fonts/amiri-arabic-400-normal.woff2', './fonts/UthmanicHafs_V22.ttf', './fonts/amiri-arabic-700-normal.woff2',
   './fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
@@ -44,6 +44,7 @@ self.addEventListener('push', e => {
   e.waitUntil((async () => {
     const x = await readCtx(), now = new Date(), d = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
     const gap = x.last ? Math.round((Date.parse(d) - Date.parse(x.last)) / 864e5) : 0;
+    if (x.today && x.today !== d) { try { self.navigator.clearAppBadge && self.navigator.clearAppBadge(); } catch (e) {} }   // رقم أمس لا يبقى على الأيقونة
     let pool = 'daily';
     if (x.last === d) pool = 'done';
     else if (gap >= 30) pool = 'back30'; else if (gap >= 14) pool = 'back14'; else if (gap >= 3) pool = 'back3';

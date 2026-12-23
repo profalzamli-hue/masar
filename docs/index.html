@@ -746,6 +746,39 @@ body.fx-on{overflow:hidden}
 .core-sw button{border:0;background:none;border-radius:99px;padding:4px 12px;font:600 12px inherit;font-family:inherit;color:var(--muted);cursor:pointer}
 .core-sw button[aria-pressed="true"]{background:var(--paper);color:var(--forest);box-shadow:0 1px 2px rgba(28,36,32,.12)}
 @media (prefers-reduced-motion:reduce){.gk.ign,.gauge.run .g-dotg,.orb.glass.run .g-bub i{animation:none}}
+/* ===== عدّاد الوِرد ===== */
+.wgauge{padding:10px 6px 14px;position:relative;overflow:hidden}
+.wgauge svg{touch-action:pan-y}
+.wg-halo{fill:rgba(230,185,74,0);transition:fill .8s}
+.wgauge.done .wg-halo{fill:rgba(230,185,74,.13);filter:url(#wgGlow)}
+.wg-sg{fill:none;stroke-width:15;stroke-linecap:butt;transition:stroke .45s,opacity .45s}
+.wg-sg.w{stroke:#3B3420}.wg-sg.r{stroke:#1E4337}
+.wg-sg.w.on{stroke:#E6B94A;filter:url(#wgGlow)}.wg-sg.r.on{stroke:#B5D8C7;filter:url(#wgGlow)}
+.wg-sg.w.half{stroke:#8C7140}.wg-sg.r.half{stroke:#5E8F7C}
+.wg-sg.pv{stroke:#FFF3D1;opacity:.9;filter:url(#wgGlow)}
+.wg-sg.rest{stroke:rgba(245,240,228,.12);stroke-dasharray:2 7;stroke-width:10}
+.wg-fd{stroke:#E6B94A;stroke-width:2;stroke-linecap:round}
+.wg-lb{font-size:12px;font-weight:700;text-anchor:middle}.wg-lb.w,.wg-lb.fd{fill:#E6B94A}.wg-lb.r{fill:#B5D8C7}
+.wg-nd path{fill:url(#wgNd);filter:url(#wgGlow)}
+.wg-ghost path{fill:#CFE0D7;opacity:.26}.wg-ghost{transition:transform 1.2s ease,opacity .6s}
+.wg-big{font:700 34px 'IBM Plex Sans Arabic',sans-serif;fill:#F5F0E4;text-anchor:middle;direction:rtl}
+.wg-of{font-size:17px;fill:rgba(245,240,228,.6);font-weight:600}.wg-rest{font-size:30px}
+.wg-sub{font-size:12.5px;fill:rgba(245,240,228,.62);text-anchor:middle}
+.wgauge.done .wg-sub{fill:#E9CE8E}
+.wg-st{display:block;font-size:15.5px;font-weight:700;color:#F3E3B5;text-align:center;margin-top:-6px;padding:0 10px;line-height:1.6}
+.wg-eta{display:block;font-size:12.5px;color:rgba(207,224,215,.8);text-align:center;min-height:1.5em;padding:0 10px;line-height:1.6}
+.wg-light{opacity:0;transition:opacity 1.2s}.wg-lt0{stop-color:#E6B94A;stop-opacity:.3}
+.wgauge.lt-dawn .wg-light{opacity:1}.wgauge.lt-eve .wg-light{opacity:.55}.wgauge.lt-eve .wg-lt0{stop-color:#D98A4A}
+.wgauge.lt-night svg{filter:brightness(.9) saturate(.9)}
+.wgauge.ign .wg-sg{animation:wgIgn 1.5s ease-in-out}
+@keyframes wgIgn{0%,100%{}40%{stroke:#FFF3D1;opacity:.85}}
+.wg-odo{display:flex;justify-content:center;gap:22px;margin-top:10px;color:rgba(245,240,228,.62);font-size:11.5px}
+.wg-oi{display:flex;flex-direction:column;align-items:center;gap:2px}
+.odo{display:inline-flex;gap:2px;font:600 17px 'IBM Plex Sans Arabic',sans-serif;line-height:1em;color:#F5F0E4;padding:3px 6px;border-radius:7px;background:#06140F;box-shadow:inset 0 1px 3px rgba(0,0,0,.6),0 0 0 1px rgba(230,185,74,.25)}
+.wg-oi.trip .odo{color:#E9CE8E}
+.od-c{display:inline-block;height:1em;overflow:hidden}
+.od-s{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.3,.8,.25,1)}.od-s i{font-style:normal;height:1em;line-height:1em}
+@media (prefers-reduced-motion:reduce){.wgauge.ign .wg-sg{animation:none}.od-s,.wg-ghost{transition:none}}
 /* ===== بوصلة مَسار ===== */
 .compass{display:flex;align-items:center;gap:12px;width:100%;max-width:420px;margin:14px auto 0;padding:11px 14px;border:1px solid rgba(185,154,97,.45);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(245,240,228,.6));text-align:right;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(28,36,32,.05);transition:transform .15s,box-shadow .2s}
 .compass:active{transform:scale(.985)}
@@ -2096,7 +2129,7 @@ function dayHero(p, c) {
     <div class="greet"><h1>${cpGreet('res')}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p>${compassCard(cx.act)}</div>
     ${corePiece(c, lvl)}
     <div class="orb-hint" id="orbHint"></div>
-    <div class="core-sw" role="group" aria-label="شكل قلب الصفحة">${[['glass', 'الزجاجة'], ['gauge', 'المؤشر']].map(([k, l]) => `<button data-act="coreSwitch" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div>
+    <div class="core-sw" role="group" aria-label="شكل قلب الصفحة">${[['glass', 'الزجاجة'], ['gauge', 'العدّاد']].map(([k, l]) => `<button data-act="coreSwitch" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div>
     ${over ? `<div class="over">+${cw(over, W.page)} فوق وردك</div>` : ''}
     <div class="core-acts">
       <span class="tgrp"><button class="tpill" id="tPill" data-act="timerToggle"></button><button class="tmore" data-act="timerMenu" aria-label="مدة الجلسة">${ic('chev', 'sm')}</button></span>
@@ -2372,7 +2405,7 @@ function chartTip(sv, e) {
   g.setAttribute('opacity', 1); clearTimeout(chartTip.t); chartTip.t = setTimeout(() => g.setAttribute('opacity', 0), 2600);
 }
 /* ===================== قلب صفحة اليوم: الزجاجة والمؤشر ===================== */
-const coreName = () => ({ glass: 'الزجاجة', gauge: 'المؤشر' })[state.core] || 'الزجاجة';
+const coreName = () => ({ glass: 'الزجاجة', gauge: 'العدّاد' })[state.core] || 'الزجاجة';
 const mixRgb = (a, b, t, al) => `rgba(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')},${al})`;
 function corePiece(c, lvl) {
   const tw = c.tw, qw = c.quotaW, run = state.timer.startedAt ? 'run' : '';
@@ -2407,46 +2440,196 @@ function glassFrame(now) {
   GL.raf = requestAnimationFrame(glassFrame);
 }
 function onTilt(e) {
-  if (e.gamma == null || state.core !== 'glass') return;
+  if (e.gamma == null) return;
+  if (state.core === 'gauge') return wgTilt(e.gamma);
+  if (state.core !== 'glass') return;
   const portrait = !screen.orientation || /portrait/.test(screen.orientation.type);
   const g = portrait ? e.gamma : 0, t = clamp(-g * .9, -28, 28);
   if (Math.abs(t - GL.tgt) < .6) return;
   GL.tgt = t; if (!GL.raf && $('#orb.glass') && !reduceMotion()) { GL.last = performance.now(); GL.raf = requestAnimationFrame(glassFrame); }
 }
 function tiltBind() { removeEventListener('deviceorientation', onTilt); if (state.tilt && !reduceMotion()) addEventListener('deviceorientation', onTilt); else GL.tgt = 0; }
-/* المؤشر: لمبة لكل صفحة، وشرط للنسبة، ونقطة تسير مع ساعات اليوم */
-const GA = { prevLit: null, N: 36 };
 const gPt = (f, R) => { const a = (30 - 240 * f) * Math.PI / 180; return [150 + R * Math.cos(a), 140 + R * Math.sin(a)]; };
 const gArc = (f1, R) => { const [x0, y0] = gPt(0, R), [x1, y1] = gPt(Math.max(.0005, f1), R); return `M${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 ${240 * f1 > 180 ? 1 : 0} 0 ${x1.toFixed(2)},${y1.toFixed(2)}`; };
+/* عدّاد الوِرد: كل ورقة من وِرد اليوم قطعة في القوس (الكتابة ذهبية والقراءة خضراء)، يتقدّم من اليمين إلى اليسار.
+   إبرة ذهبية بحركة زنبركية، وخلفها ظل شفاف لإيقاع اليوم، وبعد التمام منطقة «فضل». ويُسحب على الأوراق للتسجيل. */
+const GA = { f: null, odo: null, trip: null, tilt: 0, raf: 0, drag: null };
+const WG = { cx: 150, cy: 142, R: 100, A0: 35, SW: 250, FADL: .14 };
+const wgAng = f => WG.A0 - WG.SW * f;
+const wgPt = (r, a) => { a = a * Math.PI / 180; return [WG.cx + r * Math.cos(a), WG.cy + r * Math.sin(a)]; };
+function wgArc(r, a1, a2) {           // a1 > a2 (يتناقص)، يُرسم من a2 إلى a1 مع اتجاه الساعة
+  const [x1, y1] = wgPt(r, a2), [x2, y2] = wgPt(r, a1);
+  return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${a1 - a2 > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+/* القطع: ورقة لكل صفحة، فإن كثرت الصفحات صارت القطعة عدة صفحات */
+function wgSegs(qw, qr) {
+  const tot = qw + qr; if (!tot) return { segs: [], tot };
+  let nW = qw, nR = qr;
+  if (tot > 16) { nW = qw ? Math.max(1, Math.round(16 * qw / tot)) : 0; nR = qr ? Math.max(1, 16 - nW) : 0; }
+  const n = nW + nR, segs = [];
+  for (let i = 0; i < n; i++) { const w = i < nW; segs.push({ k: w ? 'w' : 'r', j: w ? i : i - nW, unit: w ? qw / nW : qr / nR, f0: i / n, f1: (i + 1) / n }); }
+  return { segs, tot, nW, nR };
+}
+function wgData(c) {
+  const qw = c.quotaW, qr = c.quotaR, tw = Math.max(0, c.tw), tr = Math.max(0, c.tr);
+  const tot = qw + qr, dn = Math.min(tw, qw) + Math.min(tr, qr), extra = Math.max(0, tw - qw) + Math.max(0, tr - qr);
+  const f = !tot ? 0 : dn < tot ? dn / tot : 1 + WG.FADL * Math.min(1, extra / Math.max(2, tot * .5));
+  return { qw, qr, tw, tr, tot, dn, extra, f, done: tot > 0 && dn >= tot };
+}
+function wgRemain(d) {
+  if (!d.tot) return 'يوم راحة: استرح، أو اقرأ قليلًا';
+  if (d.done) return d.extra ? `تمّ وِردك، و${cw(d.extra, W.page)} فضل` : 'تمّ وِردك، وما بعده فضل';
+  const rw = Math.max(0, d.qw - d.tw), rr = Math.max(0, d.qr - d.tr), parts = [];
+  if (rw) parts.push(`كتابة ${cw(rw, W.page)}`); if (rr) parts.push(`قراءة ${cw(rr, W.page)}`);
+  return 'الباقي: ' + parts.join('، و');
+}
+function wgSegHtml(s, d) {
+  const g = 2.4, a1 = wgAng(s.f0) - g, a2 = wgAng(s.f1) + g, done = s.k === 'w' ? d.tw : d.tr;
+  const lit = Math.min(1, Math.max(0, done / s.unit - s.j));
+  return `<path class="wg-sg ${s.k}${lit >= 1 ? ' on' : lit > 0 ? ' half' : ''}" data-k="${s.k}" data-j="${s.j}" d="${wgArc(WG.R, a1, a2)}"/>`;
+}
+function wgNeedle(cls, len, w) {
+  const { cx, cy } = WG;
+  return `<g class="${cls}" style="transform-origin:${cx}px ${cy}px;transform-box:view-box"><path d="M${cx - 16} ${cy - w}L${cx + len} ${cy - .6}L${cx + len} ${cy + .6}L${cx - 16} ${cy + w}Z"/></g>`;
+}
+function odoHtml(n, cls) {
+  const s = String(Math.max(0, Math.round(n)));
+  return `<span class="odo ${cls}" dir="ltr" data-v="${s}">${[...s].map(ch => `<span class="od-c"><span class="od-s" style="transform:translateY(-${ch}em)">${'٠١٢٣٤٥٦٧٨٩'.split('').map(x => `<i>${x}</i>`).join('')}</span></span>`).join('')}</span>`;
+}
 function gaugeHtml(c, aria, run) {
-  const tw = c.tw, qw = c.quotaW, tr = c.tr, qr = c.quotaR, N = GA.N;
-  const p = qw ? tw / qw : (tw ? 1 : 0), done = qw ? tw >= qw : tw > 0;
-  const lit = Math.round(clamp(p, 0, 1) * N), prev = GA.prevLit == null || reduceMotion() ? lit : Math.min(GA.prevLit, lit);
-  GA.prevLit = lit;
-  const ticks = Array.from({ length: N }, (_, i) => { const f = i / (N - 1), [x1, y1] = gPt(f, 98), [x2, y2] = gPt(f, 112); const on = i < lit; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="gk${on ? (done ? ' on gold' : ' on') : ''}${on && i >= prev ? ' ign' : ''}"${on && i >= prev ? ` style="animation-delay:${(i - prev) * 45}ms"` : ''}/>`; }).join('');
-  const L = qw ? Math.min(qw, 12) : 0;
-  const lamps = Array.from({ length: L }, (_, j) => { const [x, y] = gPt((j + 1) / L, 124), on = tw >= Math.ceil((j + 1) * qw / L); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" class="gl${on ? ' on' : ''}"/>`; }).join('');
-  const rf = qr ? clamp(tr / qr, 0, 1) : 0;
-  return `<div class="orb-wrap core-gauge"><button class="gauge ${run}" id="orb" data-act="logOpen" data-tw="${tw}" data-qw="${qw}" data-p="${p}" data-done="${done ? 1 : 0}" aria-label="${aria}">
-    <svg viewBox="0 0 300 246" aria-hidden="true"><defs><filter id="gBloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="gDot" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter></defs>
-    <g class="g-ticks">${ticks}</g><g class="g-lamps">${lamps}</g>
-    <path class="g-rtrack" d="${gArc(1, 88)}"/>${rf ? `<path class="g-read" d="${gArc(rf, 88)}"/>` : ''}
-    <circle class="g-dotg" r="9" cx="150" cy="35" filter="url(#gDot)"/><circle class="g-dot" r="5" cx="150" cy="35"/>
-    <text x="150" y="138" class="g-pct">${qw ? ar(Math.round(p * 100)) + '٪' : '✓'}</text>
-    <text x="150" y="164" class="g-sub">${qw ? `كتابة ${ar(tw)} من ${ar(qw)}` : 'يوم راحة'}${qr ? ` · قراءة ${ar(tr)} من ${ar(qr)}` : ''}</text>
-    <text x="150" y="188" class="g-st"></text><text x="150" y="224" class="g-clock"></text></svg></button></div>`;
+  const d = wgData(c), { segs, nW } = wgSegs(d.qw, d.qr), { cx, cy, R } = WG, p = activeProject();
+  const week = p ? sum(weekDays(p), x => x.w) : 0;
+  const fadl = Array.from({ length: 5 }, (_, k) => { const a = wgAng(1) - 7 - k * 6.5, [x1, y1] = wgPt(R + 8, a), [x2, y2] = wgPt(R - 8, a); return `<line class="wg-fd" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="opacity:${(.8 - k * .13).toFixed(2)}"/>`; }).join('');
+  const lab = (t, f, cl) => { const [x, y] = wgPt(R + 35, wgAng(f)); return `<text class="wg-lb ${cl}" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}">${t}</text>`; };
+  const big = !d.tot ? '<tspan class="wg-rest">راحة</tspan>' : `${ar(Math.min(d.dn, d.tot))}<tspan class="wg-of"> من ${ar(d.tot)}</tspan>`;
+  return `<div class="orb-wrap core-gauge"><button class="gauge wgauge ${run}${d.done ? ' done' : ''}" id="orb" data-act="logOpen" data-tw="${c.tw}" data-qw="${c.quotaW}" data-p="${d.tot ? Math.min(1, d.dn / d.tot) : 1}" data-f="${d.f}" data-done="${d.done ? 1 : 0}" data-rem="${d.tot - Math.min(d.dn, d.tot)}" aria-label="${esc(wgRemain(d))}. المس العدّاد لتسجّل صفحاتك، أو اسحب على أوراقه">
+    <svg viewBox="0 0 300 272" aria-hidden="true"><defs>
+      <linearGradient id="wgBz" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(0 .5 .5)"><stop offset="0" stop-color="#F1DFAE"/><stop offset=".45" stop-color="#8C7140"/><stop offset=".55" stop-color="#6E5A33"/><stop offset="1" stop-color="#D9C08A"/></linearGradient>
+      <radialGradient id="wgFace" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#174536"/><stop offset="1" stop-color="#071A14"/></radialGradient>
+      <radialGradient id="wgHub"><stop offset="0" stop-color="#FBF3DE"/><stop offset="1" stop-color="#8C7140"/></radialGradient>
+      <linearGradient id="wgNd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5EBD3"/><stop offset="1" stop-color="#E6B94A"/></linearGradient>
+      <filter id="wgGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="wgLt" cx="50%" cy="10%" r="70%"><stop offset="0" class="wg-lt0"/><stop offset="1" stop-color="#E6B94A" stop-opacity="0"/></radialGradient></defs>
+    <circle class="wg-halo" cx="${cx}" cy="${cy}" r="${R + 44}"/>
+    <circle cx="${cx}" cy="${cy}" r="${R + 21}" fill="url(#wgBz)" class="wg-bz"/><circle cx="${cx}" cy="${cy}" r="${R + 17.5}" fill="url(#wgFace)"/>
+    <circle cx="${cx}" cy="${cy}" r="${R + 17.5}" fill="url(#wgLt)" class="wg-light"/>
+    ${d.tot ? '' : `<path class="wg-sg rest" d="${wgArc(R, wgAng(0), wgAng(1))}"/>`}
+    <g class="wg-segs">${segs.map(s => wgSegHtml(s, d)).join('')}</g>${fadl}
+    ${d.qw ? lab('كتابة', nW / segs.length / 2, 'w') : ''}${d.qr ? lab('قراءة', (nW + (segs.length - nW) / 2) / segs.length, 'r') : ''}${d.tot ? lab('فضل', 1 + WG.FADL * .62, 'fd') : ''}
+    ${wgNeedle('wg-ghost', R - 30, 7)}${wgNeedle('wg-nd', R - 22, 3.6)}
+    <circle cx="${cx}" cy="${cy}" r="11" fill="url(#wgHub)" stroke="#06140F" stroke-width="2"/>
+    <text class="wg-big" x="${cx}" y="${cy + 50}">${big}</text><text class="wg-sub" x="${cx}" y="${cy + 70}" id="wgSub">${d.tot ? 'صفحات وِرد اليوم' : 'لا وِرد اليوم'}</text></svg>
+    <span class="wg-st">${esc(wgRemain(d))}</span><span class="wg-eta"></span>
+    <span class="wg-odo"><span class="wg-oi">${odoHtml(c.written, 'tot')}<small>صفحة على الطريق</small></span><span class="wg-oi trip">${odoHtml(week, 'wk')}<small>هذا الأسبوع</small></span></span></button></div>`;
+}
+/* الإبرة: زنبرك يتجاوز قليلًا ثم يستقر، وطقس التشغيل أول فتح في اليوم */
+function wgSet(el, f) { el.style.transform = `rotate(${wgAng(f).toFixed(2)}deg)`; }
+function wgMove(g) {
+  const nd = $('.wg-nd', g); if (!nd) return;
+  const f = num(g.dataset.f), prev = GA.f, k = 'masar_ign';
+  let ign = false; try { ign = localStorage.getItem(k) !== today(); } catch (e) {}
+  if (reduceMotion() || !nd.animate) { wgSet(nd, f); GA.f = f; try { localStorage.setItem(k, today()); } catch (e) {} return; }
+  const r = a => `rotate(${wgAng(a).toFixed(2)}deg)`;
+  if (ign) {
+    try { localStorage.setItem(k, today()); } catch (e) {}
+    g.classList.add('ign');
+    nd.animate([{ transform: r(0) }, { transform: r(1 + WG.FADL), offset: .42 }, { transform: r(1 + WG.FADL), offset: .5 }, { transform: r(f) }], { duration: 1700, easing: 'cubic-bezier(.33,.0,.2,1)', fill: 'forwards' });
+    setTimeout(() => g.classList.remove('ign'), 1800);
+  } else if (prev != null && Math.abs(prev - f) > .001) {
+    const ov = f + (f - prev) * .09;
+    nd.animate([{ transform: r(prev) }, { transform: r(ov), offset: .62 }, { transform: r(f - (f - prev) * .025), offset: .84 }, { transform: r(f) }], { duration: 900, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
+  } else wgSet(nd, f);
+  GA.f = f;
+}
+/* عدّاد المسافة: الأرقام تدور من القيمة السابقة */
+function wgOdo(g) {
+  $$('.odo', g).forEach(o => {
+    const key = o.classList.contains('tot') ? 'odo' : 'trip', v = num(o.dataset.v), old = GA[key];
+    GA[key] = v; if (old == null || old === v || reduceMotion()) return;
+    const cols = $$('.od-s', o), s = String(v), os = String(old).padStart(s.length, '0').slice(-s.length);
+    cols.forEach((c, i) => { const to = +s[i], from = +os[i]; if (to === from) return; c.style.transition = 'none'; c.style.transform = `translateY(-${from}em)`; c.getBoundingClientRect(); c.style.transition = ''; c.style.transform = `translateY(-${to}em)`; });
+  });
+}
+/* ضوء العدّاد يتبع اليوم: بكور ذهبي، ونهار هادئ، ومساء كهرماني، وليل خافت */
+function wgLight(g, m) {
+  let F = 290, D = 750, S = 1100;
+  try { const r = remGet(), cty = CITIES[r.city]; if (cty) { const t = new Date(), pt = prayerDay(t.getFullYear(), t.getMonth() + 1, t.getDate(), cty, false); F = pt.fajr; D = pt.dhuhr - 60; S = pt.maghrib; } } catch (e) {}
+  const cls = m >= F && m < D ? 'dawn' : m >= D && m < S - 90 ? 'day' : m >= S - 90 && m < S + 120 ? 'eve' : 'night';
+  ['dawn', 'day', 'eve', 'night'].forEach(x => g.classList.toggle('lt-' + x, x === cls));
 }
 function gaugeTick() {
-  const g = $('#orb.gauge'); if (!g) return;
+  const g = $('#orb.wgauge'); if (!g) return;
   const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
   const a = clamp(num(state.settings.dayFrom) || 8, 0, 23) * 60, b = Math.max(a + 60, clamp(num(state.settings.dayTo) || 22, 1, 24) * 60);
-  const ef = clamp((m - a) / (b - a), 0, 1), p = num(g.dataset.p), done = g.dataset.done === '1', qw = num(g.dataset.qw);
-  const [x, y] = gPt(ef, 105);
-  $$('.g-dot,.g-dotg', g).forEach(c => { c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); });
-  const st = !qw ? ['استرح، أو اقرأ قليلًا', ''] : done ? ['أتممت وردك اليوم', 'gold'] : m < a ? ['يومك لم يبدأ بعد', ''] : p >= ef ? ['متقدّم على يومك', 'good'] : ['خلف الإيقاع قليلًا', 'warm'];
-  const t = $('.g-st', g); t.textContent = st[0]; t.setAttribute('class', 'g-st ' + st[1]);
-  $('.g-clock', g).textContent = `${ar(pad(d.getHours()))}:${ar(pad(d.getMinutes()))} · المتوقع الآن ${ar(Math.round(ef * 100))}٪`;
+  const ef = clamp((m - a) / (b - a), 0, 1), p = num(g.dataset.p), done = g.dataset.done === '1', rem = num(g.dataset.rem);
+  const gh = $('.wg-ghost', g); if (gh) { wgSet(gh, ef); gh.style.opacity = done || m < a || !rem && !done ? 0 : ''; }
+  wgMove(g); wgOdo(g); wgLight(g, m);
+  const pr = activeProject(), et = $('.wg-eta', g); if (!et) return;
+  let s = '';
+  if (!done && rem > 0) {
+    s = m < a ? 'يومك لم يبدأ بعد' : p >= ef ? 'متقدّم على يومك' : p >= ef - .1 ? 'على إيقاع يومك' : 'صفحة واحدة تقرّبك من إيقاعك';
+    const dn = Math.round(p * (rem / Math.max(.0001, 1 - p)));         // المنجز من الوِرد
+    if (pr && dn > 0 && m > a + 20 && p < 1) {
+      const eta = m + rem / (dn / (m - a));
+      if (eta < 24 * 60 - 1) { const h = Math.floor(eta / 60), mi = Math.round(eta % 60); const t = new Date(); t.setHours(h, mi, 0, 0); s += ` · يتم وِردك قرابة ${t.toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' })}`; }
+    }
+  }
+  et.textContent = s;
+  badgeSync();
 }
+/* السحب على الأوراق: من القطعة الأولى غير المضاءة إلى حيث يقف الإصبع، ثم تُسجَّل الصفحات */
+function wgSegAt(svg, e) {
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const q = pt.matrixTransform(svg.getScreenCTM().inverse()), dx = q.x - WG.cx, dy = q.y - WG.cy, r = Math.hypot(dx, dy);
+  if (r < WG.R - 34 || r > WG.R + 30) return null;
+  let a = Math.atan2(dy, dx) * 180 / Math.PI; let f = (WG.A0 - a) / WG.SW; while (f < -.2) f += 360 / WG.SW; while (f > 1.3) f -= 360 / WG.SW;
+  if (f < -.02 || f > 1.02) return null;
+  return { f: clamp(f, 0, .9999) };
+}
+(() => {
+  const segOf = (g, f) => $$('.wg-sg[data-k]', g).find(p => { const i = $$('.wg-sg[data-k]', g).indexOf(p), n = $$('.wg-sg[data-k]', g).length; return f >= i / n && f < (i + 1) / n; });
+  document.addEventListener('pointerdown', e => {
+    const svg = e.target.closest?.('#orb.wgauge svg'); if (!svg) return;
+    const g = svg.closest('#orb'), h = wgSegAt(svg, e); if (!h) return;
+    const sg = segOf(g, h.f); if (!sg) return;
+    GA.drag = { g, svg, k: sg.dataset.k, x: e.clientX, y: e.clientY, n: 0, moved: false };
+  }, { passive: true });
+  document.addEventListener('pointermove', e => {
+    const D = GA.drag; if (!D) return;
+    if (Math.hypot(e.clientX - D.x, e.clientY - D.y) > 8) D.moved = true;
+    const h = wgSegAt(D.svg, e); if (!h) return;
+    const sg = segOf(D.g, h.f), all = $$(`.wg-sg[data-k="${D.k}"]`, D.g);
+    if (!sg || sg.dataset.k !== D.k) return;
+    const j = num(sg.dataset.j), d = wgData(calc(activeProject())), unit = (D.k === 'w' ? d.qw : d.qr) / all.length, done = D.k === 'w' ? d.tw : d.tr;
+    const n = Math.max(0, Math.round((j + 1) * unit) - done);
+    if (n === D.n) return; D.n = n; haptic();
+    all.forEach(p => p.classList.toggle('pv', n > 0 && num(p.dataset.j) * unit >= done - .001 && num(p.dataset.j) <= j));
+    const sub = $('#wgSub', D.g); if (sub) sub.textContent = n ? `+${ar(n)} ${D.k === 'w' ? 'كتابة' : 'قراءة'}` : 'صفحات وِرد اليوم';
+  }, { passive: true });
+  const end = () => {
+    const D = GA.drag; GA.drag = null; if (!D) return;
+    if (D.moved) window._coreSwiped = Date.now();          // لا يُفتح السجل ولا يتبدّل شكل القلب بعد سحب
+    if (D.n > 0) addPages(D.k, D.n);
+    else { $$('.wg-sg.pv', D.g).forEach(p => p.classList.remove('pv')); const sub = $('#wgSub', D.g); if (sub && wgData(calc(activeProject())).tot) sub.textContent = 'صفحات وِرد اليوم'; }
+  };
+  document.addEventListener('pointerup', end, { passive: true }); document.addEventListener('pointercancel', () => { const D = GA.drag; GA.drag = null; if (D) $$('.wg-sg.pv', D.g).forEach(p => p.classList.remove('pv')); }, { passive: true });
+})();
+/* لمعان الإطار الذهبي يميل مع الجوال */
+function wgTilt(gamma) {
+  GA.tilt = clamp(gamma * 1.6, -50, 50);
+  if (GA.raf) return; GA.raf = requestAnimationFrame(() => { GA.raf = 0; const lg = $('#wgBz'); if (lg) lg.setAttribute('gradientTransform', `rotate(${GA.tilt.toFixed(1)} .5 .5)`); });
+}
+/* الرقم على أيقونة مَسار: صفحات اليوم الباقية، ويختفي حين يتم الوِرد */
+function badgeSync() {
+  if (!('setAppBadge' in navigator) || !isStandalone()) return;
+  try {
+    const p = activeProject(), c = p && state.role === 'researcher' ? calc(p) : null;
+    const n = c ? Math.max(0, c.quotaW - c.tw) + Math.max(0, c.quotaR - c.tr) : 0;
+    if (state.settings.badge !== false && n > 0 && c.isWorkday) navigator.setAppBadge(n).catch(() => {}); else navigator.clearAppBadge().catch(() => {});
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) badgeSync(); });
+
 setInterval(gaugeTick, 60000);
 function coreKick() { if (state.core === 'gauge') gaugeTick(); else glassKick(); }
 function updateOrb() {
@@ -2457,7 +2640,7 @@ function updateOrb() {
   const tw = num(orb.dataset.tw), qw = num(orb.dataset.qw);
   if (big) { big.textContent = qw ? `${ar(tw)} من ${ar(qw)}` : '✓'; big.style.direction = 'rtl'; }
   if (subl) subl.textContent = qw ? 'صفحة من ورد الكتابة' : 'أتممت الورد';
-  hint.textContent = `المس ${coreName()} لتسجّل صفحاتك`;
+  hint.textContent = state.core === 'gauge' ? 'المس العدّاد لتسجّل، أو اسحب على أوراقه' : `المس ${coreName()} لتسجّل صفحاتك`;
   if (pill) {
     if (active) {
       const s = Math.ceil(timerRemaining() / 1000), t = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -3686,7 +3869,7 @@ function settingsBody() {
   <div class="accs">
   ${acc(`${ic('users', 'sm')} حسابك ووضعك`, 'اسمك وصفتك، وباحث أو مشرف', `<div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div><div style="margin-top:12px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div></div>`)}
   ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><button type="button" class="btn soft" data-act="wallpapers" style="width:100%;justify-content:center">${ic('image', 'sm')} خلفيات مَسار لشاشتك</button></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gauge', 'المؤشر']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div><div class="xs muted" style="margin-top:4px">وتتنقل بينهما أيضًا بسحب الشكل يمينًا أو يسارًا.</div></div>
-  <div><span class="lbl">السائل في الزجاجة</span><div class="seg" id="setTilt" style="max-width:300px">${[['on', 'يميل مع الجوال'], ['off', 'ثابت']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.tilt ? 'on' : 'off') === k}">${l}</button>`).join('')}</div></div>
+  <div><span class="lbl">الميل مع الجوال: السائل في الزجاجة ولمعان العدّاد</span><div class="seg" id="setTilt" style="max-width:300px">${[['on', 'يميل مع الجوال'], ['off', 'ثابت']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.tilt ? 'on' : 'off') === k}">${l}</button>`).join('')}</div></div>
   <div><span class="lbl">ساعات يومك في المؤشر</span><div class="row" style="gap:8px;align-items:center"><select class="input" id="dFrom" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${(num(state.settings.dayFrom) || 8) === h ? 'selected' : ''}>من ${ar(h)}:٠٠</option>`).join('')}</select><select class="input" id="dTo" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => h + 1).map(h => `<option value="${h}" ${(num(state.settings.dayTo) || 22) === h ? 'selected' : ''}>إلى ${ar(h)}:٠٠</option>`).join('')}</select></div><div class="xs muted" style="margin-top:4px">تسير النقطة المضيئة في المؤشر خلال هذه الساعات، لتعرف أين ينبغي أن تكون الآن.</div></div>
   <div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div></div>`)}
 
@@ -4408,7 +4591,7 @@ const A = {
   },
   coreSwitch(d) {
     const v = d.v || (state.core === 'glass' ? 'gauge' : 'glass'); if (v === state.core) return;
-    state.core = v; GL.lvl = null; GA.prevLit = null; save(); haptic(); vt(render);
+    state.core = v; GL.lvl = null; GA.f = null; save(); haptic(); vt(render);
   },
   logOpen() {
     if (Date.now() - (window._coreSwiped || 0) < 450) return;
@@ -4906,6 +5089,7 @@ const A = {
   dismissInstall() { dismissInstall(); }
 };
 const C = {
+  badgeToggle(d, el) { state.settings.badge = el.checked; save(); badgeSync(); },
   statsToggle(d, el) { state.settings.stats = el.checked; save(); toast(el.checked ? 'شكرًا لك، يساعدنا هذا على تحسين مَسار' : 'أوقفت الإحصاء المجهول على هذا الجهاز'); },
   aiCh(d, el) { AID.chId = el.value; AID.text = ($('#aiText')?.value || AID.text); },
   async docxFile(d, el) {
@@ -5249,7 +5433,7 @@ function remBody(invite) {
 }
 function remRow() {
   const r = remGet(), nx = r.on ? remSchedule(r).sched[0] : 0;
-  return `<div id="remRow" class="between" style="gap:10px;margin-bottom:12px;flex-wrap:wrap"><div class="small"><b>${ic('bell', 'sm')} تذكير مَسار</b><div class="xs muted">${r.on ? (nx ? 'يعمل. الموعد القادم ' + remNextText(nx) : 'يعمل') : 'سطر واحد في وقتك، ويصمت يومًا كتبتَ فيه'}</div></div><div class="row" style="gap:6px"><button type="button" class="btn soft sm" data-act="remOpen">${r.on ? 'عدّل' : 'فعّل'}</button><button type="button" class="btn ghost sm" data-act="dailyRemind">أو في التقويم</button></div></div>`;
+  return `${'setAppBadge' in navigator ? `<label class="chk" style="margin-bottom:12px"><input type="checkbox" data-change="badgeToggle" ${state.settings.badge !== false ? 'checked' : ''}> اعرض صفحات اليوم الباقية رقمًا على أيقونة مَسار</label>` : ''}<div id="remRow" class="between" style="gap:10px;margin-bottom:12px;flex-wrap:wrap"><div class="small"><b>${ic('bell', 'sm')} تذكير مَسار</b><div class="xs muted">${r.on ? (nx ? 'يعمل. الموعد القادم ' + remNextText(nx) : 'يعمل') : 'سطر واحد في وقتك، ويصمت يومًا كتبتَ فيه'}</div></div><div class="row" style="gap:6px"><button type="button" class="btn soft sm" data-act="remOpen">${r.on ? 'عدّل' : 'فعّل'}</button><button type="button" class="btn ghost sm" data-act="dailyRemind">أو في التقويم</button></div></div>`;
 }
 function remReadForm(r) {
   r.mode = segVal('remMode') || r.mode;
