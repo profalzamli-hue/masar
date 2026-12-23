@@ -1,6 +1,6 @@
 // مَسار: يحفظ ملفات التطبيق ليفتح بلا إنترنت. بيانات المستخدم لا تمر هنا؛ هي في ذاكرة المتصفح على الجهاز.
-const CACHE = 'masar-v60';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png', './guide.html', './pilot.html', './privacy.html', './mark.svg', './vendor/qrcode.min.js', './vendor/jsQR.min.js',
+const CACHE = 'masar-v61';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './gdrive.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png', './guide.html', './pilot.html', './privacy.html', './mark.svg', './vendor/qrcode.min.js', './vendor/jsQR.min.js',
   './fonts/amiri-arabic-400-normal.woff2', './fonts/UthmanicHafs_V22.ttf', './fonts/amiri-arabic-700-normal.woff2',
   './fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
   './fonts/ibm-plex-sans-arabic-latin-400-normal.woff2', './fonts/ibm-plex-sans-arabic-latin-500-normal.woff2', './fonts/ibm-plex-sans-arabic-latin-600-normal.woff2', './fonts/ibm-plex-sans-arabic-latin-700-normal.woff2'];
@@ -75,7 +75,7 @@ self.addEventListener('push', e => {
     else if (gap >= 30) pool = 'back30'; else if (gap >= 14) pool = 'back14'; else if (gap >= 3) pool = 'back3';
     else if (now.getHours() < 8) pool = (await nextIdx('dawnOr', 2)) ? 'dawn' : 'daily';
     const list = PHR[pool], i = await pickIdx(pool, list.length, x), [title, body] = list[i], key = pool + i;
-    await self.registration.showNotification(title, { body, icon: './icon-192.png', badge: './icon-192.png', tag: 'masar-daily', lang: 'ar', dir: 'rtl', data: { url: './?do=today&ph=' + key } });
+    await self.registration.showNotification(title, { body, icon: './icon-192.png', './gdrive.png', badge: './icon-192.png', tag: 'masar-daily', lang: 'ar', dir: 'rtl', data: { url: './?do=today&ph=' + key } });
     await tell(x, 'nshow', key);
   })());
 });
