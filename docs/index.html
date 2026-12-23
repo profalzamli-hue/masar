@@ -1218,7 +1218,7 @@ body.dark .hq-rec{background:rgba(0,0,0,.22)}
 .dev b{display:block;font-size:14.5px}.dev b small{font-weight:600;color:var(--forest);font-size:12px;margin-inline-start:4px}.dev span{font-size:12.5px;color:var(--muted)}
 .devs-empty{padding:10px 12px;border:1px dashed var(--border-strong);border-radius:14px}
 .gdbtn{gap:8px}.gdbtn img{width:22px;height:20px;padding:3px;border-radius:6px;background:#fff;box-sizing:content-box}
-.labbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:900;background:#7A2E1F;color:#fff;font-size:12px;font-weight:700;padding:3px 14px;border-radius:0 0 12px 12px;pointer-events:none;opacity:.92}
+.labbar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:900;background:#7A2E1F;color:#fff;font-size:11.5px;font-weight:700;padding:2px 12px;white-space:nowrap;border-radius:0 0 12px 12px;pointer-events:none;opacity:.92}
 .qa-top{display:grid;gap:10px}.qa-ready{display:grid;gap:2px;padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--border)}.qa-ready span{font-size:12.5px;color:var(--muted)}.qa-ready b{font-size:22px}.qa-ready small{font-size:12px;color:var(--muted)}
 .qa-ready.ok{background:rgba(25,75,60,.09);border-color:rgba(25,75,60,.3)}.qa-ready.ok b{color:var(--forest)}.qa-ready.okish b{color:#5E7E55}.qa-ready.warn{background:rgba(194,87,26,.08);border-color:rgba(194,87,26,.3)}.qa-ready.warn b{color:#C2571A}.qa-ready.bad{background:rgba(179,38,30,.08);border-color:rgba(179,38,30,.35)}.qa-ready.bad b{color:#B3261E}
 .qa-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.qa-kpi div{display:grid;justify-items:center;padding:8px 4px;border-radius:12px;background:var(--paper);border:1px solid var(--border)}.qa-kpi b{font-size:19px}.qa-kpi span{font-size:11.5px;color:var(--muted);text-align:center}
@@ -1234,6 +1234,14 @@ body.dark .hq-rec{background:rgba(0,0,0,.22)}
 .qa-log{margin:0 12px 6px;padding-inline-start:18px;font-size:12.5px;color:var(--ink2)}.qa-ck{width:calc(100% - 20px);margin:0 10px 8px;border-collapse:collapse;font-size:12px}.qa-ck th,.qa-ck td{border-top:1px solid var(--border);padding:4px;text-align:right;vertical-align:top}.qa-ck tr.n td{color:#B3261E}.qa-ck td:first-child{width:14px}
 .qa-err{margin:0 10px 8px;padding:6px 8px;border-radius:8px;background:rgba(179,38,30,.08);color:#B3261E;font-size:12px}.qa-r>.xs{padding:0 10px 8px}
 .qa-hist{width:100%;border-collapse:collapse;font-size:12px}.qa-hist th,.qa-hist td{border-top:1px solid var(--border);padding:5px 4px;text-align:right}.qa-pick{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.ag-story{display:grid;gap:8px;margin-top:12px}.ag-step{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--paper);animation:agIn .35s ease both}
+.ag-step b{display:block;font-size:13px;color:var(--muted)}.ag-step span{display:block;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.ag-ck{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;font-size:13px}.ag-ck li.y{color:var(--forest)}.ag-ck li.n{color:#B3261E}.ag-ck small{color:var(--muted)}
+.ag-wait{display:block;width:44px;height:6px;margin-top:8px;border-radius:99px;background:linear-gradient(90deg,var(--soft),var(--forest-soft),var(--soft));background-size:200% 100%;animation:agWait 1s linear infinite}
+.ag-end{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:var(--forest-soft);border:1px solid color-mix(in srgb,var(--forest) 30%,transparent)}.ag-end b{color:var(--forest);font-size:16px}.ag-end span{font-size:13.5px;color:var(--ink2)}
+.ag-lab{display:grid;gap:6px;margin-top:16px;padding:12px 14px;border:1px dashed var(--border-strong);border-radius:14px}.ag-lab b{font-size:15px}.ag-lab span{font-size:13.5px;color:var(--ink2)}
+@keyframes agIn{from{opacity:0;transform:translateY(6px)}}@keyframes agWait{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.ag-step,.ag-wait{animation:none}}
 </style>
 </head>
 <body>
@@ -2949,7 +2957,7 @@ const PAGE_SUB = {
 function demoBanner() {
   if (!state.onboarded) return '';
   const has = state.projects.some(p => p.demo) || state.students.some(s => s.demo) || state.supervisionLogs.some(l => l.demo) || state.sources.some(s => s.demo);
-  return has ? `<div class="demo-banner"><span>تحتوي المنصة على بيانات تجريبية للتعرّف عليها.</span><button class="btn soft" data-act="clearDemo">احذف البيانات التجريبية</button></div>` : '';
+  return has ? `<div class="demo-banner"><span>تحتوي المنصة على بيانات تجريبية للتعرّف عليها.</span><button class="btn soft" data-act="clearDemo">احذف البيانات التجريبية</button><button class="linkbtn" data-act="agentsDemo">أو شاهد تجربة الوكلاء</button></div>` : '';
 }
 
 /* ===================== شاشة الترحيب ===================== */
@@ -2992,7 +3000,7 @@ function obResearcher() {
     </div>
     <div class="ob-preview" id="obPrev" aria-live="polite">${obPreviewHtml()}</div>
     <button class="btn primary ob-go" data-act="obStart">احسب وردي وابدأ</button>
-    <div class="w-links"><button class="linkbtn" data-act="obDemo">جرّب بمثال أولًا</button><button class="linkbtn" data-act="obSkip">لاحقًا</button></div>
+    <div class="w-links"><button class="linkbtn" data-act="obDemo">جرّب بمثال أولًا</button><button class="linkbtn" data-act="agentsDemo">شاهد ثلاثة وكلاء يجرّبونه</button><button class="linkbtn" data-act="obSkip">لاحقًا</button></div>
   </section>`;
 }
 function obPreviewHtml() {
@@ -3011,6 +3019,7 @@ function obSupervisor() {
       <button data-act="obSup" data-k="add">${ic('plus')}<span><b>أضف أول طالب</b><small>طالب إشراف أو طالب إرشاد</small></span></button>
       <button data-act="obSup" data-k="receive">${ic('inbox')}<span><b>استقبل تقرير طالب</b><small>برمز أو رابط أرسله لك من مَسار</small></span></button>
       <button data-act="obDemo">${ic('spark')}<span><b>جرّب بمثال</b><small>طلاب تجريبيون تحذفهم بضغطة</small></span></button>
+      <button data-act="agentsDemo">${ic('users')}<span><b>شاهد تجربة الوكلاء</b><small>باحث ومشرف ومدقق آليون يجرّبون مَسار أمامك</small></span></button>
     </div>
     <div class="w-links"><button class="linkbtn" data-act="obSkip">لاحقًا</button></div>
   </section>`;
@@ -5111,6 +5120,9 @@ const A = {
     if (!HQ.url || !navigator.onLine) { let q = []; try { q = JSON.parse(localStorage.getItem(HQQ) || '[]'); } catch (e) {} q.push(msg); try { localStorage.setItem(HQQ, JSON.stringify(q.slice(-20))); } catch (e) {} closeSheet(); return; }
     hqSend(msg); haptic(); closeSheet(); toast('وصلت رسالتك، شكرًا لك. يقرؤها المنظِّم بنفسه');
   },
+  agentsDemo() { if (LAB) { toast('أنت في مختبر الوكلاء الآن'); return; } openSheet('تجربة الوكلاء', agentsDemoBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
+  agentsRun() { agentsRun(); },
+  async agentsLab(d) { const w = window.open('about:blank', '_blank'); labClear('r'); labClear('s'); await labEnsure(); if (w) w.location.href = `./?lab=${d.k}`; else location.href = `./?lab=${d.k}`; },
   qaOpen() { if (!hqKey()) return; openSheet('مركز ضمان الجودة', `<div id="qaBody">${qaBody()}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
   qaRunAll() { qaRun(null); const b = $('#qaBody'); if (b) b.querySelectorAll('.qa-act button').forEach(x => x.disabled = true); },
   qaCustom() { openSheet('فحص مخصص', `<div class="xs muted" style="margin-bottom:8px">اختر ما تريد فحصه. ويُضاف دائمًا فحص عزل المختبر وفحص أخطاء التشغيل.</div><div class="stack">${QA_SUITES.map(([k, l]) => `<label class="qa-pick"><input type="checkbox" value="${k}" checked> ${l} <span class="xs muted">(${ar(QA_TESTS.filter(t => t.su === k).length)})</span></label>`).join('')}</div>`, `<button class="btn primary" data-act="qaCustomGo">ابدأ</button>`); },
@@ -6048,7 +6060,7 @@ function labShift(k, days) { try { localStorage.setItem('masarlab:' + k + ':__sh
 /* أدوات تُحقن داخل المختبر نفسه، فتعمل على حالة التطبيق مباشرة */
 const QA_LAB_HELPERS = `window.__qa = {
   confirmYes() { confirmBox = async () => true; },
-  reset(role) { localStorage.removeItem(STORAGE_KEY); state = migrate(null); if (role) { state.role = role; state.onboarded = true; state.ui.tab = role === 'supervisor' ? 'students' : 'today'; state.profile.name = role === 'supervisor' ? 'أ. د. مشرف المختبر' : 'باحث المختبر'; } save(); closeAllSheets(); render(); },
+  reset(role) { localStorage.removeItem(STORAGE_KEY); localStorage.setItem('masar_guide_seen', '1'); localStorage.setItem('masar_install_dismissed_at', String(Date.now())); state = migrate(null); state.seenVer = APP_VERSION; if (role) { state.role = role; state.onboarded = true; state.ui.tab = role === 'supervisor' ? 'students' : 'today'; state.profile.name = role === 'supervisor' ? 'أ. د. مشرف المختبر' : 'باحث المختبر'; } save(); closeAllSheets(); render(); },
   proj(o) { const p = normProject(Object.assign({ type: 'رسالة دكتوراه', workDays: DEFAULT_WORKDAYS.slice() }, o)); state.projects.push(p); state.activeProjectId = p.id; save(); return p.id; },
   P(id) { return state.projects.find(p => p.id === id); },
   log(id, date, w, r, hour) { const p = this.P(id); const at = new Date(date + 'T' + String(hour == null ? 10 : hour).padStart(2, '0') + ':15:00').getTime(); p.log.push({ id: uid('lg'), date, written: w || 0, read: r || 0, chapterId: '', at }); },
@@ -6429,6 +6441,52 @@ function qaReportHtml() {
   <h2>المشكلات</h2>${iss.length ? `<table><tr><th>الرمز</th><th>المشكلة</th><th>الخطورة</th><th>الحالة</th><th>السبب الظاهر</th></tr>${iss.map(x => `<tr><td>${x.id}</td><td>${esc(x.t)}</td><td>${x.sev}</td><td>${{ open: 'مفتوحة', reopened: 'عادت', fixing: 'قيد الإصلاح', verified: 'أُصلحت وتحقّق منها', wont: 'مؤجلة' }[x.st]}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>` : '<p>لا مشكلات مسجّلة.</p>'}
   <h2>مصفوفة الاختبارات والأدلة</h2><table><tr><th>الرمز</th><th>السيناريو</th><th>الوكيل</th><th>الخطورة</th><th>النتيجة</th><th>الأدلة</th></tr>${R.map(row).join('')}</table>
   <h2>ما لم يُختبر</h2><ul>${R.filter(r => r.st === 'skip' || r.skip).map(r => `<li>${r.id}: ${esc(r.skip)}</li>`).join('') || '<li>لا شيء</li>'}</ul></body></html>`;
+}
+/* ===================== تجربة الوكلاء: ثلاثة وكلاء آليين يجرّبون مَسار أمام المستخدم =====================
+   في مختبر منفصل على جهازه (تخزين معزول، بلا شبكة)، فلا تُمس بياناته. ويبقى «المثال» القديم كما هو. */
+const AGD = ['R01', 'R02', 'R10', 'S02', 'S03', 'S04', 'X01', 'X02', 'P04', 'P02', 'P01'];
+const AGD_STORY = {
+  R01: 'الباحث يفتح مَسار أول مرة، ويكتب عنوان رسالته وعدد صفحاتها وموعدها.', R02: 'يسجّل صفحات يومه، فتتحرك النسبة فورًا.',
+  R10: 'يعيش ثلاثين يومًا في ثوانٍ: ينتظم، ثم يسهر ويتعثر، فيلاحظ مَسار الإنهاك ويخفّف وِرده، وتصله ملاحظة مشرفه، ويُمدّ موعده، فيعود إلى طريقه.',
+  S02: 'المشرف يستقبل تقارير خمسة باحثين: متقدّم، وملتزمة، ومتعثّر، ومنقطع، وفي المرحلة الأخيرة.', S03: 'يعرف من أول نظرة من يحتاج تدخله.', S04: 'يكتب محضر لقاء، فيصل إلى الباحث بندًا بموعده.',
+  X01: 'المدقق يعيد حساب كل مؤشر بيده، ويقارنه بما يعرضه مَسار.', X02: 'ويختبر رسالة انتهت مدتها قبل اكتمالها.', P04: 'ويتأكد أن تقرير الباحث لا يحمل شيئًا من نصوص بحثه.', P02: 'وأن المختبر لا يتصل بأي خادم.', P01: 'وأن بياناتك أنت لم يمسها شيء طوال التجربة.'
+};
+function agentsDemoBody() {
+  return `<p class="small" style="color:var(--ink2);margin-top:0">ثلاثة وكلاء آليين يستعملون مَسار أمامك كما يستعمله الناس، في مختبر منفصل على جهازك. لا يمسون بياناتك، ولا يتصلون بأي خادم.</p>
+  <div class="qa-ag">${Object.entries(QA_AG).map(([k, a]) => `<div><span class="qa-av ${k}">${ic({ r: 'pen', s: 'cap', x: 'shield' }[k], 'sm')}</span><div><b>${a[0]}</b><small>${a[1]}</small></div></div>`).join('')}</div>
+  <div id="agStory" class="ag-story"></div>
+  <div class="row" style="margin-top:12px"><button class="btn primary" data-act="agentsRun" id="agGo">${ic('spark', 'sm')} شاهد التجربة</button></div>
+  <div class="ag-lab"><b>ثم جرّب بنفسك</b><span>افتح المختبر بعد التجربة، وتصفّح حسابات الوكلاء: خمس رسائل بأحوال مختلفة، ومشرف يتابعها.</span><div class="row"><button class="btn soft sm" data-act="agentsLab" data-k="r">${ic('pen', 'sm')} افتحه باحثًا</button><button class="btn soft sm" data-act="agentsLab" data-k="s">${ic('cap', 'sm')} افتحه مشرفًا</button></div></div>`;
+}
+async function agentsRun() {
+  if (QX.running) return; QX.running = true; QX.stop = false; QX.errs = [];
+  QX.realHash = fnv(localStorage.getItem(STORAGE_KEY) || ''); QX.realKeys = new Set(); for (let j = 0; j < localStorage.length; j++) QX.realKeys.add(localStorage.key(j));
+  const box = $('#agStory'), go = $('#agGo'); if (go) { go.disabled = true; go.innerHTML = `${ic('clock', 'sm')} يجرّبون الآن…`; }
+  let pass = 0, n = 0;
+  try { await labOpen('r'); await labOpen('s'); } catch (e) { QX.running = false; toast('تعذّر تشغيل المختبر'); return; }
+  for (const id of AGD) {
+    const t = QA_TESTS.find(x => x.id === id); if (!t || !$('#agStory')) break;
+    const ctx = { checks: [], log: [], skipped: '' }; ctx.step = m => ctx.log.push(m); ctx.ok = (c, label, a) => ctx.checks.push({ ok: !!c, label, a: a == null ? '' : String(a).slice(0, 80) }); ctx.skip = w => { ctx.skipped = w; };
+    const card = document.createElement('div'); card.className = `ag-step ${t.ag}`; card.innerHTML = `<span class="qa-av ${t.ag}">${ic({ r: 'pen', s: 'cap', x: 'shield' }[t.ag], 'sm')}</span><div><b>${QA_AG[t.ag][0]}</b><span>${esc(AGD_STORY[id] || t.t)}</span><i class="ag-wait"></i></div>`;
+    box.appendChild(card); card.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    let err = ''; try { await t.run(ctx); } catch (e) { err = String(e.message || e); }
+    await qsleep(reduceMotion() ? 50 : 650);
+    const ok = !err && ctx.checks.length && ctx.checks.every(x => x.ok); n++; if (ok) pass++;
+    const shown = ctx.checks.slice(0, 4).map(x => `<li class="${x.ok ? 'y' : 'n'}">${x.ok ? '✓' : '✗'} ${esc(x.label)}${x.a && x.a.length < 40 && !/^[a-z_]+$/i.test(x.a) ? ` <small>${esc(x.a)}</small>` : ''}</li>`).join('');
+    card.querySelector('.ag-wait').outerHTML = `<ul class="ag-ck">${shown}${ctx.checks.length > 4 ? `<li class="y">✓ و${ar(ctx.checks.length - 4)} تحققات أخرى</li>` : ''}${err ? `<li class="n">✗ ${esc(err)}</li>` : ''}</ul>`;
+  }
+  Object.values(QX.fr).forEach(f => f.remove()); QX.fr = {}; QX.running = false;
+  const end = document.createElement('div'); end.className = 'ag-end';
+  end.innerHTML = `<b>${pass === n ? 'نجحت التجربة كلها' : `نجح ${ar(pass)} من ${ar(n)}`}</b><span>${cw(n, { one: 'مهمة واحدة', two: 'مهمتان', few: 'مهام', many: 'مهمة', sing: 'مهمة' })} فعلية نُفّذت في مَسار نفسه، وتحقّق المدقق من كل رقم. وبياناتك كما هي.</span>`;
+  if (box) { box.appendChild(end); end.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  if (go) { go.disabled = false; go.innerHTML = `${ic('spark', 'sm')} أعد التجربة`; }
+}
+async function labEnsure() {
+  if (localStorage.getItem('masarlab:r:' + STORAGE_KEY) && localStorage.getItem('masarlab:s:' + STORAGE_KEY)) return;
+  await labOpen('r'); const reps = qe('r', '(__qa.seed(), JSON.parse(JSON.stringify(__qa.reports())))');
+  await labOpen('s'); qe('s', "__qa.reset('supervisor')"); reps.forEach(r => qe('s', `applyReport(${JSON.stringify(r)})`));
+  qe('s', "(()=>{state.students.forEach((s,i)=>{const l=normLog({studentId:s.id,studentName:s.studentName,date:addDays(today(),-7-i),supervisorDecision:'مراجعة الخطة الزمنية وتوزيع الفصول',nextAction:'إرسال الفصل الحالي',nextDue:addDays(today(), i===2?-3:10)}); state.supervisionLogs.push(l);}); save();})()");
+  Object.values(QX.fr).forEach(f => f.remove()); QX.fr = {};
 }
 function hqBox() {
   if (!hqKey()) return '';
@@ -6829,7 +6887,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
 })();
 (function () {
   const V = '6.2';
-  if (PREVIEW || state.seenVer === V) return;
+  if (PREVIEW || LAB || state.seenVer === V) return;
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
     if (sheetStack.length) return;
@@ -6853,7 +6911,7 @@ handleHash();
 window.addEventListener('hashchange', handleHash);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   if (!LAB) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
-  if (LAB) window.addEventListener('load', () => { document.body.insertAdjacentHTML('beforeend', `<div class="labbar">${LAB === 's' ? 'مختبر مَسار: المشرف' : 'مختبر مَسار: الباحث'} · بيانات تجريبية معزولة</div>`); });
+  if (LAB) window.addEventListener('load', () => { document.body.insertAdjacentHTML('beforeend', `<div class="labbar">${LAB === 's' ? 'مختبر الوكلاء: المشرف' : 'مختبر الوكلاء: الباحث'} · بيانات تجريبية</div>`); });
   // حين تصل نسخة جديدة: تُحمَّل فورًا إن كان التطبيق في الخلفية، وإلا يُعرض زر «حدّث الآن»
   let hadCtrl = !!navigator.serviceWorker.controller, reloading = false;
   const reloadNow = () => { if (reloading) return; reloading = true; saveQuiet(); location.reload(); };
