@@ -1168,6 +1168,8 @@ body.dark .hq-t{background:rgba(0,0,0,.18)}
 .hl-r{display:grid;grid-template-columns:minmax(92px,auto) 1fr auto;gap:10px;align-items:center;font-size:13.5px;padding:4px 0}
 .hl-r i{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--forest) var(--w),var(--soft) var(--w));transform:scaleX(-1)}
 .hl-r b{font-size:13px}.hl-r small{color:var(--muted);font-weight:400}
+.refx{display:grid;gap:8px;margin-bottom:10px;padding:12px 14px;border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--forest) 22%,transparent);background:var(--forest-soft)}
+.refx b{display:block;font-size:14.5px;color:var(--ink)}.refx span{font-size:13px;color:var(--ink2);line-height:1.7}
 </style>
 </head>
 <body>
@@ -1230,6 +1232,7 @@ body.dark .hq-t{background:rgba(0,0,0,.18)}
 </div>
 <input type="file" id="fileRestore" accept=".json,application/json" class="hidden" data-change="restoreFile" />
 <input type="file" id="fileReport" accept=".json,application/json" class="hidden" data-change="reportFile" />
+<input type="file" id="fileRefs" class="hidden" data-change="refsFile" />
 <input type="file" id="fileDocx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" data-change="docxFile" />
 <input type="file" id="fileTpl" accept=".json,application/json" class="hidden" data-change="tplFile" />
 <input type="file" id="fileAgg" accept=".json,application/json" class="hidden" data-change="aggFile" />
@@ -3116,13 +3119,88 @@ function juthIntro() {
   </div>`;
 }
 /* ===================== الباحث: المصادر ===================== */
+/* ===================== تبادل المراجع: RIS وBibTeX (مع مَسْنَد وZotero وEndNote) ===================== */
+const latN = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function fmtYear(y) { y = String(y || '').trim(); const n = latN(y); return /^\d{3,4}$/.test(n) ? `${y}${+n < 1500 ? 'هـ' : 'م'}` : y; }
+function fmtEd(e) { e = String(e || '').trim(); return /^[\d٠-٩]{1,2}$/.test(e) ? 'ط' + e : e; }
+function nameFix(a) { a = String(a || '').trim(); if (/[\u0600-\u06FF]/.test(a)) return a; const m = a.match(/^([^,]+),\s*(.+)$/); return m ? `${m[2]} ${m[1]}` : a; }
+/* الحاشية التراثية: المؤلف. العنوان، تحقيق: فلان، المكان: الناشر، الطبعة، السنة، الموضع */
+function tradCite(s, loc) {
+  const pub = s.place && s.publisher ? `${s.place}: ${s.publisher}` : (s.publisher || s.place || '');
+  const head = s.author ? `${s.author}. ${s.title}` : s.title;
+  return [head, s.editor ? 'تحقيق: ' + s.editor : '', pub, fmtEd(s.edition), fmtYear(s.year)].filter(Boolean).join('، ') + (loc ? '، ' + loc : '');
+}
+function risParse(txt) {
+  const out = []; let cur = null;
+  String(txt).replace(/\r/g, '').split('\n').forEach(l => {
+    const m = l.match(/^([A-Z][A-Z0-9])\s{1,2}-\s?(.*)$/); if (!m) return;
+    const [, k, v0] = m, v = v0.trim();
+    if (k === 'TY') { cur = { au: [], ed: [] }; return; }
+    if (!cur) return;
+    if (k === 'ER') { out.push(cur); cur = null; return; }
+    if (['AU', 'A1'].includes(k)) cur.au.push(v);
+    else if (['ED', 'A2', 'A3'].includes(k)) cur.ed.push(v);
+    else if (['TI', 'T1'].includes(k)) cur.title = cur.title || v;
+    else if (k === 'BT' || k === 'T2') cur.t2 = cur.t2 || v;
+    else if (k === 'PB') cur.publisher = v;
+    else if (k === 'CY' || k === 'PP') cur.place = v;
+    else if (k === 'ET') cur.edition = v;
+    else if (['PY', 'Y1', 'DA'].includes(k)) cur.year = cur.year || (latN(v).match(/\d{3,4}/) || [v])[0];
+    else if (k === 'DO') cur.doi = v;
+  });
+  if (cur && (cur.title || cur.t2)) out.push(cur);
+  return out.map(r => ({ title: r.title || r.t2 || '', author: r.au.map(nameFix).join('؛ '), editor: r.ed.map(nameFix).join('؛ '), publisher: r.publisher || '', place: r.place || '', edition: r.edition || '', year: r.year || '' }));
+}
+function bibtexParse(txt) {
+  const out = [], s = String(txt); let i = 0;
+  while ((i = s.indexOf('@', i)) >= 0) {
+    const open = s.indexOf('{', i); if (open < 0) break;
+    const type = s.slice(i + 1, open).trim().toLowerCase(); let d = 1, j = open + 1;
+    while (j < s.length && d) { if (s[j] === '{') d++; else if (s[j] === '}') d--; j++; }
+    const body = s.slice(open + 1, j - 1); i = j;
+    if (['comment', 'preamble', 'string'].includes(type)) continue;
+    const f = {}; const re = /([a-zA-Z_-]+)\s*=\s*/g; let m;
+    while ((m = re.exec(body))) {
+      let k = m[1].toLowerCase(), p = re.lastIndex, v = '';
+      if (body[p] === '{') { let dd = 1, q = p + 1; while (q < body.length && dd) { if (body[q] === '{') dd++; else if (body[q] === '}') dd--; q++; } v = body.slice(p + 1, q - 1); re.lastIndex = q; }
+      else if (body[p] === '"') { const q = body.indexOf('"', p + 1); v = body.slice(p + 1, q); re.lastIndex = q + 1; }
+      else { const q = body.slice(p).search(/[,}\n]/); v = body.slice(p, q < 0 ? undefined : p + q); re.lastIndex = p + (q < 0 ? body.length : q); }
+      f[k] = v.replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    if (!f.title && !f.booktitle) continue;
+    const ppl = x => (x || '').split(/\s+and\s+/i).map(nameFix).filter(Boolean).join('؛ ');
+    out.push({ title: f.title || f.booktitle, author: ppl(f.author), editor: ppl(f.editor), publisher: f.publisher || f.journal || f.institution || f.school || '', place: f.address || f.location || '', edition: f.edition || '', year: (latN(f.year || f.date || '').match(/\d{3,4}/) || [''])[0] });
+  }
+  return out;
+}
+function refsParse(txt) { return /^\s*TY\s{1,2}-/m.test(txt) ? risParse(txt) : /@\w+\s*\{/.test(txt) ? bibtexParse(txt) : []; }
+const srcKey = s => qNorm(s.title).replace(/^ال/, '') + '|' + qNorm(String(s.author || '').split(/[،,]/)[0]);
+function refsImport(txt) {
+  const got = refsParse(txt).filter(x => x.title); if (!got.length) return { n: 0, dup: 0, none: true };
+  const have = new Set(state.sources.map(srcKey)); let n = 0, dup = 0;
+  got.forEach(x => { const k = srcKey(x); if (have.has(k)) { dup++; return; } have.add(k); state.sources.push(Object.assign({ id: uid('src') }, x)); n++; });
+  save(); return { n, dup };
+}
+function risOf(srcs) {
+  return srcs.map(s => ['TY  - BOOK', 'TI  - ' + s.title, ...String(s.author || '').split(/؛\s*/).filter(Boolean).map(a => 'AU  - ' + a.trim()), s.editor ? 'A2  - ' + s.editor : '', s.publisher ? 'PB  - ' + s.publisher : '', s.place ? 'CY  - ' + s.place : '', s.edition ? 'ET  - ' + s.edition : '', s.year ? 'PY  - ' + s.year : '', 'ER  - '].filter(Boolean).join('\r\n')).join('\r\n\r\n') + '\r\n';
+}
+function bibtexOf(srcs) {
+  const used = {};
+  return srcs.map((s, i) => { let k = 'masar' + (latN(s.year).match(/\d{3,4}/) || [''])[0] + '_' + (i + 1); used[k] = 1; const f = [['title', s.title], ['author', String(s.author || '').replace(/\s*؛\s*/g, ' and ')], ['editor', s.editor], ['publisher', s.publisher], ['address', s.place], ['edition', s.edition], ['year', s.year]].filter(x => x[1]); return `@book{${k},\n${f.map(([a, b]) => `  ${a} = {${String(b).replace(/[{}]/g, '')}}`).join(',\n')}\n}`; }).join('\n\n') + '\n';
+}
 function bibOf(s) { return [s.title, s.author, s.editor ? 'تحقيق: ' + s.editor : '', s.publisher, s.place, s.edition, s.year].filter(Boolean).join('، ') + '.'; }
+function refsDone(r) {
+  if (r.none) { toast('لم أجد مراجع بصيغة RIS أو BibTeX'); return; }
+  closeSheet(); const sh = sheetStack[sheetStack.length - 1]; if (sh && $('.sheet-title', sh)?.textContent === 'مصادري') { closeSheet(); }
+  A.srcList(); haptic('success');
+  toast(r.n ? `أُضيف ${cw(r.n, W.source)}${r.dup ? `، وتُرك ${cw(r.dup, W.source)} موجود من قبل` : ''}` : 'كل هذه المراجع موجودة في مصادرك');
+}
 function sourcesBody() {
   const srcs = state.sources.slice().sort((a, b) => a.title.localeCompare(b.title, 'ar'));
   const uses = id => sum(state.projects, p => p.juthadat.filter(j => j.sourceId === id).length);
   const list = srcs.length ? srcs.map(s => `<div class="item"><div class="item-main"><div class="item-t">${esc(s.title)}</div><div class="small muted">${esc([s.author, s.editor ? 'تحقيق: ' + s.editor : '', s.publisher, s.edition, s.year].filter(Boolean).join('، '))}</div>${uses(s.id) ? `<div class="xs" style="color:var(--forest);font-weight:600;margin-top:2px">${cw(uses(s.id), W.juth)}</div>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="editSrc" data-id="${s.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delSrc" data-id="${s.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div>`).join('') : `<div class="empty small">تُضاف الكتب من نموذج الجذاذة: اختر «أضف كتابًا إلى مصادري» واكتب بيانات طبعته مرة واحدة.</div>`;
   return `<div class="row" style="margin-bottom:10px"><button class="btn soft" data-act="copyBib" ${srcs.length ? '' : 'disabled'}>${ic('copy', 'sm')} نسخ القائمة</button><button class="btn soft" data-act="exportBib" ${srcs.length ? '' : 'disabled'}>${ic('word', 'sm')} قائمة المصادر في Word</button></div>
-  <div class="box" style="margin-bottom:10px"><b>بيانات الطبعات والصيغ الأكاديمية</b>مَسار لا يبني مكتبة شاملة. ابحث عن الكتاب في <button class="linkbtn" data-act="masnad">مسند</button> لتأخذ بيانات طبعته وصيغ توثيقه، ثم اكتبها هنا مرة واحدة.</div>
+  <div class="refx"><div><b>مع مَسْنَد وZotero وEndNote</b><span>صدّر مراجعك من مَسْنَد بصيغة RIS أو BibTeX ثم استوردها هنا، أو صدّر مصادرك إليه.</span></div><div class="row" style="gap:6px"><button class="btn soft sm" data-act="refsImportOpen">استورد</button><button class="btn soft sm" data-act="refsExportOpen" ${srcs.length ? '' : 'disabled'}>صدّر</button><button class="btn ghost sm" data-act="masnad">افتح مَسْنَد</button></div></div>
   <div class="xs muted">${cw(srcs.length, W.source)}، مرتبة هجائيًا كما تُرتّب في قائمة المصادر والمراجع.</div><div class="list" style="margin-top:6px">${list}</div>`;
 }
 
@@ -3690,8 +3768,8 @@ function buildDocx(bodyXml, footnotes) {
 function juthDocx(p, cid) {
   const only = cid ? p.chapters.find(c => c.id === cid) : null;
   let body = wPara(wRun(only ? `مادة ${only.level}: ${only.title}` : 'جذاذات: ' + p.title), 'Title', 'center') + wPara(wRun(`صُدّرت من مَسار في ${fmtDual(today())}`), 'Meta', 'center');
-  const notes = [], seen = new Set(), full = TPL().cite === 'full';
-  const cite = j => { const src = state.sources.find(s => s.id === j.sourceId); if (!full || !src) return citeOf(j); if (seen.has(src.id)) return [src.title, j.location].filter(Boolean).join('، '); seen.add(src.id); return bibOf(src).replace(/\.$/, '') + (j.location ? '، ' + j.location : ''); };
+  const notes = [], seen = new Set(), mode = TPL().cite, full = mode === 'full' || mode === 'trad';
+  const cite = j => { const src = state.sources.find(s => s.id === j.sourceId); if (!full || !src) return citeOf(j); if (seen.has(src.id)) return [src.title, j.location].filter(Boolean).join('، '); seen.add(src.id); return mode === 'trad' ? tradCite(src, j.location) : bibOf(src).replace(/\.$/, '') + (j.location ? '، ' + j.location : ''); };
   const groups = (only ? [only] : p.chapters).map(c => ({ title: `${c.level}: ${c.title}`, items: p.juthadat.filter(j => jIn(j, c.id)) })).filter(g => g.items.length);
   const loose = only ? [] : p.juthadat.filter(j => !(j.chapterIds || []).some(id => p.chapters.some(c => c.id === id)));
   if (loose.length) groups.push({ title: groups.length ? 'جذاذات غير مسندة إلى مبحث' : 'الجذاذات', items: loose });
@@ -4069,13 +4147,13 @@ function routeLink(got) {
 }
 
 /* ===================== قوالب الجامعات والأقسام ===================== */
-function defaultTpl() { return { name: 'القالب العام', uni: '', stages: STAGES.map((n, i) => [n, Math.round(STAGE_WEIGHTS[i] * 100)]), plan: PLAN_STEPS.map(x => x.slice()), durations: { master: null, phd: null }, cite: 'short' }; }
+function defaultTpl() { return { name: 'القالب العام', uni: '', stages: STAGES.map((n, i) => [n, Math.round(STAGE_WEIGHTS[i] * 100)]), plan: PLAN_STEPS.map(x => x.slice()), durations: { master: null, phd: null }, cite: 'trad' }; }
 function normTpl(t) {
   if (!t || typeof t !== 'object') return null;
   const stages = (t.stages || []).map(x => [String(x[0] || '').trim(), Math.max(1, num(x[1]))]).filter(x => x[0]).slice(0, 15);
   const plan = (t.plan || []).map(x => [String(x[0] || '').trim(), Math.max(1, Math.round(num(x[1])))]).filter(x => x[0]).slice(0, 20);
   if (!stages.length && !plan.length) return null;
-  return { name: String(t.name || 'قالب').slice(0, 80), uni: String(t.uni || '').slice(0, 120), stages: stages.length ? stages : defaultTpl().stages, plan: plan.length ? plan : defaultTpl().plan, durations: { master: num(t.durations?.master) || null, phd: num(t.durations?.phd) || null }, cite: t.cite === 'full' ? 'full' : 'short' };
+  return { name: String(t.name || 'قالب').slice(0, 80), uni: String(t.uni || '').slice(0, 120), stages: stages.length ? stages : defaultTpl().stages, plan: plan.length ? plan : defaultTpl().plan, durations: { master: num(t.durations?.master) || null, phd: num(t.durations?.phd) || null }, cite: ['full', 'short', 'trad'].includes(t.cite) ? t.cite : 'trad' };
 }
 const TPL = () => state.settings.tpl || defaultTpl();
 const stageNames = () => TPL().stages.map(x => x[0]);
@@ -4090,7 +4168,7 @@ function tplForm(t) {
   <div class="field"><label for="tSt">مراحل الرسالة ونصيب كل مرحلة من المدة (٪)</label><textarea class="input mono-lines" id="tSt" style="min-height:130px">${esc(t.stages.map(x => `${x[0]} | ${x[1]}`).join('\n'))}</textarea><div class="hint">سطر لكل مرحلة: الاسم ثم | ثم النسبة. تُوزَّع المدة بين البداية والموعد النهائي بحسبها.</div></div>
   <div class="field"><label for="tPl">خطوات اعتماد الخطة ومدة كل خطوة (أيام)</label><textarea class="input mono-lines" id="tPl" style="min-height:150px">${esc(t.plan.map(x => `${x[0]} | ${x[1]}`).join('\n'))}</textarea></div>
   <div class="grid g2" style="gap:10px"><div class="field"><label for="tDM">المدة النظامية للماجستير (سنوات)</label><input class="input" id="tDM" type="number" step="0.5" min="0" value="${t.durations.master ?? ''}" /></div><div class="field"><label for="tDP">المدة النظامية للدكتوراه (سنوات)</label><input class="input" id="tDP" type="number" step="0.5" min="0" value="${t.durations.phd ?? ''}" /></div></div>
-  <div class="field"><span class="lbl">نمط الحواشي في تصدير Word</span><div class="seg" id="tCite"><button type="button" data-act="segPick" data-v="short" aria-pressed="${t.cite !== 'full'}">مختصر دائمًا</button><button type="button" data-act="segPick" data-v="full" aria-pressed="${t.cite === 'full'}">كامل أول مرة ثم مختصر</button></div></div>`;
+  <div class="field"><span class="lbl">نمط الحواشي في تصدير Word</span><div class="seg" id="tCite"><button type="button" data-act="segPick" data-v="trad" aria-pressed="${t.cite === 'trad'}">تراثية</button><button type="button" data-act="segPick" data-v="full" aria-pressed="${t.cite === 'full'}">كاملة ثم مختصرة</button><button type="button" data-act="segPick" data-v="short" aria-pressed="${t.cite === 'short'}">مختصرة دائمًا</button></div><div class="hint">التراثية: المؤلف. العنوان، تحقيق: فلان، المكان: الناشر، الطبعة، السنة، الجزء والصفحة. ثم العنوان والموضع فيما بعد.</div></div>`;
 }
 const linesToPairs = s => String(s || '').split('\n').map(l => l.split(/[|،,]\s*(?=[\d٠-٩]+\s*$)|\|/)).map(a => [String(a[0] || '').trim(), num(String(a[1] || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)))]).filter(a => a[0]);
 function applyTpl(t) {
@@ -5008,6 +5086,23 @@ const A = {
   scanReport() { scanQR('امسح رمز التقرير'); },
   scanNote() { scanQR('امسح رمز المحضر'); },
   stopScan() { if (scanStop) scanStop(); closeSheet(); },
+  refsImportOpen() {
+    openSheet('استورد المراجع', `<p class="small" style="color:var(--ink2);margin-top:0">في مَسْنَد (أو Zotero أو EndNote) صدّر المراجع بصيغة <b>RIS</b> أو <b>BibTeX</b>، ثم اختر الملف هنا، أو الصق محتواه.</p>
+      <button class="btn primary" data-act="refsPick">${ic('inbox', 'sm')} اختر ملف RIS أو BibTeX</button>
+      <div class="field" style="margin-top:14px"><label for="refsTxt">أو الصق المراجع هنا</label><textarea class="input" id="refsTxt" dir="ltr" style="min-height:110px;font-size:13px" placeholder="TY  - BOOK&#10;TI  - …&#10;ER  -"></textarea></div><div class="hint">تُضاف المراجع إلى «مصادري» على جهازك، ويُترك ما كان موجودًا منها.</div>`,
+      `<button class="btn soft" data-act="refsPaste">أضف الملصوق</button><button class="btn ghost" data-act="closeSheet">إلغاء</button>`);
+  },
+  refsPick() { $('#fileRefs').value = ''; $('#fileRefs').click(); },
+  refsPaste() { refsDone(refsImport(val('refsTxt'))); },
+  refsExportOpen() {
+    openSheet('صدّر المراجع', `<p class="small" style="color:var(--ink2);margin-top:0">${cw(state.sources.length, W.source)}. اختر الصيغة التي يقبلها برنامجك: RIS لمَسْنَد وEndNote وZotero وMendeley، وBibTeX لـLaTeX وZotero.</p>`,
+      `<button class="btn primary" data-act="refsExport" data-f="ris">ملف RIS</button><button class="btn soft" data-act="refsExport" data-f="bib">ملف BibTeX</button>`);
+  },
+  refsExport(d) {
+    const srcs = state.sources.slice().sort((a, b) => a.title.localeCompare(b.title, 'ar'));
+    const ris = d.f !== 'bib', txt = ris ? risOf(srcs) : bibtexOf(srcs);
+    deliverFile(new Blob([txt], { type: ris ? 'application/x-research-info-systems' : 'application/x-bibtex' }), ris ? 'مصادري من مسار.ris' : 'مصادري من مسار.bib').then(ok => { if (ok) { closeSheet(); toast(ris ? 'صُدّرت المصادر بصيغة RIS' : 'صُدّرت المصادر بصيغة BibTeX'); } });
+  },
   srcList() { openSheet('مصادري', sourcesBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
   aiFile() { $('#fileDocx').click(); },
   aiCheck() { AID.text = ($('#aiText')?.value || '').trim(); if (!AID.text) { toast('الصق نص المبحث أو اختر ملف Word'); return; } AID.last = null; render(); setTimeout(() => $('.qc')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); },
@@ -5300,6 +5395,7 @@ const A = {
   dismissInstall() { dismissInstall(); }
 };
 const C = {
+  async refsFile(d, el) { const f = el.files && el.files[0]; if (!f) return; if (f.size > 5e6) { toast('الملف كبير جدًا'); return; } try { refsDone(refsImport(await f.text())); } catch (e) { toast('تعذّرت قراءة الملف'); } },
   memChk(d, el) { AID.chk = AID.chk || {}; AID.chk[d.id] = el.checked; const s = el.closest('.memc')?.querySelector('summary .muted'); if (s) { const all = $$('.memc input'); s.textContent = `${ar(all.filter(x => x.checked).length)} من ${ar(all.length)} روجعت`; } },
   badgeToggle(d, el) { state.settings.badge = el.checked; save(); badgeSync(); },
   statsToggle(d, el) { state.settings.stats = el.checked; save(); toast(el.checked ? 'شكرًا لك، يساعدنا هذا على تحسين مَسار' : 'أوقفت الإحصاء المجهول على هذا الجهاز'); },
