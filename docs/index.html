@@ -1129,6 +1129,45 @@ body.dark .hq-t{background:rgba(0,0,0,.18)}
 .fb-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--paper);border:1px dashed color-mix(in srgb,var(--forest) 40%,transparent);border-radius:var(--r-md);padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer}
 .fb-cta .i{color:var(--forest);flex:none}.fb-cta b{display:block}.fb-cta small{color:var(--muted);font-size:12.5px}
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.7;color:var(--ink2,inherit)}.chk input{margin-top:5px;accent-color:var(--forest)}
+/* ===== مجلس الكتابة، والوِرد الرحيم، وأدوات المساعد ===== */
+.fx-council{display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:6px 13px;border-radius:999px;background:rgba(245,240,228,.09);border:1px solid rgba(245,240,228,.16);color:rgba(245,240,228,.86);font-size:13px}
+.fx-council i{width:7px;height:7px;border-radius:50%;background:#D9B260;box-shadow:0 0 0 0 rgba(217,178,96,.6);animation:cnPulse 2.4s ease-out infinite}
+@keyframes cnPulse{0%{box-shadow:0 0 0 0 rgba(217,178,96,.55)}70%{box-shadow:0 0 0 9px rgba(217,178,96,0)}100%{box-shadow:0 0 0 0 rgba(217,178,96,0)}}
+.ease{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start;margin:12px 0;padding:14px 16px;border-radius:var(--r-md);background:linear-gradient(180deg,rgba(122,150,110,.12),rgba(122,150,110,.05));border:1px solid rgba(122,150,110,.32)}
+.ease>svg{color:#5E7E55;margin-top:3px}
+.ease>div:first-of-type{display:grid;gap:3px}.ease b{font-size:15px;color:var(--ink)}.ease span{font-size:13.5px;color:var(--ink2);line-height:1.7}
+.ease>.row,.ease>.linkbtn{grid-column:2}
+.ease.on{background:rgba(122,150,110,.08)}
+.aimodes{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.aimodes::-webkit-scrollbar{display:none}
+.aimodes button{flex:0 0 auto;border:1px solid var(--border-strong);background:var(--paper);color:var(--ink2);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.aimodes button[aria-selected="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.memc summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}
+.memc summary::-webkit-details-marker{display:none}
+.memc-h{display:inline-flex;gap:8px;align-items:center;color:var(--forest)}.memc-h b{color:var(--ink)}
+.memc-l{display:grid;gap:2px}
+.memc-i{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:8px 2px;border-top:1px solid var(--border);font-size:14px;line-height:1.7;color:var(--ink2);cursor:pointer}
+.memc-i input{width:18px;height:18px;margin-top:4px;accent-color:var(--forest)}
+.memc-i input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.aiout{margin-top:14px;padding:12px 14px;border-radius:var(--r-md);background:var(--soft)}
+.aitext{font-size:14.5px;line-height:1.95;color:var(--ink)}.aitext p{margin:8px 0}
+.viva{display:grid;gap:8px;margin-top:8px}
+.viva-q{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:10px;border-radius:12px;background:var(--paper);border:1px solid var(--border)}
+.viva-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--forest-soft);color:var(--forest);font-weight:700;font-size:13px}
+.viva-t{font-size:14.5px;line-height:1.8;color:var(--ink)}
+.viva-a{display:inline-flex;gap:4px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--forest)}
+.viva-big{font-size:16px;line-height:1.9;font-weight:600;color:var(--ink);margin-bottom:6px}
+.qc-r .linkbtn{display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.guard-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.jtools .t-q{font-family:inherit;color:var(--forest);border-color:color-mix(in srgb,var(--forest) 35%,transparent)}
+.jtools .t-tr{color:var(--forest)}
+.qprev{margin-top:4px}.qtext{padding:12px 14px;border-radius:12px;background:var(--soft);font-size:18px;line-height:2.1;color:var(--ink)}
+.tres{display:grid;gap:10px;margin-top:6px}
+.tres-i{padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--paper);display:grid;gap:6px}
+.tres-t{display:grid;gap:1px}.tres-s{color:var(--ink2);line-height:1.8;max-height:5.4em;overflow:hidden}
+.hl-r{display:grid;grid-template-columns:minmax(92px,auto) 1fr auto;gap:10px;align-items:center;font-size:13.5px;padding:4px 0}
+.hl-r i{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--forest) var(--w),var(--soft) var(--w));transform:scaleX(-1)}
+.hl-r b{font-size:13px}.hl-r small{color:var(--muted);font-weight:400}
 </style>
 </head>
 <body>
@@ -1316,6 +1355,7 @@ const IC = {
   cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
   more: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',
+  leaf: '<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   today: '<path d="M3 10h18M8 3v4M16 3v4"/><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M12 14v3l2 1"/>',
   plan: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/>',
@@ -1402,6 +1442,8 @@ function normProject(p) {
     chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ' })),
     juthadat: (p.juthadat || []).map(j => ({ id: j.id || uid('j'), category: CATS.includes(j.category) ? j.category : 'نقل حرفي', text: String(j.text || ''), source: String(j.source || ''), sourceId: j.sourceId || '', location: String(j.location || ''), chapterIds: Array.isArray(j.chapterIds) ? j.chapterIds.filter(Boolean) : (j.chapterId ? [j.chapterId] : []), createdAt: j.createdAt || Date.now() })),
     evals: Array.isArray(p.evals) ? p.evals.slice(-60) : [], share: p.share && p.share.fileId ? p.share : null,
+    ease: p.ease && validIso(p.ease.until) ? { until: p.ease.until, f: clamp(num(p.ease.f) || .6, .3, 1), from: validIso(p.ease.from) ? p.ease.from : '' } : null,
+    aiOut: p.aiOut && typeof p.aiOut === 'object' ? p.aiOut : {},
     demo: !!p.demo
   };
 }
@@ -1628,14 +1670,16 @@ function calc(p) {
   const donePct = clamp(written / Math.max(1, target) * 100, 0, 100);
   const tw = sum(dayLog(p, t), e => e.written), tr = sum(dayLog(p, t), e => e.read);
   const remainW = Math.max(0, target - written), remainWBefore = remainW + tw;
-  const quotaW = remainWBefore <= 0 ? 0 : Math.ceil(remainWBefore / Math.max(1, wdLeft));
+  const ef = easeActive(p) ? p.ease.f : 1;
+  const qRound = x => ef < 1 ? Math.max(1, Math.round(x * ef)) : Math.ceil(x);
+  const quotaW = remainWBefore <= 0 ? 0 : qRound(remainWBefore / Math.max(1, wdLeft));
   let quotaR = 0, readDone = readTotal(p), remainR = 0;
-  if (p.readingTarget > 0) { remainR = Math.max(0, p.readingTarget - readDone); quotaR = (remainR + tr) <= 0 ? 0 : Math.ceil((remainR + tr) / Math.max(1, wdLeft)); }
+  if (p.readingTarget > 0) { remainR = Math.max(0, p.readingTarget - readDone); quotaR = (remainR + tr) <= 0 ? 0 : qRound((remainR + tr) / Math.max(1, wdLeft)); }
   let pace = 'good';
   if (daysLeft < 0 && donePct < 100) pace = 'late';
   else if (donePct + 10 < expectedPct) pace = 'slow';
   const isWorkday = wd.includes(weekday(t));
-  return { target, written, daysLeft, wdLeft, expectedPct, donePct, tw, tr, quotaW, quotaR, remainW, remainR, readDone, pace, isWorkday };
+  return { target, written, daysLeft, wdLeft, expectedPct, donePct, tw, tr, quotaW, quotaR, remainW, remainR, readDone, pace, isWorkday, eased: ef < 1 };
 }
 function weekDays(p) {
   const t = today(), out = [];
@@ -2451,6 +2495,7 @@ function onTilt(e) {
 function tiltBind() { removeEventListener('deviceorientation', onTilt); if (state.tilt && !reduceMotion()) addEventListener('deviceorientation', onTilt); else GL.tgt = 0; }
 const gPt = (f, R) => { const a = (30 - 240 * f) * Math.PI / 180; return [150 + R * Math.cos(a), 140 + R * Math.sin(a)]; };
 const gArc = (f1, R) => { const [x0, y0] = gPt(0, R), [x1, y1] = gPt(Math.max(.0005, f1), R); return `M${x0.toFixed(2)},${y0.toFixed(2)} A${R},${R} 0 ${240 * f1 > 180 ? 1 : 0} 0 ${x1.toFixed(2)},${y1.toFixed(2)}`; };
+
 /* عدّاد الوِرد: كل ورقة من وِرد اليوم قطعة في القوس (الكتابة ذهبية والقراءة خضراء)، يتقدّم من اليمين إلى اليسار.
    إبرة ذهبية بحركة زنبركية، وخلفها ظل شفاف لإيقاع اليوم، وبعد التمام منطقة «فضل». ويُسحب على الأوراق للتسجيل. */
 const GA = { f: null, odo: null, trip: null, tilt: 0, raf: 0, drag: null };
@@ -2663,11 +2708,12 @@ function openFocus() {
     <div class="fx-k" id="fxK"></div>
     <div class="fx-time" id="fxTime" dir="ltr"></div>
     <div class="fx-sub">${esc(ch ? ch.title : p ? p.title : 'جلسة عمل مركّز')}</div>
+    <div class="fx-council" id="fxCouncil" aria-live="polite" hidden></div>
     <button class="fx-power" data-fx="toggle" aria-label="إيقاف مؤقت أو استئناف"><span class="fx-waves" aria-hidden="true"><i></i><i></i><i></i></span><svg class="fx-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="100" class="tr"/><circle cx="50" cy="50" r="46" pathLength="100" class="pr" id="fxRing"/></svg><span class="fx-ic">${ic('power')}</span></button>
     <div class="fx-lbl" id="fxLbl"></div>
     <div class="fx-row"><button data-fx="min">${ic('chev', 'sm')} تصغير</button><button data-fx="end">إنهاء الجلسة</button></div>
   </div>`;
-  document.body.appendChild(ov); document.body.classList.add('fx-on');
+  document.body.appendChild(ov); document.body.classList.add('fx-on'); setTimeout(() => councilTick(true), 400);
   ov.addEventListener('click', e => {
     const a = e.target.closest('[data-fx]')?.dataset.fx; if (!a) return; haptic();
     if (a === 'toggle') A.timerToggle(true);
@@ -2678,6 +2724,7 @@ function openFocus() {
   updateFocus();
 }
 function closeFocus(msg) {
+  councilLeave();
   const ov = $('#focusOv'); if (!ov) return;
   const go = () => { ov.classList.add('out'); setTimeout(() => ov.remove(), 280); document.body.classList.remove('fx-on'); try { fxLock?.release(); } catch (e) {} fxLock = null; };
   if (msg) { $('#fxK', ov).textContent = '// أتممت الجلسة'; $('#fxTime', ov).textContent = '00:00'; $('#fxRing', ov).setAttribute('stroke-dasharray', '100 100'); $('#fxLbl', ov).textContent = msg; ov.classList.add('done'); setTimeout(go, 2600); } else go();
@@ -2688,6 +2735,7 @@ function updateFocus() {
   $('#fxTime', ov).textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
   $('#fxK', ov).textContent = run ? '// متّصل بهدفك' : '// متوقفة مؤقتًا';
   $('#fxLbl', ov).textContent = run ? 'أغلقتَ المشتتات. المس الزر لإيقاف مؤقت' : 'المس الزر لتعود إلى التركيز';
+  if (!run && CN.end) councilLeave(); councilTick();
   ov.classList.toggle('run', run);
   const fr = clamp(1 - timerRemaining() / (T.duration * 60000), 0, 1); $('#fxRing', ov).setAttribute('stroke-dasharray', `${(fr * 100).toFixed(2)} 100`);
 }
@@ -2908,6 +2956,7 @@ function viewToday() {
   const reviewMsg = wkW >= c.quotaW * wkPlanned && wkW > 0 ? 'أسبوع على الخطة. استمر.' : wkW > 0 ? 'دون الورد المطلوب هذا الأسبوع. عدّل الخطة إن تغيّرت ظروفك، أو زد الورد قليلًا.' : 'لا إنجاز مسجّل هذا الأسبوع بعد.';
   return `${projectChips()}
   ${dayHero(p, c)}
+  ${easeCard(p)}
   ${firstTip()}
   ${backupNudge}
   <details class="acc-card" data-keep="todayDetails" ${state.ui.todayDetails ? 'open' : ''}>
@@ -3822,7 +3871,7 @@ function juthForm(p, j) {
   const srcOpts = [['', '— اكتب المصدر يدويًا —'], ...state.sources.map(s => [s.id, s.title + (s.author ? '، ' + s.author : '')]), ['__new', '＋ أضف كتابًا إلى مصادري']];
   return `<div class="field"><span class="lbl">التصنيف</span><div class="seg" id="jCat">${CATS.map(c => `<button type="button" data-act="segPick" data-v="${c}" aria-pressed="${j.category === c}">${c}</button>`).join('')}</div></div>
   <div class="field"><label for="jText">النص أو الفكرة</label>
-    <div class="jtools" role="toolbar" aria-label="تنسيق النص"><button type="button" data-fmt="==" class="t-hl">تظليل</button><button type="button" data-fmt="__" class="t-ul">خط تحت</button><button type="button" data-fmt="**" class="t-b">غامق</button><button type="button" data-fmt="clear" class="t-x">بلا تنسيق</button><span class="xs muted">حدّد كلمات ثم اختر</span></div>
+    <div class="jtools" role="toolbar" aria-label="تنسيق النص"><button type="button" data-fmt="==" class="t-hl">تظليل</button><button type="button" data-fmt="__" class="t-ul">خط تحت</button><button type="button" data-fmt="**" class="t-b">غامق</button><button type="button" data-fmt="clear" class="t-x">بلا تنسيق</button><button type="button" data-act="ayahOpen" class="t-q">﴿ آية ﴾</button><button type="button" data-act="turathOpen" class="t-tr">كتب التراث</button><span class="xs muted">حدّد كلمات ثم اختر</span></div>
     <textarea class="input" id="jText" placeholder="اكتب النقل بحروفه، أو خلاصتك، أو تعليقك المنهجي">${esc(j.text)}</textarea>
     <div class="jprev" id="jPrev" aria-live="polite">${fmtInline(j.text)}</div></div>
   <div class="field"><label for="jSrc">المصدر</label>${selectHtml('jSrc', srcOpts, j.sourceId)}<input class="input ${j.sourceId ? 'hidden' : ''}" style="margin-top:8px" id="jSrcTxt" value="${esc(j.source)}" placeholder="اسم الكتاب ومؤلفه" /><div id="jNew" class="hidden" style="margin-top:8px"><div class="grid g2" style="gap:8px"><input class="input" id="jnTitle" placeholder="عنوان الكتاب" /><input class="input" id="jnAuthor" placeholder="المؤلف" /><input class="input" id="jnEditor" placeholder="المحقق (اختياري)" /><input class="input" id="jnPub" placeholder="الناشر" /><input class="input" id="jnEd" placeholder="الطبعة" /><input class="input" id="jnYear" placeholder="سنة النشر" /></div></div><div class="hint">تكتب بيانات الكتاب مرة واحدة، ثم تختاره في كل جذاذة. لا تعرف بيانات الطبعة؟ <button type="button" class="linkbtn" data-act="masnad">ابحث عنها في مسند</button></div></div>
@@ -3832,7 +3881,7 @@ function juthForm(p, j) {
 function srcForm(s) {
   s = s || {};
   const f = (id, label, v, ph = '') => `<div class="field"><label for="${id}">${label}</label><input class="input" id="${id}" value="${esc(v || '')}" placeholder="${ph}" /></div>`;
-  return f('sTitle', 'عنوان الكتاب', s.title, 'مثال: درء تعارض العقل والنقل') + `<div class="grid g2" style="gap:10px">${f('sAuthor', 'المؤلف', s.author)}${f('sEditor', 'المحقق', s.editor, 'اختياري')}${f('sPub', 'الناشر', s.publisher)}${f('sPlace', 'مكان النشر', s.place)}${f('sEd', 'الطبعة', s.edition, 'مثال: ط2')}${f('sYear', 'سنة النشر', s.year, 'مثال: 1411هـ')}</div>`;
+  return `<div class="field doi"><label for="sDoi">مرجع حديث له رقم DOI؟</label><div class="row" style="flex-wrap:nowrap"><input class="input" id="sDoi" dir="ltr" placeholder="10.xxxx/xxxxx" autocomplete="off" /><button type="button" class="btn soft" data-act="doiFill">املأ</button></div><div class="hint">الصق الرقم فتُملأ البيانات من Crossref.</div></div>` + f('sTitle', 'عنوان الكتاب', s.title, 'مثال: درء تعارض العقل والنقل') + `<div class="grid g2" style="gap:10px">${f('sAuthor', 'المؤلف', s.author)}${f('sEditor', 'المحقق', s.editor, 'اختياري')}${f('sPub', 'الناشر', s.publisher)}${f('sPlace', 'مكان النشر', s.place)}${f('sEd', 'الطبعة', s.edition, 'مثال: ط2')}${f('sYear', 'سنة النشر', s.year, 'مثال: 1411هـ')}</div>`;
 }
 function studentForm(s) {
   s = s || { studentName: '', thesisTitle: '', degree: 'ماجستير', stage: STAGES[0], progress: 0, deadline: '', registrationDate: '', notes: '', rel: state.ui.srel === 'adv' ? 'adv' : 'sup' };
@@ -4133,7 +4182,7 @@ const CRIT = [
   ['c6', 'سلامة اللغة والأسلوب', 'السلامة النحوية والإملائية، وعلامات الترقيم، ووضوح العبارة.'],
   ['c7', 'الإيجاز والبعد عن الحشو', 'خلو المبحث من التكرار والاستطراد وما لا يخدم مسألته.']
 ];
-let AID = { text: '', chId: '', fname: '', foot: 0, busy: false, last: null };
+let AID = { text: '', chId: '', fname: '', foot: 0, busy: false, last: null, mode: 'eval', guard: null, chk: {} };
 function aiPrompt(p, ch, text) {
   return `أنت مشرف مساعد خبير في الإشراف على الرسائل العلمية في الدراسات الشرعية والعربية. أمامك مبحث من ${p.type || 'بحث'} بعنوان «${p.title}»${ch ? `، والمبحث بعنوان «${ch.title}»` : ''}.
 قيّم جودة كتابته تقييمًا علميًا منصفًا كما يفعل المشرف المتمرس، وفق المعايير السبعة الآتية، ولكل معيار درجة من ١ إلى ٥ (١ ضعيف، ٣ مقبول، ٥ ممتاز):
@@ -4144,7 +4193,7 @@ ${CRIT.map((c, i) => `${i + 1}. ${c[1]}: ${c[2]}`).join('\n')}
 - لا تخترع مراجع ولا أرقام صفحات ولا أحكامًا على الأحاديث. وإن شككت في صحة عزو أو تخريج فاكتب: «يُتحقق منه» ولا تجزم.
 - كن محددًا وعمليًا، وقدّم الأهم فالأهم.
 - خاطب الباحث بلطف واحترام، فغايتك أن يتحسن مبحثه.
-
+${memBlock(p)}
 أخرج الجواب على هذا الترتيب:
 أولًا: خلاصة عامة في ثلاثة أسطر.
 ثانيًا: المعايير السبعة، لكل معيار: الدرجة، والشاهد من المبحث، والتوجيه.
@@ -4256,6 +4305,75 @@ function aiResultHtml(e) {
   ${e.priorities?.length ? `<div class="box" style="margin-top:10px"><b>أولويات التعديل</b>${e.priorities.map((x, i) => `<div style="margin-top:4px">${ar(i + 1)}. ${esc(x)}</div>`).join('')}</div>` : ''}
   ${e.raw ? `<details style="margin-top:10px"><summary class="small" style="cursor:pointer;color:var(--forest);font-weight:600">التقرير المفصّل</summary><div class="small ev-raw">${esc(e.raw.replace(/```json[\s\S]*?```/g, '').trim())}</div></details>` : ''}`;
 }
+/* ===================== أدوات المشرف المساعد: الأوضاع ===================== */
+function memCard(p) {
+  const N = (p.supNotes || []).filter(n => String(n.sup || '').trim()).sort((a, b) => dnum(b.date) - dnum(a.date)).slice(0, 8);
+  if (!N.length) return '';
+  AID.chk = AID.chk || {};
+  const done = N.filter(n => AID.chk[n.id]).length;
+  return `<details class="card memc" style="margin-top:14px" ${state.ui.memOpen ? 'open' : ''} data-keep="memOpen"><summary><span class="memc-h">${ic('notes', 'sm')}<b>ذاكرة الإشراف</b></span><span class="xs muted">${ar(done)} من ${ar(N.length)} روجعت</span></summary>
+    <div class="xs muted" style="margin:6px 0 8px">قبل أن ترسل المبحث: هل عالجت ما نبّه عليه مشرفك من قبل؟ ويراعيها المساعد في كل فحص.</div>
+    <div class="memc-l">${N.map(n => `<label class="memc-i"><input type="checkbox" data-change="memChk" data-id="${n.id}" ${AID.chk[n.id] ? 'checked' : ''}/><span><span class="xs muted">${fmtShort(n.date)}</span> ${esc(String(n.sup).trim().slice(0, 220))}</span></label>`).join('')}</div></details>`;
+}
+function aiOutline(p) {
+  const ch = p.chapters.map(c => `${c.level}: ${c.title}`).join('\n');
+  return `عنوان الرسالة: ${p.title}\nنوعها: ${p.type || ''}\n${ch ? 'فهرسها:\n' + ch : ''}`;
+}
+const aiModeText = (p, m) => AID.text || ((m === 'after' || m === 'viva') ? aiOutline(p) : '');
+function aiAskBlock(m, label) {
+  const c = aiCfg(), busy = AID.busy === m;
+  return c.provider && c.key
+    ? `<button class="btn primary" data-act="aiGo" data-m="${m}" ${AID.busy ? 'disabled' : ''}>${ic('spark', 'sm')} ${busy ? 'يعمل الآن…' : label + ' بـ ' + aiProviders[c.provider]}</button><div class="xs muted" style="margin-top:8px">يُرسل النص من جهازك إلى ${aiProviders[c.provider]} بمفتاحك، ولا يمر بخادم مَسار.</div>`
+    : `<div class="small" style="color:var(--ink2);margin-bottom:8px">انسخ الطلب والصقه في مساعدك بحسابك أنت، ثم الصق رده هنا:</div><div class="row"><button class="btn soft" data-act="aiCopyM" data-m="${m}" data-to="claude">Claude</button><button class="btn soft" data-act="aiCopyM" data-m="${m}" data-to="chatgpt">ChatGPT</button><button class="btn soft" data-act="aiCopyM" data-m="${m}" data-to="gemini">Gemini</button></div>
+      <div class="field" style="margin-top:12px"><textarea class="input" id="aiPasteM" style="min-height:80px" placeholder="الصق رد المساعد هنا"></textarea></div><div class="row"><button class="btn primary sm" data-act="aiPasteM" data-m="${m}">اعرض الرد</button><button class="linkbtn" data-act="aiSetup">أو اربط مفتاحك مرة واحدة</button></div>`;
+}
+function aiOutHtml(p, m) {
+  const o = (p.aiOut || {})[m]; if (!o || !o.text) return '';
+  let extra = '';
+  if (m === 'viva') {
+    const qs = vivaQs(o.text);
+    if (qs.length) extra = `<div class="viva">${qs.map((q, i) => `<div class="viva-q"><div class="viva-n">${ar(i + 1)}</div><div class="viva-b"><div class="viva-t">${fmtInline(q.q)}</div>${q.hint ? `<div class="xs muted">${fmtInline(q.hint)}</div>` : ''}${o.ans && o.ans[i] ? `<div class="viva-a">${ic('check', 'sm')} أجبتَ عنه${o.ans[i].fb ? '، وقُيّم جوابك' : ''}</div>` : ''}</div><button class="btn ghost sm" data-act="vivaOpen" data-i="${i}">${o.ans && o.ans[i] ? 'جوابي' : 'أجب'}</button></div>`).join('')}</div>`;
+  }
+  return `<div class="aiout"><div class="between"><span class="xs muted">${fmtShort(isoOf(new Date(o.at)))}</span><button class="linkbtn" data-act="aiOutCopy" data-m="${m}">${ic('copy', 'sm')} انسخ</button></div>${extra || `<div class="aitext">${aiTextHtml(o.text)}</div>`}${extra ? `<details style="margin-top:8px"><summary class="xs muted" style="cursor:pointer">الرد كاملًا</summary><div class="aitext">${aiTextHtml(o.text)}</div></details>` : ''}</div>`;
+}
+function vivaQs(t) {
+  const L = String(t || '').split('\n').map(x => x.trim()).filter(Boolean), out = [];
+  L.forEach(l => {
+    const m = toLat(l).match(/^\**\s*(\d{1,2})\s*[.)\-–:]\s*\**\s*(.{8,})$/);
+    if (m && /[؟?]/.test(l)) out.push({ q: l.replace(/^\**\s*[\d٠-٩]{1,2}\s*[.)\-–:]\s*\**\s*/, '').replace(/\*\*/g, ''), hint: '' });
+    else if (/^\**\s*مدخل الجواب/.test(l) && out.length) out[out.length - 1].hint = l.replace(/\*\*/g, '');
+  });
+  return out.slice(0, 15);
+}
+function aiModeBody(p, ch) {
+  const m = AID.mode || 'eval', def = AIM.find(x => x[0] === m);
+  const needText = !(m === 'after' || m === 'viva') && !AID.text;
+  const intro = `<div class="sec-title">${def[1]}</div><div class="xs muted" style="margin-bottom:10px">${def[2]}</div>`;
+  if (needText) return `<div class="card" style="margin-top:12px">${intro}<div class="empty" style="padding:14px">الصق نص المبحث في الأعلى، أو اختر ملف Word، ثم عد إلى هنا.</div></div>`;
+  if (m === 'guard') {
+    const g = AID.guard, col = k => k === 'red' ? 'red' : k === 'orange' ? 'orange' : k === 'green' ? 'green' : 'none';
+    return `<div class="card" style="margin-top:12px">${intro}
+      <div class="guard-h"><b class="small">على جهازك: الآيات والأحاديث</b><button class="btn soft sm" data-act="guardRun" ${AID.gbusy ? 'disabled' : ''}>${AID.gbusy ? 'يطابق الآيات…' : g ? 'أعد الفحص' : 'افحص الآن'}</button></div>
+      ${g ? `<div class="qc" style="margin-top:8px">${g.map((r, i) => `<div class="qc-r">${dotHtml(col(r.k))}<div><b>${esc(r.t)}</b><span>${esc(r.d)}</span>${r.fix ? `<button class="linkbtn" data-act="guardFix" data-i="${i}">${ic('copy', 'sm')} انسخ نص الآية بالرسم العثماني</button>` : ''}</div></div>`).join('')}</div><div class="xs muted" style="margin-top:6px">تُطابَق الآيات بنص المصحف من خدمة alquran.cloud، ولا يُرسل إليها إلا رقم السورة والآية.</div>` : `<div class="xs muted" style="margin-top:6px">يطابق كل آية بين ﴿ ﴾ بالمصحف، ويعدّ الأحاديث التي لا يتبعها تخريج.</div>`}
+      <div class="sec-title" style="margin-top:16px">بالمساعد: النقل بالواسطة وعزو الأقوال</div>${aiAskBlock('guard', 'افحص العزو')}${aiOutHtml(p, 'guard')}</div>`;
+  }
+  const lbl = { fair: 'افحص الإنصاف', viva: 'ابدأ المناقشة', after: 'اقترح الخطة' }[m];
+  const note = m === 'viva' || m === 'after' ? `<div class="xs muted" style="margin:-4px 0 10px">${AID.text ? 'يُبنى على النص الملصوق في الأعلى.' : 'لا نص ملصوقًا، فيُبنى على عنوان الرسالة وفهرسها في الخطة. والصق المقدمة أو الملخص لنتيجة أدق.'}</div>` : '';
+  return `<div class="card" style="margin-top:12px">${intro}${note}${aiAskBlock(m, lbl)}${aiOutHtml(p, m)}</div>`;
+}
+function aiModeBar() {
+  const m = AID.mode || 'eval';
+  return `<div class="aimodes" role="tablist" aria-label="أدوات المساعد">${AIM.map(x => `<button type="button" role="tab" data-act="aiMode" data-m="${x[0]}" aria-selected="${m === x[0]}">${x[1]}</button>`).join('')}</div>`;
+}
+const AI_URL = { claude: 'https://claude.ai/new', chatgpt: 'https://chatgpt.com/', gemini: 'https://gemini.google.com/app' };
+function copyOpen(prompt, to, msg) {
+  try { navigator.clipboard.writeText(prompt).then(() => toast(msg)).catch(() => copyText(prompt, msg)); } catch (e) { copyText(prompt, msg); }
+  if (to) window.open(AI_URL[to], '_blank', 'noopener');
+}
+function aiOutSave(p, m, text, extra) {
+  p.aiOut = p.aiOut || {}; p.aiOut[m] = Object.assign({ at: Date.now(), text: String(text).slice(0, 60000) }, extra || {}); save();
+}
+const TUR = { items: [] };
 function viewAI() {
   const p = activeProject(); if (!p) return noProject();
   const c = aiCfg(), ch = p.chapters.find(x => x.id === AID.chId);
@@ -4279,7 +4397,7 @@ function viewAI() {
     <div class="field"><label for="aiText">نص المبحث</label><textarea class="input" id="aiText" data-input="aiText" style="min-height:160px" placeholder="الصق نص المبحث هنا، أو اختر ملف Word">${esc(AID.text)}</textarea>${AID.fname ? `<div class="hint">من ملف «${esc(AID.fname)}»${AID.foot ? `، وفيه ${ar(AID.foot)} حاشية` : ''}.</div>` : ''}</div>
     <div class="row"><button class="btn soft" data-act="aiFile">${ic('word', 'sm')} اختر ملف Word</button><button class="btn primary" data-act="aiCheck">افحص المبحث</button>${AID.text ? `<button class="btn ghost" data-act="aiClear">امسح</button>` : ''}</div>
   </div>
-  ${qc}${ask}${histHtml}
+  ${memCard(p)}${aiModeBar()}${(AID.mode || 'eval') === 'eval' ? qc + (AID.text ? ask : `<div class="card" style="margin-top:12px"><div class="sec-title">تقييم المبحث</div><div class="xs muted">${AIM[0][2]} الصق النص في الأعلى ثم افحصه.</div></div>`) : aiModeBody(p, ch)}${histHtml}
   <details class="card" style="margin-top:14px"><summary class="sec-title" style="cursor:pointer">على أي أساس يقيّم؟</summary><div class="list" style="margin-top:8px">${CRIT.map((c, i) => `<div class="item"><div class="item-main"><div class="item-t">${ar(i + 1)}. ${c[1]}</div><div class="small muted">${c[2]}</div></div></div>`).join('')}</div></details>`;
 }
 function aiSetupBody() {
@@ -4418,7 +4536,7 @@ async function copyText(t, msg = 'نُسخ') {
 const A = {
   tab(d) {
     if (state.ui.tab === d.tab && !state.ui.studentId) { window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); return; }
-    haptic(); vt(() => { state.ui.tab = d.tab; state.ui.studentId = null; save(); render(); window.scrollTo(0, 0); });
+    haptic(); pingOnce('tab_' + d.tab); vt(() => { state.ui.tab = d.tab; state.ui.studentId = null; save(); render(); window.scrollTo(0, 0); });
   },
   obRole(d) { haptic(); state.ui.ob = d.role; state.role = d.role; save(); ping('role_' + d.role); vt(render); window.scrollTo(0, 0); setTimeout(() => $('#qsTitle')?.focus(), 80); },
   obBack() { state.ui.ob = ''; save(); vt(render); },
@@ -4893,7 +5011,7 @@ const A = {
   srcList() { openSheet('مصادري', sourcesBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
   aiFile() { $('#fileDocx').click(); },
   aiCheck() { AID.text = ($('#aiText')?.value || '').trim(); if (!AID.text) { toast('الصق نص المبحث أو اختر ملف Word'); return; } AID.last = null; render(); setTimeout(() => $('.qc')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); },
-  aiClear() { AID = { text: '', chId: AID.chId, fname: '', foot: 0, busy: false, last: null }; render(); },
+  aiClear() { AID = { text: '', chId: AID.chId, fname: '', foot: 0, busy: false, last: null, mode: AID.mode, guard: null, chk: AID.chk }; render(); },
   aiCopy(d) {
     const p = activeProject(), ch = p.chapters.find(x => x.id === AID.chId);
     if (AID.text.length > 150000) { toast('النص طويل جدًا. قيّم مبحثًا واحدًا في كل مرة.'); return; }
@@ -4917,6 +5035,99 @@ const A = {
       if (!r) { AID.last = null; render(); openSheet('رد المساعد', `<p class="small" style="color:var(--ink2)">لم يرجع المساعد الدرجات بالشكل المطلوب، وهذا رده:</p><div class="small ev-raw">${esc(raw)}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); return; }
       saveEval(p, r, raw, aiCfg().provider);
     } catch (e) { AID.busy = false; render(); toast('تعذّر التقييم: ' + String(e.message || e).slice(0, 120)); }
+  },
+  aiMode(d) { AID.text = ($('#aiText')?.value || AID.text).trim(); AID.mode = d.m; haptic(); render(); },
+  async aiGo(d) {
+    const p = activeProject(), ch = p.chapters.find(x => x.id === AID.chId), m = d.m, t = aiModeText(p, m);
+    if (t.length > 150000) { toast('النص طويل جدًا. افحص مبحثًا واحدًا في كل مرة.'); return; }
+    AID.busy = m; render();
+    try { const raw = await aiCall(aiModePrompt(m, p, ch, t)); aiOutSave(p, m, raw); AID.busy = false; render(); setTimeout(() => $('.aiout')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }
+    catch (e) { AID.busy = false; render(); toast('تعذّر: ' + String(e.message || e).slice(0, 120)); }
+  },
+  aiCopyM(d) {
+    const p = activeProject(), ch = p.chapters.find(x => x.id === AID.chId), t = aiModeText(p, d.m);
+    if (t.length > 150000) { toast('النص طويل جدًا. افحص مبحثًا واحدًا في كل مرة.'); return; }
+    copyOpen(aiModePrompt(d.m, p, ch, t), d.to, 'نُسخ الطلب. الصقه في المحادثة الجديدة، ثم انسخ الرد والصقه هنا.');
+  },
+  aiPasteM(d) { const p = activeProject(), t = val('aiPasteM').trim(); if (t.length < 20) { toast('الصق رد المساعد كاملًا'); return; } aiOutSave(p, d.m, t); render(); },
+  aiOutCopy(d) { const o = (activeProject().aiOut || {})[d.m]; if (o) copyText(o.text, 'نُسخ الرد'); },
+  async guardRun() {
+    AID.text = ($('#aiText')?.value || AID.text).trim(); if (!AID.text) return;
+    AID.gbusy = true; render();
+    try { AID.guard = await guardCheck(AID.text); } catch (e) { AID.guard = [{ k: 'none', t: 'تعذّر الفحص', d: String(e.message || e).slice(0, 80) }]; }
+    AID.gbusy = false; render(); haptic('success');
+  },
+  guardFix(d) { const r = AID.guard && AID.guard[+d.i]; if (r && r.fix) copyText(r.fix, 'نُسخ نص الآية مع عزوها'); },
+  vivaOpen(d) {
+    const p = activeProject(), o = p.aiOut.viva, q = vivaQs(o.text)[+d.i], a = (o.ans || [])[+d.i] || {};
+    openSheet('سؤال المناقشة', `<div class="viva-big">${fmtInline(q.q)}</div>${q.hint ? `<details class="xs muted" style="margin:6px 0 10px"><summary style="cursor:pointer">تلميح</summary>${fmtInline(q.hint)}</details>` : ''}
+      <div class="field"><label for="vAns">جوابك كما ستقوله أمام اللجنة</label><textarea class="input" id="vAns" style="min-height:130px" placeholder="أجب بإيجاز وثقة">${esc(a.a || '')}</textarea></div>
+      ${a.fb ? `<div class="aiout"><div class="sec-title">تقييم جوابك</div><div class="aitext">${aiTextHtml(a.fb)}</div></div>` : ''}
+      ${aiCfg().key ? '' : `<div class="field" style="margin-top:10px"><label for="vFb">ألصق تقييم المساعد هنا (اختياري)</label><textarea class="input" id="vFb" style="min-height:70px"></textarea></div>`}`,
+      `<button class="btn primary" data-act="vivaEval" data-i="${d.i}">${aiCfg().key ? 'قيّم جوابي' : 'انسخ طلب التقييم'}</button><button class="btn soft" data-act="vivaSave" data-i="${d.i}">احفظ</button>`);
+  },
+  vivaSave(d) {
+    const p = activeProject(), o = p.aiOut.viva, i = +d.i; o.ans = o.ans || [];
+    const prev = o.ans[i] || {}, fb = ($('#vFb')?.value || '').trim();
+    o.ans[i] = { a: val('vAns').trim(), fb: fb || prev.fb || '' }; save(); closeSheet(); render(); toast('حُفظ جوابك');
+  },
+  async vivaEval(d) {
+    const p = activeProject(), o = p.aiOut.viva, i = +d.i, q = vivaQs(o.text)[i], a = val('vAns').trim();
+    if (a.length < 10) { toast('اكتب جوابك أولًا'); return; }
+    const pr = vivaAnswerPrompt(p, q.q, a);
+    if (!aiCfg().key) { o.ans = o.ans || []; o.ans[i] = Object.assign({}, o.ans[i], { a }); save(); copyOpen(pr, 'claude', 'نُسخ طلب تقييم الجواب. الصق الرد في خانة التقييم ثم احفظ.'); return; }
+    const b = $('[data-act="vivaEval"]'); if (b) { b.disabled = true; b.textContent = 'يقيّم الآن…'; }
+    try { const fb = await aiCall(pr); o.ans = o.ans || []; o.ans[i] = { a, fb }; save(); closeSheet(); render(); A.vivaOpen({ i }); }
+    catch (e) { if (b) { b.disabled = false; b.textContent = 'قيّم جوابي'; } toast('تعذّر التقييم: ' + String(e.message || e).slice(0, 100)); }
+  },
+  easeOn() {
+    const p = activeProject(); haptic('success');
+    withUndo('خُفّف وِردك أسبوعًا', () => { p.ease = { until: addDays(today(), 6), f: .6, from: today() }; });
+    ping('ease_on');
+  },
+  easeEnd() { const p = activeProject(); withUndo('عاد وِردك كما كان', () => { p.ease = null; }); },
+  easeNo() { const p = activeProject(); try { localStorage.setItem('masar_ease_no_' + p.id, today()); } catch (e) {} render(); toast('حسنًا، نمضي كما نحن'); },
+  ayahOpen() {
+    openSheet('أدرج آية', `<div class="field"><label for="qRef">السورة ورقم الآية</label><input class="input" id="qRef" placeholder="مثال: البقرة ٢٥٥، أو الإخلاص ١-٤" autocomplete="off" /><div class="hint">تُدرج الآية بالرسم العثماني بين القوسين المزهرين، ويتبعها عزوها.</div></div><div id="qPrev" class="qprev" aria-live="polite"></div>`,
+      `<button class="btn primary" data-act="ayahIns">أدرج</button><button class="btn soft" data-act="ayahShow">اعرض</button>`);
+    setTimeout(() => { const i = $('#qRef'); if (i) { i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); A.ayahIns(); } }); } }, 60);
+  },
+  async ayahShow() {
+    const r = parseAyahRef(val('qRef')), box = $('#qPrev'); if (!box) return null;
+    if (!r) { box.innerHTML = '<span class="xs" style="color:var(--danger)">لم أفهم المرجع. اكتب اسم السورة ثم رقم الآية.</span>'; return null; }
+    box.innerHTML = '<span class="xs muted">يجلب الآية…</span>';
+    try { const t = await ayahText(r); box.innerHTML = `<div class="qtext">${esc(t)}</div>`; return t; }
+    catch (e) { box.innerHTML = '<span class="xs" style="color:var(--danger)">تعذّر جلب الآية. تأكد من الاتصال، ومن رقم الآية.</span>'; return null; }
+  },
+  async ayahIns() { const t = await A.ayahShow(); if (!t) return; closeSheet(); insertAt($('#jText'), t); toast('أُدرجت الآية'); },
+  turathOpen() {
+    openSheet('ابحث في كتب التراث', `<div class="field"><label for="tQ">عبارة من النص الذي تبحث عنه</label><div class="row" style="flex-wrap:nowrap"><input class="input" id="tQ" placeholder="مثال: الاستواء معلوم والكيف مجهول" autocomplete="off" /><button class="btn primary" data-act="turathGo">ابحث</button></div><div class="hint">يبحث في مكتبة تراث (turath.io) عبر خادم مَسار، ولا يُحفظ بحثك.</div></div><div id="tRes" aria-live="polite"></div>`);
+    setTimeout(() => { const i = $('#tQ'); if (i) { i.value = ($('#jText')?.value || '').replace(/[=*_﴿﴾«»"]/g, ' ').trim().split(/\s+/).slice(0, 6).join(' '); i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); A.turathGo(); } }); } }, 60);
+  },
+  async turathGo() {
+    const q = val('tQ').trim(), box = $('#tRes'); if (!box || q.length < 2) return;
+    box.innerHTML = '<div class="xs muted">يبحث…</div>';
+    try {
+      const it = await turathSearch(q); TUR.items = it;
+      box.innerHTML = it.length ? `<div class="tres">${it.map((x, i) => `<div class="tres-i"><div class="tres-t"><b>${esc(x.name)}</b><span class="xs muted">${esc(x.author)}${x.vol || x.page ? ` · ${x.vol ? 'ج' + ar(String(x.vol)) + '، ' : ''}${x.page ? 'ص' + ar(String(x.page)) : ''}` : ''}</span></div><div class="small tres-s">${esc(x.snip)}</div><div class="row" style="gap:6px"><button class="btn soft sm" data-act="turathUse" data-i="${i}">استعمل هذا المصدر</button><a class="btn ghost sm" href="https://app.turath.io/book/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">افتح الكتاب</a></div></div>`).join('')}</div>` : '<div class="empty" style="padding:14px">لا نتائج. جرّب عبارة أقصر.</div>';
+    } catch (e) { box.innerHTML = '<div class="xs" style="color:var(--danger)">تعذّر البحث الآن. أعد المحاولة بعد قليل.</div>'; }
+  },
+  turathUse(d) {
+    const x = TUR.items[+d.i]; if (!x) return; closeSheet();
+    const sel = $('#jSrc'); if (sel) { sel.value = ''; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    const st = $('#jSrcTxt'); if (st) st.value = [x.name, x.author].filter(Boolean).join('، ');
+    const lc = $('#jLoc'); if (lc) lc.value = [x.vol ? 'ج' + toLat(x.vol) : '', x.page ? 'ص' + toLat(x.page) : ''].filter(Boolean).join('، ');
+    const ta = $('#jText'); if (ta && !ta.value.trim() && x.snip) { ta.value = x.snip; ta.dispatchEvent(new Event('input', { bubbles: true })); }
+    toast('كُتب المصدر وموضعه. راجعهما في طبعتك.');
+  },
+  async doiFill() {
+    const b = $('[data-act="doiFill"]'); if (b) { b.disabled = true; b.textContent = 'يجلب…'; }
+    try {
+      const m = await doiFetch(val('sDoi'));
+      [['sTitle', m.title], ['sAuthor', m.author], ['sPub', m.publisher], ['sYear', m.year]].forEach(([id, v]) => { const el = $('#' + id); if (el && v) el.value = v; });
+      toast('مُلئت بيانات المرجع. راجعها.');
+    } catch (e) { toast(String(e.message) === 'doi' ? 'اكتب رقم DOI صحيحًا، يبدأ بـ 10.' : 'تعذّر جلب البيانات. تأكد من الرقم والاتصال.'); }
+    if (b) { b.disabled = false; b.textContent = 'املأ'; }
   },
   aiSetup() {
     openSheet('اربط مفتاحك', aiSetupBody(), `<button class="btn primary" data-act="aiSaveKey">حفظ</button>${aiCfg().key ? `<button class="btn ghost danger" data-act="aiForget">احذف المفتاح</button>` : ''}<button class="btn soft" data-act="closeSheet">إلغاء</button>`);
@@ -5089,6 +5300,7 @@ const A = {
   dismissInstall() { dismissInstall(); }
 };
 const C = {
+  memChk(d, el) { AID.chk = AID.chk || {}; AID.chk[d.id] = el.checked; const s = el.closest('.memc')?.querySelector('summary .muted'); if (s) { const all = $$('.memc input'); s.textContent = `${ar(all.filter(x => x.checked).length)} من ${ar(all.length)} روجعت`; } },
   badgeToggle(d, el) { state.settings.badge = el.checked; save(); badgeSync(); },
   statsToggle(d, el) { state.settings.stats = el.checked; save(); toast(el.checked ? 'شكرًا لك، يساعدنا هذا على تحسين مَسار' : 'أوقفت الإحصاء المجهول على هذا الجهاز'); },
   aiCh(d, el) { AID.chId = el.value; AID.text = ($('#aiText')?.value || AID.text); },
@@ -5145,7 +5357,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')) { e.preventDefault(); e.target.click(); } if (e.key === 'Enter' && e.target.id === 'taskIn' && !e.isComposing) { e.preventDefault(); A.addTask(); } });
 document.addEventListener('mousedown', e => { if (e.target.closest('.jtools button')) e.preventDefault(); });
 document.addEventListener('click', e => {
-  const b = e.target.closest('.jtools button'); if (!b) return;
+  const b = e.target.closest('.jtools button[data-fmt]'); if (!b) return;
   const ta = $('#jText'); if (!ta) return;
   const a = ta.selectionStart, z = ta.selectionEnd, v = ta.value, m = b.dataset.fmt;
   if (m === 'clear') { const sel = a !== z; ta.value = sel ? v.slice(0, a) + plainInline(v.slice(a, z)) + v.slice(z) : plainInline(v); }
@@ -5210,10 +5422,214 @@ function hqSend(obj) {
   try { fetch(HQ.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body }); return true; } catch (e) { return false; }
 }
 /* إشارة مجهولة: اسم الحدث، والمنطقة الزمنية، ونوع الجهاز، والإصدار. لا اسم ولا عنوان ولا شيء من البحث. */
-function ping(ev) {
+function ping(ev, x) {
   if (!statsOn() || hqKey() || PREVIEW) return;
-  hqSend({ t: 'ev', ev, tz: hqTz(), role: state.role || '', dev: hqDev(), v: APP_VERSION, app: isStandalone() ? 'pwa' : 'web' });
+  hqSend({ t: 'ev', ev, x: x || '', tz: hqTz(), role: state.role || '', dev: hqDev(), v: APP_VERSION, app: isStandalone() ? 'pwa' : 'web' });
 }
+/* ===================== مجلس الكتابة: كم باحثًا يكتب الآن (عدّ مجهول) ===================== */
+const CN = { sid: '', last: 0, n: 0, end: 0 };
+function councilSid() { if (!CN.sid) CN.sid = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join(''); return CN.sid; }
+async function councilTick(force) {
+  const el = $('#fxCouncil'); if (!HQ.url || !el) return;
+  const T = state.timer, run = !!T.startedAt, now = Date.now();
+  if (!force && now - CN.last < 60e3) return; CN.last = now;
+  try {
+    let n;
+    if (run && statsOn() && !PREVIEW) { const end = now + timerRemaining(); const j = await fetch(HQ.url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ t: 'focus', s: councilSid(), end }) }).then(r => r.json()); n = j.n; CN.end = end; }
+    else { const j = await fetch(HQ.url + '?action=council').then(r => r.json()); n = j.n; }
+    CN.n = num(n); councilShow();
+  } catch (e) {}
+}
+function councilShow() {
+  const el = $('#fxCouncil'); if (!el) return;
+  const others = Math.max(0, CN.n - (CN.end ? 1 : 0));
+  el.innerHTML = others > 0 ? `<i aria-hidden="true"></i>${others === 1 ? 'باحث آخر يكتب معك الآن' : others === 2 ? 'باحثان آخران يكتبان معك الآن' : `${ar(others)} ${others <= 10 ? 'باحثين يكتبون' : 'باحثًا يكتبون'} معك الآن`}` : '<i aria-hidden="true"></i>مجلس الكتابة: أنت أول الحاضرين الآن';
+  el.hidden = false;
+}
+function councilLeave() {
+  if (!CN.end || !HQ.url) return; CN.end = 0; CN.last = 0;
+  hqSend({ t: 'focus', s: councilSid(), end: 0 });
+}
+
+/* ===================== مَسار يتعلّم من مستخدميه: استعمال الأقسام، وأنجح عبارات التذكير ===================== */
+function pingOnce(ev, x) {
+  if (!statsOn() || hqKey() || PREVIEW || !HQ.url) return;
+  const k = 'masar_ponce', d = today(); let m = {}; try { m = JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) {}
+  if (m[ev] === d) return; m[ev] = d; try { localStorage.setItem(k, JSON.stringify(m)); } catch (e) {}
+  ping(ev, x);
+}
+(function phOpen() {   // فُتح التطبيق من إشعار: تُعدّ العبارة التي أوصلته
+  const ph = new URLSearchParams(location.search).get('ph'); if (!ph || !/^[a-z0-9_]{2,16}$/.test(ph)) return;
+  setTimeout(() => ping('nopen', ph), 1200);
+})();
+
+/* ===================== القرآن الكريم: إدراج الآيات بالرسم العثماني، وفحص الآيات في المبحث ===================== */
+const SURAH = 'الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس'.split(' ').map(s => s.replace('_', ' '));
+const qNorm = s => String(s || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u08D3-\u08FF]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\u0621-\u064A\s]/g, ' ').replace(/\s+/g, ' ').trim();
+const toLat = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function surahNo(name) {
+  const n = qNorm(String(name).replace(/^سورة\s+/, '')).replace(/^ال/, '');
+  if (/^\d+$/.test(toLat(name).trim())) return clamp(+toLat(name).trim(), 1, 114);
+  let i = SURAH.findIndex(s => qNorm(s).replace(/^ال/, '') === n);
+  if (i < 0) i = SURAH.findIndex(s => { const k = qNorm(s).replace(/^ال/, ''); return k.length > 2 && (n.startsWith(k) || k.startsWith(n)); });
+  return i >= 0 ? i + 1 : 0;
+}
+/* «البقرة ٢٥٥» أو «البقرة: ٢٥٥-٢٥٧» أو «2:255» */
+function parseAyahRef(str) {
+  const s = toLat(String(str || '')).replace(/[[\]()（）﴿﴾]/g, ' ').trim();
+  let m = s.match(/^(\d{1,3})\s*[:：]\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?$/);
+  if (m) return { s: clamp(+m[1], 1, 114), a1: +m[2], a2: +(m[3] || m[2]) };
+  m = s.match(/^(?:سورة\s+)?(.+?)\s*[:،,]?\s*(?:الآيات|الآية|آية|آيات)?\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?$/);
+  if (!m) return null; const n = surahNo(m[1]); if (!n) return null;
+  return { s: n, a1: +m[2], a2: Math.max(+m[2], +(m[3] || m[2])) };
+}
+const QCACHE = {};
+async function fetchAyat(r, ed) {
+  const n = clamp(r.a2 - r.a1 + 1, 1, 40), k = `${r.s}:${r.a1}:${n}:${ed}`; if (QCACHE[k]) return QCACHE[k];
+  const j = await fetch(`https://api.alquran.cloud/v1/surah/${r.s}/${ed}?offset=${r.a1 - 1}&limit=${n}`).then(x => x.json());
+  if (!j || j.code !== 200 || !j.data?.ayahs?.length) throw new Error('quran');
+  const ay = j.data.ayahs.map(a => ({ n: a.numberInSurah, t: a.text }));
+  if (r.a1 === 1 && r.s !== 1 && r.s !== 9 && ay[0]) ay[0].t = ay[0].t.replace(/^(بِسْمِ|بسم)\s+\S+\s+\S+\s+\S+\s*/, '');
+  return (QCACHE[k] = ay);
+}
+const ayahCite = r => `[${SURAH[r.s - 1]}: ${ar(r.a1)}${r.a2 > r.a1 ? '-' + ar(r.a2) : ''}]`;
+async function ayahText(r) { const ay = await fetchAyat(r, 'quran-uthmani'); return `﴿${ay.map(a => a.t.trim()).join(' ')}﴾ ${ayahCite(r)}`; }
+function insertAt(ta, txt) {
+  if (!ta) return; const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? a;
+  const pre = ta.value.slice(0, a), sp = pre && !/\s$/.test(pre) ? ' ' : '';
+  ta.value = pre + sp + txt + ta.value.slice(b); ta.dispatchEvent(new Event('input', { bubbles: true })); ta.focus();
+}
+
+/* ===================== حارس العزو: فحص الآيات والأحاديث على الجهاز ===================== */
+async function guardCheck(text) {
+  const out = [], re = /﴿([^﴾]{2,1500})﴾\s*(?:[[(（]\s*([^\])）\n]{2,40}?)\s*[\])）])?/g;
+  let m, i = 0;
+  while ((m = re.exec(text)) && i < 40) {
+    i++; const verse = m[1], ref = m[2] ? parseAyahRef(m[2]) : null, short = verse.replace(/\s+/g, ' ').slice(0, 60);
+    if (!m[2]) { out.push({ k: 'orange', t: 'آية بلا عزو', d: `«${short}…» لم يتبعها اسم السورة ورقم الآية.` }); continue; }
+    if (!ref) { out.push({ k: 'orange', t: 'عزو لم يُفهم', d: `«${m[2]}» بعد «${short}…». اكتبه هكذا: [البقرة: ٢٥٥].` }); continue; }
+    try {
+      const [sc, ut] = await Promise.all([fetchAyat(ref, 'quran-simple-clean'), fetchAyat(ref, 'quran-uthmani')]);
+      const mine = qNorm(verse), a = qNorm(sc.map(x => x.t).join(' ')), b = qNorm(ut.map(x => x.t).join(' '));
+      if (a.includes(mine) || b.includes(mine)) { out.push({ k: 'green', t: `${SURAH[ref.s - 1]}: ${ar(ref.a1)}${ref.a2 > ref.a1 ? '-' + ar(ref.a2) : ''}`, d: 'النص يطابق المصحف.' }); continue; }
+      const W = mine.split(' '), set = new Set(a.split(' ').concat(b.split(' '))), miss = W.filter(w => !set.has(w));
+      const ratio = 1 - miss.length / Math.max(1, W.length);
+      out.push({ k: ratio >= .85 ? 'orange' : 'red', t: `${SURAH[ref.s - 1]}: ${ar(ref.a1)}${ref.a2 > ref.a1 ? '-' + ar(ref.a2) : ''}`, d: ratio >= .85 ? `فروق يسيرة في: ${miss.slice(0, 4).join('، ')}. قد يكون من اختلاف الرسم، فراجعه.` : 'النص لا يطابق الآية المعزوّ إليها. لعل العزو أو النص خطأ.', fix: `﴿${ut.map(x => x.t.trim()).join(' ')}﴾ ${ayahCite(ref)}` });
+    } catch (e) { out.push({ k: 'none', t: 'تعذّر الفحص', d: 'لا اتصال الآن بخدمة المصحف. أعد المحاولة لاحقًا.' }); break; }
+  }
+  /* الأحاديث: قول نبوي منقول بلا تخريج ظاهر قريب منه */
+  const hre = /(?:قال رسول الله|قال النبي|عن النبي|أن النبي|أن رسول الله)[^«"]{0,40}[«"]([^»"]{8,600})[»"]/g;
+  let h, nH = 0, noT = 0; const ex = [];
+  while ((h = hre.exec(text)) && nH < 60) {
+    nH++; let after = text.slice(h.index + h[0].length, h.index + h[0].length + 220); const cut = after.search(/«|قال رسول الله|قال النبي|عن النبي|أن النبي|\n\n/); if (cut >= 0) after = after.slice(0, cut);
+    if (!/(أخرجه|رواه|خرّجه|صححه|حسّنه|حسنه|ضعّفه|ضعفه|متفق عليه|\(\s*[\d٠-٩]{1,3}\s*\)|\[\s*[\d٠-٩]{1,3}\s*\])/.test(after)) { noT++; if (ex.length < 3) ex.push(h[1].slice(0, 40)); }
+  }
+  if (nH) out.push({ k: noT ? 'orange' : 'green', t: `${cw(nH, { one: 'حديث واحد', two: 'حديثان', few: 'أحاديث', many: 'حديثًا', sing: 'حديث' })} في المبحث`, d: noT ? `${noT === 1 ? "واحد" : ar(noT)} منها بلا تخريج ظاهر بعدها، مثل: «${ex.join('…»، «')}…». خرّجها، أو اذكر رقم الحاشية.` : 'يتبع كلًّا منها تخريج أو إحالة.' });
+  if (!out.length) out.push({ k: 'none', t: 'لا آيات ولا أحاديث ظاهرة', d: 'يفحص الحارس الآيات بين ﴿ ﴾ وبعدها العزو بين معقوفين، والأحاديث المصدّرة بـ«قال رسول الله ﷺ».' });
+  return out;
+}
+
+/* ===================== ذاكرة ملاحظات المشرف، وأدوات المساعد الجديدة ===================== */
+function supMemory(p) {
+  const N = (p.supNotes || []).filter(n => String(n.sup || '').trim()).sort((a, b) => dnum(b.date) - dnum(a.date)).slice(0, 15);
+  return N.map(n => `- (${fmtShort(n.date)}) ${String(n.sup).trim().replace(/\s+/g, ' ').slice(0, 400)}`).join('\n');
+}
+function memBlock(p) {
+  const m = supMemory(p);
+  return m ? `\nملاحظات المشرف السابقة على هذا الباحث (ذاكرة الإشراف):\n${m}\nإن تكرر في النص شيء مما نبّه عليه المشرف سابقًا فاذكره صراحة في قسم مستقل بعنوان «ملاحظات تكررت»، مع الشاهد من النص.\n` : '';
+}
+const AIM = [
+  ['eval', 'تقييم المبحث', 'سبعة معايير للإشراف، لكل معيار درجة وشاهد وتوجيه.'],
+  ['guard', 'حارس العزو', 'يطابق الآيات بالمصحف على جهازك، وينبّه إلى الأحاديث بلا تخريج. ويفحص المساعد النقل بالواسطة وعزو الأقوال.'],
+  ['fair', 'الإنصاف في نقل المذاهب', 'هل عُرضت أقوال الفرق والمذاهب من كتب أصحابها أم من كتب خصومها؟'],
+  ['viva', 'المناقشة التجريبية', 'لجنة من ثلاثة: مؤيد ومعترض ومنهجي، تسألك أصعب ما يُتوقع يوم المناقشة.'],
+  ['after', 'ما بعد الرسالة', 'كيف تتحول رسالتك إلى بحوث محكّمة وكتاب، فلا تبقى على الرف.']
+];
+function aiModePrompt(mode, p, ch, text) {
+  const head = `أنت خبير في الإشراف على الرسائل العلمية في الدراسات الشرعية والعقدية والعربية. الرسالة: ${p.type || 'بحث'} بعنوان «${p.title}»${ch ? `، والنص من مبحث «${ch.title}»` : ''}.
+قواعد لازمة: لا تخترع مراجع ولا أرقام صفحات ولا أحكامًا على الأحاديث، وإن لم تتيقن فاكتب «يُتحقق منه». استشهد بعبارات قصيرة من النص بين «». خاطب الباحث بلطف واحترام.
+إن كانت أدوات «خزانة المعارف» أو غيرها من مكتبات التراث متصلة بك، فاعتمد عليها في التخريج والتحقق من النصوص والأقوال، واذكر الكتاب والجزء والصفحة كما ترد فيها، وفرّق بين ما تحققت منه بها وما تقوله من عندك.${memBlock(p)}`;
+  const T = `\n\nالنص:\n<<<\n${text}\n>>>`;
+  if (mode === 'guard') return head + `
+المطلوب: فحص الأمانة العلمية في العزو والنقل، على هذا الترتيب:
+أولًا: الأحاديث والآثار: هل لكل حديث تخريج؟ وهل يُحتج بحديث يحتاج إلى بيان درجته دون بيانها؟ (لا تحكم أنت على حديث، بل نبّه إلى ما يحتاج إلى تحقق).
+ثانيًا: النقل بالواسطة: مواضع يظهر فيها أن كلام عالم متقدم منقول من كتاب معاصر أو وسيط دون التصريح بذلك، أو نُسب إلى كتاب لا يُتوقع وجوده فيه.
+ثالثًا: عزو الأقوال: أقوال منسوبة إلى أصحابها بلا توثيق، أو نسبة قد تكون غير دقيقة.
+رابعًا: علامات التنصيص: نقل حرفي بلا علامات تنصيص، أو تصرف في النقل دون بيانه.
+اختم بأهم خمسة تصحيحات مرتبة.` + T;
+  if (mode === 'fair') return head + `
+المطلوب: فحص الإنصاف في عرض أقوال الفرق والمذاهب المخالفة، فمن أصول البحث العقدي أن تُعرض الأقوال كما يقررها أصحابها من كتبهم المعتمدة، ثم تُناقش.
+أولًا: اذكر كل قول نُسب في النص إلى فرقة أو مذهب أو عَلَم، وبيّن: هل وُثّق من كتب أصحابه أم من كتب خصومه أم بلا توثيق؟
+ثانيًا: مواضع قد يكون فيها القول محكيًّا بغير ما يقرره أصحابه، أو بلازم قولهم دون بيان أنه لازم، أو بتعميم على الفرقة كلها وهو قول بعضها.
+ثالثًا: لكل قول، اقترح أنواع المصادر الأصلية التي يُتحقق منها (كتب أئمة المذهب المعتمدة عندهم)، واذكر ما تعرفه منها يقينًا، وإلا فقل «يُتحقق منه».
+رابعًا: هل ظهرت المناقشة بعد عرض القول بإنصاف؟ وهل فُرّق بين القول وقائله؟
+اختم بخلاصة: درجة الإنصاف في المبحث، وأهم ثلاث خطوات لتحسينه.` + T;
+  if (mode === 'viva') return head + `
+المطلوب: محاكاة لجنة المناقشة. أنت ثلاثة مناقشين:
+١. المناقش الموافق: يسأل ليُظهر قوة البحث ويطلب التوسع فيما أُجمل.
+٢. المناقش المعترض: يعترض على الاختيارات والترجيحات والأدلة بأقوى ما يُعترض به.
+٣. المناقش المنهجي: يسأل عن المنهج والحدود والمصطلحات والدراسات السابقة والتوثيق.
+لكل مناقش أربعة أسئلة، مرقمة من ١ إلى ١٢، كل سؤال في سطر، ثم تحته سطر يبدأ بـ«مدخل الجواب:» فيه إشارة موجزة إلى ما ينبغي أن يتضمنه جواب قوي.
+اختم بثلاثة أسئلة يغلب أن تُسأل في كل مناقشة لهذا النوع من البحوث.` + T;
+  if (mode === 'after') return head + `
+المطلوب: خطة لما بعد الرسالة. النص الآتي ملخص الرسالة أو فهرسها أو مقدمتها.
+أولًا: اقترح بحثين أو ثلاثة بحوث محكّمة تُستخرج من الرسالة، لكل بحث: عنوان مقترح، والفصول أو المباحث التي يُبنى عليها، والإضافة العلمية التي يقدمها، ونوع المجلات المناسبة له (دون اختراع أسماء مجلات بعينها إلا ما تعرفه يقينًا).
+ثانيًا: إن صلحت الرسالة كتابًا: عنوان الكتاب للقارئ العام أو المتخصص، وما يُحذف أو يُختصر، وما يُضاف.
+ثالثًا: خطة زمنية واقعية لستة أشهر بعد المناقشة.` + T;
+  return aiPrompt(p, ch, text);
+}
+function vivaAnswerPrompt(p, q, a) {
+  return `أنت مناقش في لجنة مناقشة رسالة في الدراسات الشرعية بعنوان «${p.title}». هذا سؤال طُرح على الباحث، وجوابه. قيّم الجواب كما تفعل لجنة متمرسة: ما قوّته، وما نقصه، وكيف يُصاغ جواب أقوى في خمسة أسطر. لا تخترع مراجع.\n\nالسؤال: ${q}\n\nجواب الباحث: ${a}`;
+}
+/* عرض الردود الطويلة: فقرات وقوائم وتغميق */
+function aiTextHtml(t) {
+  return String(t || '').replace(/```json[\s\S]*?```/g, '').trim().split(/\n{2,}/).map(par => `<p>${par.split('\n').map(l => fmtInline(l.replace(/^#+\s*/, '**').replace(/^\*\*(.+)$/, (x, y) => y.endsWith('**') ? x : '**' + y + '**'))).join('<br>')}</p>`).join('');
+}
+
+/* ===================== كتب التراث (عبر خادم مَسار، لا يُحفظ البحث) ===================== */
+async function turathSearch(q) {
+  if (!HQ.url) throw new Error('nourl');
+  const j = await fetch(HQ.url + '?action=turath&q=' + encodeURIComponent(q)).then(r => r.json());
+  if (!j || !j.ok) throw new Error('turath'); return j.items || [];
+}
+
+/* ===================== المراجع الحديثة: البيانات من رقم DOI ===================== */
+async function doiFetch(raw) {
+  const doi = String(raw || '').trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '');
+  if (!/^10\.\d{4,9}\/\S+$/.test(doi)) throw new Error('doi');
+  const j = await fetch('https://api.crossref.org/works/' + encodeURIComponent(doi)).then(r => r.json()), m = j.message || {};
+  const au = (m.author || []).map(a => [a.given, a.family].filter(Boolean).join(' ') || a.name).filter(Boolean);
+  const yr = (m.issued?.['date-parts']?.[0] || m.published?.['date-parts']?.[0] || [])[0] || '';
+  const ct = (m['container-title'] || [])[0] || '';
+  return { title: (m.title || [])[0] || '', author: au.slice(0, 3).join('، ') + (au.length > 3 ? ' وآخرون' : ''), publisher: ct ? `${ct}${m.volume ? '، مج' + m.volume : ''}${m.issue ? '، ع' + m.issue : ''}` : (m.publisher || ''), year: String(yr), doi };
+}
+
+/* ===================== الوِرد الرحيم: علامات الإنهاك، وعرض تخفيف مؤقت ===================== */
+function easeActive(p) { return !!(p && p.ease && validIso(p.ease.until) && dnum(p.ease.until) >= dnum(today())); }
+function strainSigns(p) {
+  if (!p || easeActive(p)) return null;
+  try { const k = localStorage.getItem('masar_ease_no_' + p.id); if (k && dnum(today()) - dnum(k) < 14) return null; } catch (e) {}
+  const t = today(), from = addDays(t, -14), L = p.log.filter(e => dnum(e.date) >= dnum(from));
+  const late = L.filter(e => e.at && (e.written > 0 || e.read > 0) && new Date(e.at).getHours() < 4).length;
+  const c = calc(p), q = Math.max(1, c.quotaW);
+  const days = Array.from({ length: 14 }, (_, i) => addDays(t, -13 + i)).map(d => ({ d, w: sum(dayLog(p, d), e => e.written), work: p.workDays.includes(weekday(d)) }));
+  let burst = -1; days.forEach((x, i) => { if (x.w >= q * 2.2) burst = i; });
+  const gap = burst >= 0 ? days.slice(burst + 1).filter(x => x.work && !x.w).length : 0;
+  const zeros = days.slice(-7).filter(x => x.work && !x.w).length;
+  if (late >= 3) return { why: 'late', msg: 'كتبتَ بعد منتصف الليل أكثر من مرة في هذين الأسبوعين.' };
+  if (burst >= 0 && gap >= 3) return { why: 'burst', msg: 'بعد يوم طويل من العمل، جاءت أيام انقطاع.' };
+  if (zeros >= 4 && L.length > 0 && c.quotaW > 1) return { why: 'stall', msg: 'الوِرد ثقل عليك هذا الأسبوع.' };
+  return null;
+}
+function easeCard(p) {
+  if (!p) return '';
+  if (easeActive(p)) return `<div class="ease on">${ic('leaf', 'sm')}<div><b>وِردك مخفّف حتى ${dueLabel(p.ease.until)}</b><span>ثم يعود حسابه كما كان، موزّعًا على ما بقي من أيامك.</span></div><button class="linkbtn" data-act="easeEnd">أنهِ التخفيف</button></div>`;
+  const s = strainSigns(p); if (!s) return '';
+  const c = calc(p); p.ease = { until: today(), f: .6 }; const nw = calc(p).quotaW; p.ease = null;
+  if (nw >= c.quotaW) return '';
+  return `<div class="ease">${ic('leaf', 'sm')}<div><b>الطريق طويل، وخطوة أخف خير من توقف</b><span>${s.msg} هل نخفّف وِرد الكتابة أسبوعًا إلى ${cw(nw, W.page)} في اليوم؟</span></div><div class="row" style="gap:6px"><button class="btn soft sm" data-act="easeOn">خفّفه أسبوعًا</button><button class="btn ghost sm" data-act="easeNo">لا، شكرًا</button></div></div>`;
+}
+
 function pingDaily() {
   if (!statsOn() || hqKey() || PREVIEW || !HQ.url) return;
   let m = {}; try { m = JSON.parse(localStorage.getItem(HQD) || '{}'); } catch (e) {}
@@ -5276,9 +5692,12 @@ function hqBody() {
     ${hqTile(t.about || 0, 'زيارات صفحة التعريف')}
     ${hqTile(t.iban_copy || 0, 'نسخوا رقم التبرع')}
     ${hqTile(s.subs || 0, 'مفعّلو التذكير', 'أجهزة يصلها تذكير مَسار')}
+    ${hqTile(s.council || 0, 'يكتبون الآن', 'في جلسة تركيز هذه اللحظة')}
+    ${hqTile(t.ease_on || 0, 'خفّفوا الوِرد', 'قبلوا عرض الوِرد الرحيم')}
     ${hqTile(Object.keys(tz).length, 'البلدان', tzTop.map(([c, n]) => `${c} ${ar(n)}`).join('، ') || '—')}
   </div>
   <div class="card" style="margin-top:12px"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>
+  ${hqLearn(s)}
   <div class="hq-inbox"><div class="hq-ih"><b>الرسائل</b><div class="seg" id="hqF">${[['new', 'جديدة'], ['doing', 'قيد العمل'], ['done', 'تمّت'], ['all', 'الكل']].map(([k, l]) => `<button type="button" data-act="hqFilter" data-v="${k}" aria-pressed="${HQF === k}">${l} <small>${ar(k === 'all' ? fb.filter(f => f.status !== 'archived').length : cnt(k))}</small></button>`).join('')}</div></div>
   ${list.length ? list.map(f => `<article class="hq-msg ${f.type}"><div class="hq-mh"><span class="hq-tag">${FB_L[f.type] || f.type}</span><span class="small">${fmtShort(isoOf(new Date(f.at)))}${f.v ? ' · إصدار ' + ar(String(f.v)) : ''}${f.dev ? ' · ' + esc(f.dev) : ''}${f.tz ? ' · ' + (TZC[f.tz] || esc(f.tz)) : ''}</span></div>
     <p>${esc(f.text)}</p>
@@ -5286,6 +5705,17 @@ function hqBody() {
     <div class="row hq-act">${['new', 'doing', 'done', 'archived'].filter(k => k !== f.status).map(k => `<button class="btn ghost sm" data-act="hqStatus" data-id="${esc(f.id)}" data-s="${k}">${k === 'archived' ? 'أرشف' : 'اجعلها: ' + ST_L[k]}</button>`).join('')}</div></article>`).join('') : `<div class="empty">لا رسائل هنا.</div>`}
   </div>
   <div class="row" style="margin-top:12px"><a class="btn soft" href="${esc(s.sheet || '#')}" target="_blank" rel="noopener">افتح الجدول في Drive</a><button class="btn ghost" data-act="hqLoad">حدّث</button><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div>`;
+}
+const TAB_L = { today: 'اليوم', plan: 'الخطة', juth: 'الجذاذات', ai: 'المساعد', sup: 'المشرف', students: 'الطلاب', ideas: 'الأفكار', meetings: 'المحاضر' };
+const PHR_L = { daily0: 'موعدك مع رسالتك', daily1: 'الصفحة بانتظارك', daily2: 'سطرٌ ثم سطر', daily3: 'قلمك أولى بوقتك', daily4: 'مجلسك مع العلم', dawn0: 'بعد الفجر', dawn1: 'بركة البكور', back30: 'القلم حيث تركته', back31: 'الطريق ما زال لك', back140: 'ما كتبته باقٍ', back300: 'رسالتك محفوظة', done0: 'ما كُتب لا يضيع' };
+function hqLearn(s) {
+  const t = s.totals || {}, tabs = Object.keys(TAB_L).map(k => [k, t['tab_' + k] || 0]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const mx = Math.max(1, ...tabs.map(x => x[1]));
+  const ph = Object.entries(s.phr || {}).map(([k, v]) => [k, v.s || 0, v.o || 0]).filter(x => x[1]).sort((a, b) => (b[2] + 1) / (b[1] + 2) - (a[2] + 1) / (a[1] + 2));
+  if (!tabs.length && !ph.length) return `<div class="card" style="margin-top:12px"><b class="small">ما يتعلّمه مَسار</b><div class="xs muted" style="margin-top:6px">تظهر هنا الأقسام الأكثر استعمالًا، وأنجح عبارات التذكير، متى تجمّعت بيانات كافية.</div></div>`;
+  return `<div class="card hq-learn" style="margin-top:12px"><b class="small">ما يتعلّمه مَسار</b>
+    ${tabs.length ? `<div class="xs muted" style="margin:8px 0 4px">الأقسام: أيام استعمال كل قسم</div>${tabs.map(([k, n]) => `<div class="hl-r"><span>${TAB_L[k]}</span><i style="--w:${Math.round(n / mx * 100)}%"></i><b>${ar(n)}</b></div>`).join('')}` : ''}
+    ${ph.length ? `<div class="xs muted" style="margin:12px 0 4px">عبارات التذكير: من فتح الإشعار من كل مئة وصلتهم</div>${ph.map(([k, sh, o]) => `<div class="hl-r"><span>${PHR_L[k] || k}</span><i style="--w:${Math.round(o / Math.max(1, sh) * 100)}%"></i><b>${ar(Math.round(o / Math.max(1, sh) * 100))}٪ <small>من ${ar(sh)}</small></b></div>`).join('')}<div class="xs muted" style="margin-top:6px">يميل عامل الخدمة إلى العبارات التي تُفتح أكثر، ويُبقي لغيرها نصيبًا لتُجرَّب.</div>` : ''}</div>`;
 }
 async function hqLoad(quiet) {
   if (!HQ.url || !hqKey()) return;
@@ -5385,7 +5815,7 @@ function remCtx() {
   if (!('caches' in window)) return;
   const p = activeProject(), ss = p ? p.sessions : [], last = ss.reduce((a, s) => s.date > a ? s.date : a, '');
   const hours = Math.round(sum(ss, s => s.minutes) / 60);
-  caches.open('masar-ctx').then(c => c.put('./__ctx', new Response(JSON.stringify({ last, hours, today: today() }), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
+  caches.open('masar-ctx').then(c => c.put('./__ctx', new Response(JSON.stringify({ last, hours, today: today(), hq: HQ.url || '', st: !!(statsOn() && !hqKey() && !PREVIEW), tz: hqTz(), dev: hqDev(), v: APP_VERSION }), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
 }
 const b64uBytes = s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)); return Uint8Array.from(b, ch => ch.charCodeAt(0)); };
 async function vapidKey() {

@@ -1,5 +1,5 @@
 // مَسار: يحفظ ملفات التطبيق ليفتح بلا إنترنت. بيانات المستخدم لا تمر هنا؛ هي في ذاكرة المتصفح على الجهاز.
-const CACHE = 'masar-v54';
+const CACHE = 'masar-v55';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png', './guide.html', './pilot.html', './privacy.html', './mark.svg', './vendor/qrcode.min.js', './vendor/jsQR.min.js',
   './fonts/amiri-arabic-400-normal.woff2', './fonts/UthmanicHafs_V22.ttf', './fonts/amiri-arabic-700-normal.woff2',
   './fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
@@ -40,6 +40,31 @@ const PHR = {
 };
 async function readCtx() { try { const c = await caches.open('masar-ctx'), r = await c.match('./__ctx'); return r ? await r.json() : {}; } catch (e) { return {}; } }
 async function nextIdx(k, n) { try { const c = await caches.open('masar-ctx'), r = await c.match('./__rot'), o = r ? await r.json() : {}; const i = ((o[k] || 0) + 1) % n; o[k] = i; await c.put('./__rot', new Response(JSON.stringify(o))); return i; } catch (e) { return Math.floor(Math.random() * n); } }
+/* تتعلّم العبارات: يُفتح الإشعار أكثر مع بعضها، فيميل الاختيار إليها، ويبقى لغيرها نصيب يُجرَّب */
+async function weights(x) {
+  try {
+    const c = await caches.open('masar-ctx'), r = await c.match('./__phw'), o = r ? await r.json() : null;
+    if (o && Date.now() - o.at < 12 * 3600e3) return o.w || {};
+    if (!x.hq) return (o && o.w) || {};
+    const j = await fetch(x.hq + '?action=phr').then(r => r.json());
+    await c.put('./__phw', new Response(JSON.stringify({ at: Date.now(), w: j.w || {} })));
+    return j.w || {};
+  } catch (e) { return {}; }
+}
+async function pickIdx(pool, n, x) {
+  if (n < 2) return 0;
+  const w = await weights(x);
+  try {
+    const c = await caches.open('masar-ctx'), r = await c.match('./__rot'), o = r ? await r.json() : {}, prev = o[pool + '_p'];
+    const ws = Array.from({ length: n }, (_, i) => i === prev ? 0 : Math.max(.05, w[pool + i] == null ? .5 : w[pool + i]));
+    let t = ws.reduce((a, b) => a + b, 0) * Math.random(), i = 0; while (i < n - 1 && (t -= ws[i]) > 0) i++;
+    o[pool + '_p'] = i; await c.put('./__rot', new Response(JSON.stringify(o))); return i;
+  } catch (e) { return Math.floor(Math.random() * n); }
+}
+function tell(x, ev, k) {
+  if (!x.st || !x.hq) return;
+  try { return fetch(x.hq, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ t: 'ev', ev, x: k, tz: x.tz || '', dev: x.dev || '', v: x.v || '', app: 'pwa' }) }).catch(() => {}); } catch (e) {}
+}
 self.addEventListener('push', e => {
   e.waitUntil((async () => {
     const x = await readCtx(), now = new Date(), d = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -49,8 +74,9 @@ self.addEventListener('push', e => {
     if (x.last === d) pool = 'done';
     else if (gap >= 30) pool = 'back30'; else if (gap >= 14) pool = 'back14'; else if (gap >= 3) pool = 'back3';
     else if (now.getHours() < 8) pool = (await nextIdx('dawnOr', 2)) ? 'dawn' : 'daily';
-    const list = PHR[pool], [title, body] = list[await nextIdx(pool, list.length)];
-    await self.registration.showNotification(title, { body, icon: './icon-192.png', badge: './icon-192.png', tag: 'masar-daily', lang: 'ar', dir: 'rtl', data: { url: './?do=today' } });
+    const list = PHR[pool], i = await pickIdx(pool, list.length, x), [title, body] = list[i], key = pool + i;
+    await self.registration.showNotification(title, { body, icon: './icon-192.png', badge: './icon-192.png', tag: 'masar-daily', lang: 'ar', dir: 'rtl', data: { url: './?do=today&ph=' + key } });
+    await tell(x, 'nshow', key);
   })());
 });
 self.addEventListener('notificationclick', e => {
