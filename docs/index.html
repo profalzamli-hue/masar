@@ -759,7 +759,8 @@ body.fx-on{overflow:hidden}
 .wg-sg.rest{stroke:rgba(245,240,228,.12);stroke-dasharray:2 7;stroke-width:10}
 .wg-fd{stroke:#E6B94A;stroke-width:2;stroke-linecap:round}
 .wg-lb{font-size:12px;font-weight:700;text-anchor:middle}.wg-lb.w,.wg-lb.fd{fill:#E6B94A}.wg-lb.r{fill:#B5D8C7}
-.wg-nd path{fill:url(#wgNd);filter:url(#wgGlow)}
+.wg-nd path{fill:url(#wgNd);filter:url(#wgNdSh)}
+.wg-crys{transition:transform .25s ease-out}
 .wg-ghost path{fill:#CFE0D7;opacity:.26}.wg-ghost{transition:transform 1.2s ease,opacity .6s}
 .wg-big{font:700 34px 'IBM Plex Sans Arabic',sans-serif;fill:#F5F0E4;text-anchor:middle;direction:rtl}
 .wg-of{font-size:17px;fill:rgba(245,240,228,.6);font-weight:600}.wg-rest{font-size:30px}
@@ -1170,6 +1171,16 @@ body.dark .hq-t{background:rgba(0,0,0,.18)}
 .hl-r b{font-size:13px}.hl-r small{color:var(--muted);font-weight:400}
 .refx{display:grid;gap:8px;margin-bottom:10px;padding:12px 14px;border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--forest) 22%,transparent);background:var(--forest-soft)}
 .refx b{display:block;font-size:14.5px;color:var(--ink)}.refx span{font-size:13px;color:var(--ink2);line-height:1.7}
+.g-oil{position:absolute;left:14%;right:14%;bottom:4%;height:calc(min(var(--lvl), 93%) - 9%);z-index:1;pointer-events:none;transition:height 1.4s cubic-bezier(.22,1,.36,1)}
+.g-oil i{position:absolute;bottom:0;height:100%;width:var(--s);margin-left:calc(var(--s) / -2);animation:oilRise var(--d) cubic-bezier(.4,.08,.62,.96) infinite;animation-delay:var(--dl)}
+.g-oil b{position:absolute;top:0;left:0;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff 0 11%,rgba(255,252,238,.65) 19%,rgba(255,246,220,.18) 42%,rgba(255,240,205,.08) 58%,rgba(146,104,36,.35) 78%,rgba(110,76,22,.75) 90%,rgba(255,236,190,.55) 94%,transparent 97%);
+  box-shadow:inset 0 calc(var(--s) * -.12) calc(var(--s) * .18) rgba(255,248,226,.55),0 calc(var(--s) * .08) calc(var(--s) * .3) rgba(110,76,22,.25);animation:oilWob calc(var(--d) / 4) ease-in-out infinite alternate;animation-delay:var(--dl)}
+.g-oil i.rx{display:none}.orb.glass.run .g-oil i.rx{display:block}
+@keyframes oilRise{0%{transform:translateY(100%);opacity:0}8%{opacity:.9}86%{opacity:.85}94%{transform:translateY(2%);opacity:.9}100%{transform:translateY(0);opacity:0}}
+@keyframes oilWob{0%{transform:translateX(calc(var(--w) * -1)) scale(1.06,.92)}50%{transform:translateX(0) scale(.95,1.06)}100%{transform:translateX(var(--w)) scale(1.04,.94)}}
+.orb.glass[data-lvl="0"] .g-oil{display:none}
+@media (prefers-reduced-motion:reduce){.g-oil{display:none}}
 </style>
 </head>
 <body>
@@ -2454,13 +2465,15 @@ function chartTip(sv, e) {
 /* ===================== قلب صفحة اليوم: الزجاجة والمؤشر ===================== */
 const coreName = () => ({ glass: 'الزجاجة', gauge: 'العدّاد' })[state.core] || 'الزجاجة';
 const mixRgb = (a, b, t, al) => `rgba(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')},${al})`;
+/* فقاعات الزيت: تصعد ببطء من القاع إلى ما دون السطح، تتمايل وتنضغط كما في سائل كثيف، ثم تنفجر عند السطح */
+const OIL = [[24, 18, 12, 0, 6, 0], [37, 10, 8.5, 2.2, 4, 0], [52, 26, 15, 5.5, 7, 0], [63, 13, 9.5, 1.1, 5, 0], [72, 8, 7.5, 3.8, 3, 0], [31, 15, 13, 8.2, 6, 0], [45, 7, 6.8, 4.6, 3, 0], [58, 11, 10.5, 9.4, 5, 0], [41, 9, 5.2, 1.7, 4, 1], [67, 7, 4.6, 3.1, 3, 1], [28, 8, 5.6, 2.6, 3, 1]];
 function corePiece(c, lvl) {
   const tw = c.tw, qw = c.quotaW, run = state.timer.startedAt ? 'run' : '';
   const aria = `ورد الكتابة اليوم ${pct(lvl)}. المس لتسجّل صفحاتك`;
   if (state.core === 'gauge') return gaugeHtml(c, aria, run);
   const t = qw ? clamp(tw / qw, 0, 1) : (tw ? 1 : 0), over = qw && tw > qw;
   const st = `--lvl:${GL.lvl == null ? lvl : GL.lvl}%;--lt:${mixRgb([243, 230, 194], [239, 203, 126], t, .8)};--lb:${mixRgb([216, 192, 142], [184, 135, 58], t, .85)}`;
-  return `<div class="orb-wrap core-glass ${over ? 'overq' : ''}"><span class="g-amb" aria-hidden="true"><i></i><i></i></span><svg class="t-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6" pathLength="100"/></svg><button class="orb glass ${run}" id="orb" data-act="logOpen" style="${st}" data-lvl="${lvl}" data-tw="${tw}" data-qw="${qw}" aria-label="${aria}"><span class="g-tilt" aria-hidden="true"><span class="liquid"></span></span><span class="g-bub" aria-hidden="true">${[[22, 7, 4.2, 0], [34, 5, 3.4, 1.4], [47, 9, 5, 2.6], [58, 4, 3.1, .7], [66, 6, 4, 3.3], [41, 4, 3.6, 4.1], [72, 5, 4.6, 1.9], [29, 6, 5.2, 3.8]].map(([x, z, d, dl]) => `<i style="left:${x}%;--s:${z}px;--d:${d}s;--dl:-${dl}s"></i>`).join('')}</span><span class="gloss" aria-hidden="true"></span><span class="g-rim" aria-hidden="true"></span><span class="g-shine" aria-hidden="true"></span><span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>`;
+  return `<div class="orb-wrap core-glass ${over ? 'overq' : ''}"><span class="g-amb" aria-hidden="true"><i></i><i></i></span><svg class="t-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6" pathLength="100"/></svg><button class="orb glass ${run}" id="orb" data-act="logOpen" style="${st}" data-lvl="${lvl}" data-tw="${tw}" data-qw="${qw}" aria-label="${aria}"><span class="g-tilt" aria-hidden="true"><span class="liquid"></span></span><span class="g-oil" aria-hidden="true">${OIL.map(([x, z, d, dl, w, k]) => `<i class="${k ? 'rx' : ''}" style="left:${x}%;--s:${z}px;--d:${d}s;--dl:-${dl}s;--w:${w}px"><b></b></i>`).join('')}</span><span class="gloss" aria-hidden="true"></span><span class="g-rim" aria-hidden="true"></span><span class="g-shine" aria-hidden="true"></span><span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>`;
 }
 /* الزجاجة: نابض للمستوى (صبّ وتموّج) ونابض للميل مع الجوال */
 const GL = { lvl: null, v: 0, ang: 0, av: 0, tgt: 0, raf: 0, last: 0, el: null };
@@ -2552,21 +2565,32 @@ function gaugeHtml(c, aria, run) {
   const big = !d.tot ? '<tspan class="wg-rest">راحة</tspan>' : `${ar(Math.min(d.dn, d.tot))}<tspan class="wg-of"> من ${ar(d.tot)}</tspan>`;
   return `<div class="orb-wrap core-gauge"><button class="gauge wgauge ${run}${d.done ? ' done' : ''}" id="orb" data-act="logOpen" data-tw="${c.tw}" data-qw="${c.quotaW}" data-p="${d.tot ? Math.min(1, d.dn / d.tot) : 1}" data-f="${d.f}" data-done="${d.done ? 1 : 0}" data-rem="${d.tot - Math.min(d.dn, d.tot)}" aria-label="${esc(wgRemain(d))}. المس العدّاد لتسجّل صفحاتك، أو اسحب على أوراقه">
     <svg viewBox="0 0 300 272" aria-hidden="true"><defs>
-      <linearGradient id="wgBz" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(0 .5 .5)"><stop offset="0" stop-color="#F1DFAE"/><stop offset=".45" stop-color="#8C7140"/><stop offset=".55" stop-color="#6E5A33"/><stop offset="1" stop-color="#D9C08A"/></linearGradient>
-      <radialGradient id="wgFace" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#174536"/><stop offset="1" stop-color="#071A14"/></radialGradient>
-      <radialGradient id="wgHub"><stop offset="0" stop-color="#FBF3DE"/><stop offset="1" stop-color="#8C7140"/></radialGradient>
+      <linearGradient id="wgBz" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(0 .5 .5)"><stop offset="0" stop-color="#FBEFC8"/><stop offset=".2" stop-color="#C9A660"/><stop offset=".46" stop-color="#5E4C2A"/><stop offset=".6" stop-color="#EAD49C"/><stop offset=".82" stop-color="#8C7140"/><stop offset="1" stop-color="#E8D3A0"/></linearGradient>
+      <linearGradient id="wgBev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset=".5" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#FFF1C8" stop-opacity=".45"/></linearGradient>
+      <radialGradient id="wgFace" cx="46%" cy="34%" r="70%"><stop offset="0" stop-color="#1F5644"/><stop offset=".45" stop-color="#12392D"/><stop offset=".85" stop-color="#081F18"/><stop offset="1" stop-color="#04110D"/></radialGradient>
+      <radialGradient id="wgVig" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset=".93" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+      <linearGradient id="wgCrysG" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+      <clipPath id="wgClip"><circle cx="${cx}" cy="${cy}" r="${R + 17.5}"/></clipPath>
+      <filter id="wgDrop" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="wgNdSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="s"/><feFlood flood-color="#000" flood-opacity=".75"/><feComposite in2="s" operator="in" result="sh"/><feGaussianBlur in="SourceGraphic" stdDeviation="2" result="g"/><feMerge><feMergeNode in="sh"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="wgHub" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".25" stop-color="#F6E7BE"/><stop offset=".7" stop-color="#8C7140"/><stop offset="1" stop-color="#3E3019"/></radialGradient>
       <linearGradient id="wgNd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5EBD3"/><stop offset="1" stop-color="#E6B94A"/></linearGradient>
       <filter id="wgGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <radialGradient id="wgLt" cx="50%" cy="10%" r="70%"><stop offset="0" class="wg-lt0"/><stop offset="1" stop-color="#E6B94A" stop-opacity="0"/></radialGradient></defs>
     <circle class="wg-halo" cx="${cx}" cy="${cy}" r="${R + 44}"/>
-    <circle cx="${cx}" cy="${cy}" r="${R + 21}" fill="url(#wgBz)" class="wg-bz"/><circle cx="${cx}" cy="${cy}" r="${R + 17.5}" fill="url(#wgFace)"/>
+    <ellipse cx="${cx}" cy="${cy + 12}" rx="${R + 20}" ry="${R + 16}" fill="#000" opacity=".45" filter="url(#wgDrop)"/>
+    <circle cx="${cx}" cy="${cy}" r="${R + 22.5}" fill="url(#wgBz)" class="wg-bz"/><circle cx="${cx}" cy="${cy}" r="${R + 22.5}" fill="none" stroke="rgba(255,248,226,.55)" stroke-width=".8"/>
+    <circle cx="${cx}" cy="${cy}" r="${R + 17.5}" fill="url(#wgFace)"/>
     <circle cx="${cx}" cy="${cy}" r="${R + 17.5}" fill="url(#wgLt)" class="wg-light"/>
+    <circle cx="${cx}" cy="${cy}" r="${R + 17.5}" fill="url(#wgVig)"/>
     ${d.tot ? '' : `<path class="wg-sg rest" d="${wgArc(R, wgAng(0), wgAng(1))}"/>`}
     <g class="wg-segs">${segs.map(s => wgSegHtml(s, d)).join('')}</g>${fadl}
     ${d.qw ? lab('كتابة', nW / segs.length / 2, 'w') : ''}${d.qr ? lab('قراءة', (nW + (segs.length - nW) / 2) / segs.length, 'r') : ''}${d.tot ? lab('فضل', 1 + WG.FADL * .62, 'fd') : ''}
     ${wgNeedle('wg-ghost', R - 30, 7)}${wgNeedle('wg-nd', R - 22, 3.6)}
-    <circle cx="${cx}" cy="${cy}" r="11" fill="url(#wgHub)" stroke="#06140F" stroke-width="2"/>
-    <text class="wg-big" x="${cx}" y="${cy + 50}">${big}</text><text class="wg-sub" x="${cx}" y="${cy + 70}" id="wgSub">${d.tot ? 'صفحات وِرد اليوم' : 'لا وِرد اليوم'}</text></svg>
+    <circle cx="${cx}" cy="${cy + 1.5}" r="12.5" fill="#000" opacity=".45" filter="url(#wgGlow)"/><circle cx="${cx}" cy="${cy}" r="11" fill="url(#wgHub)" stroke="#06140F" stroke-width="1.6"/><circle cx="${cx - 3.2}" cy="${cy - 3.6}" r="2.4" fill="#fff" opacity=".85"/>
+    <text class="wg-big" x="${cx}" y="${cy + 50}">${big}</text><text class="wg-sub" x="${cx}" y="${cy + 70}" id="wgSub">${d.tot ? 'صفحات وِرد اليوم' : 'لا وِرد اليوم'}</text>
+    <g clip-path="url(#wgClip)" class="wg-glass" pointer-events="none"><path class="wg-crys" d="M${cx - R - 30} ${cy - 18}C${cx - R + 10} ${cy - R - 40} ${cx + R - 20} ${cy - R - 52} ${cx + R + 30} ${cy - 46}C${cx + 40} ${cy - R + 2} ${cx - 50} ${cy - R + 18} ${cx - R - 30} ${cy - 18}Z" fill="url(#wgCrysG)"/></g>
+    <circle cx="${cx}" cy="${cy}" r="${R + 17.5}" fill="none" stroke="url(#wgBev)" stroke-width="2.4" pointer-events="none"/></svg>
     <span class="wg-st">${esc(wgRemain(d))}</span><span class="wg-eta"></span>
     <span class="wg-odo"><span class="wg-oi">${odoHtml(c.written, 'tot')}<small>صفحة على الطريق</small></span><span class="wg-oi trip">${odoHtml(week, 'wk')}<small>هذا الأسبوع</small></span></span></button></div>`;
 }
@@ -2665,7 +2689,7 @@ function wgSegAt(svg, e) {
 /* لمعان الإطار الذهبي يميل مع الجوال */
 function wgTilt(gamma) {
   GA.tilt = clamp(gamma * 1.6, -50, 50);
-  if (GA.raf) return; GA.raf = requestAnimationFrame(() => { GA.raf = 0; const lg = $('#wgBz'); if (lg) lg.setAttribute('gradientTransform', `rotate(${GA.tilt.toFixed(1)} .5 .5)`); });
+  if (GA.raf) return; GA.raf = requestAnimationFrame(() => { GA.raf = 0; const lg = $('#wgBz'); if (lg) lg.setAttribute('gradientTransform', `rotate(${GA.tilt.toFixed(1)} .5 .5)`); const cr = $('.wg-crys'); if (cr) cr.style.transform = `translateX(${(GA.tilt * .45).toFixed(1)}px)`; });
 }
 /* الرقم على أيقونة مَسار: صفحات اليوم الباقية، ويختفي حين يتم الوِرد */
 function badgeSync() {
