@@ -1525,7 +1525,7 @@ html.is-desk .mkov .sheet{width:min(960px,92vw);max-width:none}
 .kzj-ok{background:#E8F4EC;border-color:#A9D3B8;color:#1F6B43}.kzj-warn{background:#FBF3E2;border-color:#E2C98F;color:#8A6416}.kzj-miss{background:#F6EFEC;border-color:#DCCBC3;color:#7A4A3A}
 .kz-near{border-color:#B9B3DE;background:#F5F3FC}.kzj-near{background:#EFEDFA;border-color:#C3BDE6;color:#4A3F8C}
 .kz-nd{margin:8px 0;padding:8px 10px;border-radius:12px;background:var(--paper);border:1px dashed var(--border)}.kz-nd .mk-txt{line-height:2.1}
-.kz-img{border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:70vh;background:#fff}.kz-img img{display:block;width:100%;height:auto}
+.kz-img{border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:70vh;background:#fff}.kz-img img{display:block;width:100%;height:auto}.kz-ld{margin:0;padding:28px 14px;text-align:center;font-size:14px;color:#5b5b5b;background:#fafaf7}.kz-ld[hidden]{display:none}body.dark .kz-img{background:var(--paper)}body.dark .kz-ld{background:var(--paper);color:var(--muted)}
 body.dark .kz-ok{background:rgba(80,160,110,.12);border-color:rgba(120,190,150,.4)}body.dark .kz-warn{background:rgba(200,160,70,.12);border-color:rgba(220,185,110,.4)}body.dark .kz-near{background:rgba(140,130,220,.13);border-color:rgba(170,160,230,.42)}body.dark .kz-miss{border-color:rgba(220,190,180,.3)}
 body.dark .kzj-ok{background:rgba(80,160,110,.18);border-color:rgba(120,190,150,.45);color:#A9DDBE}body.dark .kzj-warn{background:rgba(200,160,70,.18);border-color:rgba(220,185,110,.45);color:#E8CD8E}body.dark .kzj-near{background:rgba(140,130,220,.2);border-color:rgba(170,160,230,.45);color:#C9C2F2}body.dark .kzj-miss{background:rgba(200,150,130,.14);border-color:rgba(220,190,180,.35);color:#E2C1B4}
 .kz-blk{border:1px solid var(--border);border-radius:14px;padding:12px;margin-top:10px;background:var(--paper)}
@@ -1697,7 +1697,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.9.0';
+const APP_VERSION = '6.9.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -7050,13 +7050,13 @@ const A = {
       const ok = u => /^https:\/\/archive\.org\//.test(String(u || '')), img = ok(r.image) ? r.image : '', view = ok(r.viewer) ? r.viewer : '';
       KZT.img = { cur: img, prev: ok(r.image_previous) ? r.image_previous : '', next: ok(r.image_next) ? r.image_next : '' };
       openSheet('صورة المطبوع: ' + (r.location || k.loc || ''), `<p class="kz-c" style="margin-top:0">${esc([r.book, r.archive_title && r.archive_title !== r.book ? 'من مصوّرة: ' + r.archive_title : ''].filter(Boolean).join('، '))}</p>
-        ${img ? `<div class="kz-img"><img id="kzImgI" src="${esc(img)}" alt="صورة الصفحة المطبوعة" referrerpolicy="no-referrer" onerror="this.outerHTML='<p class=&quot;small&quot; style=&quot;padding:12px&quot;>تعذّر تحميل الصورة هنا، فافتحها في أرشيف الإنترنت.</p>'" /></div>` : ''}
+        ${img ? `<div class="kz-img"><p class="kz-ld" id="kzImgL" role="status">تُجهَّز الصورة من أرشيف الإنترنت، وقد يستغرق ذلك نصف دقيقة…</p><img id="kzImgI" onload="var l=document.getElementById('kzImgL');if(l)l.hidden=true" src="${esc(img)}" alt="صورة الصفحة المطبوعة" referrerpolicy="no-referrer" onerror="var l=document.getElementById('kzImgL');if(l)l.hidden=true;this.outerHTML='<p class=&quot;small&quot; style=&quot;padding:12px&quot;>تعذّر تحميل الصورة هنا، فافتحها في أرشيف الإنترنت.</p>'" /></div>` : ''}
         <p class="small" style="margin:8px 0 4px">انظر رقم الصفحة في رأس الصورة: فإن خالف ${esc(r.location || 'الموضع')} فالصفحة في الورقة التي قبلها أو بعدها.</p>
         <div class="row" style="gap:8px;flex-wrap:wrap">${KZT.img.prev ? '<button class="btn soft sm" data-act="kzImgNav" data-v="prev">الورقة السابقة</button>' : ''}${KZT.img.next ? '<button class="btn soft sm" data-act="kzImgNav" data-v="next">الورقة التالية</button>' : ''}${view ? `<a class="linkbtn" href="${esc(view)}" target="_blank" rel="noopener">افتحها في أرشيف الإنترنت</a>` : ''}</div>
         <p class="xs muted">ربطٌ آلي بين نص الخزانة ومصوّرة الطبعة نفسها، فتحقق من رقم الصفحة قبل الإحالة.</p>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
     } catch (er) { toast(kzErrMsg(er)); }
   },
-  kzImgNav(d) { const I = KZT.img, el = $('#kzImgI'); if (!I || !el) return; const u = I[d.v]; if (u) { el.src = u; I.cur = u; } document.querySelectorAll('[data-act=kzImgNav]').forEach(b => b.disabled = b.dataset.v === d.v); },
+  kzImgNav(d) { const I = KZT.img, el = $('#kzImgI'); if (!I || !el) return; const u = I[d.v]; if (u) { const l = $('#kzImgL'); if (l) l.hidden = false; el.src = u; I.cur = u; } document.querySelectorAll('[data-act=kzImgNav]').forEach(b => b.disabled = b.dataset.v === d.v); },
   kzCopy(d) { const k = d.t ? (KZT[d.t] || {}) : ((activeProject() || { juthadat: [] }).juthadat.find(x => x.id === d.id) || {}).kz; if (k && k.ex) copyText(k.ex, 'نُسخ لفظه في الكتاب'); },
   async kzRead(d) {
     const k = d.rid ? { bid: -1, loc: d.l || '' } : d.b ? { bid: num(d.b), pid: num(d.p) } : d.t ? KZT[d.t] : ((activeProject() || { juthadat: [] }).juthadat.find(x => x.id === d.id) || {}).kz; if (!k || !k.bid) return;
