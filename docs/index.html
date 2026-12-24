@@ -1602,6 +1602,9 @@ html.is-desk .suph.g-wide>.fruits{grid-row:8}
   .rsp .svh-k b{font-size:34px}
 }
 html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
+
+.dark .tpill.soft{background:var(--paper);color:var(--ink);border:1px solid var(--border-strong)}
+.dark .tpill.soft .n{background:var(--soft);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1685,7 +1688,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.8';
+const APP_VERSION = '6.8.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -3857,6 +3860,8 @@ function dashRefresh() {
   if (!r) { closeSheet(); return; }
   body.innerHTML = r.body; if (foot) foot.innerHTML = r.dock;
   const t = $('.sheet-title', DASH.ov); if (t) t.textContent = r.title;
+  /* المسار الزمني يُمرَّر حتى تظهر الخطوة الحالية في وسطه، لا خارج الشاشة */
+  requestAnimationFrame(() => body.querySelectorAll('.dtl-track').forEach(tr => { const n = tr.querySelector('.dtl-n.now') || [...tr.querySelectorAll('.dtl-n')].find(x => !x.classList.contains('ok')); if (!n || tr.scrollWidth <= tr.clientWidth + 2) return; const a = tr.getBoundingClientRect(), b = n.getBoundingClientRect(); tr.scrollLeft += (b.left + b.width / 2) - (a.left + a.width / 2); }));
 }
 
 /* ---------- لوحة الجذاذة ---------- */
