@@ -1532,6 +1532,14 @@ body.dark .kzj-ok{background:rgba(80,160,110,.18);border-color:rgba(120,190,150,
 .kz-r{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--border)}.kz-r>div{min-width:0}.kz-r b{display:block;font-size:14px}.kz-r span{display:block;font-size:12.5px;color:var(--muted)}.kz-r p{margin:4px 0 0;font-size:13.5px;line-height:1.8;color:var(--ink2)}
 .kz-g{padding:8px 0;border-top:1px solid var(--border)}.kz-g>b{font-size:14.5px}.kz-gi{margin:6px 0 0;padding-inline-start:10px;border-inline-start:3px solid var(--border)}.kz-gv{margin:0;font-weight:700;font-size:14px}.kz-gi span{font-size:12.5px;color:var(--muted)}
 .kz-tabs{flex-wrap:wrap;overflow:visible}.kz-tabs .chip{white-space:nowrap}
+.sa-how{margin:0 0 8px;font-size:14px;line-height:1.9;color:var(--ink2)}
+.sa-prev{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+.sa-it{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border)}.sa-it.off{opacity:.55}
+.sa-ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--forest)}.sa-m{min-width:0;flex:1}.sa-m b{display:block;font-size:14.5px}.sa-m span{display:block;font-size:12.5px;color:var(--muted);line-height:1.7}
+.sa-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px;align-items:center}.sa-tags i{font-style:normal;font-size:11.5px;padding:1px 8px;border-radius:99px;background:var(--paper);border:1px solid var(--border);color:var(--ink2)}.sa-tags i.warn{background:#FBF3E4;border-color:#E8D3A6;color:#7A5A12}.sa-tags i.ok{background:#EAF5EE;border-color:#BFDCC9;color:#20603F}
+body.dark .sa-tags i.warn{background:rgba(200,160,70,.16);color:#E8CD8E;border-color:rgba(220,185,110,.4)}body.dark .sa-tags i.ok{background:rgba(80,160,110,.16);color:#A9DDBE;border-color:rgba(120,190,150,.4)}
+.sa-empty{border:1px dashed var(--border);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:var(--paper)}.sa-empty b{display:block;margin-bottom:4px}.sa-empty span{font-size:13.5px;color:var(--ink2);line-height:1.8}
+.scanframe.sa-bar{inset:32% 10%}
 .kz-pend{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--paper)}.kz-pend .mk-list{margin-top:6px}
 .kz-det summary{cursor:pointer;color:var(--forest);font-weight:700;margin:6px 0}
 
@@ -1697,7 +1705,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.9.2';
+const APP_VERSION = '6.10.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -3736,10 +3744,204 @@ function sourcesBody() {
   const srcs = state.sources.slice().sort((a, b) => a.title.localeCompare(b.title, 'ar'));
   const uses = id => sum(state.projects, p => p.juthadat.filter(j => j.sourceId === id).length);
   const list = srcs.length ? srcs.map(s => `<div class="item"><div class="item-main"><div class="item-t">${esc(s.title)}</div><div class="small muted">${esc([s.author, s.editor ? 'تحقيق: ' + s.editor : '', s.publisher, s.edition, s.year].filter(Boolean).join('، '))}</div>${kzSrcBadge(s)}${uses(s.id) ? `<div class="xs" style="color:var(--forest);font-weight:600;margin-top:2px">${cw(uses(s.id), W.juth)}</div>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="editSrc" data-id="${s.id}" aria-label="تعديل">${ic('edit', 'sm')}</button><button class="btn icon ghost danger" data-act="delSrc" data-id="${s.id}" aria-label="حذف">${ic('trash', 'sm')}</button></div></div>`).join('') : `<div class="empty small">تُضاف الكتب من نموذج الجذاذة: اختر «أضف كتابًا إلى مصادري» واكتب بيانات طبعته مرة واحدة.</div>`;
-  return `<div class="row" style="margin-bottom:10px"><button class="btn primary" data-act="newSrc">${ic('plus', 'sm')} مصدر جديد</button><button class="btn soft" data-act="copyBib" ${srcs.length ? '' : 'disabled'}>${ic('copy', 'sm')} نسخ القائمة</button><button class="btn soft" data-act="exportBib" ${srcs.length ? '' : 'disabled'}>${ic('word', 'sm')} قائمة المصادر في Word</button></div>
-  <div class="refx"><div><b>مع مَسْنَد وZotero وEndNote</b><span>صدّر مراجعك من مَسْنَد بصيغة RIS أو BibTeX ثم استوردها هنا، أو صدّر مصادرك إليه.</span></div><div class="row" style="gap:6px"><button class="btn soft sm" data-act="refsImportOpen">استورد</button><button class="btn soft sm" data-act="refsExportOpen" ${srcs.length ? '' : 'disabled'}>صدّر</button><button class="btn ghost sm" data-act="masnad">افتح مَسْنَد</button></div></div>
+  return `<div class="row" style="margin-bottom:10px"><button class="btn primary" data-act="srcAdd">${ic('plus', 'sm')} أضف مصادر</button><button class="btn soft" data-act="copyBib" ${srcs.length ? '' : 'disabled'}>${ic('copy', 'sm')} نسخ القائمة</button><button class="btn soft" data-act="exportBib" ${srcs.length ? '' : 'disabled'}>${ic('word', 'sm')} قائمة المصادر في Word</button></div>
+  ${srcs.length ? '' : `<div class="sa-empty"><b>أضف مصادرك دفعة واحدة</b><span>الصق قائمة المصادر من Word، أو ارفع فصلًا من رسالتك فيستخرجها مَسار من الحواشي، أو ابحث عن الكتاب في خزانة المعارف، أو صوّر باركوده.</span></div>`}
+  <p class="xs muted" style="margin:0 0 6px">مع مَسْنَد وZotero وEndNote: <button class="linkbtn xs" data-act="srcAdd" data-v="file">استورد منها</button> · <button class="linkbtn xs" data-act="refsExportOpen" ${srcs.length ? '' : 'disabled'}>صدّر إليها</button> · <button class="linkbtn xs" data-act="masnad">افتح مَسْنَد</button></p>
   <div class="xs muted">${cw(srcs.length, W.source)}، مرتبة هجائيًا كما تُرتّب في قائمة المصادر والمراجع.</div><div class="list" style="margin-top:6px">${list}</div>`;
 }
+
+/* ===================== أضف مصادر: اللصق الذكي، والخزانة، وملف Word، وردمك وDOI ===================== */
+const SA_CITY = ['الرياض', 'القاهرة', 'بيروت', 'مكة المكرمة', 'مكة', 'المدينة المنورة', 'المدينة النبوية', 'المدينة', 'دمشق', 'الكويت', 'جدة', 'الدمام', 'عمّان', 'عمان', 'الدوحة', 'تونس', 'الرباط', 'الدار البيضاء', 'بغداد', 'الإسكندرية', 'أبوظبي', 'دبي', 'الشارقة', 'صنعاء', 'الخرطوم', 'حلب', 'بريدة', 'الطائف', 'أبها', 'الأحساء', 'إسطنبول', 'استانبول', 'حيدر آباد', 'ليدن', 'المنامة', 'مسقط', 'فاس', 'الجزائر', 'مصر', 'لبنان', 'السعودية', 'المغرب', 'الأردن', 'سوريا', 'قطر', 'الهند', 'باكستان'];
+const SA_PUB = /(^|\s)(دار|مكتبة|مكتبه|مؤسسة|مطبعة|مطابع|جامعة|المكتب|مركز|وزارة|عالم الكتب|المجلس|الجمعية|شركة|إدارة|الهيئة|الرئاسة|مجمع|عمادة|كرسي)(\s|$)/;
+const SA_ED = /^(?:الطبعة|ط)\s*[:.]?\s*([\d٠-٩]+|الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة|الحادية عشرة|الثانية عشرة|جديدة|منقحة)(?=\s|$|[،,])/;
+const SA_TITLEW = /^(كتاب|شرح|الرد|رد|رسالة|مجموع|مجموعة|فتح|تفسير|منهاج|درء|الجواب|السنة|العقيدة|الإبانة|الفتاوى|مختصر|حاشية|تهذيب|معجم|موسوعة|أحكام|الأصول|أصول|القواعد|بيان|إعلام|زاد|مدارج|الصواعق|اقتضاء|التمهيد|الاستذكار|المغني|صحيح|سنن|مسند|مصنف|الموطأ|جامع|الجامع|طبقات|سير|تاريخ|البداية|لسان|تاج|النهاية|الإتقان|البرهان|المحلى|الأم|منهج|مفهوم|موقف|دراسة|أثر|الفكر|نقد|مسائل|المسائل|الشريعة|التوحيد|الإيمان|الصفات|الأسماء)(\s|$)/;
+function saNameScore(t) {
+  let sc = 0; const w = t.split(/\s+/);
+  if (w.length <= 6) sc += 1;
+  if (/(^|\s)(بن|ابن|أبو|أبي|أبا|عبد|بنت|آل)(\s|$)/.test(t)) sc += 2;
+  if (/^(الإمام|شيخ الإسلام|الحافظ|الشيخ|العلامة|د\.|أ\.د\.|الدكتور|الأستاذ|محمد|أحمد|علي|عمر|عثمان|صالح|إبراهيم|يوسف|خالد|سليمان|عبدالله|ناصر|سعد|حمد|فهد|عبدالرحمن|عبدالعزيز)(\s|$)/.test(t)) sc += 2;
+  if (w.length === 1 && /^ال\S{3,}ي$/.test(t) && !/^(الكافي|الوافي|الشافي|المغني|الهادي|الداعي|الباقي|الفتاوي)$/.test(t)) sc += 2;
+  if (SA_TITLEW.test(t)) sc -= 3;
+  if (w.length > 7) sc -= 2;
+  return sc;
+}
+function saYear(t) { const m = latN(t).match(/^(?:سنة|عام|تاريخ النشر)?\s*:?\s*(\d{3,4})\s*(هـ|ه|م)?(?:\s*[-/]\s*(\d{3,4})\s*(هـ|ه|م)?)?$/); if (!m) return ''; return t.trim().replace(/(\d)\s*ه(?!ـ)/g, '$1هـ').replace(/^(?:سنة|عام|تاريخ النشر)\s*:?\s*/, ''); }
+function isbnNorm(raw) {
+  const d = latN(String(raw || '')).replace(/[^0-9Xx]/g, '').toUpperCase();
+  if (d.length === 13 && /^97[89]\d{10}$/.test(d)) { let s = 0; for (let i = 0; i < 12; i++) s += +d[i] * (i % 2 ? 3 : 1); return (10 - s % 10) % 10 === +d[12] ? d : ''; }
+  if (d.length === 10 && /^\d{9}[\dX]$/.test(d)) { let s = 0; for (let i = 0; i < 10; i++) s += (d[i] === 'X' ? 10 : +d[i]) * (10 - i); return s % 11 === 0 ? d : ''; }
+  return '';
+}
+/* سطر توثيق عربي: «المؤلف، العنوان، تحقيق، المكان: الناشر، الطبعة، السنة، الموضع» بأي ترتيب شائع */
+function citeParse(raw) {
+  let s = String(raw || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').replace(/\s+/g, ' ').trim();
+  const o = { title: '', author: '', editor: '', publisher: '', place: '', edition: '', year: '', loc: '' };
+  s = s.replace(/^\s*(?:[\d٠-٩]{1,4}\s*[-–.)]|[-–•*▪●■◆])\s*/, '').replace(/^(?:انظر|ينظر|راجع|يُنظر|يراجع)\s*[:：]?\s*/, '').replace(/[.。]+$/, '').trim();
+  const doi = s.match(/(?:https?:\/\/(?:dx\.)?doi\.org\/|doi\s*:?\s*)?\b(10\.\d{4,9}\/[^\s،,]+)/i);
+  if (doi) { o.doi = doi[1].replace(/[.)\]]+$/, ''); s = s.replace(doi[0], '').trim(); }
+  const ib = latN(s).match(/(?:ISBN|ردمك|ر\.د\.م\.ك)\s*[:：]?\s*([\d\-\s]{9,17}[\dXx])|(97[89][\d\-\s]{10,14}\d)/i);
+  if (ib) { const n = isbnNorm(ib[1] || ib[2]); if (n) o.isbn = n; }
+  if (!/[\u0600-\u06FF]/.test(s)) {           /* مرجع أجنبي: المؤلف (السنة). العنوان. الناشر */
+    const m = s.match(/^(.+?)\s*\((\d{4})[a-z]?\)\.?\s*(.+?)\.\s*(.*)$/);
+    if (m) Object.assign(o, { author: m[1].replace(/[.,]+$/, ''), year: m[2], title: m[3], publisher: m[4].replace(/\.$/, '') });
+    else o.title = s;
+    return o;
+  }
+  const lm = s.match(/[،,]\s*((?:ج\s*[\d٠-٩]+\s*[/،,]?\s*)?ص\s*[:.]?\s*[\d٠-٩]+(?:\s*[-–]\s*[\d٠-٩]+)?|[\d٠-٩]+\s*\/\s*[\d٠-٩]+(?:\s*[-–]\s*[\d٠-٩]+)?)\s*$/);
+  if (lm) { o.loc = lm[1].trim(); s = s.slice(0, lm.index).trim(); }
+  const dm = s.match(/\(\s*(?:ت|المتوفى|توفي|المتوفى سنة)\s*:?\s*([\d٠-٩]{2,4})\s*(?:هـ|ه)?\s*\)/);
+  if (dm) { o.death = latN(dm[1]); s = s.replace(dm[0], '').replace(/\s+([،,.])/g, '$1').trim(); }
+  let parts;
+  const pi = s.search(/\.\s/), ci = s.search(/[،,]/), head = pi > 0 ? s.slice(0, pi) : '';
+  if (pi > 2 && (ci < 0 || pi < ci) && head.split(' ').length <= 7 && !/^(د|أ|أ\.د|م|ت)$/.test(head)) parts = [head, ...s.slice(pi + 1).split(/[،,]/)];
+  else parts = s.split(/[،,]/);
+  const rest = [];
+  parts.map(x => x.trim()).filter(Boolean).forEach(p => {
+    let m;
+    if (/^(?:بدون|بلا|دون)\s*(?:تاريخ|ناشر|طبعة)|^د\.\s?[تنط]$/.test(p)) return;
+    if ((m = p.match(/^(?:دراسة و)?(?:تحقيق|بتحقيق|حققه|حقّقه|حققه وعلق عليه|تح\.?|ت\s*:|اعتنى به|عناية)(?:\s*(?:ودراسة|وتعليق|وتخريج|وضبط))?\s*[:：]?\s*(.+)$/))) { if (!o.editor) o.editor = m[1].trim(); return; }
+    if ((m = p.match(SA_ED))) { if (!o.edition) o.edition = p.replace(/^الطبعة\s*:?\s*/, '').replace(/^ط\s*[:.]?\s*/, '').trim().replace(/^([\d٠-٩]+)$/, 'ط$1').replace(/^(?!ط)(.+)$/, 'ط $1').replace(/^ط ط/, 'ط'); return; }
+    const y = saYear(p); if (y) { if (!o.year) o.year = y; return; }
+    if ((m = p.match(/^(?:الناشر|نشر|طبع|طبعة)\s*[:：]\s*(.+)$/))) { if (!o.publisher) o.publisher = m[1].trim(); return; }
+    if ((m = p.match(/^([^:]{2,30})\s*[:：]\s*(.+)$/)) && SA_CITY.some(c => m[1].trim().startsWith(c))) { if (!o.place) o.place = m[1].trim(); if (!o.publisher) o.publisher = m[2].trim(); return; }
+    if ((m = p.match(/^(?:تأليف|المؤلف|لمؤلفه|إعداد|كتبه)\s*[:：]?\s*(.+)$/))) { if (!o.author) o.author = m[1].trim(); return; }
+    if (/^ل(?:شيخ|لإمام|لحافظ|لشيخ|لعلامة|أبي|ابن|عبد|محمد|أحمد|علي)/.test(p) || /^لـ\s*\S/.test(p)) { if (!o.author) { o.author = p.replace(/^لـ\s*/, '').replace(/^ل(?=ابن|أبي|عبد|محمد|أحمد|علي|شيخ)/, '').replace(/^لل/, 'ال'); return; } }
+    if (SA_CITY.includes(p)) { if (!o.place) o.place = p; return; }
+    if (SA_PUB.test(p) && rest.length >= 1) { if (!o.publisher) o.publisher = p; return; }
+    rest.push(p);
+  });
+  if (rest.length >= 2 && !o.author) {
+    const a = saNameScore(rest[0]), b = saNameScore(rest[1]);
+    if (a > b) { o.author = rest[0]; o.title = rest[1]; } else { o.title = rest[0]; o.author = rest[1]; }
+    rest.splice(0, 2);
+  } else if (rest.length) o.title = rest.shift();
+  rest.forEach(p => { if (!o.publisher && SA_PUB.test(p)) o.publisher = p; else if (!o.place && SA_CITY.some(c => p.startsWith(c))) o.place = p; });
+  if (!o.title && o.author) { o.title = o.author; o.author = ''; }
+  o.author = o.author.replace(/^(?:الإمام|للإمام|شيخ الإسلام|الحافظ|العلامة|الشيخ)\s+/, '').trim();
+  return o;
+}
+const SA_SKIP = /^(?:القرآن الكريم|المصادر والمراجع|فهرس المصادر|قائمة المصادر|ثبت المصادر|المراجع|المصادر|أولًا|أولا|ثانيًا|ثانيا|ثالثًا|ثالثا|رابعًا|رابعا|خامسًا|خامسا|الكتب|الرسائل|البحوث|المجلات|المواقع|المراجع الأجنبية|المراجع العربية)(?:\s|:|$)/;
+const SA_SAME = /^(?:المصدر|المرجع)\s*(?:السابق|نفسه)|^(?:السابق|نفسه)(?:\s|،|$)|^المصدر\s+ذاته/;
+function citesFromText(txt) {
+  const t = String(txt || '');
+  if (/^\s*TY\s{1,2}-/m.test(t) || /@\w+\s*\{/.test(t)) return refsParse(t).filter(x => x.title).map(x => Object.assign(x, { from: /^\s*TY/m.test(t) ? 'RIS' : 'BibTeX' }));
+  return t.split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 4).flatMap(l => l.split(/\s*؛\s*(?=\S)/)).filter(l => {
+    if (SA_SAME.test(l)) return false;
+    const noSep = !/[،,.:]/.test(l), words = l.split(/\s+/).length;
+    if (SA_SKIP.test(l) && (noSep || words <= 4)) return false;
+    if (noSep && words <= 2 && !isbnNorm(l) && !/10\.\d{4,9}\//.test(l)) return false;
+    return true;
+  }).map(citeParse).filter(x => x.title || x.isbn || x.doi);
+}
+/* ملف Word: قائمة المصادر والمراجع، ثم ما في الحواشي من مصادر */
+async function wordRefs(buf) {
+  const xml = await unzipEntry(buf, 'word/document.xml'); if (!xml) throw new Error('docx');
+  let fx = ''; try { fx = await unzipEntry(buf, 'word/footnotes.xml'); } catch (e) {}
+  const P = new DOMParser(), txt = el => { let s = ''; el.querySelectorAll('*').forEach(n => { if (n.localName === 't') s += n.textContent; else if (n.localName === 'tab') s += ' '; }); return s.replace(/\s+/g, ' ').trim(); };
+  const paras = [...P.parseFromString(xml, 'application/xml').getElementsByTagName('w:p')].map(txt).filter(Boolean);
+  let bi = -1; paras.forEach((p, i) => { if (p.length < 45 && /^(?:فهرس|قائمة|ثبت)?\s*(?:ال)?مصادر\s*(?:و\s*ال)?مراجع|^(?:فهرس|قائمة|ثبت)\s+(?:ال)?(?:مصادر|مراجع)|^(?:ال)?مراجع$|^(?:ال)?مصادر$|^Bibliography$|^References$/i.test(p)) bi = i; });
+  const bib = [];
+  if (bi >= 0) for (let i = bi + 1; i < paras.length; i++) { const p = paras[i]; if (p.length < 45 && /^(?:فهرس|ثبت)\s*(?:ال)?(?:موضوعات|محتويات|آيات|أحاديث|أعلام|فرق)|^الفهارس|^فهرس$/.test(p)) break; bib.push(p); }
+  const fromBib = citesFromText(bib.join('\n')).map(x => Object.assign(x, { from: 'قائمة المصادر', loc: '' }));
+  const notes = [];
+  if (fx) [...P.parseFromString(fx, 'application/xml').getElementsByTagName('w:footnote')].forEach(f => { if (num(f.getAttribute('w:id')) > 0) notes.push([...f.getElementsByTagName('w:p')].map(txt).join(' ')); });
+  const fromFn = citesFromText(notes.filter(n => n.length < 400).join('\n')).filter(x => x.loc || x.publisher || x.edition || x.author).map(x => Object.assign(x, { from: 'الحواشي', loc: '' }));
+  const k = x => qNorm(x.title).replace(/^ال/, '').replace(/\s+/g, ' ').trim(), seen = new Set(fromBib.map(k)), out = fromBib.slice();
+  fromFn.forEach(x => { const kk = k(x); if (kk.length > 2 && !seen.has(kk)) { seen.add(kk); out.push(x); } });
+  return { items: out, bib: fromBib.length, fn: out.length - fromBib.length, found: bi >= 0 };
+}
+async function isbnFetch(raw) {
+  const i = isbnNorm(raw); if (!i) throw new Error('isbn');
+  const yr = d => (latN(String(d || '')).match(/\d{4}/) || [''])[0];
+  try {
+    const j = await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:' + i).then(r => r.json()), v = j.items && j.items[0] && j.items[0].volumeInfo;
+    if (v && v.title) return { title: [v.title, v.subtitle].filter(Boolean).join(': '), author: (v.authors || []).join('؛ '), publisher: v.publisher || '', year: yr(v.publishedDate), isbn: i, from: 'ردمك' };
+  } catch (e) {}
+  const j = await fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${i}&format=json&jscmd=data`).then(r => r.json()), b = j['ISBN:' + i];
+  if (!b) throw new Error('nf');
+  return { title: [b.title, b.subtitle].filter(Boolean).join(': '), author: (b.authors || []).map(a => a.name).join('؛ '), publisher: (b.publishers || []).map(p => p.name).join('، '), place: ((b.publish_places || [])[0] || {}).name || '', year: yr(b.publish_date), isbn: i, from: 'ردمك' };
+}
+/* قارئ باركود الكتب (EAN-13) على الجهاز، حين لا يوفّر المتصفح قارئه */
+const EAN_L = ['3211', '2221', '2122', '1411', '1132', '1231', '1114', '1312', '1213', '3112'].map(s => s.split('').map(Number));
+const EAN_PAR = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
+function eanDigit(w) {
+  const t = w[0] + w[1] + w[2] + w[3], n = w.map(x => x * 7 / t); let best = null, bd = 9;
+  EAN_L.forEach((p, d) => { const dl = p.reduce((a, x, i) => a + Math.abs(x - n[i]), 0), dg = p.slice().reverse().reduce((a, x, i) => a + Math.abs(x - n[i]), 0); if (dl < bd) { bd = dl; best = [d, 'L']; } if (dg < bd) { bd = dg; best = [d, 'G']; } });
+  return bd < 1.6 ? best : null;
+}
+function eanRow(row) {
+  let mn = 255, mx = 0; for (const v of row) { if (v < mn) mn = v; if (v > mx) mx = v; } if (mx - mn < 50) return '';
+  const th = (mn + mx) / 2, runs = []; let dark = row[0] < th, len = 0;
+  for (const v of row) { const d = v < th; if (d === dark) len++; else { runs.push([dark, len]); dark = d; len = 1; } } runs.push([dark, len]);
+  for (let i = 0; i + 59 <= runs.length; i++) {
+    if (!runs[i][0]) continue;
+    const R = runs.slice(i, i + 59).map(r => r[1]), tot = R.reduce((a, b) => a + b, 0), m = tot / 95;
+    if ([R[0], R[1], R[2]].some(x => Math.abs(x - m) > m * .7) || i > 0 && runs[i - 1][1] < m * 5) continue;
+    let digits = [], par = '', ok = true;
+    for (let k = 0; k < 6 && ok; k++) { const g = eanDigit(R.slice(3 + k * 4, 7 + k * 4)); if (!g) ok = false; else { digits.push(g[0]); par += g[1]; } }
+    if (!ok) continue;
+    for (let k = 0; k < 6 && ok; k++) { const g = eanDigit(R.slice(32 + k * 4, 36 + k * 4)); if (!g || g[1] !== 'L') ok = false; else digits.push(g[0]); }
+    const first = EAN_PAR.indexOf(par); if (!ok || first < 0) continue;
+    const code = first + digits.join(''); if (isbnNorm(code) || /^\d{13}$/.test(code) && (10 - [...code.slice(0, 12)].reduce((a, c, i) => a + c * (i % 2 ? 3 : 1), 0) % 10) % 10 === +code[12]) return code;
+  }
+  return '';
+}
+function eanScan(img) {
+  const { data, width: w, height: h } = img;
+  for (const fy of [.5, .44, .56, .38, .62, .32, .68]) {
+    const y = Math.floor(h * fy), row = new Array(w);
+    for (let x = 0; x < w; x++) { const k = (y * w + x) * 4; row[x] = data[k] * .299 + data[k + 1] * .587 + data[k + 2] * .114; }
+    const c = eanRow(row) || eanRow(row.slice().reverse()); if (c) return c;
+  }
+  return '';
+}
+var SA = { items: [], tab: 'paste' };
+function saItemHtml(x, i) {
+  const meta = [x.author, x.editor ? 'تحقيق: ' + x.editor : '', x.place && x.publisher ? x.place + ': ' + x.publisher : x.publisher || x.place, x.edition, x.year].filter(Boolean).join('، ');
+  return `<div class="sa-it${x.on ? '' : ' off'}"><label class="sa-ck"><input type="checkbox" data-change="saChk" data-i="${i}" ${x.on ? 'checked' : ''} aria-label="أضف هذا المصدر" /></label><div class="sa-m"><b>${esc(x.title || '(بلا عنوان)')}</b>${meta ? `<span>${esc(meta)}</span>` : ''}<div class="sa-tags">${x.dup ? '<i class="warn">موجود في مصادرك</i>' : ''}${x.bid ? '<i class="ok">مربوط بالخزانة</i>' : ''}${x.from ? `<i>${esc(x.from)}</i>` : ''}${x.author && !x.bid ? `<button class="linkbtn xs" data-act="saSwap" data-i="${i}">بدّل العنوان والمؤلف</button>` : ''}</div></div></div>`;
+}
+function saPrevHtml() {
+  const I = SA.items; if (!I.length) return '';
+  const n = I.filter(x => x.on).length;
+  return `<div class="sa-prev"><div class="between" style="margin-bottom:6px"><b>${cw(I.length, W.source)} ${I.length > 1 ? 'وُجدت' : 'وُجد'}</b><span class="xs muted">راجعها قبل الإضافة</span></div>${I.map(saItemHtml).join('')}
+    <p class="xs muted" style="margin:6px 0 8px">إن أخطأ التطبيق في موضع العنوان والمؤلف فالمس «بدّل العنوان والمؤلف»، ولك تعديل أي مصدر بعد إضافته.</p>
+    <button class="btn primary" style="width:100%" data-act="saAdd" ${n ? '' : 'disabled'}>${ic('plus', 'sm')} أضف ${n ? cw(n, W.source) : 'المحدد'}</button></div>`;
+}
+function saSet(items) {
+  const have = new Set(state.sources.map(srcKey)), seen = new Set();
+  SA.items = items.filter(x => x && x.title).map(x => { const k = srcKey(x), dup = have.has(k) || seen.has(k); seen.add(k); return Object.assign({}, x, { dup, on: !dup && (x.from !== 'الحواشي' || !!x.author) }); });
+  const out = $('#saOut'); if (out) { out.innerHTML = saPrevHtml(); if (SA.items.length) out.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+async function saResolveNums(items) {
+  for (const x of items) {
+    try {
+      if (x.doi && (!x.title || x.title.length < 3)) Object.assign(x, await doiFetch(x.doi), { from: 'DOI' });
+      else if (x.isbn && (!x.title || x.title.length < 3 || isbnNorm(x.title))) Object.assign(x, await isbnFetch(x.isbn));
+    } catch (e) {}
+  }
+  return items.filter(x => x.title && !isbnNorm(x.title));
+}
+const SA_TABS = [['paste', 'الصق'], ['khz', 'من الخزانة'], ['file', 'من ملف'], ['num', 'ردمك أو DOI']];
+function saTabBody() {
+  const t = SA.tab;
+  if (t === 'khz') return kzOn() ? `<p class="sa-how">اكتب عنوان الكتاب، فتظهر طبعاته في خزانة المعارف. المس «أضف» عند طبعتك، فيُضاف المصدر مربوطًا بالخزانة، ويُتحقق من نقولك منه.</p>
+      <div class="row" style="gap:8px"><input class="input" id="saKq" placeholder="مثل: الداء والدواء" style="flex:1;min-width:150px" data-enter="saKzGo" /><button class="btn primary" data-act="saKzGo">ابحث</button></div><div id="saKr"></div>`
+    : `<p class="sa-how">ابحث عن كتابك في خزانة المعارف، ثم أضفه بطبعته مربوطًا بها. يحتاج هذا موافقتك مرة واحدة على التحقق من الخزانة.</p><button class="btn primary" data-act="kzAsk">فعّل خزانة المعارف</button>`;
+  if (t === 'file') return `<p class="sa-how"><b>ملف Word</b> لفصل أو للرسالة كلها: يستخرج مَسار قائمة «المصادر والمراجع»، ثم ما في الحواشي من مصادر لم تُذكر فيها.<br><b>ملف RIS أو BibTeX</b> من مَسْنَد أو Zotero أو EndNote.</p>
+      <label class="btn primary" style="display:inline-flex;gap:6px;cursor:pointer">${ic('upload', 'sm')} اختر الملف<input type="file" accept=".docx,.ris,.bib,.txt,.nbib,.enw" data-change="saFile" style="display:none" /></label>
+      <details class="kz-det"><summary>كيف أصدّر مراجعي من مَسْنَد أو Zotero؟</summary><p class="small">في <b>مَسْنَد</b>: حدّد المراجع، ثم «تصدير»، واختر RIS.<br>في <b>Zotero</b>: حدّد المراجع، ثم بزر الفأرة الأيمن «تصدير المراجع»، واختر RIS. أو اضغط Ctrl+Shift+C ثم الصق في خانة «الصق».<br>في <b>EndNote</b>: File ثم Export، واختر RefMan (RIS).</p></details>
+      <p class="xs muted">يُقرأ الملف على جهازك، ولا يُرسل منه شيء.</p>`;
+  if (t === 'num') return `<p class="sa-how"><b>ردمك (ISBN)</b> رقم من ١٣ خانة على ظهر الكتاب فوق الباركود. صوّره بالكاميرا أو اكتبه.<br><b>DOI</b> رقم البحث المحكّم، يبدأ بـ 10. وتجده في رأس البحث.</p>
+      <div class="row" style="gap:8px"><input class="input" id="saNum" dir="ltr" placeholder="978… أو 10.…" style="flex:1;min-width:150px" data-enter="saNumGo" autocomplete="off" /><button class="btn primary" data-act="saNumGo">ابحث</button></div>
+      <button class="btn soft" style="margin-top:8px" data-act="saScan">${ic('camera', 'sm')} صوّر الباركود</button>
+      <p class="xs muted">تُجلب بيانات الكتاب من فهارس Google Books وOpen Library، وبيانات البحث من Crossref. وكثير من الكتب التراثية ليست فيها، فابحث عنها في «من الخزانة».</p>`;
+  return `<p class="sa-how">الصق ما عندك كما هو، وكل سطر مصدر: سطر توثيق من حاشية، أو قائمة المصادر كاملة من Word، أو مراجع منسوخة من Zotero ومَسْنَد، أو رقم ردمك أو DOI.</p>
+    <details class="kz-det"><summary>أمثلة لما يفهمه مَسار</summary><p class="small" style="line-height:2">ابن القيم، الداء والدواء، دار المعرفة، ط1، 1418هـ، ص57<br>درء تعارض العقل والنقل، لابن تيمية، تحقيق: محمد رشاد سالم، الرياض: جامعة الإمام، ط2، 1411هـ<br>ابن تيمية. مجموع الفتاوى، مجمع الملك فهد، 1416هـ، 3/150<br>978-9953-81-123-4</p></details>
+    <textarea class="input" id="saTxt" rows="6" placeholder="الصق هنا…" style="margin-top:8px"></textarea>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn primary" data-act="saRead">اقرأ المصادر</button>${navigator.clipboard && navigator.clipboard.readText ? `<button class="btn soft" data-act="saClip">${ic('copy', 'sm')} الصق من الحافظة</button>` : ''}</div>
+    <p class="xs muted">يُقرأ النص على جهازك، ولا يُرسل منه شيء إلا رقم ردمك أو DOI إن وُجد.</p>`;
+}
+function saBody() { return `<div class="chips kz-tabs sa-tabs" role="tablist" style="margin-bottom:10px">${SA_TABS.map(([v, t]) => `<button class="chip" role="tab" data-act="saTab" data-v="${v}" aria-pressed="${SA.tab === v}">${t}</button>`).join('')}</div><div id="saTB">${saTabBody()}</div><div id="saOut">${saPrevHtml()}</div><p class="small" style="margin:14px 0 0"><button class="linkbtn" data-act="newSrc">أو أدخل مصدرًا واحدًا بنفسك</button></p>`; }
 
 /* ===================== لوحة الجذاذة ولوحة الفكرة، والتسجيل الصوتي ===================== */
 const W_REC = { one: 'تسجيل واحد', two: 'تسجيلان', few: 'تسجيلات', many: 'تسجيلًا', sing: 'تسجيل' };
@@ -7484,13 +7686,91 @@ const A = {
   scanReport() { scanQR('امسح رمز التقرير'); },
   scanNote() { scanQR('امسح رمز المحضر'); },
   stopScan() { if (scanStop) scanStop(); closeSheet(); },
-  refsImportOpen() {
+  refsImportOpen() { return A.srcAdd({ v: 'file' });
     openSheet('استورد المراجع', `<p class="small" style="color:var(--ink2);margin-top:0">في مَسْنَد (أو Zotero أو EndNote) صدّر المراجع بصيغة <b>RIS</b> أو <b>BibTeX</b>، ثم اختر الملف هنا، أو الصق محتواه.</p>
       <button class="btn primary" data-act="refsPick">${ic('inbox', 'sm')} اختر ملف RIS أو BibTeX</button>
       <div class="field" style="margin-top:14px"><label for="refsTxt">أو الصق المراجع هنا</label><textarea class="input" id="refsTxt" dir="ltr" style="min-height:110px;font-size:13px" placeholder="TY  - BOOK&#10;TI  - …&#10;ER  -"></textarea></div><div class="hint">تُضاف المراجع إلى «مصادري» على جهازك، ويُترك ما كان موجودًا منها.</div>`,
       `<button class="btn soft" data-act="refsPaste">أضف الملصوق</button><button class="btn ghost" data-act="closeSheet">إلغاء</button>`);
   },
   refsPick() { $('#fileRefs').value = ''; $('#fileRefs').click(); },
+  srcAdd(d) {
+    SA.tab = (d && d.v) || SA.tab || 'paste'; if (!(d && d.keep)) SA.items = [];
+    const ov = openSheet('أضف مصادر', saBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    if (d && d.text) { const t = $('#saTxt', ov); if (t) { t.value = d.text; setTimeout(() => A.saRead(), 60); } }
+  },
+  saTab(d) { SA.tab = d.v; document.querySelectorAll('.sa-tabs .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === d.v)); const tb = $('#saTB'); if (tb) tb.innerHTML = saTabBody(); },
+  async saClip() { try { const t = await navigator.clipboard.readText(); const el = $('#saTxt'); if (el && t) { el.value = t; A.saRead(); } else toast('الحافظة فارغة'); } catch (e) { toast('اسمح بالوصول إلى الحافظة، أو الصق بالضغط المطوّل في الخانة'); } },
+  async saRead() {
+    const t = val('saTxt'); if (!t.trim()) { toast('الصق سطر توثيق أو قائمة مصادر أولًا'); return; }
+    let items = citesFromText(t);
+    if (items.some(x => (x.isbn || x.doi) && (!x.title || isbnNorm(x.title) || x.title.length < 3))) { toast('يجلب بيانات الأرقام…'); items = await saResolveNums(items); }
+    if (!items.length) { toast('لم أتعرّف على مصادر في النص. اجعل كل مصدر في سطر، وافصل بين أجزائه بفاصلة'); return; }
+    saSet(items);
+  },
+  async saKzGo() {
+    const q = val('saKq'), box = $('#saKr'); if (q.length < 2 || !box) return; box.innerHTML = '<p class="small muted">تبحث الخزانة…</p>';
+    try {
+      const L = await kzCall('find', { q: kzBase(q).slice(0, 120), limit: 20 }), R = Array.isArray(L) ? L : (L.books || []);
+      const t = kzN(kzBase(q)), sc = b => { const bb = kzN(kzBase(b.book)); return bb === t ? 3 : kzN(b.book).startsWith(t) ? 2 : 1; };
+      KZT.sa = R.slice().sort((a, b) => sc(b) - sc(a)).slice(0, 12);
+      box.innerHTML = KZT.sa.length ? `<div style="margin-top:8px">${KZT.sa.map((b, i) => `<div class="kz-r"><div><b>${esc(b.book)}</b><span>${esc(b.author || '')}${kzDth(b.death)}${num(b.pages) ? '، ' + ar(num(b.pages)) + ' صفحة' : ''}</span></div><button class="btn soft sm" data-act="saKzPick" data-i="${i}">أضف</button></div>`).join('')}</div>` : '<p class="small">لم يوجد الكتاب في الخزانة بهذا العنوان. جرّب جزءًا منه، أو أدخله بنفسك.</p>';
+    } catch (e) { box.innerHTML = `<p class="small">${esc(kzErrMsg(e))}</p>`; }
+  },
+  saKzPick(d) {
+    const b = (KZT.sa || [])[num(d.i)]; if (!b) return;
+    const ed = kzEdOf(b.book), x = { title: kzBase(b.book), author: b.author || '', edition: ed ? (/^ط/.test(ed) ? ed : 'ط ' + ed) : '', bid: num(b.book_id), btitle: b.book, from: 'خزانة المعارف' };
+    const k = srcKey(x), ex = state.sources.find(s => srcKey(s) === k);
+    if (ex) { state.mk.kz.books[ex.id] = { id: x.bid, title: b.book, author: x.author }; delete state.mk.kz.pend[ex.id]; save(); toast('المصدر موجود عندك، فرُبط بهذه الطبعة'); return; }
+    SA.items = SA.items.filter(y => y.bid !== x.bid).concat([Object.assign(x, { on: true })]);
+    const out = $('#saOut'); if (out) out.innerHTML = saPrevHtml(); toast('أُضيف إلى القائمة أدناه');
+  },
+  async saNumGo(d) {
+    const raw = (d && d.code) || val('saNum'), isb = isbnNorm(raw), doi = /10\.\d{4,9}\//.test(raw);
+    if (!isb && !doi) { toast('اكتب ردمك من ١٠ أو ١٣ رقمًا، أو DOI يبدأ بـ 10.'); return; }
+    toast('يجلب البيانات…');
+    try { saSet([isb ? await isbnFetch(isb) : Object.assign(await doiFetch(raw), { from: 'DOI' })]); }
+    catch (e) { toast(e.message === 'nf' ? 'لم يوجد هذا الرقم في الفهارس العالمية. ابحث عن الكتاب في «من الخزانة» أو أدخله بنفسك' : 'تعذّر جلب البيانات. تأكد من الرقم والاتصال'); }
+  },
+  async saScan() {
+    const ov = openSheet('صوّر باركود الكتاب', `<div class="scanbox"><video id="scanV" playsinline muted></video><div class="scanframe sa-bar"></div></div><p class="small" id="scanMsg" style="text-align:center;color:var(--ink2);margin-top:10px">وجّه الكاميرا إلى الباركود على ظهر الكتاب، واجعله أفقيًا داخل الإطار.</p>`, `<button class="btn soft" data-act="stopScan">إغلاق</button>`);
+    let stream; try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false }); }
+    catch (e) { const m = $('#scanMsg'); if (m) m.textContent = 'تعذّر فتح الكاميرا. اسمح للتطبيق باستعمالها، أو اكتب الرقم.'; return; }
+    const v = $('#scanV', ov); v.srcObject = stream; await v.play().catch(() => {});
+    let det = null; try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('ean_13')) det = new BarcodeDetector({ formats: ['ean_13'] }); } catch (e) {}
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    let alive = true, last = '', busy = false;
+    scanStop = () => { alive = false; stream.getTracks().forEach(t => t.stop()); scanStop = null; };
+    const hit = code => { if (!isbnNorm(code)) return false; if (det || code === last) { scanStop(); closeSheet(); const i = $('#saNum'); if (i) i.value = code; haptic('success'); A.saNumGo({ code }); return true; } last = code; return false; };
+    const tick = async () => {
+      if (!alive || !document.body.contains(v)) { if (scanStop) scanStop(); return; }
+      if (v.readyState >= 2 && !busy) {
+        busy = true;
+        try {
+          if (det) { const r = await det.detect(v); if (r[0] && hit(r[0].rawValue)) return; }
+          else { const w = v.videoWidth, h = v.videoHeight, s = Math.min(1, 1000 / w); cv.width = w * s; cv.height = h * s; cx.drawImage(v, 0, 0, cv.width, cv.height); const c = eanScan(cx.getImageData(0, 0, cv.width, cv.height)); if (c && hit(c)) return; }
+        } catch (e) {}
+        busy = false;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  },
+  saChk(d) { const x = SA.items[num(d.i)]; if (x) { x.on = !x.on; const out = $('#saOut'); if (out) out.innerHTML = saPrevHtml(); } },
+  saSwap(d) { const x = SA.items[num(d.i)]; if (!x) return; [x.title, x.author] = [x.author, x.title]; const out = $('#saOut'); if (out) out.innerHTML = saPrevHtml(); },
+  saAdd() {
+    const pick = SA.items.filter(x => x.on && x.title); if (!pick.length) return;
+    const have = new Set(state.sources.map(srcKey)), added = []; let dup = 0;
+    pick.forEach(x => {
+      const k = srcKey(x); if (have.has(k)) { dup++; return; } have.add(k);
+      const s = { id: uid('src'), title: x.title.trim(), author: (x.author || '').trim(), editor: x.editor || '', publisher: x.publisher || '', place: x.place || '', edition: x.edition || '', year: x.year || '' };
+      state.sources.push(s); added.push(s);
+      if (x.bid) state.mk.kz.books[s.id] = { id: x.bid, title: x.btitle || x.title, author: x.author || '' };
+    });
+    save(); SA.items = []; closeAllSheets(); render(); A.srcList(); haptic('success');
+    toast(added.length ? `أُضيف ${cw(added.length, W.source)}${dup ? `، وتُرك ${cw(dup, W.source)} موجود من قبل` : ''}` : 'كل هذه المصادر موجودة في مصادرك');
+    if (kzOn()) added.filter(s => !state.mk.kz.books[s.id]).slice(0, 30).forEach(s => { KZQ = KZQ.then(() => kzAutoLink(s.id)).catch(() => {}); });
+    if (kzOn()) KZQ = KZQ.then(() => { const sh = sheetStack[sheetStack.length - 1]; if (sh && $('.sheet-title', sh)?.textContent === 'مصادري') { const b = $('.sheet-body', sh); if (b) b.innerHTML = sourcesBody(); } }).catch(() => {});
+  },
   refsPaste() { refsDone(refsImport(val('refsTxt'))); },
   refsExportOpen() {
     openSheet('صدّر المراجع', `<p class="small" style="color:var(--ink2);margin-top:0">${cw(state.sources.length, W.source)}. اختر الصيغة التي يقبلها برنامجك: RIS لمَسْنَد وEndNote وZotero وMendeley، وBibTeX لـLaTeX وZotero.</p>`,
@@ -7807,6 +8087,17 @@ const C = {
   },
   mkPaste(d, el) { const pv = $('#mkPrev'); if (pv && MKOK() && el.value.trim()) { const P = MIHAK.parsePages(el.value); pv.textContent = 'تعرّف مَسار على ' + cw(P.length, W.page) + (P.some(p => p.page != null) ? ' بأرقامها' : ' بلا أرقام') + (P.some(p => p.foot) ? '، وفيها حواشٍ مفصولة' : ''); } },
   dashNote(d, el) { const it = voiceOwner({ k: DASH.k, id: DASH.id }); if (!it) return; it.note = el.value.trim(); save(); render(); },
+  async saFile(d, el) {
+    const f = el.files && el.files[0]; if (!f) return; el.value = '';
+    if (f.size > 25e6) { toast('الملف كبير جدًا'); return; }
+    try {
+      if (/\.docx$/i.test(f.name)) {
+        toast('يقرأ الملف…'); const r = await wordRefs(await f.arrayBuffer());
+        if (!r.items.length) { toast(r.found ? 'لم أتعرّف على مصادر في قائمة المصادر والمراجع' : 'لم أجد قائمة «المصادر والمراجع» ولا مصادر في الحواشي'); return; }
+        saSet(r.items); toast([r.bib ? cw(r.bib, W.source) + ' من قائمة المصادر' : '', r.fn ? cw(r.fn, W.source) + ' من الحواشي' : ''].filter(Boolean).join('، '));
+      } else { const items = citesFromText(await f.text()); if (!items.length) { toast('لم أجد مراجع في الملف'); return; } saSet(items); }
+    } catch (e) { toast('تعذّرت قراءة الملف. هل هو بصيغة docx؟'); }
+  },
   async refsFile(d, el) { const f = el.files && el.files[0]; if (!f) return; if (f.size > 5e6) { toast('الملف كبير جدًا'); return; } try { refsDone(refsImport(await f.text())); } catch (e) { toast('تعذّرت قراءة الملف'); } },
   memChk(d, el) { AID.chk = AID.chk || {}; AID.chk[d.id] = el.checked; const s = el.closest('.memc')?.querySelector('summary .muted'); if (s) { const all = $$('.memc input'); s.textContent = `${ar(all.filter(x => x.checked).length)} من ${ar(all.length)} روجعت`; } },
   badgeToggle(d, el) { state.settings.badge = el.checked; save(); badgeSync(); },
@@ -8482,6 +8773,15 @@ const QA_TESTS = [
     c.ok(r[0] === 'many' && r[1].length === 3 && r[1].includes(1681), 'الطبعات الثلاث وحدها، ومنها السلطانية', JSON.stringify(r[1]));
     c.ok(r[2] === 'one' && r[3] === 1681, 'مع ذكر الطبعة: يربط بالسلطانية', r[2] + ' ' + r[3]);
   } },
+  { id: 'R19', ag: 'r', su: 'r', sev: 'P2', t: 'أضف مصادر: سطر التوثيق يُوزَّع على حقوله، وتُتجاوز العناوين و«المصدر السابق»، ويُقرأ باركود الكتاب', run: async c => {
+    const r = qe('r', `(()=>{ const L=citesFromText('المصادر والمراجع\\nأولًا: الكتب\\n١- ابن القيم، الداء والدواء، دار المعرفة، ط1، 1418هـ، ص57\\nدرء تعارض العقل والنقل، لابن تيمية، تحقيق: محمد رشاد سالم، الرياض: جامعة الإمام، ط2، 1411هـ\\nالمصدر السابق، ص60\\nالشاطبي، الاعتصام، دار ابن عفان');
+      return [L.length, L.map(x=>[x.title,x.author,x.editor,x.place,x.publisher,x.edition,x.year,x.loc].join('|')), isbnNorm('978-0-19-953416-6'), isbnNorm('978-0-19-953416-5')]; })()`);
+    c.ok(r[0] === 3, 'ثلاثة مصادر: تُتجاوز العناوين و«المصدر السابق»', String(r[0]));
+    c.ok(r[1][0] === 'الداء والدواء|ابن القيم|||دار المعرفة|ط1|1418هـ|ص57', 'المؤلف أولًا: يُوزَّع على حقوله', r[1][0]);
+    c.ok(r[1][1] === 'درء تعارض العقل والنقل|ابن تيمية|محمد رشاد سالم|الرياض|جامعة الإمام|ط2|1411هـ|', 'العنوان أولًا مع «لابن» والتحقيق والمكان', r[1][1]);
+    c.ok(/^الاعتصام\|الشاطبي/.test(r[1][2]), 'النسبة المفردة «الشاطبي» مؤلف لا عنوان', r[1][2]);
+    c.ok(r[2] === '9780199534166' && r[3] === '', 'ردمك يُتحقق من رقمه الأخير', r[2] + ' ' + r[3]);
+  } },
   { id: 'S07', ag: 's', su: 's', sev: 'P2', t: 'لوحة الفكرة تعرض قوتها ومعاييرها الثمانية ومسارها', run: async c => {
     qe('s', "__qa.reset('supervisor'); state.ideas.push(normIdea({title:'فكرة المختبر', checks:[{date:addDays(today(),-9),pct:50,sc:{prob:1,new:2,need:1,src:2,size:1,fit:2,scope:1,cap:2}},{date:today(),pct:78,sc:{prob:2,new:2,need:2,src:3,size:2,fit:3,scope:2,cap:2}}]})); state.ui.tab='ideas'; save(); render()"); await qsleep(150);
     c.step('لمس عنوان الفكرة في الخزانة'); qe('s', "document.querySelector('.idea .id-t').click()"); await qsleep(250);
@@ -9144,7 +9444,13 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') window.addEventListener('deviceorientation', e => { if (e.gamma == null || reduceMotion()) return; set(clamp(e.gamma / 35, -1, 1), clamp((e.beta - 45) / 35, -1, 1)); }, { passive: true });
 })();
 (function () {
-  const q = new URLSearchParams(location.search).get('do'); if (!q) return;
+  const SP = new URLSearchParams(location.search);
+  if (SP.has('sx') || SP.has('st') || SP.has('su')) {
+    const t = [SP.get('st'), SP.get('sx'), SP.get('su')].filter(Boolean).join('\n'); history.replaceState(null, '', location.pathname + location.hash);
+    if (state.onboarded && state.role === 'researcher' && t.trim()) setTimeout(() => A.srcAdd({ v: 'paste', text: t }), 400);
+    return;
+  }
+  const q = SP.get('do'); if (!q) return;
   history.replaceState(null, '', location.pathname + location.hash);
   if (!state.onboarded) return;
   if (state.role === 'supervisor') { if (q === 'report') setTimeout(() => A.receiveSheet(), 80); return; }
@@ -9153,8 +9459,9 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '6.9';
+  const V = '6.10';
   if (PREVIEW || LAB || state.seenVer === V) return;
+  if (state.role === 'supervisor' && state.seenVer === '6.9') { state.seenVer = V; saveQuiet(); return; }
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
     if (sheetStack.length) return;
@@ -9165,6 +9472,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
       ['book', 'صورة المطبوع', 'في نتيجة التحقق زر «صورة المطبوع»: صورة الصفحة من مصوّرة الطبعة نفسها في أرشيف الإنترنت، حيث رُبطت.'],
       ['notes', 'الحديث والعقيدة والمصطلحات', 'في «أدوات خزانة المعارف»: مواضع الحديث وأحكام المحدثين كما هي منسوبة إليهم، وأبواب المسألة العقدية بحسب المذاهب، وتعريف المصطلح والدراسات السابقة فيه.'],
     ] : [
+      ['plus', 'أضف مصادرك دفعة واحدة', 'في «مصادري» زر «أضف مصادر»: الصق قائمة مصادرك من Word كما هي، أو ارفع فصلًا فيستخرجها مَسار من قائمة المراجع والحواشي، أو ابحث عن الكتاب في خزانة المعارف، أو صوّر باركوده. وتراجع ما وُجد قبل حفظه.'],
       ['shield', 'النص القريب بفرق', 'إن سقطت من نقلك كلمة أو تغيّرت قال لك مَسار: «النص قريب، وفيه اختلاف عن لفظ الكتاب»، وميّز الكلمات المختلفة، وأبرز ما فيها من نفي أو استثناء أو شرط كسقوط «لا»، والحكم لك. ثم «اعتمد لفظ الكتاب» بلمسة، ولك التراجع.'],
       ['book', 'صورة المطبوع', 'في نتيجة التحقق زر «صورة المطبوع»: صورة الصفحة من مصوّرة الطبعة نفسها في أرشيف الإنترنت، حيث رُبطت، لتقابل نقلك بالمطبوع.'],
       ['notes', 'الحديث والعقيدة والمصطلحات', 'من بطاقة الخزانة في مِحَكّ: ابحث عن حديث فترى مواضعه وأحكام المحدثين كما هي منسوبة إليهم، وعن مسألة عقدية فترى أبوابها بحسب المذاهب، وعن مصطلح فترى تعريفه والدراسات السابقة فيه.'],

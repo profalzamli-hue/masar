@@ -39,6 +39,11 @@
     "standalone",
     "minimal-ui"
   ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": { "title": "st", "text": "sx", "url": "su" }
+  },
   "shortcuts": [
     {
       "name": "سجّل إنجازك",
