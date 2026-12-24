@@ -518,8 +518,9 @@ html.is-desk .jcard:hover .item-acts .btn.icon,html.is-desk .jcard .item-acts .b
 /* المشرف: «بانتظار كلمتك» عمود العمل، والنبض بجانبه */
 html.is-desk .suph{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:48px;align-items:start;padding-bottom:40px}
 html.is-desk .suph>.greet,html.is-desk .suph>.bead-wrap,html.is-desk .suph>.sv-wrap,html.is-desk .suph>.core-acts,html.is-desk .suph>.bl-empty,html.is-desk .suph>.sup-start{grid-column:2}
-html.is-desk .suph>.nh,html.is-desk .suph>.needs,html.is-desk .suph>.fruits{grid-column:1}
-html.is-desk .suph>.nh{grid-row:1;margin-top:0}
+html.is-desk .suph>.nh-today,html.is-desk .suph>.needs,html.is-desk .suph>.fruits{grid-column:1}
+html.is-desk .suph>.nh:not(.nh-today),html.is-desk .suph>.okpis,html.is-desk .suph>.ocal{grid-column:2}
+html.is-desk .suph>.nh-today{grid-row:1;margin-top:0}
 html.is-desk .suph>.needs{grid-row:2/span 3}
 html.is-desk .suph>.fruits{grid-row:5;align-self:start}
 html.is-desk .suph>.greet{grid-row:1/span 2;position:sticky;top:30px}
@@ -1524,6 +1525,59 @@ html.is-desk .mkov .sheet{width:min(960px,92vw);max-width:none}
 .kzj-ok{background:#E8F4EC;border-color:#A9D3B8;color:#1F6B43}.kzj-warn{background:#FBF3E2;border-color:#E2C98F;color:#8A6416}.kzj-miss{background:#F6EFEC;border-color:#DCCBC3;color:#7A4A3A}
 .kz-pend{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--paper)}.kz-pend .mk-list{margin-top:6px}
 .kz-det summary{cursor:pointer;color:var(--forest);font-weight:700;margin:6px 0}
+
+/* ===== مؤشر المشرف: اللوحة النقطية ===== */
+.sv-wrap.sv-wide{max-width:none}
+.svh{position:relative;display:grid;grid-template-columns:1fr minmax(0,440px) 1fr;align-items:center;gap:8px 18px;padding:22px 24px 16px;border-radius:28px;color:#F4F1E8;overflow:hidden;isolation:isolate;
+  background:radial-gradient(70% 80% at 50% 35%,rgba(86,170,170,.55) 0%,rgba(86,170,170,0) 60%),radial-gradient(60% 70% at 92% 100%,rgba(117,176,98,.55) 0%,rgba(117,176,98,0) 65%),radial-gradient(50% 60% at 4% 8%,rgba(201,168,102,.28) 0%,rgba(201,168,102,0) 60%),linear-gradient(160deg,#0F3229 0%,#17493E 45%,#0E2D35 100%);box-shadow:0 18px 40px -22px rgba(15,50,41,.65)}
+.svh::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.18) 50%,transparent 51%),radial-gradient(1px 1px at 70% 60%,rgba(255,255,255,.12) 50%,transparent 51%);background-size:38px 38px,52px 52px;opacity:.6}
+.svh-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.svh-side:last-child{align-items:flex-end;text-align:left}
+.svh-k small{display:block;font-size:12.5px;color:rgba(244,241,232,.78);font-weight:600;margin-bottom:2px}
+.svh-k b{display:block;font-size:clamp(34px,4.4vw,48px);font-weight:300;line-height:1.1;letter-spacing:-.5px;color:#fff}
+.svh-k b i{font-style:normal;font-size:.5em;opacity:.7;font-weight:400}
+.svh-k.sm b{font-size:22px;font-weight:400}
+.svh-chip{display:inline-block;margin-top:8px;font:inherit;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9)}
+.svh-chip.up{background:rgba(127,209,174,.18);border-color:rgba(127,209,174,.45);color:#C9F0DC}.svh-chip.down{background:rgba(240,160,138,.16);border-color:rgba(240,160,138,.45);color:#FFD9CC}
+.svh-chip.lnk{cursor:pointer}
+.svh-rel{display:flex;flex-wrap:wrap;gap:6px}
+.svh-rel button{font:inherit;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:rgba(255,255,255,.85);cursor:pointer}
+.svh-rel button[aria-pressed="true"]{background:#F4F1E8;color:#123F35;border-color:#F4F1E8}
+.svh-g{min-width:0;text-align:center}
+.svh-g svg{width:100%;height:auto;display:block;overflow:visible}
+.sd{fill:rgba(255,255,255,.2)}
+.sd.on{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.65));animation:sdOn .6s ease-out both;animation-delay:var(--d)}
+@keyframes sdOn{from{fill:rgba(255,255,255,.2);filter:none}}
+.svh-gl{fill:rgba(244,241,232,.82);font-size:14px;font-weight:600;text-anchor:middle}
+.svh-gp{fill:#fff;font-size:76px;font-weight:300;text-anchor:middle;letter-spacing:-2px}
+.svh-gu{font-size:34px;fill:rgba(255,255,255,.8)}
+.svh-gs{fill:rgba(244,241,232,.75);font-size:12.5px;text-anchor:middle}
+.svh-ge{fill:rgba(244,241,232,.6);font-size:11.5px;text-anchor:middle}
+.sl{stroke:rgba(15,50,41,.9);stroke-width:1.5}.sl.on{fill:#7FD1AE}.sl.amber{fill:#E9CE8E}.sl.off{fill:#CFC8B8}.sl.late{stroke:#F0A08A;stroke-width:2}
+.glamp.sel .sl{stroke:#fff;stroke-width:2.5}
+.svh-st{font-size:13px;font-weight:600;color:rgba(244,241,232,.88);margin-top:2px;line-height:1.7}
+.svh-st.gold{color:#F1DCA6}.svh-st.good{color:#C9F0DC}.svh-st.warm{color:#FFD2C2}
+.svh-key{margin-top:8px}
+.sv-wrap.sv-wide{container-type:inline-size}
+@container (max-width:660px){
+  .svh{grid-template-columns:1fr 1fr;padding:18px 16px 14px;border-radius:24px}
+  .svh-g{grid-column:1/-1;grid-row:1}
+  .svh-side{gap:12px}
+  .svh-side:last-child{align-items:flex-end}
+  .svh-k b{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){.sd.on{animation:none}}
+html.is-desk .suph.g-wide>.sv-wrap{grid-column:1/-1;grid-row:1}
+html.is-desk .suph.g-wide>.greet{grid-row:2;position:static}
+html.is-desk .suph.g-wide>.core-acts{grid-row:3}
+html.is-desk .suph.g-wide>.pulse{grid-column:2;grid-row:4}
+html.is-desk .suph.g-wide>.nh-off{grid-row:5}
+html.is-desk .suph.g-wide>.okpis{grid-row:6}
+html.is-desk .suph.g-wide>.nh-cal{grid-row:7}
+html.is-desk .suph.g-wide>.ocal{grid-row:8}
+html.is-desk .suph.g-wide>.nh-today{grid-row:2}
+html.is-desk .suph.g-wide>.needs{grid-row:3/span 5}
+html.is-desk .suph.g-wide>.fruits{grid-row:8}
 </style>
 </head>
 <body>
@@ -1607,7 +1661,7 @@ html.is-desk .mkov .sheet{width:min(960px,92vw);max-width:none}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.7';
+const APP_VERSION = '6.8';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -4628,7 +4682,7 @@ function officeCal(act, days) {
 }
 function officeCalHtml(act) {
   const L = officeCal(act, 14); if (!L.length) return '';
-  return `<h2 class="nh">تقويمك العلمي: أسبوعان</h2><div class="ocal">${L.slice(0, 10).map(x => `<button class="ocal-i" ${x.a}><span class="ocal-d">${esc(dueLabel(x.d))}</span><span class="ocal-t"><b>${esc(x.what)}</b><span>${esc(x.who)}</span></span></button>`).join('')}</div>`;
+  return `<h2 class="nh nh-cal">تقويمك العلمي: أسبوعان</h2><div class="ocal">${L.slice(0, 10).map(x => `<button class="ocal-i" ${x.a}><span class="ocal-d">${esc(dueLabel(x.d))}</span><span class="ocal-t"><b>${esc(x.what)}</b><span>${esc(x.who)}</span></span></button>`).join('')}</div>`;
 }
 
 function examNeeds() {
@@ -4895,23 +4949,46 @@ function supOrbit(act) {
     ${nodes}</svg>
     <div class="ob-key"><span><i class="k near"></i>قريب العهد</span><span><i class="k edge"></i>يقترب من حدّ الإيقاع</span><span><i class="k far"></i>طال الانقطاع</span><span><i class="k ring"></i>الحلقة: إنجازه</span>${act.some(x => x.rel === 'adv') ? '<span><i class="k advk"></i>إرشاد</span>' : ''}</div>`;
 }
-function supGauge(act) {
-  const n = act.length, N = 36, inR = act.filter(x => daysSince(lastContact(x)) <= rhythm()).length, p = n ? inR / n : 0, lit = Math.round(p * N);
-  const ticks = Array.from({ length: N }, (_, i) => { const f = i / (N - 1), [x1, y1] = gPt(f, 98), [x2, y2] = gPt(f, 112); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="gk${i < lit ? (p >= 1 ? ' on gold' : ' on') : ''}"/>`; }).join('');
-  const shown = act.slice(0, 12), L = shown.length;
-  const lamps = shown.map((x, j) => { const f = L === 1 ? .5 : j / (L - 1), [cx, cy] = gPt(f, 126), k = contactRatio(x), st = studentStatus(x); return `<g class="glamp" data-act="beadTap" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.studentName)}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" class="gl ${k <= .75 ? 'on' : k <= 1 ? 'amber' : ''}${newReport(x) ? ' fresh' : ''}"/>${st.k === 'late' ? `<circle cx="${(cx + 6).toFixed(1)}" cy="${(cy - 6).toFixed(1)}" r="2.6" class="g-em"/>` : ''}</g>`; }).join('');
-  const reg = act.map(x => ({ x, r: regInfo(x) })).filter(o => o.r && o.r.used < 100).sort((a, b) => b.r.used - a.r.used)[0];
+/* مؤشر المشرف: لوحة داكنة بعدّاد نقطي في وسطها، وأرقام الإشراف على جانبيها */
+function supProgDelta(L) {
+  const D = L.map(x => { const H = (x.reportHistory || []).filter(h => validIso(h.receivedAt) && daysSince(h.receivedAt) >= 28).sort((a, b) => dnum(b.receivedAt) - dnum(a.receivedAt))[0]; return H ? x.progress - num(H.pr) : null; }).filter(v => v != null);
+  return D.length ? D.reduce((a, b) => a + b, 0) / D.length : null;
+}
+function supGauge(actAll) {
+  const rel = state.ui.gRel || 'all', act = rel === 'all' ? actAll : actAll.filter(x => (x.rel === 'adv') === (rel === 'adv'));
+  const n = act.length, inR = act.filter(x => daysSince(lastContact(x)) <= rhythm()).length, p = n ? inR / n : 0;
+  /* العدّاد: خمسة صفوف من النقاط على نصف دائرة، يضيء منها ما يوافق النسبة، ابتداءً من اليمين */
+  const COLS = 34, ROWS = 5, cx = 200, cy = 196, R0 = 118, gap = 13, lit = Math.round(p * COLS);
+  let dots = '';
+  for (let r = 0; r < ROWS; r++) { const R = R0 + r * gap, cols = Math.round(COLS * (R / (R0 + 2 * gap))); for (let c = 0; c < cols; c++) { const f = cols === 1 ? 0 : c / (cols - 1), a = Math.PI * f, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a), on = f <= (lit / COLS) - 1e-9 || (lit === COLS); dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.1 + r * 0.25).toFixed(2)}" class="${on ? 'sd on' : 'sd'}" style="--d:${(f * .9).toFixed(2)}s"/>`; } }
+  /* طلابك على الحافة: نقطة لكل طالب، لونها من حاله، تُلمس فيظهر خبره */
+  const shown = act.slice().sort((a, b) => contactRatio(a) - contactRatio(b)).slice(0, 14), L = shown.length, RS = R0 + ROWS * gap + 14;
+  const lamps = shown.map((x, j) => { const f = L === 1 ? .5 : .04 + .92 * j / (L - 1), a = Math.PI * f, X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), k = contactRatio(x), st = studentStatus(x); return `<g class="glamp" data-act="beadTap" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.studentName)}: ${esc(st.label)}"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="11" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="5" class="sl ${k <= .75 ? 'on' : k <= 1 ? 'amber' : 'off'}${st.k === 'late' ? ' late' : ''}"/></g>`; }).join('');
+  const st = !n ? ['لا طلاب في هذا القسم', ''] : p >= 1 ? ['طلابك جميعًا على تواصل', 'gold'] : p >= .6 ? ['إيقاع إشرافي حسن', 'good'] : ['بعض طلابك ينتظر لقاءً', 'warm'];
   const due = act.filter(x => daysSince(lastContact(x)) <= rhythm()).map(x => ({ x, left: rhythm() - daysSince(lastContact(x)) })).sort((a, b) => a.left - b.left)[0];
-  const st = p >= 1 ? ['طلابك جميعًا على تواصل', 'gold'] : p >= .6 ? ['إيقاع إشرافي حسن', 'good'] : ['بعض طلابك ينتظر لقاءً', 'warm'];
-  return `<div class="core-gauge sv-gauge"><div class="gauge" aria-label="مؤشر الإشراف: ${ar(inR)} من ${ar(n)} على تواصل"><svg viewBox="0 0 300 246" aria-hidden="false">
-    <defs><filter id="gBloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <g class="g-ticks">${ticks}</g><g class="g-lamps">${lamps}</g>
-    <text x="150" y="132" class="g-pct">${ar(Math.round(p * 100))}٪</text>
-    <text x="150" y="158" class="g-sub">${ar(inR)} من ${ar(n)} على تواصل في ${cw(rhythm(), W.day)}</text>
-    <text x="150" y="182" class="g-st ${st[1]}">${st[0]}</text>
-    <text x="150" y="214" class="g-clock">${due ? `أقرب لقاء ينبغي: ${esc(due.x.studentName.replace(/\s*\(.*\)\s*/, ''))} خلال ${cw(Math.max(0, due.left), W.day)}` : reg ? `أطول مدة نظامية مستهلكة: ${esc(reg.x.studentName.replace(/\s*\(.*\)\s*/, ''))} ${pct(reg.r.used)}` : ''}</text>
-  </svg></div></div>
-  <div class="ob-key"><span><i class="k g-on"></i>لمبة مضيئة: على تواصل</span><span><i class="k g-am"></i>يقترب من الحد</span><span><i class="k g-off"></i>طال الانقطاع</span></div>`;
+  const nm = s => esc(s.studentName.replace(/\s*\(.*\)\s*/, '').split(' ').slice(0, 2).join(' '));
+  /* الأرقام الجانبية */
+  const avg = n ? act.reduce((a, x) => a + num(x.progress), 0) / n : 0, dl = supProgDelta(act);
+  const needs = act.map(x => ({ x, n: needOf(x) })).filter(o => o.n).sort((a, b) => a.n.w - b.n.w), late = act.filter(x => studentStatus(x).k === 'late').length;
+  const supN = actAll.filter(x => x.rel !== 'adv').length, advN = actAll.length - supN;
+  const chip = (txt, good) => `<span class="svh-chip ${good ? 'up' : 'down'}">${good ? '↗' : '↘'} ${txt}</span>`;
+  const relChips = advN && supN ? `<div class="svh-rel" role="group" aria-label="من تشمله الأرقام">${[['all', 'الكل', actAll.length], ['sup', 'إشراف', supN], ['adv', 'إرشاد', advN]].map(([k, l, c]) => `<button data-act="gRel" data-v="${k}" aria-pressed="${rel === k}">${l} ${ar(c)}</button>`).join('')}</div>` : '';
+  const kA = `<div class="svh-k"><small>متوسط الإنجاز</small><b>${ar(Math.round(avg))}<i>٪</i></b>${dl != null && Math.round(dl) !== 0 ? chip(`${ar(Math.abs(Math.round(dl)))}٪ خلال شهر`, dl > 0) : `<span class="svh-chip">${n ? 'يظهر التغير بعد شهر من التقارير' : '—'}</span>`}</div>`;
+  const kB = `<div class="svh-k"><small>ينتظرون كلمتك</small><b>${ar(needs.length)}</b>${needs[0] ? `<button class="svh-chip lnk" data-act="brief" data-id="${needs[0].x.id}">أولهم: ${nm(needs[0].x)}</button>` : '<span class="svh-chip up">لا أحد ينتظرك</span>'}</div>`;
+  const kC = `<div class="svh-k sm"><small>الإيقاع المتفق عليه</small><b>${cw(rhythm(), W.day)}</b></div>`;
+  const kD = `<div class="svh-k sm"><small>رسائل متعثرة</small><b>${ar(late)}<i> من ${ar(n)}</i></b></div>`;
+  const gauge = `<div class="svh-g"><svg viewBox="0 0 400 236" role="img" aria-label="على تواصل: ${ar(inR)} من ${ar(n)}">${dots}<g>${lamps}</g>
+      <text x="${cx}" y="${cy - 82}" class="svh-gl">على تواصل</text>
+      <text x="${cx}" y="${cy - 14}" class="svh-gp">${ar(Math.round(p * 100))}<tspan class="svh-gu" dx="4">٪</tspan></text>
+      <text x="${cx}" y="${cy + 18}" class="svh-gs">${ar(inR)} من ${ar(n)} في ${cw(rhythm(), W.day)}</text>
+      <text x="${cx + R0 + 2 * gap}" y="${cy + 30}" class="svh-ge">انقطاع</text><text x="${cx - R0 - 2 * gap}" y="${cy + 30}" class="svh-ge">تواصل تام</text></svg>
+    <div class="svh-st ${st[1]}">${st[0]}${due ? ` · أقرب لقاء ينبغي: ${nm(due.x)} خلال ${cw(Math.max(0, due.left), W.day)}` : ''}</div></div>`;
+  return `<div class="svh" aria-label="مؤشر الإشراف">
+    <div class="svh-side">${kA}${relChips}${kC}</div>
+    ${gauge}
+    <div class="svh-side">${kB}${kD}</div>
+  </div>
+  <div class="ob-key svh-key"><span><i class="k g-on"></i>على تواصل</span><span><i class="k g-am"></i>يقترب من الحد</span><span><i class="k g-off"></i>طال الانقطاع</span><span>المس نقطة الطالب لخبره</span></div>`;
 }
 /* ===================== المشرف: مسارك الإشرافي ===================== */
 const rhythm = () => Math.max(7, num(state.settings.supRhythm) || 30);
@@ -4964,16 +5041,16 @@ function viewSupHome() {
   const top = needs[0]?.n || null;
   const sk = top ? top.k : fruits.length ? 'progress' : weekPhase() || (inR === act.length ? 'allgood' : allNeeds.length ? '' : 'quiet');
   const supMsg = sk ? phrase('sup', 'st', sk) : phrase('sup', 'ask', periodNow());
-  return `<section class="suph">
+  return `<section class="suph${(state.ui.supView || 'gauge') === 'gauge' ? ' g-wide' : ''}">
     <div class="greet"><h1>${cpGreet('sup')}</h1><p>${supMsg}</p></div>
-    <div class="sv-wrap">${state.ui.supView === 'gauge' ? supGauge(act) : supOrbit(act)}<div class="bead-tip" id="beadTip" aria-live="polite"></div>
-      <div class="core-sw" role="group" aria-label="طريقة العرض">${[['orbit', 'المدار'], ['gauge', 'المؤشر']].map(([k, l]) => `<button data-act="supView" data-v="${k}" aria-pressed="${(state.ui.supView || 'orbit') === k}">${l}</button>`).join('')}</div></div>
+    <div class="sv-wrap${(state.ui.supView || 'gauge') === 'gauge' ? ' sv-wide' : ''}">${(state.ui.supView || 'gauge') === 'gauge' ? supGauge(act) : supOrbit(act)}<div class="bead-tip" id="beadTip" aria-live="polite"></div>
+      <div class="core-sw" role="group" aria-label="طريقة العرض">${[['orbit', 'المدار'], ['gauge', 'المؤشر']].map(([k, l]) => `<button data-act="supView" data-v="${k}" aria-pressed="${(state.ui.supView || 'gauge') === k}">${l}</button>`).join('')}</div></div>
     <div class="core-acts"><button class="tpill" data-act="receiveSheet">${ic('inbox', 'sm')} استقبل تقريرًا</button><button class="tpill soft" data-act="allStudents">كل الطلاب <span class="n">${ar(act.length)}</span></button></div>
     ${weekPulse(act)}
-    <h2 class="nh">ما يحتاج انتباهك اليوم</h2>
+    <h2 class="nh nh-today">ما يحتاج انتباهك اليوم</h2>
     <div class="needs">${EN}${EN && !needs.length ? '' : cards}</div>
     ${fruits.length ? `<div class="fruits"><div class="fr-h">ثمرة الغرس</div>${fruits.map(o => `<div class="fr"><span>تقدّم <b>${esc(o.x.studentName)}</b> ${ar(o.dl)}٪ في تقريره الأخير</span><button class="linkbtn" data-act="blessStudent" data-id="${o.x.id}">بارك الله في جهده ←</button></div>`).join('')}</div>` : ''}
-    <h2 class="nh">مكتبك في نظرة</h2>${officeSummary(act)}${officeCalHtml(act)}
+    <h2 class="nh nh-off">مكتبك في نظرة</h2>${officeSummary(act)}${officeCalHtml(act)}
   </section>`;
 }
 function viewStudents() {
@@ -6415,6 +6492,7 @@ const A = {
     $('[data-hv]', ov).onclick = () => { const f = val('hvF'), t_ = val('hvT'); if (!validIso(f) || !validIso(t_)) return toast('اختر تاريخين صحيحين'); closeSheet(); harvestPrint(f, t_, $('#hvC').checked); };
   },
   supView(d) { state.ui.supView = d.v; save(); haptic(); vt(render); },
+  gRel(d) { state.ui.gRel = d.v; save(); haptic(); render(); },
   ideaF(d) { state.ui.ideaF = d.v; save(); render(); },
   ideaNew() { openSheet('فكرة جديدة في الخزانة', ideaForm(null), `<button class="btn primary" data-act="ideaSave">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
   ideaEdit(d) { const x = state.ideas.find(i => i.id === d.id); if (!x) return; openSheet('تعديل الفكرة', ideaForm(x), `<button class="btn primary" data-act="ideaSave" data-id="${x.id}">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
@@ -8861,7 +8939,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '6.7';
+  const V = '6.8';
   if (PREVIEW || LAB || state.seenVer === V) return;
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
@@ -8869,10 +8947,10 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
     state.seenVer = V; saveQuiet();
     const r = state.role === 'researcher' && activeProject();
     const li = (state.role === 'supervisor' ? [
+      ['chart', 'مؤشر الإشراف الجديد', 'لوحة واحدة في أعلى الرئيسة: نسبة طلابك على تواصل في عدّاد نقطي، وحولها متوسط إنجازهم وتغيّره خلال شهر، ومن ينتظر كلمتك، والرسائل المتعثرة. والمس نقطة أي طالب لخبره.'],
       ['shield', 'افحص نقول طلابك في الخزانة', 'في صفحة كل طالب وفي ملف كل مناقشة: الصق نقلًا، أو ارفع فصلًا بصيغة Word، فيستخرج مَسار النقول وحواشيها ويفحصها دفعة واحدة. ولا يُحفظ من الفصل شيء.'],
       ['book', 'خزانة المعارف في تقرير طالبك', 'يصلك مع سلامة نقوله عدد ما تحققت منه الخزانة بلفظه، وما وُجد بموضع أو طبعة أخرى، وما لم يوجد بلفظه، أرقامًا بلا نصوص.'],
       ['check', 'أسئلتك الثلاثة عن كل طالب', 'المتابعة: هل يتقدم وفق خطته ومدته؟ والتقويم: هل يرتقي منجزه، وما اعتمدتَه من مباحثه؟ والتدخل: أين تتدخل، ومتى، وكيف.'],
-      ['cap', 'المناقشات', 'ملف سري لكل أطروحة تناقشها: خطة قراءة حتى موعدها، وملاحظات بوجهاتها، ومصفوفة تقويم، وأسئلة وجلسة مباشرة، وتقارير وورد.']
     ] : [
       ['book', 'التحقق من خزانة المعارف وحده', 'وافق مرة واحدة، فيربط مَسار مصادرك بكتبها في الخزانة، ويتحقق من كل نقل حرفي عند حفظه، وتظهر علامته على بطاقة الجذاذة. وإن نسيت الصفحة أكملها لك بلمسة.'],
       ['notes', 'من النص إلى الجذاذة، وفحص الفصل', 'الصق نصًا لا تعرف مصدره فتجده الخزانة وتنشئ جذاذته بمصدره وموضعه. وارفع فصلًا من رسالتك بصيغة Word لتفحص نقوله كلها.'],
