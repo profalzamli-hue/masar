@@ -1539,9 +1539,9 @@ html.is-desk .mkov .sheet{width:min(960px,92vw);max-width:none}
 .svh-k.sm b{font-size:22px;font-weight:400}
 .svh-chip{display:inline-block;margin-top:8px;font:inherit;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9)}
 .svh-chip.up{background:rgba(127,209,174,.18);border-color:rgba(127,209,174,.45);color:#C9F0DC}.svh-chip.down{background:rgba(240,160,138,.16);border-color:rgba(240,160,138,.45);color:#FFD9CC}
-.svh-chip.lnk{cursor:pointer}
+.svh-chip.lnk{cursor:pointer;min-height:32px;padding:5px 12px}
 .svh-rel{display:flex;flex-wrap:wrap;gap:6px}
-.svh-rel button{font:inherit;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:rgba(255,255,255,.85);cursor:pointer}
+.svh-rel button{font:inherit;font-size:12.5px;font-weight:700;min-height:36px;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:rgba(255,255,255,.85);cursor:pointer}
 .svh-rel button[aria-pressed="true"]{background:#F4F1E8;color:#123F35;border-color:#F4F1E8}
 .svh-g{min-width:0;text-align:center}
 .svh-g svg{width:100%;height:auto;display:block;overflow:visible}
@@ -1558,10 +1558,15 @@ html.is-desk .mkov .sheet{width:min(960px,92vw);max-width:none}
 .svh-st{font-size:13px;font-weight:600;color:rgba(244,241,232,.88);margin-top:2px;line-height:1.7}
 .svh-st.gold{color:#F1DCA6}.svh-st.good{color:#C9F0DC}.svh-st.warm{color:#FFD2C2}
 .svh-key{margin-top:8px}
-.sv-wrap.sv-wide{container-type:inline-size}
+.sv-wrap.sv-wide{container-type:inline-size;width:100%;margin-inline:0;justify-self:stretch}
+@container (max-width:460px){
+  .svh-gl{font-size:19px}.svh-gs{font-size:17px}.svh-ge{font-size:15px}.svh-gp{font-size:82px}
+  .svh-st{font-size:13.5px}
+}
 @container (max-width:660px){
   .svh{grid-template-columns:1fr 1fr;padding:18px 16px 14px;border-radius:24px}
-  .svh-g{grid-column:1/-1;grid-row:1}
+  .svh-g{grid-column:1/-1;grid-row:1;width:100%;max-width:440px;justify-self:center}
+  .svh-side{align-self:start}
   .svh-side{gap:12px}
   .svh-side:last-child{align-items:flex-end}
   .svh-k b{font-size:34px}
@@ -1592,7 +1597,7 @@ html.is-desk .suph.g-wide>.fruits{grid-row:8}
 .sl.today{stroke:#F1DCA6;stroke-width:2}
 @container (max-width:660px){
   .rsp{grid-template-columns:1fr 1fr;padding:18px 16px 14px;border-radius:24px}
-  .rsp .svh-g{grid-column:1/-1;grid-row:1}
+  .rsp .svh-g{grid-column:1/-1;grid-row:1;width:100%;max-width:440px;justify-self:center}
   .rsp .svh-side{gap:12px}
   .rsp .svh-k b{font-size:34px}
 }
@@ -2928,7 +2933,7 @@ function rsPanel(c, aria) {
   const RS = R0 + ROWS * gap + 14, D = 14;
   const days = Array.from({ length: D }, (_, j) => { const iso = addDays(today(), -(D - 1 - j)), L = dayLog(p, iso), w = sum(L, e => num(e.written)), rd = sum(L, e => num(e.read)); return { iso, w, rd }; });
   const dq = Math.max(1, c.quotaW || 1);
-  const lamps = days.map((d, j) => { const f = .04 + .92 * j / (D - 1), a = Math.PI * f, X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), cls = d.w >= dq ? 'on' : d.w > 0 || d.rd > 0 ? 'amber' : 'off'; return `<g class="rlamp" data-act="rsDay" data-d="${d.iso}" data-w="${d.w}" data-r="${d.rd}" role="button" tabindex="0" aria-label="${fmtShort(d.iso)}: ${ar(d.w)} صفحة"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="11" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${d.iso === today() ? 6 : 5}" class="sl ${cls}${d.iso === today() ? ' today' : ''}"/></g>`; }).join('');
+  const lamps = days.map((d, j) => { const f = .04 + .92 * j / (D - 1), a = Math.PI * f, X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), cls = d.w >= dq ? 'on' : d.w > 0 || d.rd > 0 ? 'amber' : 'off'; return `<g class="rlamp" data-act="rsDay" data-d="${d.iso}" data-w="${d.w}" data-r="${d.rd}" role="button" tabindex="0" aria-label="${fmtShort(d.iso)}: ${ar(d.w)} صفحة"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="21" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${d.iso === today() ? 7 : 6}" class="sl ${cls}${d.iso === today() ? ' today' : ''}"/></g>`; }).join('');
   const month = sum(p.log.filter(e => validIso(e.date) && daysSince(e.date) < 30), e => num(e.written));
   const stk = streak(p), S = MKOK() ? mkStats(p) : null;
   const mid = !q ? (done ? 'أتممت وردك' : 'لا ورد اليوم') : done >= q ? 'أتممت ورد اليوم' : `بقي ${cw(q - done, W.page)}`;
@@ -5018,7 +5023,7 @@ function supGauge(actAll) {
   for (let r = 0; r < ROWS; r++) { const R = R0 + r * gap, cols = Math.round(COLS * (R / (R0 + 2 * gap))); for (let c = 0; c < cols; c++) { const f = cols === 1 ? 0 : c / (cols - 1), a = Math.PI * f, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a), on = f <= (lit / COLS) - 1e-9 || (lit === COLS); dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.1 + r * 0.25).toFixed(2)}" class="${on ? 'sd on' : 'sd'}" style="--d:${(f * .9).toFixed(2)}s"/>`; } }
   /* طلابك على الحافة: نقطة لكل طالب، لونها من حاله، تُلمس فيظهر خبره */
   const shown = act.slice().sort((a, b) => contactRatio(a) - contactRatio(b)).slice(0, 14), L = shown.length, RS = R0 + ROWS * gap + 14;
-  const lamps = shown.map((x, j) => { const f = L === 1 ? .5 : .04 + .92 * j / (L - 1), a = Math.PI * f, X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), k = contactRatio(x), st = studentStatus(x); return `<g class="glamp" data-act="beadTap" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.studentName)}: ${esc(st.label)}"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="11" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="5" class="sl ${k <= .75 ? 'on' : k <= 1 ? 'amber' : 'off'}${st.k === 'late' ? ' late' : ''}"/></g>`; }).join('');
+  const lamps = shown.map((x, j) => { const f = L === 1 ? .5 : .04 + .92 * j / (L - 1), a = Math.PI * f, X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), k = contactRatio(x), st = studentStatus(x); return `<g class="glamp" data-act="beadTap" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.studentName)}: ${esc(st.label)}"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="21" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="6" class="sl ${k <= .75 ? 'on' : k <= 1 ? 'amber' : 'off'}${st.k === 'late' ? ' late' : ''}"/></g>`; }).join('');
   const st = !n ? ['لا طلاب في هذا القسم', ''] : p >= 1 ? ['طلابك جميعًا على تواصل', 'gold'] : p >= .6 ? ['إيقاع إشرافي حسن', 'good'] : ['بعض طلابك ينتظر لقاءً', 'warm'];
   const due = act.filter(x => daysSince(lastContact(x)) <= rhythm()).map(x => ({ x, left: rhythm() - daysSince(lastContact(x)) })).sort((a, b) => a.left - b.left)[0];
   const nm = s => esc(s.studentName.replace(/\s*\(.*\)\s*/, '').split(' ').slice(0, 2).join(' '));
