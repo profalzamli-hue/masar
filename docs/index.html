@@ -1515,6 +1515,11 @@ html.is-desk .mkov .sheet{width:min(960px,92vw);max-width:none}
 .xl-a{background:rgba(255,255,255,.06);color:#F3EFE6;border-color:rgba(255,255,255,.15)}
 .xl-b{display:flex;flex-wrap:wrap;gap:8px}.xl-b .btn.soft{background:rgba(255,255,255,.08);color:#F3EFE6}
 .xl-n{font-size:13px;color:#8E9A93;border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
+.kz{border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-top:12px;background:var(--paper)}
+.kz-ok{border-color:#9CC9AE;background:#F1F8F3}.kz-warn{border-color:#E2C98F;background:#FBF6EA}.kz-miss{border-color:#D9C9C0}
+.kz-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.kz-h b{font-size:15px}.kz-h span{font-size:12px;color:var(--muted)}
+.kz p{margin:6px 0;font-size:13.5px;line-height:1.8}.kz-c{color:var(--ink2);font-weight:600}.kz-x{color:var(--ink2)}.kz-w{color:var(--gold-ink);font-weight:700}
+.kz-card{padding:14px}
 </style>
 </head>
 <body>
@@ -1598,7 +1603,7 @@ html.is-desk .mkov .sheet{width:min(960px,92vw);max-width:none}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.5';
+const APP_VERSION = '6.6';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1788,7 +1793,7 @@ const STAGE_WEIGHTS = [0.15, 0.2, 0.4, 0.15, 0.1];
 
 function freshState() {
   return {
-    version: 3, theme: 'auto', font: 'n', role: null, onboarded: false, mk: { docs: [], hist: [], log: [] }, exams: [],
+    version: 3, theme: 'auto', font: 'n', role: null, onboarded: false, mk: { docs: [], hist: [], log: [], kz: { ok: '', books: {} } }, exams: [],
     deviceId: uid('dev'),
     profile: { name: '', role: '' },
     settings: { alertDays: 14, alertPct: 75, warnDays: 7, durations: { master: null, phd: null }, lastBackupAt: null, backupNudgeAt: null, folderBackupAt: null, tpl: null, drive: {} },
@@ -1815,7 +1820,7 @@ function normProject(p) {
     reportAt: validIso(p.reportAt) ? p.reportAt : '',
     obstacles: (p.obstacles || []).map(normObs),
     chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ', voice: normVoice(c.voice) })),
-    juthadat: (p.juthadat || []).map(j => ({ id: j.id || uid('j'), category: CATS.includes(j.category) ? j.category : 'نقل حرفي', text: String(j.text || ''), source: String(j.source || ''), sourceId: j.sourceId || '', location: String(j.location || ''), chapterIds: Array.isArray(j.chapterIds) ? j.chapterIds.filter(Boolean) : (j.chapterId ? [j.chapterId] : []), createdAt: j.createdAt || Date.now(), voice: normVoice(j.voice), note: String(j.note || ''), mk: mkNorm(j.mk) })),
+    juthadat: (p.juthadat || []).map(j => ({ id: j.id || uid('j'), category: CATS.includes(j.category) ? j.category : 'نقل حرفي', text: String(j.text || ''), source: String(j.source || ''), sourceId: j.sourceId || '', location: String(j.location || ''), chapterIds: Array.isArray(j.chapterIds) ? j.chapterIds.filter(Boolean) : (j.chapterId ? [j.chapterId] : []), createdAt: j.createdAt || Date.now(), voice: normVoice(j.voice), note: String(j.note || ''), mk: mkNorm(j.mk), kz: kzNorm(j.kz) })),
     evals: Array.isArray(p.evals) ? p.evals.slice(-60) : [], share: p.share && p.share.fileId ? p.share : null,
     ease: p.ease && validIso(p.ease.until) ? { until: p.ease.until, f: clamp(num(p.ease.f) || .6, .3, 1), from: validIso(p.ease.from) ? p.ease.from : '' } : null,
     aiOut: p.aiOut && typeof p.aiOut === 'object' ? p.aiOut : {},
@@ -3993,7 +3998,104 @@ const mkFresh = j => j.mk && j.mk.h === mkHash(j);
 const mkOkCodes = j => { const c = j.mk.c; return j.category === 'تلخيص' ? c.length > 0 && c.every(x => ['V01', 'V02', 'V12'].includes(x)) : MIHAK.isMatch(c); };
 const mkReview = j => j.category === 'تلخيص' ? MIHAK.needsReview(j.mk.c.filter(x => x !== 'V12')) : MIHAK.needsReview(j.mk.c);
 function mkNorm(m) { if (!m || typeof m !== 'object') return null; return { at: num(m.at), h: String(m.h || ''), c: Array.isArray(m.c) ? m.c.filter(x => /^V\d\d$/.test(x)).slice(0, 8) : [], s: clamp(num(m.s), 0, 100), l: String(m.l || '').slice(0, 40), f: String(m.f || '').slice(0, 40), t: String(m.t || '').slice(0, 120), x: String(m.x || '').slice(0, 600), d: String(m.d || '').slice(0, 40), dec: ['fixed', 'kept', 'dismissed'].includes(m.dec) ? m.dec : '', why: String(m.why || '').slice(0, 200), by: m.by === 's' ? 's' : '' }; }
-function mkNormState(m) { m = m && typeof m === 'object' ? m : {}; return { docs: (Array.isArray(m.docs) ? m.docs : []).filter(d => d && d.id).map(d => ({ id: String(d.id), srcId: String(d.srcId || ''), title: String(d.title || '').slice(0, 200), edition: String(d.edition || '').slice(0, 120), pages: num(d.pages), words: num(d.words), maxPage: num(d.maxPage), at: num(d.at) || Date.now(), dev: String(d.dev || '') })), log: (Array.isArray(m.log) ? m.log : []).slice(-100).map(x => ({ at: num(x.at), n: num(x.n), from: String(x.from || '').slice(0, 600), to: String(x.to || '').slice(0, 600), lf: String(x.lf || '').slice(0, 40), lt: String(x.lt || '').slice(0, 40) })), hist: (Array.isArray(m.hist) ? m.hist : []).slice(-40).map(h => ({ id: String(h.id || uid('mh')), at: num(h.at), q: String(h.q || '').slice(0, 300), loc: String(h.loc || '').slice(0, 40), src: String(h.src || '').slice(0, 160), c: Array.isArray(h.c) ? h.c.slice(0, 8) : [] })) }; }
+function mkNormState(m) { m = m && typeof m === 'object' ? m : {}; return { docs: (Array.isArray(m.docs) ? m.docs : []).filter(d => d && d.id).map(d => ({ id: String(d.id), srcId: String(d.srcId || ''), title: String(d.title || '').slice(0, 200), edition: String(d.edition || '').slice(0, 120), pages: num(d.pages), words: num(d.words), maxPage: num(d.maxPage), at: num(d.at) || Date.now(), dev: String(d.dev || '') })), log: (Array.isArray(m.log) ? m.log : []).slice(-100).map(x => ({ at: num(x.at), n: num(x.n), from: String(x.from || '').slice(0, 600), to: String(x.to || '').slice(0, 600), lf: String(x.lf || '').slice(0, 40), lt: String(x.lt || '').slice(0, 40) })), hist: (Array.isArray(m.hist) ? m.hist : []).slice(-40).map(h => ({ id: String(h.id || uid('mh')), at: num(h.at), q: String(h.q || '').slice(0, 300), loc: String(h.loc || '').slice(0, 40), src: String(h.src || '').slice(0, 160), c: Array.isArray(h.c) ? h.c.slice(0, 8) : [] })), kz: { ok: m.kz && validIso(m.kz.ok) ? m.kz.ok : '', books: m.kz && m.kz.books && typeof m.kz.books === 'object' ? Object.fromEntries(Object.entries(m.kz.books).filter(([k, v]) => v && num(v.id) > 0).map(([k, v]) => [k, { id: num(v.id), title: String(v.title || '').slice(0, 200), author: String(v.author || '').slice(0, 120) }])) : {} } }; }
+
+/* ---------- خزانة المعارف: التحقق عبر خادم مَسار الوسيط ----------
+ * لا يُرسل إلا رقم الكتاب في الخزانة والموضع ونص النقل، بعد موافقة الباحث.
+ * ورقم الجهاز المجهول يبقى عند خادم مَسار (مُجزّأً) لحدّ الاستعمال اليومي، ولا يصل إلى الخزانة.
+ */
+const KZ_SITE = 'https://khizanat-almaarif.com';
+const KZ_OK = ['مطابق', 'مطابق (عابر للصفحة)'];
+function kzNorm(k) {
+  if (!k || typeof k !== 'object' || !k.st) return null;
+  const s = v => String(v == null ? '' : v);
+  return { at: num(k.at), h: s(k.h), st: s(k.st).slice(0, 40), book: s(k.book).slice(0, 200), bid: num(k.bid), loc: s(k.loc).slice(0, 40), cite: s(k.cite).slice(0, 300), ex: s(k.ex).slice(0, 1500), before: s(k.before).slice(0, 300), cont: s(k.cont).slice(0, 300), alert: s(k.alert).slice(0, 200), fn: !!k.fn, endp: !!k.endp, note: s(k.note).slice(0, 300), close: s(k.close).slice(0, 600) };
+}
+const kzDev = () => { let v = ''; try { v = localStorage.getItem('masar_kzdev') || ''; if (!v) { v = uid('d') + uid('k'); localStorage.setItem('masar_kzdev', v); } } catch (e) { v = 'nodev'; } return v; };
+async function kzCall(op, body) {
+  if (!HQ.url) throw new Error('nourl');
+  const r = await fetch(HQ.url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ t: 'khz', op, dev: kzDev() }, body)) }).then(x => x.json());
+  if (!r || !r.ok) { const e = new Error((r && r.err) || 'khz'); e.why = r && r.why; throw e; }
+  return r.data;
+}
+function kzErrMsg(e) {
+  const m = e && e.message;
+  return m === 'limit' ? (e.why === 'dev' ? 'بلغت حدّ التحقق اليومي على هذا الجهاز، ويتجدد غدًا' : 'بلغت الخدمة حدّها اليومي، وتتجدد غدًا')
+    : m === 'nokey' || m === 'key' ? 'خدمة الخزانة لم تُفعَّل في خادم مَسار بعد'
+    : m === 'nourl' ? 'لا يتوفر الاتصال بخادم مَسار هنا'
+    : 'تعذّر الاتصال بالخزانة الآن، فحاول بعد قليل';
+}
+const kzSrcKey = j => j.sourceId || (j.source || '').trim();
+function kzBookOf(j) { const k = kzSrcKey(j); return k ? (state.mk.kz.books || {})[k] || null : null; }
+const kzFresh = j => j.kz && j.kz.h === mkHash(j) + '|' + (kzBookOf(j) || {}).id;
+function kzCand(p) { return p.juthadat.filter(j => j.category === 'نقل حرفي' && plainInline(j.text).trim().length >= 8 && kzSrcKey(j)); }
+function kzStats(p) {
+  const C = kzCand(p), linked = C.filter(j => kzBookOf(j)), done = linked.filter(kzFresh);
+  const by = k => done.filter(j => k(j.kz.st));
+  return { C, linked, done, todo: linked.filter(j => !kzFresh(j)), ok: by(s => KZ_OK.includes(s)), moved: by(s => /موضع آخر|طبعة أخرى/.test(s)), miss: by(s => s === 'غير مطابق'), srcs: [...new Set(C.filter(j => !kzBookOf(j)).map(kzSrcKey))] };
+}
+function kzSrcTitle(k) { const s = state.sources.find(x => x.id === k); return s ? s.title : k; }
+function kzStoreRes(j, x) {
+  const t = x['توثيق'] || {};
+  j.kz = kzNorm({ at: Date.now(), h: mkHash(j) + '|' + (kzBookOf(j) || {}).id, st: x.status, book: x.book, bid: x.book_id, loc: x.location || (x.closest || {}).location || '', cite: t['العزو'] || '', ex: x.exact_text || '', before: x.context_before || '', cont: x.sentence_continues || '', alert: x.continuation_alert ? (typeof x.continuation_alert === 'string' ? x.continuation_alert : 'قد يتغير المعنى بما بعد نقلك') : '', fn: !!x.in_footnote, endp: !!x.ends_at_page_end, note: x.note || '', close: (x.closest && (x.closest.page_text || x.closest.text)) || '' });
+}
+async function kzVerify(L) {
+  let n = 0;
+  for (let i = 0; i < L.length; i += 40) {
+    const part = L.slice(i, i + 40);
+    const data = await kzCall('verify', { quotes: part.map(j => ({ book_id: kzBookOf(j).id, location: (j.location || '').trim(), text: plainInline(j.text).trim() })) });
+    (data.results || []).forEach(x => { const j = part[num(x.n) - 1]; if (j) { kzStoreRes(j, x); n++; } });
+  }
+  save(); return n;
+}
+function kzVerdict(k) {
+  if (KZ_OK.includes(k.st)) return { cls: 'ok', t: 'تم التحقق من خزانة المعارف', d: k.st === 'مطابق (عابر للصفحة)' ? 'النص بلفظه، ويمتد إلى الصفحة التالية' : 'النص بلفظه في الموضع الذي ذكرته' };
+  if (/موضع آخر/.test(k.st)) return { cls: 'warn', t: 'النص صحيح، في موضع آخر من الكتاب', d: `وُجد في ${k.loc || 'موضع آخر'}، فراجع إحالتك` };
+  if (/طبعة أخرى/.test(k.st)) return { cls: 'warn', t: 'النص صحيح، في طبعة أخرى', d: `وُجد في ${[k.book, k.loc].filter(Boolean).join('، ')}، فراجع الطبعة التي تحيل إليها` };
+  if (k.st === 'غير مطابق') return { cls: 'miss', t: 'لم يوجد بلفظه في الكتاب المذكور عند الخزانة', d: 'وليس هذا حكمًا ببطلان النقل: قد يكون في طبعة لم تُرفع، أو منقولًا بتصرف. قابله بالمطبوع.' };
+  return { cls: '', t: k.st, d: '' };
+}
+function kzBlock(j) {
+  const k = j && j.kz; if (!k || !kzFresh(j)) return '';
+  const V = kzVerdict(k);
+  return `<div class="kz kz-${V.cls}"><div class="kz-h"><b>${esc(V.t)}</b><span>${fmtShort(isoOf(new Date(k.at)))}</span></div><p>${esc(V.d)}</p>
+    ${k.cite ? `<p class="kz-c">${esc(k.cite)}</p>` : ''}
+    ${k.fn ? '<p class="kz-w">النص في حاشية المحقق، لا في كلام المؤلف.</p>' : ''}
+    ${k.before ? `<p class="kz-x">قبله: «${esc(k.before)}»</p>` : ''}
+    ${k.cont ? `<p class="kz-${k.alert ? 'w' : 'x'}">${k.alert ? esc(k.alert) + ': ' : 'بعده: '}«${esc(k.cont)}»</p>` : ''}
+    ${k.ex && !KZ_OK.includes(k.st) ? `<p class="kz-x">لفظه في الكتاب: «${esc(k.ex)}»</p>` : ''}
+    ${k.close ? `<p class="kz-x">أقرب نص في الصفحة: «${esc(k.close.slice(0, 300))}»</p>` : ''}
+    <div class="row" style="gap:8px;flex-wrap:wrap">${/موضع آخر/.test(k.st) && k.loc ? `<button class="btn soft sm" data-act="kzUseLoc" data-id="${j.id}">اعتمد ${esc(k.loc)}</button>` : ''}${k.ex ? `<button class="btn soft sm" data-act="kzCopy" data-id="${j.id}">${ic('copy', 'sm')} انسخ لفظه</button>` : ''}<a class="linkbtn" href="${KZ_SITE}" target="_blank" rel="noopener">خزانة المعارف</a></div>
+    <p class="xs muted" style="margin:6px 0 0">نتيجة التحقق معينة لك، ولا تغني عن مراجعة المطبوع.</p></div>`;
+}
+function kzJBtn(j) {
+  if (!j || j.category !== 'نقل حرفي' || !kzSrcKey(j)) return '';
+  const b = kzBookOf(j);
+  return b ? `<button class="btn soft" data-act="kzOne" data-id="${j.id}">${ic('shield', 'sm')} ${kzFresh(j) ? 'أعد التحقق في الخزانة' : 'تحقق في خزانة المعارف'}</button>` : `<button class="btn soft" data-act="kzLink" data-k="${esc(kzSrcKey(j))}" data-id="${j.id}">${ic('book', 'sm')} اربط المصدر بكتاب في الخزانة</button>`;
+}
+function kzCard(p) {
+  if (!HQ.url) return '';
+  const K = kzStats(p), on = !!state.mk.kz.ok;
+  if (!K.C.length) return '';
+  if (!on) return `<div class="dc kz-card"><div class="between"><b>التحقق من خزانة المعارف</b><span class="xs muted">تجربة</span></div><p class="small" style="margin:6px 0 10px">قابل نقولك بنصوص الخزانة مباشرة، بلا رفع نصوص المصادر. تختار لكل مصدر كتابه في الخزانة مرة واحدة.</p><button class="btn primary" data-act="kzConsent">فعّل التحقق من الخزانة</button></div>`;
+  const row = j => { const V = kzVerdict(j.kz); return `<button class="mk-row" data-act="mkCmp" data-id="${j.id}"><span class="mk-n">${ar(jNum(p, j))}</span><span class="mk-t"><b>${esc(V.t)}</b><span>${esc(citeOf(j))}</span></span></button>`; };
+  const bad = K.moved.concat(K.miss);
+  return `<div class="dc kz-card"><div class="between"><b>التحقق من خزانة المعارف</b><button class="linkbtn" data-act="kzConsent">ما الذي يُرسل؟</button></div>
+    <div class="ds mk-ds" style="margin:8px 0"><div><small>مربوطة</small><b>${ar(new Set(K.linked.map(kzSrcKey)).size)}</b><span>من ${ar(new Set(K.C.map(kzSrcKey)).size)}</span></div><div><small>بلفظها</small><b>${ar(K.ok.length)}</b><span>من ${ar(K.done.length)}</span></div><div><small>بموضع آخر</small><b>${ar(K.moved.length)}</b></div><div><small>لم توجد</small><b>${ar(K.miss.length)}</b></div></div>
+    ${K.todo.length ? `<button class="btn primary" data-act="kzRun">${ic('shield', 'sm')} تحقق من ${cw(K.todo.length, { one: 'نقل', two: 'نقلين', few: 'نقول', many: 'نقلًا', sing: 'نقل' })} في الخزانة</button>` : K.linked.length ? '<p class="small muted" style="margin:0">تحققت الخزانة من كل نقولك المربوطة.</p>' : ''}
+    ${K.srcs.length ? `<div class="sec-title" style="margin:12px 0 6px;font-size:14px">اربط مصادرك بكتب الخزانة</div><div class="mk-list">${K.srcs.slice(0, 12).map(k => `<button class="mk-row" data-act="kzLink" data-k="${esc(k)}"><span class="mk-t"><b>${esc(kzSrcTitle(k))}</b><span>${cw(K.C.filter(j => kzSrcKey(j) === k).length, { one: 'نقل', two: 'نقلان', few: 'نقول', many: 'نقلًا', sing: 'نقل' })}</span></span><span class="mk-cs"><span class="mkc mk-loc">اربط</span></span></button>`).join('')}</div>` : ''}
+    ${bad.length ? `<div class="sec-title" style="margin:12px 0 6px;font-size:14px">تحتاج نظرك</div><div class="mk-list">${bad.slice(0, 20).map(row).join('')}</div>` : ''}
+    <p class="xs muted" style="margin:8px 0 0">«لم يوجد بلفظه» لا يعني بطلان النقل. والتحقق معين لك، ولا يغني عن مراجعة المطبوع.</p></div>`;
+}
+function kzConsentBody() {
+  return `<p>حين تطلب التحقق، يرسل مَسار إلى خزانة المعارف عن طريق خادمه الوسيط ثلاثة أشياء فقط لكل نقل:</p>
+  <ul><li>رقم الكتاب في الخزانة.</li><li>الموضع الذي ذكرته (الجزء والصفحة).</li><li>نص النقل.</li></ul>
+  <p>وعند ربط مصدر بكتابه يُرسل عنوان الكتاب ومؤلفه للبحث عنه في الخزانة.</p>
+  <p>ولا يُرسل اسمك ولا عنوان رسالتك ولا شيء من جذاذاتك الأخرى. ويحفظ خادم مَسار عددًا يوميًّا مجهولًا لحدّ الاستعمال فقط.</p>
+  <div class="box">تحفظ الخزانة في سجل استعمالها مدخلات الطلب، ومنها نص النقل، لتحسين خدمتها.</div>
+  <p class="small muted">${state.mk.kz.ok ? `فعّلته في ${fmtShort(state.mk.kz.ok)}. ولك إيقافه متى شئت.` : 'لا يُرسل شيء إلا حين تضغط زر التحقق.'}</p>`;
+}
+
 const MKD = new Map(); // ذاكرة النصوص المحمّلة
 async function mkDocData(meta) {
   if (MKD.has(meta.id)) return MKD.get(meta.id);
@@ -4094,7 +4196,7 @@ function mkDash() {
   const hist = H.length ? `<details class="dc mk-det"><summary><b>سجل الفحوص السريعة</b><small>${ar(state.mk.hist.length)}</small></summary><div class="mk-list">${H.map(h => `<div class="mk-row" style="cursor:default"><span class="mk-t"><b>${esc(h.q.slice(0, 80))}</b><span>${esc([h.src, h.loc, fmtShort(isoOf(new Date(h.at)))].filter(Boolean).join(' · '))}</span></span><span class="mk-cs">${h.c.filter(c => c !== 'V02').slice(0, 2).map(mkCodeChip).join('')}</span></div>`).join('')}</div></details>` : '';
   const log = LG.length ? `<details class="dc mk-det"><summary><b>سجل التصحيحات</b><small>${ar(state.mk.log.length)}</small></summary><div class="mk-list">${LG.map(x => `<div class="mk-row" style="cursor:default"><span class="mk-n">${ar(x.n)}</span><span class="mk-t"><b>${esc(x.to.slice(0, 90))}</b><span>كان: ${esc(x.from.slice(0, 90))}${x.lf !== x.lt ? ` · الموضع: ${esc(x.lf || '—')} ← ${esc(x.lt)}` : ''} · ${fmtShort(isoOf(new Date(x.at)))}</span></span></div>`).join('')}</div></details>` : '';
   const exp = S.Q.length ? `<div class="row" style="gap:8px"><button class="btn soft sm" data-act="mkExport" data-v="csv">${ic('share', 'sm')} صدّر النتائج (جدول)</button><button class="btn soft sm" data-act="mkExport" data-v="json">JSON</button><button class="btn soft sm" data-act="mkExport" data-v="print">${ic('print', 'sm')} تقرير للطباعة</button></div>` : '';
-  return { title: 'مِحَكّ', dock: '', body: `<div class="mk-wrap">${stats}${primary}${open}${nc}${un}${closed}${hist}${log}${exp}${how}</div>` };
+  return { title: 'مِحَكّ', dock: '', body: `<div class="mk-wrap">${stats}${primary}${kzCard(p)}${open}${nc}${un}${closed}${hist}${log}${exp}${how}</div>` };
 }
 async function mkRunAll() {
   const p = activeProject(); if (!p || MKB.run) return;
@@ -4141,7 +4243,7 @@ async function mkCompareJ(id) {
   const p = activeProject(), j = p && p.juthadat.find(x => x.id === id); if (!j) return;
   const r = await mkCheckJ(j); mkStore(j, r); save();
   Object.assign(MKC, { id, r, q: plainInline(j.text), meta: { loc: j.location } });
-  const ov = openSheet('المقابلة: الجذاذة ' + ar(jNum(p, j)), mkCmpBody(r, MKC.q, MKC.meta) + (j.mk.dec ? `<p class="small muted">قرارك السابق: ${j.mk.dec === 'fixed' ? 'صحّحتها' : 'أقررتها'}${j.mk.why ? ' — ' + esc(j.mk.why) : ''}</p>` : ''), mkCmpFoot(j, r));
+  const ov = openSheet('المقابلة: الجذاذة ' + ar(jNum(p, j)), mkCmpBody(r, MKC.q, MKC.meta) + (j.mk.dec ? `<p class="small muted">قرارك السابق: ${j.mk.dec === 'fixed' ? 'صحّحتها' : 'أقررتها'}${j.mk.why ? ' — ' + esc(j.mk.why) : ''}</p>` : '') + kzBlock(j) + (HQ.url && kzJBtn(j) ? `<div class="row" style="margin-top:10px">${kzJBtn(j)}</div>` : ''), mkCmpFoot(j, r));
   ov.classList.add('mkov');
 }
 function mkCiteOf(f) { return [f.title, f.edition ? 'ط ' + f.edition : '', f.loc].filter(Boolean).join('، '); }
@@ -4268,6 +4370,7 @@ function qualityOf(s) {
   const ev = r && Array.isArray(r.ev) && r.ev.length ? sum(r.ev, x => num(x[2])) / r.ev.length : null;
   const lines = [
     mk ? (mk[0] ? `النقول: ${ar(mk[2])} من ${ar(mk[1])} مطابقة، ويحتاج ${ar(mk[3])} مراجعة` : 'لا نقول في تقريره') : 'سلامة النقول تظهر في تقريره القادم',
+    r && Array.isArray(r.kz) && r.kz[0] ? `خزانة المعارف: ${ar(r.kz[1])} من ${ar(r.kz[0])} بلفظها${r.kz[2] ? `، و${ar(r.kz[2])} بموضع أو طبعة أخرى` : ''}${r.kz[3] ? `، و${ar(r.kz[3])} لم توجد بلفظها` : ''}` : '',
     ev != null ? `تقييم المباحث بالمشرف المساعد: ${fmt1(ev)} من ٥ (${cw(r.ev.length, { one: 'مبحث', two: 'مبحثان', few: 'مباحث', many: 'مبحثًا', sing: 'مبحث' })})` : '',
     A_.ch.length ? `اعتمدتَ ${ar(A_.n)} من ${ar(A_.ch.length)} من مباحثه${A_.wait.length ? `، و${ar(A_.wait.length)} ينتظر تقويمك` : ''}` : 'لا مباحث في تقريره بعد'
   ].filter(Boolean);
@@ -4936,6 +5039,7 @@ function buildReport(p) {
     st: p.stages.map(x => [x.name, x.start, x.end, x.done ? 1 : 0]),
     ob: p.obstacles.map(o => [o.text, o.solution, o.owner, o.status === 'حُلّ' ? 1 : 0, (p.stages.find(x => x.id === o.stageId) || {}).name || '']),
     mk: MKOK() ? (() => { const S = mkStats(p); return [S.Q.length, S.chk.length, S.ok.length, S.open.length + S.noCite.length, S.closed]; })() : null,
+    kz: MKOK() && state.mk.kz && state.mk.kz.ok ? (() => { const K = kzStats(p); return [K.done.length, K.ok.length, K.moved.length, K.miss.length]; })() : null,
     mi: MKOK() ? (() => { const S = mkStats(p), kept = p.juthadat.filter(j => j.mk && j.mk.dec === 'kept'); return S.open.concat(kept).slice(0, 20).map(j => { const ch = p.chapters.find(c => jIn(j, c.id)), src = state.sources.find(x => x.id === j.sourceId); return [jNum(p, j), j.mk.c.filter(c => c !== 'V01' && c !== 'V02').slice(0, 3), (ch ? ch.title : '').slice(0, 40), (src ? src.title : (j.source || '')).slice(0, 40), (j.location || '').slice(0, 20), j.mk.dec || '']; }); })() : null,
     ev: (() => { const by = {}; p.evals.slice().sort((a, b) => a.at - b.at).forEach(e => { by[e.chapterId || e.chTitle] = e; }); return Object.values(by).slice(-10).map(e => [e.chTitle || 'مبحث', e.date, Math.round(evAvg(e) * 10) / 10]); })()
   };
@@ -6444,6 +6548,56 @@ const A = {
   mkOpen() { if (!MKOK()) { toast('محرك مِحَكّ لم يُحمَّل. أعد فتح التطبيق'); return; } if (!activeProject()) return; dashOpen('m', 'm'); },
   mkRunAll() { mkRunAll(); },
   mkStop() { MKB.stop = true; },
+  /* ---------- خزانة المعارف ---------- */
+  kzConsent() { openSheet('التحقق من خزانة المعارف', kzConsentBody(), state.mk.kz.ok ? `<button class="btn primary" data-act="closeSheet">تم</button><button class="btn ghost" data-act="kzStop">أوقف التحقق من الخزانة</button>` : `<button class="btn primary" data-act="kzAgree">أوافق، وفعّله</button><button class="btn soft" data-act="closeSheet">ليس الآن</button>`); },
+  kzAgree() { state.mk.kz.ok = today(); save(); closeSheet(); dashRefresh(); toast('فُعّل التحقق من الخزانة. اربط كل مصدر بكتابه مرة واحدة.'); },
+  kzStop() { state.mk.kz.ok = ''; save(); closeSheet(); dashRefresh(); toast('أُوقف التحقق من الخزانة'); },
+  kzLink(d) {
+    if (!state.mk.kz.ok) return A.kzConsent();
+    const k = d.k, s = state.sources.find(x => x.id === k), cur = (state.mk.kz.books || {})[k];
+    state.ui.kzK = k; state.ui.kzJ = d.id || '';
+    openSheet('اختر كتابه في الخزانة', `<p class="small muted" style="margin:0 0 8px">المصدر: <b>${esc(kzSrcTitle(k))}</b>${cur ? ` · مربوط الآن بـ«${esc(cur.title)}»` : ''}. اختر الطبعة التي تحيل إليها.</p>
+      <div class="row" style="gap:8px"><input class="input" id="kzQ" value="${esc((s ? s.title : k).replace(/\s*[-–(].*$/, '').slice(0, 80))}" /><button class="btn primary" data-act="kzFind">ابحث</button></div>
+      <div class="field" style="margin-top:8px"><label for="kzA">المؤلف (اختياري)</label><input class="input" id="kzA" value="${esc(s && s.author ? s.author : '')}" /></div>
+      <div id="kzR" class="mk-list" style="margin-top:10px"></div>`, `<button class="btn soft" data-act="closeSheet">إلغاء</button>${cur ? `<button class="btn ghost" data-act="kzUnlink">افصل الربط</button>` : ''}`);
+    A.kzFind();
+  },
+  async kzFind() {
+    const box = $('#kzR'), q = val('kzQ'); if (!box || q.length < 2) return;
+    box.innerHTML = '<p class="small muted">يبحث في الخزانة…</p>';
+    try {
+      const L = await kzCall('find', { q, author: val('kzA') }), R = Array.isArray(L) ? L : (L.books || L.results || []);
+      state.ui.kzRes = R.slice(0, 8);
+      box.innerHTML = R.length ? R.slice(0, 8).map((b, i) => `<button class="mk-row" data-act="kzPick" data-i="${i}"><span class="mk-t"><b>${esc(b.book)}</b><span>${esc([b.author, b.death ? 'ت ' + ar(b.death) + 'هـ' : '', b.parts ? cw(b.parts, { one: 'جزء', two: 'جزءان', few: 'أجزاء', many: 'جزءًا', sing: 'جزء' }) : '', b.pages ? ar(b.pages) + ' صفحة' : ''].filter(Boolean).join(' · '))}</span></span><span class="mk-cs"><span class="mkc mk-ok">اختر</span></span></button>`).join('') : '<p class="small muted">لم يُعثر على كتاب بهذا العنوان. جرّب كلمة أقصر من العنوان.</p>';
+    } catch (e) { box.innerHTML = `<p class="small">${esc(kzErrMsg(e))}</p>`; }
+  },
+  kzPick(d) {
+    const b = (state.ui.kzRes || [])[num(d.i)]; if (!b) return;
+    state.mk.kz.books[state.ui.kzK] = { id: num(b.book_id), title: String(b.book || '').slice(0, 200), author: String(b.author || '').slice(0, 120) };
+    save(); closeSheet(); toast('رُبط المصدر بكتابه في الخزانة');
+    if (state.ui.kzJ) return A.kzOne({ id: state.ui.kzJ });
+    dashRefresh();
+  },
+  kzUnlink() { delete state.mk.kz.books[state.ui.kzK]; save(); closeSheet(); dashRefresh(); toast('فُصل الربط'); },
+  async kzRun() {
+    const p = activeProject(); if (!p) return; const K = kzStats(p); if (!K.todo.length) return;
+    toast('تتحقق الخزانة من نقولك…');
+    try { const n = await kzVerify(K.todo); const K2 = kzStats(p); dashRefresh(); toast(`تحققت الخزانة من ${cw(n, { one: 'نقل', two: 'نقلين', few: 'نقول', many: 'نقلًا', sing: 'نقل' })}: ${ar(K2.ok.length)} بلفظه${K2.moved.length + K2.miss.length ? `، و${ar(K2.moved.length + K2.miss.length)} يحتاج نظرك` : ''}`); }
+    catch (e) { toast(kzErrMsg(e)); }
+  },
+  async kzOne(d) {
+    if (!state.mk.kz.ok) return A.kzConsent();
+    const p = activeProject(), j = p && p.juthadat.find(x => x.id === d.id); if (!j) return;
+    if (!kzBookOf(j)) return A.kzLink({ k: kzSrcKey(j), id: j.id });
+    toast('تتحقق الخزانة…');
+    try { await kzVerify([j]); closeAllSheets(); await mkCompareJ(j.id); dashRefresh(); } catch (e) { toast(kzErrMsg(e)); }
+  },
+  kzUseLoc(d) {
+    const p = activeProject(), j = p && p.juthadat.find(x => x.id === d.id); if (!j || !j.kz) return;
+    const loc = j.kz.loc; closeAllSheets();
+    withUndo(`صارت الإحالة ${loc}، فأعد التحقق متى شئت`, () => { j.location = loc; });
+  },
+  kzCopy(d) { const p = activeProject(), j = p && p.juthadat.find(x => x.id === d.id); if (j && j.kz) copyText(j.kz.ex, 'نُسخ لفظه في الكتاب'); },
   mkCmp(d) { mkCompareJ(d.id); },
   mkCopyText() { if (MKC.r && MKC.r.found) copyText(MKC.r.found.exact, 'نُسخ نص المصدر كما هو'); },
   mkCopyCite() { if (MKC.r && MKC.r.found) copyText(mkCiteOf(MKC.r.found), 'نُسخ التوثيق'); },
@@ -7733,6 +7887,20 @@ const QA_TESTS = [
     c.ok(r[3].join() === 'V13', 'بلا نص المصدر: الحكم معلّق لا خطأ', r[3].join(','));
     c.ok(r[4].join() === 'V01', 'النقل الصحيح: مطابق نصًا وعزوًا', r[4].join(','));
   } },
+  { id: 'R15', ag: 'r', su: 'r', sev: 'P1', t: 'خزانة المعارف: لا إرسال قبل الموافقة، وعبارات النتيجة كما اتُّفق عليها', run: async c => {
+    const r = qe('r', `(()=>{ __qa.reset('researcher'); if(!activeProject()) state.projects.push(normProject({title:'مشروع المختبر'})); const p=activeProject(); state.sources.push({id:'kq',title:'كتاب الاختبار'}); const j={id:'kj',category:'نقل حرفي',text:'نص نقل الاختبار الطويل',sourceId:'kq',location:'ص5',chapterIds:[],voice:[]}; p.juthadat.push(j);
+      let sent=0; const of=window.fetch; window.fetch=(...a)=>{ if(String(a[1]&&a[1].body||'').includes('khz')) sent++; return of(...a); };
+      state.mk.kz.ok=''; A.kzOne({id:'kj'}); const consent=!!document.querySelector('[data-act=kzAgree]'); closeAllSheets(); window.fetch=of;
+      state.mk.kz.books.kq={id:9,title:'ك'}; kzStoreRes(j,{status:'مطابق',location:'ص5'}); const f1=kzFresh(j), v1=kzVerdict(j.kz).t;
+      kzStoreRes(j,{status:'مطابق في موضع آخر من الكتاب',location:'ص7'}); const v2=kzVerdict(j.kz).t;
+      kzStoreRes(j,{status:'غير مطابق'}); const v3=kzVerdict(j.kz);
+      j.text='نص معدّل'; const f2=kzFresh(j); state.mk.kz.ok=''; return [sent, consent, f1, v1, v2, v3.t, v3.d, f2]; })()`);
+    c.ok(r[0] === 0 && r[1], 'قبل الموافقة: تظهر الموافقة ولا يُرسل شيء', JSON.stringify(r.slice(0, 2)));
+    c.ok(r[2] && r[3] === 'تم التحقق من خزانة المعارف', 'المطابق: «تم التحقق من خزانة المعارف»', r[3]);
+    c.ok(/موضع آخر/.test(r[4]), 'المطابق في موضع آخر: صحيح مع التنبيه إلى الموضع', r[4]);
+    c.ok(/لم يوجد بلفظه/.test(r[5]) && /ليس هذا حكمًا ببطلان/.test(r[6]), 'غير المطابق ليس حكمًا ببطلان النقل', r[5]);
+    c.ok(r[7] === false, 'تعديل النقل يُسقط النتيجة القديمة', String(r[7]));
+  } },
   { id: 'S07', ag: 's', su: 's', sev: 'P2', t: 'لوحة الفكرة تعرض قوتها ومعاييرها الثمانية ومسارها', run: async c => {
     qe('s', "__qa.reset('supervisor'); state.ideas.push(normIdea({title:'فكرة المختبر', checks:[{date:addDays(today(),-9),pct:50,sc:{prob:1,new:2,need:1,src:2,size:1,fit:2,scope:1,cap:2}},{date:today(),pct:78,sc:{prob:2,new:2,need:2,src:3,size:2,fit:3,scope:2,cap:2}}]})); state.ui.tab='ideas'; save(); render()"); await qsleep(150);
     c.step('لمس عنوان الفكرة في الخزانة'); qe('s', "document.querySelector('.idea .id-t').click()"); await qsleep(250);
@@ -8404,7 +8572,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '6.5';
+  const V = '6.6';
   if (PREVIEW || LAB || state.seenVer === V) return;
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
@@ -8412,15 +8580,15 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
     state.seenVer = V; saveQuiet();
     const r = state.role === 'researcher' && activeProject();
     const li = (state.role === 'supervisor' ? [
+      ['book', 'خزانة المعارف في تقرير طالبك', 'يصلك مع سلامة نقوله عدد ما تحققت منه الخزانة بلفظه، وما وُجد بموضع أو طبعة أخرى، وما لم يوجد بلفظه، أرقامًا بلا نصوص.'],
       ['check', 'أسئلتك الثلاثة عن كل طالب', 'المتابعة: هل يتقدم وفق خطته ومدته؟ والتقويم: هل يرتقي منجزه، وما اعتمدتَه من مباحثه؟ والتدخل: أين تتدخل، ومتى، وكيف.'],
-      ['today', 'ما يحتاج انتباهك اليوم', 'في الرئيسة: المواضع مرتّبة بالأولوية مع سببها ووقتها والإجراء، ثم مكتبك في نظرة وتقويمك العلمي لأسبوعين.'],
       ['cap', 'المناقشات', 'ملف سري لكل أطروحة تناقشها: خطة قراءة حتى موعدها، وملاحظات بوجهاتها، ومصفوفة تقويم، وأسئلة وجلسة مباشرة، وتقارير وورد.'],
       ['shield', 'بوابة الجاهزية ومراجعة التوثيق', 'ثلاثة عشر بندًا يشهد مَسار لبعضها وقرارك فوقها، ومواضع النقول التي تحتاج نظرك من تقريره بلا نصوصه.']
     ] : [
       ['check', 'أسئلتك الثلاثة', 'في أعلى الخطة: تقدّمي (كم أنجزت)، وجودة إنجازي (سلامة نقولك وتقييم مباحثك)، وخطوتي التالية (أهم ما تعمل عليه الآن).'],
       ['shield', 'مِحَكّ: المدقّق العلمي', 'يقابل نقولك بنصوص مصادرها كلمةً كلمة على جهازك: السقط والزيادة، وما يغيّر المعنى كسقوط أداة نفي، وخطأ الصفحة، وكلام المحقق في الحاشية.'],
       ['notes', 'سجلّ وتصدير', 'سياق الصفحة كاملة عند المقابلة، وتعليقك على النقل، وسجلّ تصحيحاتك، وتصدير النتائج جدولًا أو تقريرًا للطباعة.'],
-      ['plan', 'لوحة المبحث', 'في الخطة المس أي مبحث فتفتح لوحته: نضجه، ومادته ومصادره، وصفحاته يومًا بيوم.']
+      ['book', 'التحقق من خزانة المعارف', 'في مِحَكّ: اربط كل مصدر بكتابه في الخزانة مرة، فتتحقق من نقولك بلفظها وموضعها دون رفع نصوص المصادر. ولا يُرسل إلا رقم الكتاب والموضع ونص النقل، بعد موافقتك.']
     ]).map(([i, t, d]) => `<div class="wn">${ic(i)}<div><b>${t}</b><div class="small muted">${d}</div></div></div>`).join('');
     const ov = openSheet('الجديد في مَسار', `<div class="wn-list">${li}</div>`, `${r ? `<button class="btn soft" data-rem>${ic('bell', 'sm')} ذكّرني يوميًا</button>` : ''}<button class="btn primary" data-act="closeSheet">ابدأ</button>`);
     $('[data-rem]', ov)?.addEventListener('click', () => { closeSheet(); dailyRemind(); });
