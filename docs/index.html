@@ -1697,7 +1697,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.9.1';
+const APP_VERSION = '6.9.2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -4149,7 +4149,7 @@ function kzNormSt(k) {
   k = k && typeof k === 'object' ? k : {};
   const B = (o, f) => o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([a, v]) => [a, f(v)]).filter(([a, v]) => v)) : {};
   const bk = v => v && num(v.id) > 0 ? { id: num(v.id), title: String(v.title || '').slice(0, 200), author: String(v.author || '').slice(0, 120), auto: !!v.auto } : null;
-  return { ok: validIso(k.ok) ? k.ok : '', auto: k.auto !== false, asked: validIso(k.asked) ? k.asked : '', books: B(k.books, bk), pend: B(k.pend, v => Array.isArray(v) ? v.map(bk).filter(Boolean).slice(0, 6) : null), none: B(k.none, v => validIso(v) ? v : null) };
+  return { ok: validIso(k.ok) ? k.ok : '', auto: k.auto !== false, asked: validIso(k.asked) ? k.asked : '', books: B(k.books, bk), pend: B(k.pend, v => Array.isArray(v) ? v.map(bk).filter(Boolean).slice(0, 12) : null), none: B(k.none, v => validIso(v) ? v : null) };
 }
 const kzDev = () => { let v = ''; try { v = localStorage.getItem('masar_kzdev') || ''; if (!v) { v = uid('d') + uid('k'); localStorage.setItem('masar_kzdev', v); } } catch (e) { v = 'nodev'; } return v; };
 async function kzCall(op, body) {
@@ -4208,20 +4208,22 @@ const kzEdOf = b => { const m = String(b || '').match(/-\s*(ط[^-]*)$/); return 
 function kzAuthOk(a, b) { if (!a) return true; const W = s => kzN(s).split(' ').filter(w => w.length >= 3 && !['ابن', 'ابو', 'بن', 'عبد'].includes(w)); const A_ = W(a), B_ = new Set(W(b)); return !A_.length || A_.some(w => B_.has(w)); }
 function kzMatch(src, R) {
   const t = kzN(src.title); if (!t) return { st: 'none' };
-  const C = R.filter(b => { const bb = kzN(kzBase(b.book)), full = kzN(b.book); return (bb === t || full.startsWith(t + ' ') || full === t || (t.length >= 8 && bb.includes(t))) && kzAuthOk(src.author, b.author); })
-    .map(b => ({ id: num(b.book_id), title: String(b.book || ''), author: String(b.author || '') }));
+  /* طبعات الكتاب نفسه (عنوانه قبل « - ط» هو المكتوب) تُقدَّم، ولا تختلط بالشروح والمختصرات */
+  const sc = b => { const bb = kzN(kzBase(b.book)), full = kzN(b.book); return bb === t || full === t ? 3 : full.startsWith(t + ' ') ? 2 : t.length >= 8 && bb.includes(t) ? 1 : 0; };
+  const A0 = R.filter(b => sc(b) && kzAuthOk(src.author, b.author)).map(b => ({ id: num(b.book_id), title: String(b.book || ''), author: String(b.author || ''), s: sc(b) }));
+  const top = Math.max(0, ...A0.map(b => b.s)), C = (top === 3 ? A0.filter(b => b.s === 3) : A0.sort((a, b) => b.s - a.s)).map(({ s, ...b }) => b);
   if (!C.length) return { st: 'none' };
   if (C.length === 1) return { st: 'one', b: C[0] };
   const ed = kzN(src.edition || src.publisher || '');
   if (ed) { const E = C.filter(b => kzN(kzEdOf(b.title)).includes(ed) || kzN(b.title).includes(ed)); if (E.length === 1) return { st: 'one', b: E[0] }; }
-  return { st: 'many', C: C.slice(0, 6) };
+  return { st: 'many', C: C.slice(0, 12) };
 }
 async function kzAutoLink(key) {
   const K = state.mk.kz; if (!key || K.books[key]) return 'linked';
   const s = state.sources.find(x => x.id === key) || { title: key, author: '' };
-  let R; try { const L = await kzCall('find', { q: kzBase(s.title).slice(0, 120), author: (s.author || '').slice(0, 80) }); R = Array.isArray(L) ? L : (L.books || L.results || []); }
+  let R; try { const L = await kzCall('find', { q: kzBase(s.title).slice(0, 120), author: (s.author || '').slice(0, 80), limit: 20 }); R = Array.isArray(L) ? L : (L.books || L.results || []); }
   catch (e) { if (e.message === 'limit') throw e; return 'err'; }
-  if (!R.length && s.author) { try { const L = await kzCall('find', { q: kzBase(s.title).slice(0, 120) }); R = Array.isArray(L) ? L : []; } catch (e) { R = []; } }
+  if (!R.length && s.author) { try { const L = await kzCall('find', { q: kzBase(s.title).slice(0, 120), limit: 20 }); R = Array.isArray(L) ? L : []; } catch (e) { R = []; } }
   const m = kzMatch(s, R);
   if (m.st === 'one') { K.books[key] = Object.assign(m.b, { auto: true }); delete K.pend[key]; delete K.none[key]; save(); return 'linked'; }
   if (m.st === 'many') { K.pend[key] = m.C; save(); return 'pend'; }
@@ -4245,7 +4247,7 @@ function kzAfterSave(j) {
   if (!state.mk.kz.auto) { if (!kzBookOf(j) && !state.mk.kz.pend[kzSrcKey(j)]) KZQ = KZQ.then(() => kzAutoLink(kzSrcKey(j))).then(() => render()).catch(() => {}); return; }
   KZQ = KZQ.then(async () => {
     const k = kzSrcKey(j);
-    if (!kzBookOf(j) && !state.mk.kz.pend[k] && !state.mk.kz.none[k]) await kzAutoLink(k);
+    if (!kzBookOf(j) && !state.mk.kz.pend[k] && !state.mk.kz.none[k] && await kzAutoLink(k) === 'err') throw new Error('net');
     if (!kzBookOf(j)) { if (state.mk.kz.pend[k]) { render(); dashRefresh(); } if (state.mk.kz.pend[k]) toast('اختر طبعة المصدر ليُتحقق من نقله', { label: 'اختر', fn: () => A.kzPend() }); return; }
     if (kzFresh(j)) return;
     await kzVerify([j]); render(); dashRefresh();
@@ -4253,7 +4255,11 @@ function kzAfterSave(j) {
     if (V.cls === 'ok') haptic();
     else if (V.fill) toast(`الجذاذة ${n}: ${V.t}`, { label: 'أكمل التوثيق', fn: () => A.kzUseLoc({ id: j.id }) });
     else toast(`الجذاذة ${n}: ${V.t}`, { label: 'قابِل', fn: () => A.mkCmp({ id: j.id }) });
-  }).catch(e => { if (e && e.message === 'limit' && !KZLIM) { KZLIM = true; toast(kzErrMsg(e)); } });
+  }).catch(e => {
+    if (e && e.message === 'limit') { if (!KZLIM) { KZLIM = true; toast(kzErrMsg(e)); } return; }
+    const p = activeProject(), n = p && p.juthadat.includes(j) ? ar(jNum(p, j)) : '';
+    toast(`${n ? 'الجذاذة ' + n + ': ' : ''}لم يتم التحقق في الخزانة، أعد المحاولة`, { label: 'أعد المحاولة', fn: () => kzAfterSave(j) });
+  });
 }
 
 /* ---------- عرض النتيجة ---------- */
@@ -8470,6 +8476,11 @@ const QA_TESTS = [
     c.ok(r[5] === 'near' && /راجع رقم الصفحة/.test(r[6]), 'نسبة ٠٫٦٥: قريب، مع «راجع رقم الصفحة أيضًا»', r[5] + ' ' + r[6]);
     c.ok(r[7] === 'وهذا الضرب من الناس لا يعافون، وتسد عليهم طريق التوبة' && r[8] === 51, 'nearest_text هو لفظ الكتاب المعتمد، وpage_id من closest', r[7] + ' ' + r[8]);
     c.ok(r[4].startsWith('وهذا الضرب من الناس لا يعافون') && !/[\u064B-\u0652]/.test(r[4]), 'لفظ الكتاب المعتمد بلا تشكيل', r[4]);
+  } },
+  { id: 'R18', ag: 'r', su: 'r', sev: 'P2', t: 'خزانة المعارف: «صحيح البخاري» بلا مؤلف يعرض طبعاته وحدها، لا الشروح', run: async c => {
+    const r = qe('r', `(()=>{ const R=[{"book_id": 735, "book": "صحيح البخاري - ت البغا", "author": "البخاري"}, {"book_id": 132963, "book": "النكت على صحيح البخاري", "author": "ابن حجر العسقلاني"}, {"book_id": 630023, "book": "شرح صحيح البخاري للنووي", "author": "النووي"}, {"book_id": 104, "book": "المدخل إلى صحيح البخاري", "author": "محمد أبو الهدى اليعقوبي"}, {"book_id": 1284, "book": "صحيح البخاري - ط التأصيل", "author": "البخاري"}, {"book_id": 2082, "book": "شرح صحيح البخاري للحويني", "author": "أبو إسحق الحويني"}, {"book_id": 121381, "book": "مختصر صحيح الإمام البخاري", "author": "ناصر الدين الألباني"}, {"book_id": 1681, "book": "صحيح البخاري - ط السلطانية", "author": "البخاري"}, {"book_id": 10486, "book": "شرح صحيح البخاري - ابن بطال", "author": "ابن بطال"}, {"book_id": 98124, "book": "فيض الباري على صحيح البخاري", "author": "الكشميري"}]; const m=kzMatch({title:'صحيح البخاري'},R), m2=kzMatch({title:'صحيح البخاري',edition:'السلطانية'},R); return [m.st, (m.C||[]).map(b=>b.id), m2.st, m2.b&&m2.b.id]; })()`);
+    c.ok(r[0] === 'many' && r[1].length === 3 && r[1].includes(1681), 'الطبعات الثلاث وحدها، ومنها السلطانية', JSON.stringify(r[1]));
+    c.ok(r[2] === 'one' && r[3] === 1681, 'مع ذكر الطبعة: يربط بالسلطانية', r[2] + ' ' + r[3]);
   } },
   { id: 'S07', ag: 's', su: 's', sev: 'P2', t: 'لوحة الفكرة تعرض قوتها ومعاييرها الثمانية ومسارها', run: async c => {
     qe('s', "__qa.reset('supervisor'); state.ideas.push(normIdea({title:'فكرة المختبر', checks:[{date:addDays(today(),-9),pct:50,sc:{prob:1,new:2,need:1,src:2,size:1,fit:2,scope:1,cap:2}},{date:today(),pct:78,sc:{prob:2,new:2,need:2,src:3,size:2,fit:3,scope:2,cap:2}}]})); state.ui.tab='ideas'; save(); render()"); await qsleep(150);
