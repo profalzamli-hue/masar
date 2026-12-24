@@ -1578,6 +1578,25 @@ html.is-desk .suph.g-wide>.ocal{grid-row:8}
 html.is-desk .suph.g-wide>.nh-today{grid-row:2}
 html.is-desk .suph.g-wide>.needs{grid-row:3/span 5}
 html.is-desk .suph.g-wide>.fruits{grid-row:8}
+
+/* ===== لوحة الباحث ===== */
+.orb-wrap.core-panel{width:100%;max-width:880px;aspect-ratio:auto;margin:18px auto 6px;container-type:inline-size}
+.orb-wrap.core-panel::before{display:none}
+.rsp{text-align:start}
+.rsp .svh-g{position:relative}
+.rsp-orb{all:unset;display:block;width:100%;cursor:pointer;border-radius:20px}
+.rsp-orb:focus-visible{outline:2px solid #F1DCA6;outline-offset:4px}
+.rsp-orb svg{width:100%;height:auto;display:block;overflow:visible}
+.rsp-days{position:absolute;top:0;inset-inline:0;width:100%;height:auto;pointer-events:none;overflow:visible}
+.rlamp{pointer-events:auto;cursor:pointer}
+.sl.today{stroke:#F1DCA6;stroke-width:2}
+@container (max-width:660px){
+  .rsp{grid-template-columns:1fr 1fr;padding:18px 16px 14px;border-radius:24px}
+  .rsp .svh-g{grid-column:1/-1;grid-row:1}
+  .rsp .svh-side{gap:12px}
+  .rsp .svh-k b{font-size:34px}
+}
+html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 </style>
 </head>
 <body>
@@ -1910,7 +1929,7 @@ function migrate(raw) {
   const legacy = !raw.version;
   s.theme = ['light', 'dark', 'auto'].includes(raw.theme) ? raw.theme : 'auto';
   s.font = raw.font === 'l' ? 'l' : 'n';
-  s.core = raw.core === 'gauge' ? 'gauge' : 'glass';
+  s.core = ['gauge', 'panel'].includes(raw.core) ? raw.core : 'glass';
   s.tilt = !!raw.tilt;
   s.seenVer = typeof raw.seenVer === 'string' ? raw.seenVer : '';
   s.deviceId = raw.deviceId || s.deviceId;
@@ -2621,7 +2640,7 @@ function dayHero(p, c) {
     <div class="greet"><h1>${cpGreet('res')}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p>${compassCard(cx.act)}</div>
     ${corePiece(c, lvl)}
     <div class="orb-hint" id="orbHint"></div>
-    <div class="core-sw" role="group" aria-label="شكل قلب الصفحة">${[['glass', 'الزجاجة'], ['gauge', 'العدّاد']].map(([k, l]) => `<button data-act="coreSwitch" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div>
+    <div class="core-sw" role="group" aria-label="شكل قلب الصفحة">${[['glass', 'الزجاجة'], ['gauge', 'العدّاد'], ['panel', 'اللوحة']].map(([k, l]) => `<button data-act="coreSwitch" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div>
     ${over ? `<div class="over">+${cw(over, W.page)} فوق وردك</div>` : ''}
     <div class="core-acts">
       <span class="tgrp"><button class="tpill" id="tPill" data-act="timerToggle"></button><button class="tmore" data-act="timerMenu" aria-label="مدة الجلسة">${ic('chev', 'sm')}</button></span>
@@ -2897,8 +2916,43 @@ function chartTip(sv, e) {
   $('.ptipl', g).setAttribute('x1', x); $('.ptipl', g).setAttribute('x2', x); $('.ptipb', g).setAttribute('x', bx); $('.ptipb', g).setAttribute('width', w); t.setAttribute('x', bx + w / 2);
   g.setAttribute('opacity', 1); clearTimeout(chartTip.t); chartTip.t = setTimeout(() => g.setAttribute('opacity', 0), 2600);
 }
+/* لوحة الباحث: عدّاد نقطي لورد اليوم، وأيامه الأربعة عشر على الحافة، وأرقام الرسالة حوله */
+function rsPanel(c, aria) {
+  const p = activeProject(); if (!p) return '';
+  const k = state.ui.rgK === 'r' && p.readingTarget > 0 ? 'r' : 'w';
+  const done = k === 'r' ? c.tr : c.tw, q = k === 'r' ? c.quotaR : c.quotaW, pr = q ? clamp(done / q, 0, 1) : (done ? 1 : 0);
+  const COLS = 34, ROWS = 5, cx = 200, cy = 196, R0 = 118, gap = 13, lit = Math.round(pr * COLS);
+  let dots = '';
+  for (let r = 0; r < ROWS; r++) { const R = R0 + r * gap, cols = Math.round(COLS * (R / (R0 + 2 * gap))); for (let i = 0; i < cols; i++) { const f = cols === 1 ? 0 : i / (cols - 1), a = Math.PI * f, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a), on = lit >= COLS || f <= lit / COLS - 1e-9; dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.1 + r * .25).toFixed(2)}" class="${on ? 'sd on' : 'sd'}" style="--d:${(f * .9).toFixed(2)}s"/>`; } }
+  /* أيامك الأربعة عشر الأخيرة على الحافة: ممتلئة إن تمّ الورد، ونصف إن بدأته، وخافتة إن لم تكتب */
+  const RS = R0 + ROWS * gap + 14, D = 14;
+  const days = Array.from({ length: D }, (_, j) => { const iso = addDays(today(), -(D - 1 - j)), L = dayLog(p, iso), w = sum(L, e => num(e.written)), rd = sum(L, e => num(e.read)); return { iso, w, rd }; });
+  const dq = Math.max(1, c.quotaW || 1);
+  const lamps = days.map((d, j) => { const f = .04 + .92 * j / (D - 1), a = Math.PI * f, X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), cls = d.w >= dq ? 'on' : d.w > 0 || d.rd > 0 ? 'amber' : 'off'; return `<g class="rlamp" data-act="rsDay" data-d="${d.iso}" data-w="${d.w}" data-r="${d.rd}" role="button" tabindex="0" aria-label="${fmtShort(d.iso)}: ${ar(d.w)} صفحة"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="11" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${d.iso === today() ? 6 : 5}" class="sl ${cls}${d.iso === today() ? ' today' : ''}"/></g>`; }).join('');
+  const month = sum(p.log.filter(e => validIso(e.date) && daysSince(e.date) < 30), e => num(e.written));
+  const stk = streak(p), S = MKOK() ? mkStats(p) : null;
+  const mid = !q ? (done ? 'أتممت وردك' : 'لا ورد اليوم') : done >= q ? 'أتممت ورد اليوم' : `بقي ${cw(q - done, W.page)}`;
+  const kA = `<div class="svh-k"><small>إنجاز الرسالة</small><b>${ar(Math.round(c.donePct))}<i>٪</i></b>${month ? `<span class="svh-chip up">↗ ${cw(month, W.page)} خلال شهر</span>` : `<span class="svh-chip">لم تُسجَّل صفحات هذا الشهر</span>`}</div>`;
+  const kRel = p.readingTarget > 0 ? `<div class="svh-rel" role="group" aria-label="ما يعرضه العدّاد">${[['w', 'الكتابة'], ['r', 'القراءة']].map(([v, l]) => `<button data-act="rgK" data-v="${v}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>` : '';
+  const kC = `<div class="svh-k sm"><small>${c.daysLeft >= 0 ? 'يبقى على الموعد' : 'تجاوزت الموعد'}</small><b>${cw(Math.abs(c.daysLeft), W.day)}</b></div>`;
+  const kB = `<div class="svh-k"><small>سلسلة أيامك</small><b>${ar(stk)}</b><span class="svh-chip ${stk ? 'up' : ''}">${stk ? 'يومًا متصلة بالعمل' : 'ابدأها اليوم بصفحة'}</span></div>`;
+  const kD = S && S.chk.length ? `<div class="svh-k sm"><small>نقولك المطابقة</small><b>${ar(S.ok.length)}<i> من ${ar(S.chk.length)}</i></b></div>` : `<div class="svh-k sm"><small>المكتوب</small><b>${ar(c.written)}<i> من ${ar(c.target)}</i></b></div>`;
+  return `<div class="orb-wrap core-panel"><div class="svh rsp" aria-label="لوحة اليوم">
+    <div class="svh-side">${kA}${kRel}${kC}</div>
+    <div class="svh-g"><button class="rsp-orb" id="orb" data-act="logOpen" data-tw="${c.tw}" data-qw="${c.quotaW}" aria-label="${esc(aria)}"><svg viewBox="0 0 400 236" aria-hidden="true">${dots}
+      <text x="${cx}" y="${cy - 82}" class="svh-gl">${k === 'r' ? 'ورد القراءة' : 'ورد الكتابة'} اليوم</text>
+      <text x="${cx}" y="${cy - 14}" class="svh-gp">${ar(Math.round(pr * 100))}<tspan class="svh-gu" dx="4">٪</tspan></text>
+      <text x="${cx}" y="${cy + 18}" class="svh-gs">${q ? `${ar(done)} من ${ar(q)} ${q === 1 ? 'صفحة' : 'صفحات'}` : esc(mid)}</text>
+      <text x="${cx + R0 + 2 * gap}" y="${cy + 30}" class="svh-ge">البداية</text><text x="${cx - R0 - 2 * gap}" y="${cy + 30}" class="svh-ge">تمام الورد</text></svg></button>
+      <svg class="rsp-days" viewBox="0 0 400 236" aria-label="أيامك الأربعة عشر الأخيرة">${lamps}</svg>
+      <div class="svh-st ${pr >= 1 ? 'gold' : done ? 'good' : ''}">${esc(mid)} · المس العدّاد لتسجّل</div></div>
+    <div class="svh-side">${kB}${kD}</div>
+  </div>
+  <div class="ob-key svh-key"><span><i class="k g-on"></i>يوم أتممت ورده</span><span><i class="k g-am"></i>عملت فيه</span><span><i class="k g-off"></i>لم تكتب</span><span>آخر أربعة عشر يومًا على الحافة</span></div></div>`;
+}
+
 /* ===================== قلب صفحة اليوم: الزجاجة والمؤشر ===================== */
-const coreName = () => ({ glass: 'الزجاجة', gauge: 'العدّاد' })[state.core] || 'الزجاجة';
+const coreName = () => ({ glass: 'الزجاجة', gauge: 'العدّاد', panel: 'اللوحة' })[state.core] || 'الزجاجة';
 const mixRgb = (a, b, t, al) => `rgba(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')},${al})`;
 /* فقاعات الزيت: تصعد ببطء من القاع إلى ما دون السطح، تتمايل وتنضغط كما في سائل كثيف، ثم تنفجر عند السطح */
 const OIL = [[24, 18, 12, 0, 6, 0], [37, 10, 8.5, 2.2, 4, 0], [52, 26, 15, 5.5, 7, 0], [63, 13, 9.5, 1.1, 5, 0], [72, 8, 7.5, 3.8, 3, 0], [31, 15, 13, 8.2, 6, 0], [45, 7, 6.8, 4.6, 3, 0], [58, 11, 10.5, 9.4, 5, 0], [41, 9, 5.2, 1.7, 4, 1], [67, 7, 4.6, 3.1, 3, 1], [28, 8, 5.6, 2.6, 3, 1]];
@@ -2906,6 +2960,7 @@ function corePiece(c, lvl) {
   const tw = c.tw, qw = c.quotaW, run = state.timer.startedAt ? 'run' : '';
   const aria = `ورد الكتابة اليوم ${pct(lvl)}. المس لتسجّل صفحاتك`;
   if (state.core === 'gauge') return gaugeHtml(c, aria, run);
+  if (state.core === 'panel') return rsPanel(c, aria);
   const t = qw ? clamp(tw / qw, 0, 1) : (tw ? 1 : 0), over = qw && tw > qw;
   const st = `--lvl:${GL.lvl == null ? lvl : GL.lvl}%;--lt:${mixRgb([243, 230, 194], [239, 203, 126], t, .8)};--lb:${mixRgb([216, 192, 142], [184, 135, 58], t, .85)}`;
   return `<div class="orb-wrap core-glass ${over ? 'overq' : ''}"><span class="g-amb" aria-hidden="true"><i></i><i></i></span><svg class="t-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6" pathLength="100"/></svg><button class="orb glass ${run}" id="orb" data-act="logOpen" style="${st}" data-lvl="${lvl}" data-tw="${tw}" data-qw="${qw}" aria-label="${aria}"><span class="g-tilt" aria-hidden="true"><span class="liquid"></span></span><span class="g-oil" aria-hidden="true">${OIL.map(([x, z, d, dl, w, k]) => `<i class="${k ? 'rx' : ''}" style="left:${x}%;--s:${z}px;--d:${d}s;--dl:-${dl}s;--w:${w}px"><b></b></i>`).join('')}</span><span class="gloss" aria-hidden="true"></span><span class="g-rim" aria-hidden="true"></span><span class="g-shine" aria-hidden="true"></span><span class="orb-in"><b id="orbBig"></b><small id="orbSub"></small></span></button></div>`;
@@ -3147,7 +3202,7 @@ function updateOrb() {
   const tw = num(orb.dataset.tw), qw = num(orb.dataset.qw);
   if (big) { big.textContent = qw ? `${ar(tw)} من ${ar(qw)}` : '✓'; big.style.direction = 'rtl'; }
   if (subl) subl.textContent = qw ? 'صفحة من ورد الكتابة' : 'أتممت الورد';
-  hint.textContent = state.core === 'gauge' ? 'المس العدّاد لتسجّل، أو اسحب على أوراقه' : `المس ${coreName()} لتسجّل صفحاتك`;
+  if (hint) hint.textContent = state.core === 'gauge' ? 'المس العدّاد لتسجّل، أو اسحب على أوراقه' : state.core === 'panel' ? '' : `المس ${coreName()} لتسجّل صفحاتك`;
   if (pill) {
     if (active) {
       const s = Math.ceil(timerRemaining() / 1000), t = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -5642,7 +5697,7 @@ function settingsBody() {
   <button class="fb-cta" data-act="feedback">${ic('send')}<span><b>اقترح أو بلّغ عن عطل</b><small>رسالتك تصل إلى المنظِّم مباشرة</small></span></button>
   <div class="accs">
   ${acc(`${ic('users', 'sm')} حسابك ووضعك`, 'اسمك وصفتك، وباحث أو مشرف', `<div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div><div style="margin-top:12px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div></div>`)}
-  ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><button type="button" class="btn soft" data-act="wallpapers" style="width:100%;justify-content:center">${ic('image', 'sm')} خلفيات مَسار لشاشتك</button></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gauge', 'العدّاد']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div><div class="xs muted" style="margin-top:4px">وتتنقل بينهما أيضًا بسحب الشكل يمينًا أو يسارًا.</div></div>
+  ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><button type="button" class="btn soft" data-act="wallpapers" style="width:100%;justify-content:center">${ic('image', 'sm')} خلفيات مَسار لشاشتك</button></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gauge', 'العدّاد'], ['panel', 'اللوحة']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div><div class="xs muted" style="margin-top:4px">وتتنقل بينهما أيضًا بسحب الشكل يمينًا أو يسارًا.</div></div>
   <div><span class="lbl">الميل مع الجوال: السائل في الزجاجة ولمعان العدّاد</span><div class="seg" id="setTilt" style="max-width:300px">${[['on', 'يميل مع الجوال'], ['off', 'ثابت']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.tilt ? 'on' : 'off') === k}">${l}</button>`).join('')}</div></div>
   <div><span class="lbl">ساعات يومك في العدّاد</span><div class="row" style="gap:8px;align-items:center"><select class="input" id="dFrom" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${(num(state.settings.dayFrom) || 8) === h ? 'selected' : ''}>من ${ar(h)}:٠٠</option>`).join('')}</select><select class="input" id="dTo" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => h + 1).map(h => `<option value="${h}" ${(num(state.settings.dayTo) || 22) === h ? 'selected' : ''}>إلى ${ar(h)}:٠٠</option>`).join('')}</select></div><div class="xs muted" style="margin-top:4px">يسير ظلّ الإبرة في العدّاد خلال هذه الساعات، فتعرف أين ينبغي أن تكون الآن، ومتى يتمّ وِردك.</div></div>
   <div><span class="lbl">حجم الخط</span><div class="seg" id="setFont" style="max-width:260px">${[['n', 'عادي'], ['l', 'كبير']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.font || 'n') === k}">${l}</button>`).join('')}</div></div></div>`)}
@@ -6493,6 +6548,8 @@ const A = {
   },
   supView(d) { state.ui.supView = d.v; save(); haptic(); vt(render); },
   gRel(d) { state.ui.gRel = d.v; save(); haptic(); render(); },
+  rgK(d) { state.ui.rgK = d.v; save(); haptic(); render(); },
+  rsDay(d) { const w = num(d.w), r = num(d.r); toast(`${d.d === today() ? 'اليوم' : fmtShort(d.d)}: ${w ? 'كتبت ' + cw(w, W.page) : 'لم تكتب'}${r ? '، وقرأت ' + cw(r, W.page) : ''}`); },
   ideaF(d) { state.ui.ideaF = d.v; save(); render(); },
   ideaNew() { openSheet('فكرة جديدة في الخزانة', ideaForm(null), `<button class="btn primary" data-act="ideaSave">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
   ideaEdit(d) { const x = state.ideas.find(i => i.id === d.id); if (!x) return; openSheet('تعديل الفكرة', ideaForm(x), `<button class="btn primary" data-act="ideaSave" data-id="${x.id}">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`); },
@@ -6683,7 +6740,7 @@ const A = {
     wpRender();
   },
   coreSwitch(d) {
-    const v = d.v || (state.core === 'glass' ? 'gauge' : 'glass'); if (v === state.core) return;
+    const O = ['glass', 'gauge', 'panel'], v = d.v || O[(O.indexOf(state.core) + 1) % O.length]; if (v === state.core) return;
     state.core = v; GL.lvl = null; GA.f = null; save(); haptic(); vt(render);
   },
   logOpen() {
@@ -8952,10 +9009,10 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
       ['book', 'خزانة المعارف في تقرير طالبك', 'يصلك مع سلامة نقوله عدد ما تحققت منه الخزانة بلفظه، وما وُجد بموضع أو طبعة أخرى، وما لم يوجد بلفظه، أرقامًا بلا نصوص.'],
       ['check', 'أسئلتك الثلاثة عن كل طالب', 'المتابعة: هل يتقدم وفق خطته ومدته؟ والتقويم: هل يرتقي منجزه، وما اعتمدتَه من مباحثه؟ والتدخل: أين تتدخل، ومتى، وكيف.'],
     ] : [
+      ['chart', 'شكل ثالث لقلب صفحتك: اللوحة', 'في «اليوم» اختر «اللوحة»: عدّاد نقطي لورد يومك تلمسه فتسجّل، وعلى حافته أيامك الأربعة عشر الأخيرة، وحوله إنجاز رسالتك وما كتبته خلال شهر، وسلسلة أيامك، والأيام الباقية على الموعد.'],
       ['book', 'التحقق من خزانة المعارف وحده', 'وافق مرة واحدة، فيربط مَسار مصادرك بكتبها في الخزانة، ويتحقق من كل نقل حرفي عند حفظه، وتظهر علامته على بطاقة الجذاذة. وإن نسيت الصفحة أكملها لك بلمسة.'],
       ['notes', 'من النص إلى الجذاذة، وفحص الفصل', 'الصق نصًا لا تعرف مصدره فتجده الخزانة وتنشئ جذاذته بمصدره وموضعه. وارفع فصلًا من رسالتك بصيغة Word لتفحص نقوله كلها.'],
-      ['check', 'أسئلتك الثلاثة', 'في أعلى الخطة: تقدّمي (كم أنجزت)، وجودة إنجازي (سلامة نقولك وتقييم مباحثك)، وخطوتي التالية (أهم ما تعمل عليه الآن).'],
-      ['shield', 'مِحَكّ: المدقّق العلمي', 'يقابل نقولك بنصوص مصادرها كلمةً كلمة على جهازك: السقط والزيادة، وما يغيّر المعنى كسقوط أداة نفي، وخطأ الصفحة، وكلام المحقق في الحاشية.']
+      ['check', 'أسئلتك الثلاثة', 'في أعلى الخطة: تقدّمي (كم أنجزت)، وجودة إنجازي (سلامة نقولك وتقييم مباحثك)، وخطوتي التالية (أهم ما تعمل عليه الآن).']
     ]).map(([i, t, d]) => `<div class="wn">${ic(i)}<div><b>${t}</b><div class="small muted">${d}</div></div></div>`).join('');
     const ov = openSheet('الجديد في مَسار', `<div class="wn-list">${li}</div>`, `${r ? `<button class="btn soft" data-rem>${ic('bell', 'sm')} ذكّرني يوميًا</button>` : ''}<button class="btn primary" data-act="closeSheet">ابدأ</button>`);
     $('[data-rem]', ov)?.addEventListener('click', () => { closeSheet(); dailyRemind(); });
