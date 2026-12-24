@@ -1540,6 +1540,8 @@ body.dark .kzj-ok{background:rgba(80,160,110,.18);border-color:rgba(120,190,150,
 body.dark .sa-tags i.warn{background:rgba(200,160,70,.16);color:#E8CD8E;border-color:rgba(220,185,110,.4)}body.dark .sa-tags i.ok{background:rgba(80,160,110,.16);color:#A9DDBE;border-color:rgba(120,190,150,.4)}
 .sa-empty{border:1px dashed var(--border);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:var(--paper)}.sa-empty b{display:block;margin-bottom:4px}.sa-empty span{font-size:13.5px;color:var(--ink2);line-height:1.8}
 .scanframe.sa-bar{inset:32% 10%}
+.kz-opts{display:grid;gap:8px;margin:4px 0}.kz-opts>div{border:1px solid var(--border);border-radius:12px;padding:9px 12px;background:var(--paper)}.kz-opts b{display:block;font-size:14.5px}.kz-opts b i{font-style:normal;font-size:11.5px;font-weight:700;margin-inline-start:6px;padding:1px 8px;border-radius:99px;background:#EAF5EE;color:#20603F;border:1px solid #BFDCC9}.kz-opts span{display:block;font-size:13px;line-height:1.8;color:var(--ink2)}
+body.dark .kz-opts b i{background:rgba(80,160,110,.18);color:#A9DDBE;border-color:rgba(120,190,150,.45)}
 .kz-pend{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--paper)}.kz-pend .mk-list{margin-top:6px}
 .kz-det summary{cursor:pointer;color:var(--forest);font-weight:700;margin:6px 0}
 
@@ -1580,7 +1582,13 @@ body.dark .sa-tags i.warn{background:rgba(200,160,70,.16);color:#E8CD8E;border-c
   .svh-gl{font-size:19px}.svh-gs{font-size:17px}.svh-ge{font-size:15px}.svh-gp{font-size:82px}
   .svh-st{font-size:13.5px}
 }
-@container (max-width:660px){
+@container (min-width:561px) and (max-width:780px){
+  .svh{grid-template-columns:minmax(118px,1fr) minmax(0,330px) minmax(118px,1fr);gap:8px 12px;padding:18px 16px 14px}
+  .svh .svh-k b{font-size:32px}
+  .svh-rel button{padding:5px 10px}
+  .svh-gl{font-size:17px}.svh-gs{font-size:15.5px}.svh-ge{font-size:14px}
+}
+@container (max-width:560px){
   .svh{grid-template-columns:1fr 1fr;padding:18px 16px 14px;border-radius:24px}
   .svh-g{grid-column:1/-1;grid-row:1;width:100%;max-width:440px;justify-self:center}
   .svh-side{align-self:start}
@@ -1612,7 +1620,7 @@ html.is-desk .suph.g-wide>.fruits{grid-row:8}
 .rsp-days{position:absolute;top:0;inset-inline:0;width:100%;height:auto;pointer-events:none;overflow:visible}
 .rlamp{pointer-events:auto;cursor:pointer}
 .sl.today{stroke:#F1DCA6;stroke-width:2}
-@container (max-width:660px){
+@container (max-width:560px){
   .rsp{grid-template-columns:1fr 1fr;padding:18px 16px 14px;border-radius:24px}
   .rsp .svh-g{grid-column:1/-1;grid-row:1;width:100%;max-width:440px;justify-self:center}
   .rsp .svh-side{gap:12px}
@@ -1705,7 +1713,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.10.0';
+const APP_VERSION = '6.10.2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -7148,6 +7156,12 @@ const A = {
   /* ---------- خزانة المعارف ---------- */
   kzAsk(d) {
     openSheet('تحقّق من نقولك في خزانة المعارف؟', `<p style="margin-top:0">يتحقق مَسار من كل نقل حرفي في كتابه بالخزانة، فيخبرك هل هو بلفظه في الموضع الذي ذكرته، ويكمل لك الصفحة إن نسيتها. ويربط مصادرك بكتبها وحده.</p>
+      <div class="kz-opts">
+        <div><b>نعم، تلقائيًا عند الحفظ <i>الأيسر</i></b><span>كل نقل حرفي تحفظه يُتحقق منه وحده في ثوانٍ، وتظهر نتيجته علامةً على بطاقة الجذاذة. لا تحتاج أن تتذكر شيئًا.</span></div>
+        <div><b>بلمسة حين أطلب</b><span>لا يُرسل شيء إلا حين تضغط «تحقق في الخزانة» على الجذاذة أو في مِحَكّ. اختره إن أردت أن تقرر بنفسك ما يُفحص ومتى.</span></div>
+        <div><b>ليس الآن</b><span>لا يُرسل شيء، ويبقى مِحَكّ يقابل نقولك بنصوص مصادرك على جهازك. وتستطيع التفعيل لاحقًا من بطاقة الخزانة في مِحَكّ.</span></div>
+      </div>
+      <p class="xs muted" style="margin:6px 0 8px">وتغيّر اختيارك متى شئت من بطاقة الخزانة في مِحَكّ.</p>
       <details class="kz-det"><summary>ما الذي يُرسل؟</summary>${kzConsentBody()}</details>`,
       `<button class="btn primary" data-act="kzAgree" data-v="auto" data-id="${(d && d.id) || ''}">نعم، تلقائيًا عند الحفظ</button><button class="btn soft" data-act="kzAgree" data-v="tap" data-id="${(d && d.id) || ''}">بلمسة حين أطلب</button><button class="btn ghost" data-act="kzLater">ليس الآن</button>`);
   },
