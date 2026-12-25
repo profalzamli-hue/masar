@@ -8997,6 +8997,7 @@ function mrjDefMsg(d) {
     : d.state === 'off' ? 'القائمة الافتراضية معطّلة في هذا الفحص.'
       : d.state === 'none' ? 'القائمة الافتراضية غير مفعّلة بعد، ففُحص بقائمتك وحدها.'
         : d.state === 'limit' ? 'لم يكتمل الفحص بالقائمة الافتراضية: بلغت حدّ الفحص اليومي، ويتجدد غدًا. ما تراه هنا من قائمتك وحدها.'
+          : d.state === 'toolong' ? 'لم يُفحص بالقائمة الافتراضية لأن الملف أطول من حد الفحص الواحد. افحصه على أجزاء: الفصول كلٌّ في ملف.'
           : 'لم يكتمل الفحص بالقائمة الافتراضية لانقطاع الاتصال. ما تراه هنا من قائمتك وحدها، فأعد الفحص متصلًا.';
 }
 function mrjReport() {
@@ -9014,6 +9015,7 @@ function mrjReport() {
     ${!R.hits.length ? `<div class="empty small">${complete ? 'لم يُعثر على مطابقة في القوائم المفعّلة.' : 'لا مطابقة فيما اكتمل فحصه.'}</div>` : ''}
     <div class="row mrj-dl">${R.kind === 'docx' ? `<button type="button" class="btn primary" data-act="mrjDoc">${ic('download', 'sm')} نزّل نسخة Word المعلَّمة</button><button type="button" class="btn soft" data-act="mrjTable">جدول المواضع (Word)</button>` : `<button type="button" class="btn primary" data-act="mrjTable">${ic('download', 'sm')} نزّل جدول المواضع (Word)</button>`}</div>
     ${und ? '<div class="hint">المحتملة تُظلَّل بالأصفر دون شطب حتى تؤكدها، وما استبعدته لا يُعلَّم.</div>' : ''}
+    ${R.kind === 'pdf' ? '<div class="hint">نص PDF يُستخرج كما رسمه البرنامج الذي أنشأه، وقد يتفكك النص المشكول فتفوت بعض المواضع. ملف Word أدق.</div>' : ''}
     <div class="mrj-list">${show.map(card).join('')}</div>
     ${R.hits.length > show.length ? `<button type="button" class="btn ghost block" data-act="mrjAll">اعرض المواضع كلها (${ar(R.hits.length)})</button>` : ''}
   </div>`;
@@ -9041,8 +9043,13 @@ async function pdfPagesText(buf) {
     [...rows.entries()].sort((a, b) => b[0] - a[0]).forEach(([, its]) => {
       const rtl = its.some(i => /[\u0600-\u06FF]/.test(i.str));
       its.sort((a, b) => rtl ? b.transform[4] - a.transform[4] : a.transform[4] - b.transform[4]);
-      let s = ''; its.forEach((i, k) => { s += (k && !/\s$/.test(s) && !/^\s/.test(i.str) ? ' ' : '') + i.str; });
-      out.push(s.normalize('NFKC'));
+      /* مسافة بين قطعتين فقط إذا ابتعدتا ربع حجم الخط فأكثر، فلا تتفكك الكلمة المشكولة */
+      let s = '', prev = null; its.forEach(i => {
+        const str = i.str.replace(/[\u0000-\u0008\u000B-\u001F]/g, ''); if (!str.trim()) return;
+        if (prev) { const fs = Math.hypot(i.transform[0], i.transform[1]) || i.height || 10, w0 = !i.width || !prev.width, gap = rtl ? prev.transform[4] - (i.transform[4] + (i.width || 0)) : i.transform[4] - (prev.transform[4] + (prev.width || 0)); if (gap > fs * (w0 ? 0.55 : 0.25) && !/\s$/.test(s)) s += ' '; }
+        s += str; prev = i;
+      });
+      out.push(s.normalize('NFKC').replace(/[\u0000-\u0008\u000B-\u001F]/g, ''));
     });
     pages.push(out.join('\n'));
     if (n % 10 === 0) mrjProg(`يقرأ صفحات PDF: ${ar(n)} من ${ar(N)}`, n / N);
@@ -9076,7 +9083,7 @@ async function mrjRun(file) {
         mrjProg('يطابق بالقائمة الافتراضية…', 0);
         const r = await MRJ.matchRemote(MRJ.grams(T.segs, m.ns || []), (h, i) => mrjPost({ op: 'q', ck, i, h, dev: kzDev() }), p => mrjProg('يطابق بالقائمة الافتراضية…', p));
         hits = hits.concat(r.hits); def.state = 'done'; def.over = r.over; hqEvt('mrj_def');
-      } catch (e) { def.state = e && e.message === 'limit' ? 'limit' : 'net'; }
+      } catch (e) { def.state = e && e.message === 'limit' ? 'limit' : e && e.message === 'toolong' ? 'toolong' : 'net'; }
     } else def.state = m.net ? 'net' : 'none';
   }
   T.segs.forEach(sg => { delete sg.toks; });
