@@ -12,19 +12,19 @@
   "theme_color": "#194B3C",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icon-192.png?v=7",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512.png?v=7",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "icon-maskable-512.png?v=7",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -51,7 +51,7 @@
       "url": "./?do=log",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "icon-192.png?v=7",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -63,7 +63,7 @@
       "url": "./?do=focus",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "icon-192.png?v=7",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -75,7 +75,7 @@
       "url": "./?do=juth",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "icon-192.png?v=7",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -87,7 +87,7 @@
       "url": "./?do=report",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "icon-192.png?v=7",
           "sizes": "192x192",
           "type": "image/png"
         }
