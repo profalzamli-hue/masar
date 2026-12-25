@@ -25,7 +25,7 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="مَسار" />
-<style>
+<style id="mainCss">
 @font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:'Amiri';font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:'Plex';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
@@ -115,6 +115,7 @@ body.dark .brand-name{color:var(--ink)}
   .nav-mob button svg{box-sizing:content-box;padding:4px 16px;border-radius:16px;transition:background .2s,color .2s}
   .nav-mob button[aria-current="page"] svg{background:var(--forest-soft)}
   .nav-mob button[aria-current="page"] span{font-weight:700}
+  .nav-mob button{min-width:0}.nav-mob button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
   body{padding-bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom))}
   .nav-mob{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:3px 4px;border:1px solid rgba(255,255,255,.65);border-radius:28px;background:rgba(250,248,244,.8);-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);box-shadow:0 14px 34px -14px rgba(20,40,32,.4),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35)}
   body.dark .nav-mob{background:rgba(26,32,29,.8);border-color:rgba(255,255,255,.12);box-shadow:0 14px 34px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14)}
@@ -1568,6 +1569,9 @@ body.dark .i .mkshf{fill:#E3C276;stroke:#F1DCA6}body.dark .i .mkshc{stroke:#0E2E
 .pl-got{margin:12px 0 6px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--border)}.pl-got b{display:block;font-size:14px}.pl-got span{font-size:13px;color:var(--ink2);line-height:1.8}
 .pl-title{font-family:var(--disp,inherit);font-size:20px;margin:2px 0;line-height:1.5}.pl-sec .pl-li{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:4px;font-size:14px;line-height:1.85}.pl-p{margin:6px 0 0;font-size:14px;line-height:1.9;white-space:pre-line}
 .pl-ols{display:grid;gap:2px;margin-top:6px}.pl-ol{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:start;background:none;border:0;padding:8px 6px;border-radius:10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.pl-ol:hover{background:var(--paper)}.pl-ol.lvl-0{font-weight:700}.pl-ol.lvl-1{padding-inline-start:18px}.pl-ol.lvl-2{padding-inline-start:32px;font-size:13.5px}.pl-ol.lvl-3{padding-inline-start:46px;font-size:13px;color:var(--ink2)}.pl-ol i{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.lg-list{display:grid;gap:6px;margin-top:4px}.lg-it{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--paper);font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:start}.lg-it[aria-checked=true]{border-color:var(--forest);box-shadow:0 0 0 2px rgba(25,75,60,.15)}.lg-it b{flex:1}.lg-it i{font-style:normal;font-size:11.5px;padding:1px 8px;border-radius:99px;background:#FBF3E4;color:#7A5A12;border:1px solid #E8D3A6}
+.w-lang{display:flex;justify-content:flex-end;margin-bottom:4px}.lg-sug{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 auto 12px;padding:10px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--border);max-width:520px;font-size:14px}
+body.dark .lg-it i{background:rgba(200,160,70,.16);color:#E8CD8E;border-color:rgba(220,185,110,.4)}
 .kz-pend{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--paper)}.kz-pend .mk-list{margin-top:6px}
 .kz-det summary{cursor:pointer;color:var(--forest);font-weight:700;margin:6px 0}
 
@@ -1739,8 +1743,113 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.12.0';
+const APP_VERSION = '6.13.0';
 const $ = (s, r = document) => r.querySelector(s);
+/* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
+ * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
+ *   t: { "النص العربي أو قالبه بـ{0}": "الترجمة" }   plural: { "يوم": ["day","days"] }   hmonths: [...]
+ * يُترجم ما يظهر في الواجهة وقت عرضه، ولا تُمس بيانات الباحث المخزنة. انظر i18n/README.md */
+const LANGS = [
+  { code: 'ar', name: 'العربية', dir: 'rtl', loc: 'ar-SA', ready: true },
+  { code: 'en', name: 'English', dir: 'ltr', loc: 'en', ready: true },
+  { code: 'fr', name: 'Français', dir: 'ltr', loc: 'fr', ready: false },
+  { code: 'es', name: 'Español', dir: 'ltr', loc: 'es', ready: false },
+  { code: 'tr', name: 'Türkçe', dir: 'ltr', loc: 'tr', ready: false },
+  { code: 'id', name: 'Bahasa Indonesia', dir: 'ltr', loc: 'id', ready: false },
+  { code: 'ms', name: 'Bahasa Melayu', dir: 'ltr', loc: 'ms', ready: false }
+];
+const I18N = (() => {
+  let code = 'ar'; try { code = (window.__LAB ? '' : localStorage.getItem('masar_lang')) || 'ar'; } catch (e) {}
+  if (/[?&]lang=([a-z]{2})/.test(location.search)) code = RegExp.$1;
+  const L = LANGS.find(x => x.code === code) || LANGS[0], o = { code: L.code, L, t: new Map(), rx: [], plural: {}, hmonths: null, fb: null, cache: new Map(), on: L.code !== 'ar', miss: new Set() };
+  const load = c => { try { const x = new XMLHttpRequest(); x.open('GET', 'i18n/' + c + '.json?v=' + APP_VERSION, false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : null; } catch (e) { return null; } };
+  if (o.on) {
+    const D = load(L.code), E = L.code !== 'en' ? load('en') : null;
+    if (!D) { o.on = false; o.code = 'ar'; o.L = LANGS[0]; }
+    else { o.D = D; o.E = E; o.plural = Object.assign({}, E && E.plural, D.plural); o.hmonths = D.hmonths || (E && E.hmonths) || null; }
+  }
+  document.documentElement.lang = o.L.code; document.documentElement.dir = o.L.dir;
+  return o;
+})();
+const LOC = I18N.L.loc, UI_AR = !I18N.on;
+let EXP_AR = false;   /* التصدير إلى Word بلغة البحث (العربية) مهما كانت لغة الواجهة */
+/* مفتاح البحث: مسافات موحدة، وأرقام القالب {0}… */
+const i18nNorm = s => String(s).replace(/[\u00A0\u202F\s]+/g, ' ').trim();
+const i18nLat = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٪/g, '%').replace(/٫/g, '.').replace(/٬/g, ',').replace(/،/g, ',').replace(/؛/g, ';').replace(/؟/g, '?');
+function i18nBuild() {
+  if (!I18N.on) return;
+  const add = (src, tr, pri) => {
+    Object.entries(src || {}).forEach(([k, v]) => {
+      if (!v || typeof v !== 'string') return; const key = i18nNorm(k);
+      if (!/\{\d+\}/.test(key)) { if (!I18N.t.has(key) || pri) I18N.t.set(key, v); return; }
+      const parts = key.split(/(\{\d+\})/), lit = parts.filter((x, i) => i % 2 === 0 && x).sort((a, b) => b.length - a.length)[0] || '';
+      if (lit.replace(/\s/g, '').length < 2) return;
+      const re = new RegExp('^' + parts.map((x, i) => i % 2 ? '(.+?)' : x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('') + '$'), idx = parts.filter((x, i) => i % 2).map(x => +x.slice(1, -1));
+      const arLit = parts.filter((x, i) => i % 2 === 0).join('').replace(/[^\u0621-\u064A]/g, '').length;
+      I18N.rx.push({ re, lit, v, idx, pri: !!pri, strict: arLit < 8 && !/[:：]\s*$/.test(parts[0] || '') });
+    });
+  };
+  add(I18N.D.t, null, true); if (I18N.E) add(I18N.E.t, null, false);
+  I18N.rx.sort((a, b) => (b.pri - a.pri) || (b.lit.length - a.lit.length));
+}
+const AR_RE = /[\u0600-\u06FF]/;
+function tr(s, depth = 0) {
+  if (!I18N.on || s == null) return s;
+  const raw = String(s); if (!/[\u0621-\u064A]/.test(raw)) return i18nLat(raw);
+  const k = i18nNorm(raw); if (!k) return raw;
+  if (I18N.cache.has(k)) return I18N.cache.get(k);
+  let out = I18N.t.get(k);
+  if (out == null) out = I18N.t.get(i18nNorm(i18nLat(k)));
+  if (out == null && depth < 3) {
+    const kl = i18nLat(k);
+    for (const r of I18N.rx) {
+      if (!k.includes(r.lit) && !kl.includes(r.lit)) continue;
+      const m = r.re.exec(k) || r.re.exec(kl); if (!m) continue;
+      const o2 = r.v.replace(/\{(\d+)\}/g, (_, i) => { const p = r.idx.indexOf(+i); return p < 0 ? '' : tr(m[p + 1], depth + 1); });
+      if (r.strict && AR_RE.test(o2)) continue;
+      out = o2; break;
+    }
+  }
+  if (out == null && depth < 3 && k.length <= 90) {   /* أجزاء يفصلها · أو — أو فاصلة أو نقطتان */
+    const segs = k.split(/(\s[·•—|]\s|،\s|:\s|\s\/\s)/);
+    if (segs.length > 1) { const T = segs.map((x, i) => i % 2 ? i18nLat(x) : (AR_RE.test(x) ? tr(x, depth + 1) : i18nLat(x))); if (T.every((x, i) => i % 2 || !AR_RE.test(segs[i]) || x !== segs[i])) out = T.join(''); }
+  }
+  if (out == null) { I18N.miss && I18N.miss.add(k); out = raw; } else out = i18nLat(out);
+  I18N.cache.set(k, out); return out;
+}
+const R_LANGS = [['ar', 'العربية'], ['en', 'English'], ['fr', 'Français'], ['es', 'Español'], ['tr', 'Türkçe'], ['id', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'], ['ur', 'اردو'], ['fa', 'فارسی'], ['de', 'Deutsch'], ['pt', 'Português'], ['zh', '中文'], ['hi', 'हिन्दी'], ['ru', 'Русский'], ['ja', '日本語'], ['ko', '한국어'], ['sw', 'Kiswahili'], ['bn', 'বাংলা']];
+const rLangName = c => (R_LANGS.find(x => x[0] === c) || [c, c])[1];
+const I18N_SKIP = 'script,style,textarea,[translate="no"],.notranslate,[contenteditable="true"]';
+const I18N_ATTR = ['placeholder', 'aria-label', 'title', 'alt'];
+function i18nNode(n) {
+  if (n.nodeType === 3) {
+    const v = n.nodeValue; if (!v || !AR_RE.test(v) && !/[٠-٩٪]/.test(v)) return;
+    const p = n.parentElement; if (!p || p.closest(I18N_SKIP)) return;
+    const m = v.match(/^(\s*)([\s\S]*?)(\s*)$/), t = tr(m[2]); if (t !== m[2]) n.nodeValue = m[1] + t + m[3];
+    return;
+  }
+  if (n.nodeType !== 1) return;
+  if ((n.tagName === 'TEXTAREA' || (n.tagName === 'INPUT' && /^(text|search|url|email|)$/.test(n.getAttribute('type') || ''))) && !n.hasAttribute('dir')) n.setAttribute('dir', 'auto');
+  if (n.tagName === 'TEXTAREA') { const v = n.getAttribute('placeholder'); if (v && AR_RE.test(v)) n.setAttribute('placeholder', tr(v)); }
+  if (n.matches(I18N_SKIP)) return;
+  I18N_ATTR.forEach(a => { const v = n.getAttribute(a); if (v && AR_RE.test(v)) { const t = tr(v); if (t !== v) n.setAttribute(a, t); } });
+  if ((n.tagName === 'INPUT' && /^(button|submit)$/.test(n.type)) && AR_RE.test(n.value)) n.value = tr(n.value);
+  for (let c = n.firstChild; c; c = c.nextSibling) i18nNode(c);
+}
+function i18nStart() {
+  if (!I18N.on) return;
+  i18nBuild(); i18nNode(document.body);
+  const mo = new MutationObserver(list => { for (const m of list) { if (m.type === 'characterData') i18nNode(m.target); else if (m.type === 'attributes') { if (I18N_ATTR.includes(m.attributeName)) i18nNode(m.target); } else m.addedNodes.forEach(i18nNode); } });
+  mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: I18N_ATTR });
+  const t0 = document.title; if (AR_RE.test(t0)) document.title = tr(t0);
+}
+function setLang(code) {
+  const L = LANGS.find(x => x.code === code); if (!L) return;
+  try { localStorage.setItem('masar_lang', code); } catch (e) {}
+  if (typeof save === 'function') try { save(); } catch (e) {}
+  location.reload();
+}
+if (I18N.L.dir === 'ltr') { const ln = document.createElement('link'); ln.rel = 'stylesheet'; ln.href = 'i18n/ltr.css?v=' + APP_VERSION; ln.onload = () => { const m = document.getElementById('mainCss'); if (m) m.disabled = true; }; document.head.appendChild(ln); }
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const uid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -1755,10 +1864,12 @@ const validIso = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 const num = v => { const n = parseFloat(String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))); return isFinite(n) ? n : 0; };
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 
-const arNum = new Intl.NumberFormat('ar-SA', { maximumFractionDigits: 0 });
-const arNum1 = new Intl.NumberFormat('ar-SA', { maximumFractionDigits: 1 });
-const ar = (n, frac = 0) => (frac ? arNum1 : arNum).format(n || 0);
-const pct = n => ar(Math.round(n)) + '٪';
+const arNum = new Intl.NumberFormat(LOC, { maximumFractionDigits: 0 });
+const arNum1 = new Intl.NumberFormat(LOC, { maximumFractionDigits: 1 });
+const arNumA = UI_AR ? arNum : new Intl.NumberFormat('ar-SA', { maximumFractionDigits: 0 }), arNum1A = UI_AR ? arNum1 : new Intl.NumberFormat('ar-SA', { maximumFractionDigits: 1 });
+const ar = (n, frac = 0) => (EXP_AR ? (frac ? arNum1A : arNumA) : (frac ? arNum1 : arNum)).format(n || 0);
+const pct = n => ar(Math.round(n)) + (UI_AR ? '٪' : '%');
+const PLR_ = (() => { try { return new Intl.PluralRules(LOC); } catch (e) { return null; } })();
 const W = {
   day: { one: 'يوم واحد', two: 'يومان', few: 'أيام', many: 'يومًا', sing: 'يوم' },
   page: { one: 'صفحة واحدة', two: 'صفحتان', few: 'صفحات', many: 'صفحةً', sing: 'صفحة' },
@@ -1770,6 +1881,7 @@ const W = {
 };
 function cw(n, w) {
   n = Math.round(Math.abs(n || 0));
+  if (!UI_AR && !EXP_AR) { const P = I18N.plural[w.sing]; if (P) return `${ar(n)}\u00A0${(PLR_ && PLR_.select(n) === 'one') || (!PLR_ && n === 1) ? P[0] : P[1]}`; }
   if (n === 0) return `${ar(0)}\u00A0${w.sing}`;
   if (n === 1) return w.one;
   if (n === 2) return w.two;
@@ -1781,15 +1893,17 @@ function cw(n, w) {
 const hours = mins => { const h = Math.round((mins || 0) / 6) / 10; return Number.isInteger(h) ? cw(h, { one: 'ساعة واحدة', two: 'ساعتان', few: 'ساعات', many: 'ساعةً', sing: 'ساعة' }) : `${ar(h, 1)} ساعة`; };
 
 /* ===================== التاريخ الهجري ===================== */
-const H_MONTHS = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+const H_MONTHS = (I18N.hmonths && I18N.hmonths.length === 12) ? I18N.hmonths : ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
 let HFMT = null, HIJRI_OK = false;
 try {
   HFMT = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric' });
   const t = HFMT.formatToParts(new Date(Date.UTC(2026, 11, 16, 12)));
   HIJRI_OK = +t.find(p => p.type === 'year').value.replace(/\D/g, '') === 1448;
 } catch (e) { HIJRI_OK = false; }
-const H_TEXT = (() => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return null; } })();
-const G_TEXT = new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+const H_TEXT = (() => { try { return new Intl.DateTimeFormat(LOC + '-u-ca-islamic-umalqura', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return null; } })();
+const H_AR = UI_AR ? null : (() => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return null; } })();
+const G_AR = UI_AR ? null : new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+const G_TEXT = new Intl.DateTimeFormat(LOC + '-u-ca-gregory', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
 function toHijri(iso) {
   const parts = HFMT.formatToParts(new Date(dnum(iso) * 864e5 + 432e5));
   const g = t => +parts.find(p => p.type === t).value.replace(/\D/g, '');
@@ -1805,12 +1919,13 @@ function fromHijri(y, m, d) {
   }
   return '';
 }
-function fmtG(iso) { return validIso(iso) ? G_TEXT.format(new Date(dnum(iso) * 864e5 + 432e5)) + ' م' : ''; }
+function fmtG(iso) { return validIso(iso) ? ((EXP_AR && G_AR) || G_TEXT).format(new Date(dnum(iso) * 864e5 + 432e5)) + (UI_AR || EXP_AR ? ' م' : '') : ''; }
 function fmtH(iso) {
   if (!validIso(iso) || !H_TEXT) return '';
-  let s = H_TEXT.format(new Date(dnum(iso) * 864e5 + 432e5));
+  let s = ((EXP_AR && H_AR) || H_TEXT).format(new Date(dnum(iso) * 864e5 + 432e5));
   s = s.replace(/\s*،\s*/g, ' ');
-  if (!/هـ/.test(s)) s += ' هـ';
+  if ((UI_AR || EXP_AR) && !/هـ/.test(s)) s += ' هـ';
+  if (!UI_AR && !EXP_AR && /^en/.test(LOC) && !/AH|هـ/.test(s)) s += ' AH';
   return s;
 }
 const nbs = t => String(t).replace(/ /g, '\u00A0').replace(/\u00A0(?=[٠-٩0-9]{4})/g, ' ');
@@ -1887,6 +2002,7 @@ const IC = {
   archive: '<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   download: '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9z"/>',
   mihak: '<path class="mkshf" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path class="mkshc" d="M8.6 12.2l2.4 2.4 4.6-5"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
   pen: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
@@ -1994,6 +2110,7 @@ function migrate(raw) {
   const legacy = !raw.version;
   s.theme = ['light', 'dark', 'auto'].includes(raw.theme) ? raw.theme : 'auto';
   s.font = raw.font === 'l' ? 'l' : 'n';
+  { const g = raw.langs || {}, ok = v => /^[a-z]{2}(-[A-Za-z]+)?$/.test(v || ''); s.langs = { research: ok(g.research) ? g.research : 'ar', source: ok(g.source) ? g.source : '', ai: ok(g.ai) ? g.ai : '' }; }
   s.core = ['gauge', 'panel'].includes(raw.core) ? raw.core : 'glass';
   s.tilt = !!raw.tilt;
   s.seenVer = typeof raw.seenVer === 'string' ? raw.seenVer : '';
@@ -3265,7 +3382,7 @@ function updateOrb() {
   orb.classList.toggle('run', !!T.startedAt);
   const big = $('#orbBig'), subl = $('#orbSub'), hint = $('#orbHint'), pill = $('#tPill'), wrap = orb.closest('.orb-wrap');
   const tw = num(orb.dataset.tw), qw = num(orb.dataset.qw);
-  if (big) { big.textContent = qw ? `${ar(tw)} من ${ar(qw)}` : '✓'; big.style.direction = 'rtl'; }
+  if (big) { big.textContent = qw ? `${ar(tw)} من ${ar(qw)}` : '✓'; big.style.direction = UI_AR ? 'rtl' : 'ltr'; }
   if (subl) subl.textContent = qw ? 'صفحة من ورد الكتابة' : 'أتممت الورد';
   if (hint) hint.textContent = state.core === 'gauge' ? 'المس العدّاد لتسجّل، أو اسحب على أوراقه' : state.core === 'panel' ? '' : `المس ${coreName()} لتسجّل صفحاتك`;
   if (pill) {
@@ -3344,23 +3461,23 @@ function drawWallpaper(cv, kind, style) {
   ctx.strokeStyle = 'rgba(127,209,174,.9)'; ctx.lineWidth = 3.2 * u; ctx.shadowColor = 'rgba(127,209,174,.8)'; ctx.shadowBlur = 18 * u; ctx.beginPath(); ctx.arc(bx, cy2, r2 + 6 * u, 0, Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
   ctx.strokeStyle = '#F5F0E4'; ctx.lineWidth = 7 * u; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(bx, cy2 + 4 * u, r2 * .42, -Math.PI / 2 + .75, -Math.PI / 2 - .75 + Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(bx, cy2 - r2 * .52); ctx.lineTo(bx, cy2 - r2 * .05); ctx.stroke();
   ctx.fillStyle = 'rgba(127,209,174,.95)'; ctx.beginPath(); ctx.arc(bx, by - ph * .3, 5 * u, 0, Math.PI * 2); ctx.fill();
-  ctx.textAlign = 'center'; ctx.direction = 'rtl'; ctx.fillStyle = 'rgba(245,240,228,.8)'; ctx.font = `600 ${26 * u}px Plex`; ctx.fillText('أغلق المشتتات', bx, by - ph * .16);
-  ctx.fillStyle = 'rgba(245,240,228,.55)'; ctx.font = `500 ${22 * u}px Plex`; ctx.fillText('ركّز على هدفك', bx, by + ph / 2 + 70 * u);
+  ctx.textAlign = 'center'; ctx.direction = UI_AR ? 'rtl' : 'ltr'; ctx.fillStyle = 'rgba(245,240,228,.8)'; ctx.font = `600 ${26 * u}px Plex`; ctx.fillText(tr('أغلق المشتتات'), bx, by - ph * .16);
+  ctx.fillStyle = 'rgba(245,240,228,.55)'; ctx.font = `500 ${22 * u}px Plex`; ctx.fillText(tr('ركّز على هدفك'), bx, by + ph / 2 + 70 * u);
   const tx = land ? W0 * .66 : W0 / 2; let ty = land ? H0 * .3 : tab ? H0 * .24 : H0 * .33;
   ctx.fillStyle = '#C9A866'; ctx.font = `700 ${46 * u}px Amiri`; ctx.fillText('مَسار', tx, ty); ty += 70 * u;
-  ctx.fillStyle = '#7FD1AE'; ctx.font = `600 ${30 * u}px Plex`; ctx.fillText('// مُتّصل بهدفك', tx, ty); ty += 40 * u;
+  ctx.fillStyle = '#7FD1AE'; ctx.font = `600 ${30 * u}px Plex`; ctx.fillText(tr('// مُتّصل بهدفك'), tx, ty); ty += 40 * u;
   const personal = style === 'me' && p && c && c.daysLeft >= 0;
   if (personal) {
     ctx.fillStyle = '#FBF8F0'; ctx.font = `600 ${230 * u}px Plex`; ctx.fillText(ar(c.daysLeft), tx, ty + 210 * u); ty += 290 * u;
-    ctx.fillStyle = 'rgba(245,240,228,.8)'; ctx.font = `500 ${34 * u}px Plex`; ctx.fillText('يومًا حتى تسليم رسالتك', tx, ty); ty += 64 * u;
-    ctx.fillStyle = 'rgba(245,240,228,.55)'; ctx.font = `500 ${26 * u}px Plex`; ctx.fillText(`${fmtShort(p.deadline).replace(/\u00A0/g, ' ')}  ·  ${ar(Math.round(c.donePct))}٪ أنجزت`, tx, ty); ty += 70 * u;
+    ctx.fillStyle = 'rgba(245,240,228,.8)'; ctx.font = `500 ${34 * u}px Plex`; ctx.fillText(tr('يومًا حتى تسليم رسالتك'), tx, ty); ty += 64 * u;
+    ctx.fillStyle = 'rgba(245,240,228,.55)'; ctx.font = `500 ${26 * u}px Plex`; ctx.fillText(tr(`${fmtShort(p.deadline).replace(/\u00A0/g, ' ')}  ·  ${ar(Math.round(c.donePct))}٪ أنجزت`), tx, ty); ty += 70 * u;
     ctx.fillStyle = 'rgba(245,240,228,.9)'; ctx.font = `700 ${40 * u}px Amiri`;
     const words = p.title.split(/\s+/), lines = []; let ln = ''; const maxW = (land ? W0 * .5 : W0 * .8);
     words.forEach(w => { const tt = ln ? ln + ' ' + w : w; if (ctx.measureText(tt).width > maxW && ln) { lines.push(ln); ln = w; } else ln = tt; }); if (ln) lines.push(ln);
     lines.slice(0, 2).forEach((l, i) => ctx.fillText(l + (i === 1 && lines.length > 2 ? '…' : ''), tx, ty + i * 56 * u));
   } else {
-    ctx.fillStyle = '#FBF8F0'; ctx.font = `700 ${120 * u}px Amiri`; ctx.fillText('أغلق المشتتات', tx, ty + 140 * u); ty += 230 * u;
-    ctx.fillStyle = 'rgba(245,240,228,.75)'; ctx.font = `700 ${50 * u}px Amiri`; ctx.fillText('وامضِ في مسارك', tx, ty);
+    ctx.fillStyle = '#FBF8F0'; ctx.font = `700 ${120 * u}px Amiri`; ctx.fillText(tr('أغلق المشتتات'), tx, ty + 140 * u); ty += 230 * u;
+    ctx.fillStyle = 'rgba(245,240,228,.75)'; ctx.font = `700 ${50 * u}px Amiri`; ctx.fillText(tr('وامضِ في مسارك'), tx, ty);
   }
 }
 const WP = { kind: 'phone', style: 'me' };
@@ -3453,11 +3570,23 @@ function obPrefs() {
   </div>`;
 }
 function obSteps(n) { return `<div class="ob-top"><button class="btn ghost" data-act="obBack">${ic('back', 'sm')} رجوع</button><div class="ob-steps" aria-label="الخطوة ${ar(n)} من ٢"><span class="on"></span><span class="${n > 1 ? 'on' : ''}"></span></div></div>`; }
+/* اقتراح لغة المتصفح في أول زيارة، بلغته هو، دون تبديل تلقائي */
+function langSuggestHtml() {
+  try { if (localStorage.getItem('masar_lang') || localStorage.getItem('masar_lang_dismiss')) return ''; } catch (e) { return ''; }
+  const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+  if (!nav || nav === 'ar' || nav === I18N.code) return '';
+  const L = LANGS.find(x => x.code === nav && x.ready) || LANGS.find(x => x.code === 'en');
+  const T = { en: ['Masar is also available in English.', 'Switch to English', 'Not now'] };
+  const t = T[L.code] || T.en;
+  return `<div class="lg-sug" translate="no" lang="${L.code}" dir="ltr"><span>${t[0]}</span><button class="btn primary sm" data-act="langSet" data-v="${L.code}">${t[1]}</button><button class="btn ghost sm" data-act="langNo">${t[2]}</button></div>`;
+}
 function viewWelcome() {
   const step = state.ui.ob;
   if (step === 'researcher') return obResearcher();
   if (step === 'supervisor') return obSupervisor();
   return `<section class="welcome">
+    <div class="w-lang"><button class="chip" data-act="langOpen" aria-label="اللغة">${ic('globe', 'sm')} <span translate="no" lang="${I18N.code}">${I18N.L.name}</span></button></div>
+    ${langSuggestHtml()}
     ${MARK_HTML}
     <h1 class="wm-h"><svg role="img" aria-label="مَسار"><use href="#wm"/></svg></h1>
     <div class="tag">رفيق رحلتك البحثية</div>
@@ -5353,7 +5482,8 @@ function exQForm(q) {
   ${f('xqW', 'سبب طرحه والمهارة التي يقيسها', q.why)}${f('xqE', 'عناصر الإجابة المحتملة', q.elems)}${f('xqF', 'سؤال تعقيبي', q.follow)}
   <p class="xs muted" style="margin:0">تجنّب السؤال الاستعراضي والتعجيزي، واجعل السؤال يتيح للباحث إظهار قدرته.</p>`;
 }
-function exDocx(e, v) {
+function exDocx(e, v) { const o = EXP_AR; EXP_AR = true; try { return exDocx0(e, v); } finally { EXP_AR = o; } }
+function exDocx0(e, v) {
   const N = d => e.notes.filter(n => n.dest === d), byK = (L, kinds) => L.filter(n => kinds.includes(n.kind));
   const para = t => wPara(wRun(t)), h = t => wPara(wRun(t), 'Heading1', 'both'), meta = t => wPara(wRun(t), 'Meta', 'both');
   const nTxt = n => [n.page ? `(ص${n.page}${n.ch ? '، ' + n.ch : ''})` : n.ch ? `(${n.ch})` : '', n.problem || n.quote, n.evidence ? 'الدليل: ' + n.evidence : '', n.impact ? 'أثره: ' + n.impact : '', n.fix ? 'المقترح: ' + n.fix : ''].filter(Boolean).join(' ');
@@ -5984,7 +6114,8 @@ function buildDocx(bodyXml, footnotes) {
     ['word/document.xml', doc], ['word/styles.xml', styles], ['word/settings.xml', settings], ['word/footnotes.xml', fnx]
   ]);
 }
-function juthDocx(p, cid) {
+function juthDocx(p, cid) { const o = EXP_AR; EXP_AR = true; try { return juthDocx0(p, cid); } finally { EXP_AR = o; } }
+function juthDocx0(p, cid) {
   const only = cid ? p.chapters.find(c => c.id === cid) : null;
   let body = wPara(wRun(only ? `مادة ${only.level}: ${only.title}` : 'جذاذات: ' + p.title), 'Title', 'center') + wPara(wRun(`صُدّرت من مَسار في ${fmtDual(today())}`), 'Meta', 'center');
   const notes = [], seen = new Set(), mode = TPL().cite, full = mode === 'full' || mode === 'trad';
@@ -6005,7 +6136,8 @@ function juthDocx(p, cid) {
   }
   return buildDocx(body, notes);
 }
-function bibDocx() {
+function bibDocx() { const o = EXP_AR; EXP_AR = true; try { return bibDocx0(); } finally { EXP_AR = o; } }
+function bibDocx0() {
   const srcs = state.sources.slice().sort((a, b) => a.title.localeCompare(b.title, 'ar'));
   let body = wPara(wRun('قائمة المصادر والمراجع'), 'Title', 'center');
   srcs.forEach((s, i) => { body += wPara(wRun(`${ar(i + 1)}. ${bibOf(s)}`)); });
@@ -6203,6 +6335,24 @@ function meetingForm(l, sid) {
   <div class="field"><label for="gSupT">المطلوب من المشرف</label><input class="input" id="gSupT" value="${esc(l.supTask || '')}" placeholder="مثال: قراءة الفصل الثاني وإعادة الملحوظات" /><div class="hint">ما التزمتَ به أنت. يظهر للطالب، وتنبّهك المنصة إن تأخّر.</div></div>
   <div class="field"><label>موعده</label>${hField('gSupD', l.supDue || '', { optional: true })}</div>`;
 }
+/* استوديو اللغات: أربع طبقات مستقلة */
+function langPickHtml() {
+  return `<div class="lg-list" role="radiogroup" aria-label="لغة الواجهة">${LANGS.map(L => `<button class="lg-it" role="radio" aria-checked="${I18N.code === L.code}" data-act="langSet" data-v="${L.code}" lang="${L.code}" dir="${L.dir}" translate="no"><b>${L.name}</b>${L.ready ? '' : `<i>${({ fr: 'bêta', es: 'beta', tr: 'beta', id: 'beta', ms: 'beta' })[L.code] || 'beta'}</i>`}${I18N.code === L.code ? ic('check', 'sm') : ''}</button>`).join('')}</div>`;
+}
+function langStudioHtml() {
+  const g = state.langs || {}, sel = (id, v, none) => `<select class="input" id="${id}">${none ? `<option value="">${none}</option>` : ''}${R_LANGS.map(([c, n]) => `<option value="${c}" ${v === c ? 'selected' : ''} translate="no">${n}</option>`).join('')}</select>`;
+  return `<div class="stack" style="gap:14px">
+    <div><span class="lbl">لغة الواجهة</span>${langPickHtml()}<div class="hint">تتغير الأزرار والقوائم والتنبيهات، ولا تتغير بياناتك ولا نصوص بحثك. اللغات الموسومة «تجريبية» مترجمة ترجمة أولية تنتظر مراجعة مختص، وما لم يُترجم فيها يظهر بالإنجليزية.</div></div>
+    <div class="field" style="margin:0"><label for="lgR">لغة البحث</label>${sel('lgR', g.research || 'ar')}<div class="hint">اللغة التي تكتب بها رسالتك. تُكتب بها حقول جذاذاتك، ويُخبَر بها المساعد الذكي.</div></div>
+    <div class="field" style="margin:0"><label for="lgS">لغة المصادر التي تحللها</label>${sel('lgS', g.source || '', 'مثل لغة البحث')}</div>
+    <div class="field" style="margin:0"><label for="lgA">لغة ردود المساعد الذكي</label>${sel('lgA', g.ai || '', 'مثل لغة البحث')}<div class="hint">يردّ المساعد بهذه اللغة، وتبقى النصوص المنقولة والمراجع بلغتها الأصلية.</div></div>
+  </div>`;
+}
+function aiLangNote() {
+  const g = state.langs || {}, r = g.research || 'ar', s = g.source || '', a = g.ai || r;
+  if (r === 'ar' && (!s || s === 'ar') && a === 'ar') return '';
+  return `\n\nلغات العمل: البحث مكتوب بـ${rLangName(r)}${s && s !== r ? `، والمصادر المدروسة بـ${rLangName(s)}` : ''}. اكتب جوابك كله بـ${rLangName(a)}، واترك النصوص المنقولة وأسماء المصادر والمراجع بلغتها الأصلية كما هي، فلا تترجمها حتى يبقى التحقق منها ممكنًا.`;
+}
 function settingsBody() {
   const st = state.settings, sup = state.role === 'supervisor', c = aiCfg();
   const acc = (title, sub, body, open) => `<details class="acc" ${open ? 'open' : ''}><summary><span>${title}</span>${sub ? `<small>${sub}</small>` : ''}</summary><div class="acc-b">${body}</div></details>`;
@@ -6214,6 +6364,7 @@ function settingsBody() {
   <button class="fb-cta" data-act="feedback">${ic('send')}<span><b>اقترح أو بلّغ عن عطل</b><small>رسالتك تصل إلى المنظِّم مباشرة</small></span></button>
   <div class="accs">
   ${acc(`${ic('users', 'sm')} حسابك ووضعك`, 'اسمك وصفتك، وباحث أو مشرف', `<div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div><div style="margin-top:12px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div></div>`)}
+  ${acc(`${ic('globe', 'sm')} اللغة`, 'لغة الواجهة، ولغة البحث، ولغة المصادر، ولغة المساعد', langStudioHtml())}
   ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><button type="button" class="btn soft" data-act="wallpapers" style="width:100%;justify-content:center">${ic('image', 'sm')} خلفيات مَسار لشاشتك</button></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gauge', 'العدّاد'], ['panel', 'اللوحة']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div><div class="xs muted" style="margin-top:4px">وتتنقل بينهما أيضًا بسحب الشكل يمينًا أو يسارًا.</div></div>
   <div><span class="lbl">الميل مع الجوال: السائل في الزجاجة ولمعان العدّاد</span><div class="seg" id="setTilt" style="max-width:300px">${[['on', 'يميل مع الجوال'], ['off', 'ثابت']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.tilt ? 'on' : 'off') === k}">${l}</button>`).join('')}</div></div>
   <div><span class="lbl">ساعات يومك في العدّاد</span><div class="row" style="gap:8px;align-items:center"><select class="input" id="dFrom" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${(num(state.settings.dayFrom) || 8) === h ? 'selected' : ''}>من ${ar(h)}:٠٠</option>`).join('')}</select><select class="input" id="dTo" style="max-width:120px">${Array.from({ length: 24 }, (_, h) => h + 1).map(h => `<option value="${h}" ${(num(state.settings.dayTo) || 22) === h ? 'selected' : ''}>إلى ${ar(h)}:٠٠</option>`).join('')}</select></div><div class="xs muted" style="margin-top:4px">يسير ظلّ الإبرة في العدّاد خلال هذه الساعات، فتعرف أين ينبغي أن تكون الآن، ومتى يتمّ وِردك.</div></div>
@@ -6482,7 +6633,8 @@ const CRIT = [
   ['c7', 'الإيجاز والبعد عن الحشو', 'خلو المبحث من التكرار والاستطراد وما لا يخدم مسألته.']
 ];
 let AID = { text: '', chId: '', fname: '', foot: 0, busy: false, last: null, mode: 'eval', guard: null, chk: {} };
-function aiPrompt(p, ch, text) {
+function aiPrompt(p, ch, text) { return aiPrompt0(p, ch, text) + aiLangNote(); }
+function aiPrompt0(p, ch, text) {
   return `أنت مشرف مساعد خبير في الإشراف على الرسائل العلمية في الدراسات الشرعية والعربية. أمامك مبحث من ${p.type || 'بحث'} بعنوان «${p.title}»${ch ? `، والمبحث بعنوان «${ch.title}»` : ''}.
 قيّم جودة كتابته تقييمًا علميًا منصفًا كما يفعل المشرف المتمرس، وفق المعايير السبعة الآتية، ولكل معيار درجة من ١ إلى ٥ (١ ضعيف، ٣ مقبول، ٥ ممتاز):
 ${CRIT.map((c, i) => `${i + 1}. ${c[1]}: ${c[2]}`).join('\n')}
@@ -7304,6 +7456,9 @@ const A = {
   },
   tipDone() { state.ui.firstTip = false; save(); render(); },
   chooseRole(d) { state.role = d.role; state.onboarded = true; state.ui.tab = d.role === 'researcher' ? 'today' : 'students'; save(); render(); },
+  langOpen() { openSheet('لغة الواجهة', langPickHtml() + '<p class="hint" style="margin-top:10px">لا تتغير بياناتك ولا نصوص بحثك. وتجد لغة البحث ولغة المساعد في الإعدادات ← اللغة.</p>', `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
+  langSet(d) { if (d.v === I18N.code) { closeAllSheets(); return; } const g = state.langs || {}; ['lgR', 'lgS', 'lgA'].forEach((id, i) => { const el = $('#' + id); if (el) g[['research', 'source', 'ai'][i]] = el.value; }); state.langs = g; setLang(d.v); },
+  langNo() { try { localStorage.setItem('masar_lang_dismiss', '1'); } catch (e) {} const b = $('.lg-sug'); if (b) b.remove(); },
   settings() {
     const ov = openSheet('الإعدادات', settingsBody(), `<button class="btn primary" data-act="saveSettings">حفظ</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
     refreshStorage().then(() => { const w = $('#trustWrap', ov); if (w) w.innerHTML = trustCard(); });
@@ -7311,6 +7466,7 @@ const A = {
   },
   saveSettings() {
     state.profile.name = val('pName'); state.profile.role = val('pRole');
+    if ($('#lgR')) state.langs = { research: val('lgR') || 'ar', source: val('lgS'), ai: val('lgA') };
     state.settings.warnDays = clamp(Math.round(num(val('wDays'))) || 7, 1, 60);
     const role = segVal('setRole'), theme = segVal('setTheme'), font = segVal('setFont'), core = segVal('setCore');
     if (core) state.core = core;
@@ -8629,7 +8785,8 @@ const AIM = [
   ['viva', 'المناقشة التجريبية', 'لجنة من ثلاثة: مؤيد ومعترض ومنهجي، تسألك أصعب ما يُتوقع يوم المناقشة.'],
   ['after', 'ما بعد الرسالة', 'كيف تتحول رسالتك إلى بحوث محكّمة وكتاب، فلا تبقى على الرف.']
 ];
-function aiModePrompt(mode, p, ch, text) {
+function aiModePrompt(mode, p, ch, text) { return aiModePrompt0(mode, p, ch, text) + aiLangNote(); }
+function aiModePrompt0(mode, p, ch, text) {
   const head = `أنت خبير في الإشراف على الرسائل العلمية في الدراسات الشرعية والعقدية والعربية. الرسالة: ${p.type || 'بحث'} بعنوان «${p.title}»${ch ? `، والنص من مبحث «${ch.title}»` : ''}.
 قواعد لازمة: لا تخترع مراجع ولا أرقام صفحات ولا أحكامًا على الأحاديث، وإن لم تتيقن فاكتب «يُتحقق منه». استشهد بعبارات قصيرة من النص بين «». خاطب الباحث بلطف واحترام.
 إن كانت أدوات «خزانة المعارف» أو غيرها من مكتبات التراث متصلة بك، فاعتمد عليها في التخريج والتحقق من النصوص والأقوال، واذكر الكتاب والجزء والصفحة كما ترد فيها، وفرّق بين ما تحققت منه بها وما تقوله من عندك.${memBlock(p)}`;
@@ -8662,7 +8819,8 @@ function aiModePrompt(mode, p, ch, text) {
 ثالثًا: خطة زمنية واقعية لستة أشهر بعد المناقشة.` + T;
   return aiPrompt(p, ch, text);
 }
-function vivaAnswerPrompt(p, q, a) {
+function vivaAnswerPrompt(p, q, a) { return vivaAnswerPrompt0(p, q, a) + aiLangNote(); }
+function vivaAnswerPrompt0(p, q, a) {
   return `أنت مناقش في لجنة مناقشة رسالة في الدراسات الشرعية بعنوان «${p.title}». هذا سؤال طُرح على الباحث، وجوابه. قيّم الجواب كما تفعل لجنة متمرسة: ما قوّته، وما نقصه، وكيف يُصاغ جواب أقوى في خمسة أسطر. لا تخترع مراجع.\n\nالسؤال: ${q}\n\nجواب الباحث: ${a}`;
 }
 /* عرض الردود الطويلة: فقرات وقوائم وتغميق */
@@ -9723,6 +9881,7 @@ function remReadForm(r) {
 window.addEventListener('resize', () => renderChrome());
 window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
 render();
+i18nStart();
 timerLoop();
 (function () { const a = $('#app'); a.classList.add('enter'); setTimeout(() => a.classList.remove('enter'), 900); })();
 (function () {
@@ -9754,7 +9913,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '6.12';
+  const V = '6.13';
   if (PREVIEW || LAB || state.seenVer === V) return;
   if (state.role === 'supervisor' && /^6\.(9|10)$/.test(state.seenVer)) { state.seenVer = V; saveQuiet(); return; }
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
@@ -9763,10 +9922,12 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
     state.seenVer = V; saveQuiet();
     const r = state.role === 'researcher' && activeProject();
     const li = (state.role === 'supervisor' ? [
+      ['globe', 'مَسار بلغات أخرى', 'من الإعدادات ← اللغة: الواجهة بالعربية أو الإنجليزية، ولغات تجريبية: الفرنسية والإسبانية والتركية والإندونيسية والماليزية. لا تتغير بياناتك ولا نصوص بحثك، وتختار لغة البحث ولغة ردود المساعد مستقلتين.'],
       ['shield', 'النص القريب بفرق', 'إذا فحصت نقلًا سقطت منه كلمة أو تغيّرت، لم يقل مَسار «لم يوجد»، بل: «النص قريب، وفيه اختلاف عن لفظ الكتاب»، مع تمييز الكلمات المختلفة، وإبراز ما فيها من نفي أو استثناء أو شرط. ويصلك عددها في تقرير طالبك.'],
       ['book', 'صورة المطبوع', 'في نتيجة التحقق زر «صورة المطبوع»: صورة الصفحة من مصوّرة الطبعة نفسها في أرشيف الإنترنت، حيث رُبطت.'],
       ['notes', 'الحديث والعقيدة والمصطلحات', 'في «أدوات خزانة المعارف»: مواضع الحديث وأحكام المحدثين كما هي منسوبة إليهم، وأبواب المسألة العقدية بحسب المذاهب، وتعريف المصطلح والدراسات السابقة فيه.'],
     ] : [
+      ['globe', 'مَسار بلغات أخرى', 'من الإعدادات ← اللغة: الواجهة بالعربية أو الإنجليزية، ولغات تجريبية: الفرنسية والإسبانية والتركية والإندونيسية والماليزية. لا تتغير بياناتك ولا نصوص بحثك، وتختار لغة البحث ولغة ردود المساعد مستقلتين.'],
       ['plan', 'خطتك المعتمدة من القسم', 'في «الخطة» ارفع ملف خطتك التي أقرّها القسم، Word أو PDF، فيقرأ مَسار عنوانها وأبوابها وفصولها ومباحثها، ومشكلتها وأسئلتها وأهدافها ومنهجها. تراجع القراءة وتصحّحها، ثم تعتمدها، وتعدّلها متى شئت.'],
       ['plus', 'أضف مصادرك دفعة واحدة', 'في «مصادري» زر «أضف مصادر»: الصق قائمة مصادرك من Word كما هي، أو ارفع فصلًا فيستخرجها مَسار من قائمة المراجع والحواشي، أو ابحث عن الكتاب في خزانة المعارف، أو صوّر باركوده. وتراجع ما وُجد قبل حفظه.'],
       ['shield', 'النص القريب بفرق', 'إن سقطت من نقلك كلمة أو تغيّرت قال لك مَسار: «النص قريب، وفيه اختلاف عن لفظ الكتاب»، وميّز الكلمات المختلفة، وأبرز ما فيها من نفي أو استثناء أو شرط كسقوط «لا»، والحكم لك. ثم «اعتمد لفظ الكتاب» بلمسة، ولك التراجع.'],
