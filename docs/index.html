@@ -190,7 +190,7 @@ body.dark .chip[aria-pressed="true"]{background:var(--primary);border-color:var(
 .input,select.input,textarea.input,.hfield select{width:100%;min-height:46px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-size:15px;transition:border-color var(--t)}
 textarea.input{min-height:110px;resize:vertical;line-height:1.8}
 .input:focus,.hfield select:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px var(--forest-soft)}
-.hfield{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px}
+.hfield{display:grid;grid-template-columns:.85fr 1.6fr 1.35fr;gap:6px}.hfield select{padding-inline:8px}
 .seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:var(--pill)}
 .seg button{flex:1;min-height:40px;border:0;border-radius:var(--pill);background:transparent;color:var(--ink2);font-weight:600;font-size:13.5px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--paper);color:var(--forest);box-shadow:var(--shadow-sm)}
@@ -1671,6 +1671,8 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 
 .dark .tpill.soft{background:var(--paper);color:var(--ink);border:1px solid var(--border-strong)}
 .dark .tpill.soft .n{background:var(--soft);color:var(--ink)}
+/* iOS: حقول بخط 16 نقطة فأكثر حتى لا يكبّر سفاري الصفحة عند لمس الحقل */
+@supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)!important}}
 </style>
 </head>
 <body>
@@ -1959,7 +1961,7 @@ function hField(name, iso, opt = {}) {
   if (!ys.includes(h.y)) ys.push(h.y); ys.sort((a, b) => a - b);
   const days = (opt.optional ? `<option value="">—</option>` : '') + Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}"${h.d === i + 1 ? ' selected' : ''}>${ar(i + 1)}</option>`).join('');
   const months = H_MONTHS.map((n, i) => `<option value="${i + 1}"${h.m === i + 1 ? ' selected' : ''}>${n}</option>`).join('');
-  const years = ys.map(y => `<option value="${y}"${h.y === y ? ' selected' : ''}>${ar(y).replace(/٬/g, '')} هـ</option>`).join('');
+  const years = ys.map(y => `<option value="${y}"${h.y === y ? ' selected' : ''}>${ar(y).replace(/[٬,]/g, '')} هـ</option>`).join('');
   return `<div class="hfield" data-hf="${name}"><select aria-label="اليوم" data-part="d">${days}</select><select aria-label="الشهر" data-part="m">${months}</select><select aria-label="السنة" data-part="y">${years}</select></div><div class="hint" data-hfprev="${name}">${base ? 'يوافق ' + fmtG(base) : (opt.optional ? 'اختياري: اترك اليوم فارغًا إن لم يكن له موعد' : '')}</div>`;
 }
 function readH(name) {
