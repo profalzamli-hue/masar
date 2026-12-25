@@ -3287,7 +3287,7 @@ function rsPanel(c, aria) {
     <div class="svh-side">${kA}${kRel}${kC}</div>
     <div class="svh-g"><button class="rsp-orb" id="orb" data-act="logOpen" data-tw="${c.tw}" data-qw="${c.quotaW}" aria-label="${esc(aria)}"><svg viewBox="0 0 400 236" aria-hidden="true">${dots}
       <text x="${cx}" y="${cy - 82}" class="svh-gl">${k === 'r' ? 'ورد القراءة' : 'ورد الكتابة'} اليوم</text>
-      <text x="${cx}" y="${cy - 14}" class="svh-gp">${ar(Math.round(pr * 100))}<tspan class="svh-gu" dx="4">٪</tspan></text>
+      ${gpNum(cx, cy - 14, Math.round(pr * 100))}
       <text x="${cx}" y="${cy + 18}" class="svh-gs">${q ? `${ar(done)} من ${ar(q)} ${q === 1 ? 'صفحة' : 'صفحات'}` : esc(mid)}</text>
       <text x="${cx + (MIR ? -1 : 1) * (R0 + 2 * gap)}" y="${cy + 30}" class="svh-ge">البداية</text><text x="${cx - (MIR ? -1 : 1) * (R0 + 2 * gap)}" y="${cy + 30}" class="svh-ge">تمام الورد</text></svg></button>
       <svg class="rsp-days" viewBox="0 0 400 236" aria-label="أيامك الأربعة عشر الأخيرة">${lamps}</svg>
@@ -3698,6 +3698,18 @@ function renderChrome() {
   $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost tk-btn" data-act="tkOpen" aria-label="أدوات الباحث" title="أدوات الباحث">${ic('toolbox')}</button><button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
 }
 let tiltBound = false;
+/* نسبة العدّاد: الرقم والعلامة نصّان مستقلان؛ Safari يضع tspan ذا الإزاحة في النص العربي في غير موضعه */
+function gpNum(x, y, n) {
+  const t = ar(n), w = String(t).length * 42, sg = UI_AR ? -1 : 1;
+  return `<text x="${x}" y="${y}" class="svh-gp" data-gp="1">${t}</text><text x="${x + sg * (w / 2 + 5)}" y="${y}" class="svh-gu" text-anchor="${sg < 0 ? 'end' : 'start'}" font-weight="300" direction="ltr">${UI_AR ? '٪' : '%'}</text>`;
+}
+function gpFix() {
+  $$('text[data-gp]').forEach(t => {
+    const u = t.nextElementSibling; if (!u) return;
+    let w = 0; try { w = t.getComputedTextLength(); } catch (e) {}
+    if (w > 0) u.setAttribute('x', +t.getAttribute('x') + (UI_AR ? -1 : 1) * (w / 2 + 5));
+  });
+}
 function render() {
   if (!tiltBound) { tiltBound = true; tiltBind(); }
   applyTheme();
@@ -3711,6 +3723,7 @@ function render() {
   else html = state.ui.studentId ? viewStudent() : ({ students: state.ui.sAll ? viewStudents : viewSupHome, ideas: viewIdeas, meetings: viewMeetings, dept: viewDept, exams: viewExams })[state.ui.tab]();
   html = html.replace(/<div class="page-title">([^<]+)<\/div>/, (m, t) => PAGE_SUB[t] ? `<div class="ph-t"><h1 class="page-title">${t}</h1><div class="page-sub">${PAGE_SUB[t]}</div></div>` : m);
   app.innerHTML = demoBanner() + html;
+  gpFix();
   if (typeof DASH !== 'undefined' && DASH && DASH.ov) dashRefresh();
   if (typeof FAB !== 'undefined' && FAB) { micInit(); micSync(); }
   updateTimerUI();
@@ -5850,7 +5863,7 @@ function supGauge(actAll) {
   const kD = `<div class="svh-k sm"><small>رسائل متعثرة</small><b>${ar(late)}<i> من ${ar(n)}</i></b></div>`;
   const gauge = `<div class="svh-g"><svg viewBox="0 0 400 236" role="img" aria-label="على تواصل: ${ar(inR)} من ${ar(n)}">${dots}<g>${lamps}</g>
       <text x="${cx}" y="${cy - 82}" class="svh-gl">على تواصل</text>
-      <text x="${cx}" y="${cy - 14}" class="svh-gp">${ar(Math.round(p * 100))}<tspan class="svh-gu" dx="4">٪</tspan></text>
+      ${gpNum(cx, cy - 14, Math.round(p * 100))}
       <text x="${cx}" y="${cy + 18}" class="svh-gs">${ar(inR)} من ${ar(n)} في ${cw(rhythm(), W.day)}</text>
       <text x="${cx + (MIR ? -1 : 1) * (R0 + 2 * gap)}" y="${cy + 30}" class="svh-ge">انقطاع</text><text x="${cx - (MIR ? -1 : 1) * (R0 + 2 * gap)}" y="${cy + 30}" class="svh-ge">تواصل تام</text></svg>
     <div class="svh-st ${st[1]}">${st[0]}${due ? ` · أقرب لقاء ينبغي: ${nm(due.x)} خلال ${cw(Math.max(0, due.left), W.day)}` : ''}</div></div>`;
