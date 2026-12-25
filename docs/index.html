@@ -1743,7 +1743,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.13.0';
+const APP_VERSION = '6.13.1';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -1811,9 +1811,14 @@ function tr(s, depth = 0) {
     }
   }
   if (out == null && depth < 3 && k.length <= 90) {   /* أجزاء يفصلها · أو — أو فاصلة أو نقطتان */
+    const big = k.split(/(\s[·•—|]\s)/);
+    if (big.length > 1) { const T = big.map((x, i) => i % 2 ? x : (AR_RE.test(x) ? tr(x, depth + 1) : i18nLat(x))); if (T.every((x, i) => i % 2 || !AR_RE.test(big[i]) || x !== big[i])) out = T.join(''); }
+  }
+  if (out == null && depth < 3 && k.length <= 90) {
     const segs = k.split(/(\s[·•—|]\s|،\s|:\s|\s\/\s)/);
     if (segs.length > 1) { const T = segs.map((x, i) => i % 2 ? i18nLat(x) : (AR_RE.test(x) ? tr(x, depth + 1) : i18nLat(x))); if (T.every((x, i) => i % 2 || !AR_RE.test(segs[i]) || x !== segs[i])) out = T.join(''); }
   }
+  if (out == null && depth < 3) { const pm = k.match(/^([\s\S]*?[^\s:،.؛؟!])\s*([:،.؛؟!…]+)$/); if (pm && AR_RE.test(pm[1])) { const t1 = tr(pm[1], depth + 1); if (t1 !== pm[1] && !(I18N.miss && I18N.miss.has(i18nNorm(pm[1])))) out = t1 + i18nLat(pm[2]); } }
   if (out == null) { I18N.miss && I18N.miss.add(k); out = raw; } else out = i18nLat(out);
   I18N.cache.set(k, out); return out;
 }

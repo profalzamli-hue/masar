@@ -1634,3 +1634,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 
 .dark .tpill.soft{background:var(--paper);color:var(--ink);border:1px solid var(--border-strong)}
 .dark .tpill.soft .n{background:var(--soft);color:var(--ink)}
+/* LTR-only refinements (appended by regen_ltr.sh) */
+.greet h1{font-size:28px;line-height:1.22;letter-spacing:-.005em}
+html.is-desk .dayhero .greet h1{font-size:30px}
+.svh-st{line-height:1.5}

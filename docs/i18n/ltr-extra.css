@@ -1,0 +1,4 @@
+/* LTR-only refinements (appended by regen_ltr.sh) */
+.greet h1{font-size:28px;line-height:1.22;letter-spacing:-.005em}
+html.is-desk .dayhero .greet h1{font-size:30px}
+.svh-st{line-height:1.5}
