@@ -1561,6 +1561,13 @@ body.dark .mk-need{background:rgba(200,160,70,.12);border-color:rgba(220,185,110
 .mk-h3{display:flex;align-items:center;gap:8px}.mk-h3 .i{width:26px;height:26px}
 .i .mkshf{fill:#D9B45E;stroke:#8A6A22}.i .mkshc{stroke:#14473A;stroke-width:2.4;fill:none}
 body.dark .i .mkshf{fill:#E3C276;stroke:#F1DCA6}body.dark .i .mkshc{stroke:#0E2E26}
+.pl-cta{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.pl-cta-t{flex:1;min-width:230px}.pl-cta-t b{display:block;font-size:16px;margin-bottom:4px}.pl-cta-t span{font-size:13.5px;line-height:1.85;color:var(--ink2)}
+.pl-has{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.pl-has b{display:flex;gap:6px;align-items:center;color:var(--forest)}.pl-has span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.pl-rows{display:grid;gap:6px}.pl-row{display:grid;grid-template-columns:96px 1fr auto auto;gap:6px;align-items:center}.pl-row .input{min-height:40px;padding:6px 10px;font-size:14px}.pl-row.lvl-1{padding-inline-start:12px}.pl-row.lvl-2{padding-inline-start:24px}.pl-row.lvl-3{padding-inline-start:36px}
+@media (max-width:560px){.pl-row{grid-template-columns:1fr auto auto;grid-template-areas:'t t t' 'l u d';gap:4px 6px;padding-bottom:8px;border-bottom:1px solid var(--border)}.pl-row>input{grid-area:t}.pl-row>select{grid-area:l;max-width:130px}.pl-row>button:nth-of-type(1){grid-area:u}.pl-row>button:nth-of-type(2){grid-area:d}.pl-row.lvl-1{padding-inline-start:10px}.pl-row.lvl-2{padding-inline-start:20px}.pl-row.lvl-3{padding-inline-start:30px}}
+.pl-got{margin:12px 0 6px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--border)}.pl-got b{display:block;font-size:14px}.pl-got span{font-size:13px;color:var(--ink2);line-height:1.8}
+.pl-title{font-family:var(--disp,inherit);font-size:20px;margin:2px 0;line-height:1.5}.pl-sec .pl-li{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:4px;font-size:14px;line-height:1.85}.pl-p{margin:6px 0 0;font-size:14px;line-height:1.9;white-space:pre-line}
+.pl-ols{display:grid;gap:2px;margin-top:6px}.pl-ol{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:start;background:none;border:0;padding:8px 6px;border-radius:10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.pl-ol:hover{background:var(--paper)}.pl-ol.lvl-0{font-weight:700}.pl-ol.lvl-1{padding-inline-start:18px}.pl-ol.lvl-2{padding-inline-start:32px;font-size:13.5px}.pl-ol.lvl-3{padding-inline-start:46px;font-size:13px;color:var(--ink2)}.pl-ol i{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap}
 .kz-pend{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--paper)}.kz-pend .mk-list{margin-top:6px}
 .kz-det summary{cursor:pointer;color:var(--forest);font-weight:700;margin:6px 0}
 
@@ -1732,7 +1739,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.11.0';
+const APP_VERSION = '6.12.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1879,6 +1886,7 @@ const IC = {
   word: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="m8 12 1.5 6 2.5-4.5 2.5 4.5 1.5-6"/>',
   archive: '<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  download: '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',
   mihak: '<path class="mkshf" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path class="mkshc" d="M8.6 12.2l2.4 2.4 4.6-5"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
   pen: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
@@ -1915,6 +1923,9 @@ const EX_QSTEM = { 'تحرير المفاهيم': 'ما مرادك بمصطلح 
 const DEGREES = ['ماجستير', 'دكتوراه', 'بحث آخر'];
 const PTYPES = ['رسالة علمية', 'بحث محكّم', 'تحقيق مخطوط', 'قراءة منهجية'];
 const LEVELS = ['مقدمة', 'تمهيد', 'باب', 'فصل', 'مبحث', 'مطلب', 'خاتمة'];
+const PL_LIST = ['importance', 'reasons', 'questions', 'goals', 'studies', 'procedures', 'terms'];
+const PL_NAME = { problem: 'مشكلة البحث', questions: 'أسئلة البحث', goals: 'أهداف البحث', importance: 'أهمية الموضوع', reasons: 'أسباب اختياره', limits: 'حدود البحث', method: 'منهج البحث', procedures: 'إجراءات البحث', studies: 'الدراسات السابقة', terms: 'مصطلحات البحث' };
+const PL_ORDER = ['problem', 'questions', 'goals', 'importance', 'reasons', 'limits', 'method', 'procedures', 'studies', 'terms'];
 const LEVEL_DEPTH = { 'مقدمة': 0, 'تمهيد': 0, 'باب': 0, 'خاتمة': 0, 'فصل': 1, 'مبحث': 2, 'مطلب': 3 };
 const CH_STATUS = ['لم يبدأ', 'قيد الكتابة', 'قيد المراجعة', 'مكتمل'];
 const CATS = ['نقل حرفي', 'تلخيص', 'تعليق الباحث'];
@@ -1941,6 +1952,7 @@ function normProject(p) {
     totalPages: Math.max(1, num(p.totalPages) || 100), baselinePages: Math.max(0, num(p.baselinePages)),
     readingTarget: Math.max(0, num(p.readingTarget)), readBaseline: Math.max(0, num(p.readBaseline)),
     targetFromPlan: !!p.targetFromPlan,
+    planDoc: p.planDoc && typeof p.planDoc === 'object' ? Object.assign({ name: String(p.planDoc.name || 'الخطة'), at: num(p.planDoc.at) || Date.now(), title: String(p.planDoc.title || ''), file: String(p.planDoc.file || '') }, Object.fromEntries(PL_ORDER.map(k => [k, PL_LIST.includes(k) ? (Array.isArray(p.planDoc[k]) ? p.planDoc[k].map(String).slice(0, 60) : []) : String(p.planDoc[k] || '')]))) : null,
     workDays: Array.isArray(p.workDays) && p.workDays.length ? p.workDays.filter(d => d >= 0 && d <= 6) : DEFAULT_WORKDAYS.slice(),
     log: Array.isArray(p.log) ? p.log.filter(e => validIso(e.date)).map(e => ({ id: e.id || uid('lg'), date: e.date, written: num(e.written), read: num(e.read), chapterId: e.chapterId || '', at: num(e.at) || 0 })) : [],
     sessions: Array.isArray(p.sessions) ? p.sessions.map(s => ({ id: s.id || uid('ss'), date: validIso(s.date) ? s.date : t, minutes: num(s.minutes), manual: !!s.manual })) : [],
@@ -3570,7 +3582,7 @@ function needsBackupNudge() {
 }
 
 /* ===================== الباحث: الخطة ===================== */
-const PSECS = p => [['chapters', 'الفصول', p.chapters.length], ['stages', 'المراحل', 0], ['ms', 'المهام', p.milestones.filter(m => !m.done).length], ['log', 'التقارير', 0]];
+const PSECS = p => [['chapters', 'الفصول', p.chapters.length], ['doc', 'المعتمدة', 0], ['stages', 'المراحل', 0], ['ms', 'المهام', p.milestones.filter(m => !m.done).length], ['log', 'التقارير', 0]];
 function viewPlan() {
   const p = activeProject();
   if (!p) return noProject();
@@ -3579,7 +3591,7 @@ function viewPlan() {
     const w = chapterWritten(p, ch), pr = ch.target ? clamp(w / ch.target * 100, 0, 100) : 0;
     const scls = ch.status === 'مكتمل' ? 'b-good' : ch.status === 'لم يبدأ' ? 'b-neutral' : ch.status === 'قيد المراجعة' ? 'b-gold' : 'b-warn';
     return `<div class="item wrapm tap lvl-${LEVEL_DEPTH[ch.level] || 0}" data-act="${ch.level === 'باب' ? 'editCh' : 'chOpen'}" data-id="${ch.id}" role="button" tabindex="0" aria-label="${ch.level === 'باب' ? 'تعديل' : 'لوحة'} «${esc(ch.title)}»"><div class="item-main"><div class="row" style="gap:6px"><span class="badge b-neutral">${ch.level}</span><span class="item-t">${esc(ch.title)}</span></div><div class="row xs muted" style="margin-top:4px"><span class="badge ${scls}">${ch.status}</span>${ch.target ? `<span>${ar(w)} من ${cw(ch.target, W.page)}</span>` : (w ? `<span>${cw(w, W.page)}</span>` : '')}${ch.level === 'باب' ? '' : (() => { const n = jCount(p, ch.id); return `<span class="jcount ${n ? '' : 'none'}">${n ? cw(n, W.juth) : 'لا جذاذات بعد'}</span>`; })()}</div>${ch.target ? `<div class="bar thin"><div class="fill" style="width:${pr}%"></div></div>` : ''}</div></div>`;
-  }).join('') : `<div class="empty small">قسّم رسالتك إلى أبواب وفصول ومباحث، وحدّد لكل منها عدد صفحاته.</div>`;
+  }).join('') : `<div class="empty small">ارفع الخطة المعتمدة أعلاه فتظهر تقسيماتها هنا، أو قسّم رسالتك بنفسك إلى أبواب وفصول ومباحث، وحدّد لكل منها عدد صفحاته.</div>`;
   const ms = p.milestones.length ? p.milestones.map((m, i) => {
     const late = !m.done && validIso(m.due) && dnum(m.due) < dnum(today());
     return `<div class="item ${m.done ? 'done' : ''}"><label class="check" style="min-height:auto"><input type="checkbox" data-change="toggleMs" data-id="${m.id}" ${m.done ? 'checked' : ''} aria-label="إنجاز المرحلة" /></label><div class="item-main"><div class="item-t">${m.noteId ? '<span class="badge b-gold" style="margin-left:6px">من المشرف</span>' : ''}${esc(m.title)}</div>${validIso(m.due) ? `<div class="xs ${late ? '' : 'muted'}" style="${late ? 'color:var(--danger);font-weight:600' : ''}">${late ? 'متأخرة: ' : 'الموعد: '}${fmtShort(m.due)}</div>` : ''}</div><div class="item-acts"><button class="btn icon ghost" data-act="editMs" data-id="${m.id}" aria-label="تعديل">${ic('edit', 'sm')}</button></div></div>`;
@@ -3607,7 +3619,9 @@ function viewPlan() {
     <div class="card"><div class="sec-title">جدول المراحل</div><div class="xs muted" style="margin:2px 0 4px">لكل مرحلة مدة متوقعة. <span style="white-space:nowrap">${dotHtml('green')}في الموعد</span> <span style="white-space:nowrap">${dotHtml('orange')}بقي ${cw(warnDays(), W.day)} أو أقل</span> <span style="white-space:nowrap">${dotHtml('red')}تجاوزت مدتها</span></div>${stagesBlock(p.stages, 'p', p.id)}</div>
     <div class="card"><div class="sec-title">المعوقات والحلول</div>${obsBlock(p.obstacles, 'p', p.id, p.stages)}</div>
   </div>` : ''}
+  ${psec === 'doc' ? planDocView(p) : ''}
   ${psec === 'chapters' ? `
+    <div class="card" style="margin-bottom:12px">${planDocCard(p)}</div>
     <div class="card">
       <div class="between"><div class="sec-title">أبواب الرسالة وفصولها</div><button class="btn soft" data-act="newCh">${ic('plus', 'sm')} إضافة</button></div>
       ${pt > 0 ? `<div class="small muted" style="margin-top:6px">مجموع الخطة ${cw(pt, W.page)}${p.targetFromPlan ? '، وهو هدف المشروع.' : `، وهدف المشروع ${cw(p.totalPages, W.page)}. <button class="btn ghost" style="min-height:34px;padding:2px 8px;font-size:13px;color:var(--forest)" data-act="adoptPlan">اعتمد مجموع الخطة هدفًا</button>`}</div>` : ''}
@@ -3776,6 +3790,143 @@ function sourcesBody() {
   ${srcs.length ? '' : `<div class="sa-empty"><b>أضف مصادرك دفعة واحدة</b><span>الصق قائمة المصادر من Word، أو ارفع فصلًا من رسالتك فيستخرجها مَسار من الحواشي، أو ابحث عن الكتاب في خزانة المعارف، أو صوّر باركوده.</span></div>`}
   <p class="xs muted" style="margin:0 0 6px">مع مَسْنَد وZotero وEndNote: <button class="linkbtn xs" data-act="srcAdd" data-v="file">استورد منها</button> · <button class="linkbtn xs" data-act="refsExportOpen" ${srcs.length ? '' : 'disabled'}>صدّر إليها</button> · <button class="linkbtn xs" data-act="masnad">افتح مَسْنَد</button></p>
   <div class="xs muted">${cw(srcs.length, W.source)}، مرتبة هجائيًا كما تُرتّب في قائمة المصادر والمراجع.</div><div class="list" style="margin-top:6px">${list}</div>`;
+}
+
+/* ===================== الخطة المعتمدة: قراءة ملف الخطة (Word أو PDF) وعكسها في مَسار ===================== */
+/* إصلاح ما تفسده قراءة PDF العربي: علامات الترقيم المنقولة إلى أول السطر، و«لا» المقلوبة أول الكلمة، والحروف المتناثرة */
+function plPdfFix(s) {
+  s = s.replace(/[\u200B-\u200F\u202A-\u202E]/g, '').replace(/\s*\u0002\s*/g, '\u0002').replace(/(\S) ي\u0002/g, '$1ي\u0002').replace(/\u0002/g, '');
+  s = s.replace(/[\u0000-\u0008\u000B-\u001F]/g, ' ').replace(/\s+/g, ' ').trim().replace(/([\u0621-\u064A]) ي (?=[\u0621-\u064A])/g, '$1ي').replace(/([\u0600-\u06FF]) [a-zA-Z] (?=[\u0600-\u06FF])/g, '$1');
+  s = s.replace(/(^|[\s«("“\-–]|[وفبكل])ا([اإأآ])ل/g, '$1ال$2').replace(/\s+([.،,:؛؟!)»])/g, '$1').replace(/([(«])\s+/g, '$1');
+  const m = s.match(/^([:：.،\s]+)(.+)$/);
+  if (m) { let r = m[2].trim(); const k = r.match(/^((?:ال)?(?:مبحث|مطلب|فصل|باب|مسألة|فرع)\s+\S+)\s+(.*)$/), k2 = r.match(/^((?:ال)?(?:مقدمة|تمهيد|خاتمة|فهارس))\s+(.*)$/);
+    if (k) r = k[1] + ': ' + k[2]; else if (k2) r = k2[1] + ': ' + k2[2]; else if (/:/.test(m[1])) r = r.replace(/^(\S+\s+\S+)\s+/, '$1: '); s = r; }
+  return s.replace(/\s+/g, ' ').trim();
+}
+async function planLines(file) {
+  const buf = await file.arrayBuffer();
+  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
+    const lib = await import('./vendor/pdfjs/pdf.min.mjs');
+    lib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
+    const doc = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, out = [];
+    for (let n = 1; n <= Math.min(doc.numPages, 80); n++) {
+      const tc = await (await doc.getPage(n)).getTextContent(), rows = new Map();
+      tc.items.forEach(it => { if (!it.str || !it.str.trim()) return; const y = Math.round(it.transform[5] / 4); const r = rows.get(y) || rows.get(y - 1) || rows.get(y + 1); if (r) r.push(it); else rows.set(y, [it]); });
+      [...rows.entries()].sort((a, b) => b[0] - a[0]).forEach(([, its]) => {
+        const ar_ = its.some(i => /[\u0600-\u06FF]/.test(i.str));
+        its.sort((a, b) => ar_ ? b.transform[4] - a.transform[4] : a.transform[4] - b.transform[4]);
+        let s = ''; its.forEach((i, k) => { s += (k && !/\s$/.test(s) && !/^\s/.test(i.str) ? ' ' : '') + i.str; });
+        out.push(plPdfFix(s.normalize('NFKC')));
+      });
+    }
+    return out.filter(Boolean);
+  }
+  const xml = await unzipEntry(buf, 'word/document.xml'); if (!xml) throw new Error('docx');
+  const D = new DOMParser().parseFromString(xml, 'application/xml');
+  return [...D.getElementsByTagName('w:p')].map(p => {
+    let s = ''; p.querySelectorAll('*').forEach(n => { if (n.localName === 't') s += n.textContent; else if (n.localName === 'tab') s += ' '; else if (n.localName === 'br') s += '\n'; });
+    const li = p.getElementsByTagName('w:numPr').length > 0;
+    return s.split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean).map((x, i) => (li && !i ? '• ' : '') + x);
+  }).flat();
+}
+const PL_LVL = [[/^(?:ال)?مقدمة/, 'مقدمة'], [/^(?:ال)?تمهيد/, 'تمهيد'], [/^(?:ال)?باب/, 'باب'], [/^(?:ال)?فصل/, 'فصل'], [/^(?:ال)?مبحث/, 'مبحث'], [/^(?:ال)?مطلب/, 'مطلب'], [/^(?:ال)?(?:مسألة|فرع)\s/, 'مطلب'], [/^(?:ال)?خاتمة/, 'خاتمة']];
+const PL_ITEM = /^(?:[\d٠-٩]{1,3}\s*[-–.)]\s*|•\s*)?((?:ال)?(?:مقدمة|تمهيد|باب|فصل|مبحث|مطلب|خاتمة|فهارس|مسألة|فرع))(?=[\s:،.]|$)/;
+const PL_ORD = '(?:الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي عشر|الثاني عشر)';
+const PL_META = [
+  ['title', /^(?:عنوان (?:البحث|الرسالة|الدراسة)|العنوان)\s*[:：]?/],
+  ['importance', /^أهمية (?:الموضوع|البحث|الدراسة)/], ['reasons', /^(?:أسباب|دوافع|مسوغات) (?:اختيار )?(?:الموضوع|البحث|الدراسة)/],
+  ['problem', /^مشكلة (?:البحث|الدراسة)/], ['questions', /^(?:أسئلة|تساؤلات) (?:البحث|الدراسة)/], ['goals', /^أهداف (?:البحث|الدراسة)/],
+  ['limits', /^حدود (?:البحث|الدراسة)/], ['studies', /^(?:ال)?دراسات (?:ال)?سابقة/], ['method', /^منهج (?:البحث|الدراسة)/],
+  ['procedures', /^(?:إجراءات|منهجية) (?:البحث|الدراسة)/], ['terms', /^(?:مصطلحات (?:البحث|الدراسة)|التعريف بمصطلحات)/],
+  ['_plan', /^(?:خطة (?:البحث|الرسالة|الدراسة)|تقسيمات? (?:البحث|الرسالة|الدراسة)|هيكل (?:البحث|الرسالة|الدراسة)|محتويات البحث)\s*[:：]?\s*$/],
+  ['_stop', /^(?:الجدول الزمن|الخطة الزمنية|المصادر والمراجع|قائمة المصادر|فهرس المصادر|ثبت المصادر)\s*[:：]?/]
+];
+function plItemTitle(level, s) {
+  s = s.replace(/^(?:[\d٠-٩]{1,3}\s*[-–.)]\s*|•\s*)/, '').trim();
+  if (level === 'مقدمة' || level === 'خاتمة') return s.replace(/\s*[:：،,].*$/, '').replace(/[.:]+$/, '') || (level === 'مقدمة' ? 'المقدمة' : 'الخاتمة');
+  s = s.replace(/[،,]?\s*(?:و(?:في(?:ه|ها)|يشتمل|تشتمل|يتضمن|تتضمن|فيه|يحتوي|تحتوي)|ويضم|وتحته)\s.*$/, '').replace(/\s*[:：]\s*$/, '').replace(/[.。]+$/, '').trim();
+  if (level === 'تمهيد' && /^(?:ال)?تمهيد\s*$/.test(s)) return 'التمهيد';
+  s = s.replace(/\s*:\s*/, ': ');
+  if (!/:/.test(s)) s = s.replace(new RegExp('^((?:ال)?(?:مبحث|مطلب|فصل|باب|مسألة|فرع)\\s+' + PL_ORD + ')\\s+(?=\\S)'), '$1: ');
+  return s;
+}
+function planParse(raw) {
+  const lines = []; raw.forEach(l => { const x = String(l).trim(); if (!x) return;
+    /* سطر يجمع عدة مواضع: «… المبحث الأول: كذا. المبحث الثاني: كذا.» */
+    x.split(new RegExp('(?<=[.؛])\\s+(?=(?:ال)?(?:مبحث|مطلب|فصل|باب)\\s)|(?<=\\S)\\s+(?=(?:ال)?(?:مبحث|مطلب|فصل|باب)\\s+' + PL_ORD + '(?:\\s|:))')).forEach(y => lines.push(y.trim())); });
+  const R = { title: '', items: [] }; PL_ORDER.forEach(k => R[k] = PL_LIST.includes(k) ? [] : '');
+  /* التقسيمات: أطول سلسلة متقاربة من أسطر المواضع، فيها فصل أو باب أو مبحث */
+  const isIt = l => PL_ITEM.test(l) && l.length < 260;
+  let best = null, cur = null, gap = 0;
+  const stopRe = PL_META.find(x => x[0] === '_stop')[1];
+  let halted = false;
+  lines.forEach((l, i) => {
+    if (halted) return;
+    if (l.length < 60 && stopRe.test(l)) { if (cur && cur.deep && (!best || cur.n > best.n)) best = cur; cur = null; if (best) halted = true; return; }
+    if (isIt(l)) { if (!cur) cur = { s: i, e: i, n: 0, deep: 0 }; cur.e = i; cur.n++; if (/(?:باب|فصل|مبحث)/.test(l.match(PL_ITEM)[1])) cur.deep++; gap = 0; }
+    else if (cur && ++gap > 3) { if (cur.deep && (!best || cur.n > best.n)) best = cur; cur = null; gap = 0; }
+  });
+  if (cur && cur.deep && (!best || cur.n > best.n)) best = cur;
+  if (best) for (let i = best.s; i <= best.e; i++) {
+    const l = lines[i], m = l.match(PL_ITEM); if (!m || !isIt(l)) continue;
+    const kw = m[1]; if (/فهارس/.test(kw)) continue;
+    const lv = (PL_LVL.find(([re]) => re.test(kw)) || [, 'فصل'])[1];
+    const t = plItemTitle(lv, l); if (t) R.items.push({ level: lv, title: t });
+  }
+  /* الأقسام: من العنوان إلى العنوان التالي */
+  const stopAt = best ? best.s : lines.length;
+  let key = '', buf = [];
+  const flush = () => { if (!key || key[0] === '_') { key = ''; buf = []; return; } const txt = buf.filter(Boolean);
+    if (PL_LIST.includes(key)) { const items = []; txt.forEach(x => { const y = x.replace(/^(?:[\d٠-٩]{1,3}\s*[-–.)]\s*|•\s*|[-–*]\s+)/, '').trim(); if (!y) return; if (/^(?:[\d٠-٩]{1,3}\s*[-–.)]|•|[-–*]\s)/.test(x) || !items.length || /[؟?]$/.test(y) && key === 'questions') items.push(y); else items[items.length - 1] += ' ' + y; }); if (!R[key].length) R[key] = items.slice(0, 40); }
+    else if (!R[key]) R[key] = txt.join('\n').slice(0, 3000);
+    key = ''; buf = []; };
+  for (let i = 0; i < stopAt; i++) {
+    const l = lines[i].replace(/^•\s*/, ''), hit = PL_META.find(([, re]) => re.test(l));
+    if (hit && l.length < 140) { flush(); key = hit[0]; const rest = l.replace(hit[1], '').replace(/^[\s:：\-–]+/, '').trim(); if (key === '_stop') break; if (key === 'title') { if (rest) { R.title = rest; key = ''; } else { R.title = (lines[i + 1] || '').trim(); key = ''; } continue; } if (rest && !/^[(:]/.test(rest)) buf.push(rest); continue; }
+    if (key) buf.push(lines[i]);
+  }
+  flush();
+  /* العنوان: «بعنوان: …» أو أول سطر يليق بعنوان بعد رأس الجامعة */
+  if (!R.title) {
+    const k = lines.findIndex(l => /بعنوان\s*[:：]?/.test(l));
+    if (k >= 0) { const r = lines[k].split(/بعنوان\s*[:：]?/)[1].trim(); R.title = r.length > 6 ? r : (lines[k + 1] || ''); }
+    else R.title = (lines.slice(0, 15).find(l => l.length > 12 && l.length < 200 && !/^(?:بسم الله|المملكة|وزارة|جامعة|كلية|قسم|الدراسات العليا|إعداد|إشراف|خطة بحث|مقدمة من|العام الجامعي|[\d٠-٩]{4})/.test(l) && !isIt(l)) || '');
+  }
+  R.title = R.title.replace(/^[«"“(\s]+|[»"”)\s.]+$/g, '').slice(0, 300);
+  return R;
+}
+function plDistribute(items, total) {
+  const leaf = items.map((x, i) => { const d = LEVEL_DEPTH[x.level] || 0, nx = items[i + 1]; return !(nx && (LEVEL_DEPTH[nx.level] || 0) > d && x.level !== 'مقدمة' && x.level !== 'خاتمة'); });
+  const w = items.map((x, i) => !leaf[i] ? 0 : x.level === 'مقدمة' || x.level === 'خاتمة' ? .4 : x.level === 'تمهيد' ? .8 : 1), W_ = w.reduce((a, b) => a + b, 0) || 1;
+  return items.map((x, i) => w[i] ? Math.max(1, Math.round(total * w[i] / W_)) : 0);
+}
+var PLR = null;
+function planReviewBody() {
+  const p = activeProject(), R = PLR, n = PL_ORDER.filter(k => PL_LIST.includes(k) ? R[k].length : R[k]).length, has = p.chapters.length;
+  return `<p class="sa-how">هذه قراءة مَسار لملف «${esc(R.name)}». راجعها، وصحّح ما يلزم، ثم اعتمدها.</p>${/\.pdf$/i.test(R.name) ? '<div class="mk-need" style="margin-bottom:10px"><b>قرأتُ نسخة PDF</b><span>قد تنقلب في ملفات PDF العربية بعض الحروف المتصلة، مثل «العلاقة» تُقرأ «العالقة». فراجع العناوين قبل الاعتماد، أو ارفع نسخة Word من الخطة نفسها لقراءة أدق.</span></div>' : ''}
+  <div class="field"><label for="plT">عنوان البحث</label><input class="input" id="plT" value="${esc(R.title)}" placeholder="عنوان الرسالة كما في الخطة" /><label class="check" style="margin-top:4px"><input type="checkbox" id="plTU" ${R.title && R.title !== p.title ? 'checked' : ''} /> اجعله عنوان البحث في مَسار</label></div>
+  <div class="between" style="margin:12px 0 4px"><b>التقسيمات (${ar(R.items.length)})</b><button class="btn soft sm" data-act="plRow" data-v="add">${ic('plus', 'sm')} موضع</button></div>
+  ${R.items.length ? '' : '<div class="mk-need"><b>لم أجد تقسيمات الخطة</b><span>تأكد أن في الملف قسم «خطة البحث» وفيه الفصول والمباحث، أو أضفها هنا بنفسك.</span></div>'}
+  <div class="pl-rows" id="plRows">${R.items.map((x, i) => `<div class="pl-row lvl-${LEVEL_DEPTH[x.level] || 0}"><select class="input" data-change="plLvl" data-i="${i}" aria-label="المستوى">${LEVELS.map(l => `<option ${l === x.level ? 'selected' : ''}>${l}</option>`).join('')}</select><input class="input" value="${esc(x.title)}" data-change="plTxt" data-i="${i}" aria-label="العنوان" /><button class="btn icon ghost" data-act="plRow" data-v="up" data-i="${i}" aria-label="تقديم" ${i ? '' : 'disabled'}>${ic('up', 'sm')}</button><button class="btn icon ghost danger" data-act="plRow" data-v="del" data-i="${i}" aria-label="حذف">${ic('trash', 'sm')}</button></div>`).join('')}</div>
+  ${has ? `<div class="field" style="margin-top:10px"><span class="lbl">في خطتك الآن ${cw(has, { one: 'موضع', two: 'موضعان', few: 'مواضع', many: 'موضعًا', sing: 'موضع' })}</span><div class="seg" id="plMode"><button type="button" data-act="segPick" data-v="replace" aria-pressed="true">اجعلها مثل الخطة المعتمدة</button><button type="button" data-act="segPick" data-v="add" aria-pressed="false">أضف إليها</button></div><div class="hint">لا تضيع جذاذاتك ولا سجلّك: ما وافق عنوانه بقي ببياناته، وما فيه جذاذات يبقى ولو لم يكن في الخطة.</div></div>` : ''}
+  <label class="check"><input type="checkbox" id="plDist" checked /> وزّع صفحات الرسالة (${cw(p.totalPages, W.page)}) على المواضع، ولك تعديلها</label>
+  <div class="pl-got"><b>ومن الخطة أيضًا</b>${n ? `<span>${PL_ORDER.filter(k => PL_LIST.includes(k) ? R[k].length : R[k]).map(k => PL_NAME[k] + (PL_LIST.includes(k) ? ` (${ar(R[k].length)})` : '')).join('، ')}</span>` : '<span>لم أجد أقسام المشكلة والأسئلة والأهداف بعناوينها المعتادة. تستطيع كتابتها بعد الاعتماد.</span>'}</div>
+  ${R.studies.length ? `<label class="check"><input type="checkbox" id="plStu" checked /> أضف الدراسات السابقة (${ar(R.studies.length)}) إلى مصادري</label>` : ''}`;
+}
+function planDocCard(p) {
+  const D = p.planDoc;
+  if (!D) return `<div class="pl-cta"><div class="pl-cta-t"><b>اعتمد هنا خطتك التي أقرّها القسم</b><span>الخطة في مَسار ينبغي أن تكون الخطة المعتمدة من القسم العلمي، لا مسودة ولا مقترحًا. ارفع ملفها، Word أو PDF، فيقرأ مَسار عنوانها وأبوابها وفصولها ومباحثها، ومشكلتها وأسئلتها وأهدافها ومنهجها، وتراجع ذلك قبل اعتماده.</span></div><label class="btn primary" style="cursor:pointer">${ic('upload', 'sm')} ارفع الخطة المعتمدة<input type="file" accept=".docx,.pdf,application/pdf" data-change="plFile" hidden /></label></div>`;
+  return `<div class="pl-has"><div><b>${ic('check', 'sm')} الخطة المعتمدة من القسم</b><span>${esc(D.name)} · اعتُمدت في مَسار ${fmtShort(isoOf(new Date(D.at)))}</span></div><div class="row" style="gap:6px"><button class="btn soft sm" data-act="secPick" data-k="psec" data-v="doc">اعرضها</button><label class="btn ghost sm" style="cursor:pointer">حدّثها من ملف<input type="file" accept=".docx,.pdf,application/pdf" data-change="plFile" hidden /></label></div></div>`;
+}
+function planDocView(p) {
+  const D = p.planDoc;
+  if (!D) return `<div class="card">${planDocCard(p)}</div>`;
+  const outline = p.chapters.map(c => `<button class="pl-ol lvl-${LEVEL_DEPTH[c.level] || 0}" data-act="${c.level === 'باب' ? 'editCh' : 'chOpen'}" data-id="${c.id}"><span>${esc(c.title)}</span>${c.status !== 'لم يبدأ' ? `<i>${c.status}</i>` : ''}</button>`).join('');
+  const sec = k => { const v = D[k], empty = PL_LIST.includes(k) ? !v.length : !v; return `<div class="card pl-sec"><div class="between"><div class="sec-title">${PL_NAME[k]}</div><button class="btn ghost sm" data-act="plEdit" data-k="${k}">${ic('edit', 'sm')} ${empty ? 'اكتب' : 'عدّل'}</button></div>${empty ? '<p class="small muted">لم يُقرأ من الملف.</p>' : PL_LIST.includes(k) ? `<ol class="pl-li">${v.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p class="pl-p">${esc(v)}</p>`}</div>`; };
+  return `<div class="card pl-head"><div class="between"><div><div class="xs muted">الخطة المعتمدة من القسم</div><h3 class="pl-title">${esc(D.title || p.title)}</h3><div class="xs muted">${esc(D.name)} · ${fmtShort(isoOf(new Date(D.at)))}</div></div></div>
+    <div class="row" style="gap:6px;margin-top:8px">${D.file ? `<button class="btn soft sm" data-act="plOrig">${ic('download', 'sm')} الملف الأصلي</button>` : ''}<label class="btn soft sm" style="cursor:pointer">${ic('upload', 'sm')} عدّلها القسم؟ ارفع الجديدة<input type="file" accept=".docx,.pdf,application/pdf" data-change="plFile" hidden /></label></div></div>
+    ${p.chapters.length ? `<div class="card"><div class="between"><div class="sec-title">فهرس الخطة</div><button class="btn ghost sm" data-act="secPick" data-k="psec" data-v="chapters">الفصول والصفحات</button></div><div class="pl-ols">${outline}</div></div>` : ''}
+    <div class="grid g2">${PL_ORDER.map(sec).join('')}</div>`;
 }
 
 /* ===================== أضف مصادر: اللصق الذكي، والخزانة، وملف Word، وردمك وDOI ===================== */
@@ -7769,6 +7920,39 @@ const A = {
       `<button class="btn soft" data-act="refsPaste">أضف الملصوق</button><button class="btn ghost" data-act="closeSheet">إلغاء</button>`);
   },
   refsPick() { $('#fileRefs').value = ''; $('#fileRefs').click(); },
+  plRow(d) {
+    if (!PLR) return; const t = $('#plT'); if (t) PLR.title = t.value; const i = num(d.i);
+    if (d.v === 'add') PLR.items.push({ level: (PLR.items[PLR.items.length - 1] || {}).level || 'فصل', title: '' });
+    else if (d.v === 'del') PLR.items.splice(i, 1);
+    else if (d.v === 'up' && i > 0) [PLR.items[i - 1], PLR.items[i]] = [PLR.items[i], PLR.items[i - 1]];
+    const sh = sheetStack[sheetStack.length - 1], b = sh && $('.sheet-body', sh); if (b) { const y = b.scrollTop; b.innerHTML = planReviewBody(); b.scrollTop = y; }
+  },
+  async plApply() {
+    const p = activeProject(), R = PLR; if (!p || !R) return;
+    const title = val('plT'), useT = !!($('#plTU') || {}).checked, mode = segVal('plMode') || 'replace', dist = !!($('#plDist') || {}).checked, stu = !!($('#plStu') || {}).checked;
+    const items = R.items.map(x => ({ level: LEVELS.includes(x.level) ? x.level : 'فصل', title: String(x.title || '').trim() })).filter(x => x.title);
+    const key = t => qNorm(t).replace(/[^\u0600-\u06FFa-z0-9]/gi, '');
+    const pool = p.chapters.slice(), used = new Set();
+    const mapped = items.map(x => { const k = key(x.title), m = pool.find(c => !used.has(c.id) && key(c.title) === k); if (m) { used.add(m.id); return Object.assign(m, { level: x.level, title: x.title }); } return { id: uid('ch'), level: x.level, title: x.title, target: 0, baseline: 0, status: 'لم يبدأ' }; });
+    let kept = 0, next;
+    if (mode === 'add') next = p.chapters.concat(mapped.filter(c => !p.chapters.includes(c)));
+    else { const rest = p.chapters.filter(c => !used.has(c.id) && (p.juthadat.some(j => jIn(j, c.id)) || p.log.some(e => e.chapterId === c.id) || c.baseline)); kept = rest.length; next = mapped.concat(rest); }
+    if (dist && items.length) { const T = plDistribute(next, p.totalPages); next.forEach((c, i) => { c.target = T[i]; }); }
+    const D = { name: R.name, at: Date.now(), title, file: '' };
+    PL_ORDER.forEach(k => { D[k] = R[k]; });
+    try { if (R.buf) { await IDB.set('pldoc:' + p.id, { buf: R.buf, type: R.type, name: R.name }); D.file = 'pldoc:' + p.id; } } catch (e) {}
+    let added = 0;
+    if (stu && R.studies.length) { const have = new Set(state.sources.map(srcKey)); citesFromText(R.studies.join('\n')).forEach(x => { if (!x.title || have.has(srcKey(x))) return; have.add(srcKey(x)); state.sources.push({ id: uid('src'), title: x.title, author: x.author || '', editor: x.editor || '', publisher: x.publisher || '', place: x.place || '', edition: x.edition || '', year: x.year || '' }); added++; }); }
+    p.chapters = next; p.planDoc = D; if (useT && title) p.title = title;
+    PLR = null; state.ui.psec = 'doc'; save(); closeAllSheets(); render(); window.scrollTo(0, 0); haptic('success');
+    toast(['اعتُمدت الخطة في مَسار', items.length ? cw(items.length, { one: 'موضع', two: 'موضعان', few: 'مواضع', many: 'موضعًا', sing: 'موضع' }) : '', kept ? 'وبقي ' + ar(kept) + ' فيه جذاذات' : '', added ? 'وأُضيف ' + cw(added, W.source) : ''].filter(Boolean).join('، '));
+  },
+  plEdit(d) {
+    const p = activeProject(), D = p && p.planDoc; if (!D) return; const k = d.k, isL = PL_LIST.includes(k), v = isL ? (D[k] || []).join('\n') : (D[k] || '');
+    openSheet(PL_NAME[k], `<div class="field"><label for="plE">${PL_NAME[k]}</label><textarea class="input" id="plE" rows="9">${esc(v)}</textarea><div class="hint">${isL ? 'اكتب كل بند في سطر.' : 'كما في الخطة المعتمدة.'}</div></div>`, `<button class="btn primary" data-act="plSave" data-k="${k}">حفظ</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+  },
+  plSave(d) { const p = activeProject(), D = p && p.planDoc; if (!D) return; const v = val('plE'); D[d.k] = PL_LIST.includes(d.k) ? v.split(/\n+/).map(x => x.replace(/^(?:[\d٠-٩]{1,3}\s*[-–.)]\s*|•\s*)/, '').trim()).filter(Boolean) : v.trim(); save(); closeSheet(); render(); },
+  async plOrig() { const p = activeProject(), D = p && p.planDoc; if (!D || !D.file) return; try { const f = await IDB.get(D.file); if (!f) { toast('الملف الأصلي محفوظ على جهاز آخر لك'); return; } deliverFile(new Blob([f.buf], { type: f.type || 'application/octet-stream' }), f.name || D.name); } catch (e) { toast('تعذّر فتح الملف'); } },
   srcAdd(d) {
     SA.tab = (d && d.v) || SA.tab || 'paste'; if (!(d && d.keep)) SA.items = [];
     const ov = openSheet('أضف مصادر', saBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
@@ -8174,6 +8358,20 @@ const C = {
   },
   mkPaste(d, el) { const pv = $('#mkPrev'); if (pv && MKOK() && el.value.trim()) { const P = MIHAK.parsePages(el.value); pv.textContent = 'تعرّف مَسار على ' + cw(P.length, W.page) + (P.some(p => p.page != null) ? ' بأرقامها' : ' بلا أرقام') + (P.some(p => p.foot) ? '، وفيها حواشٍ مفصولة' : ''); } },
   dashNote(d, el) { const it = voiceOwner({ k: DASH.k, id: DASH.id }); if (!it) return; it.note = el.value.trim(); save(); render(); },
+  async plFile(d, el) {
+    const f = el.files && el.files[0]; el.value = ''; if (!f) return;
+    if (!/\.(docx|pdf)$/i.test(f.name)) { toast('ارفع ملف Word بصيغة docx، أو PDF'); return; }
+    if (f.size > 30e6) { toast('الملف كبير جدًا'); return; }
+    toast('يقرأ مَسار الخطة…');
+    try {
+      const lines = await planLines(f), R = planParse(lines);
+      if (lines.join('').replace(/\s/g, '').length < 60) { toast(/\.pdf$/i.test(f.name) ? 'هذا الـPDF صورة ممسوحة لا نص فيه. ارفع ملف Word، أو PDF مصدَّرًا من Word' : 'الملف فارغ أو لا نص فيه'); return; }
+      PLR = Object.assign(R, { name: f.name, type: f.type, buf: await f.arrayBuffer() });
+      openSheet('مراجعة قراءة الخطة', planReviewBody(), `<button class="btn primary" data-act="plApply">${ic('check', 'sm')} اعتمدها في مَسار</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+    } catch (e) { toast(/\.pdf$/i.test(f.name) ? 'تعذّرت قراءة الـPDF. جرّب ملف Word، أو أعد المحاولة متصلًا بالإنترنت' : 'تعذّرت قراءة الملف. هل هو بصيغة docx؟'); }
+  },
+  plLvl(d, el) { if (PLR && PLR.items[num(d.i)]) { PLR.items[num(d.i)].level = el.value; const r = el.closest('.pl-row'); if (r) r.className = 'pl-row lvl-' + (LEVEL_DEPTH[el.value] || 0); } },
+  plTxt(d, el) { if (PLR && PLR.items[num(d.i)]) PLR.items[num(d.i)].title = el.value; },
   async saFile(d, el) {
     const f = el.files && el.files[0]; if (!f) return; el.value = '';
     if (f.size > 25e6) { toast('الملف كبير جدًا'); return; }
@@ -8869,6 +9067,16 @@ const QA_TESTS = [
     c.ok(/^الاعتصام\|الشاطبي/.test(r[1][2]), 'النسبة المفردة «الشاطبي» مؤلف لا عنوان', r[1][2]);
     c.ok(r[2] === '9780199534166' && r[3] === '', 'ردمك يُتحقق من رقمه الأخير', r[2] + ' ' + r[3]);
   } },
+  { id: 'R20', ag: 'r', su: 'r', sev: 'P1', t: 'الخطة المعتمدة: تُقرأ التقسيمات بمستوياتها، والأسئلة والأهداف، ويُتوقف عند الجدول الزمني', run: async c => {
+    const r = qe('r', `(()=>{ const L=['جامعة الإمام','خطة بحث مقدمة لنيل درجة الماجستير بعنوان:','منهج ابن القيم في تقرير مسائل الإيمان','أسئلة البحث:','١- ما منهج ابن القيم؟','٢- كيف قرر ذلك؟','أهداف البحث:','• بيان منهجه.','• إبراز تقريره.','خطة البحث:','المقدمة: وفيها أهمية الموضوع.','التمهيد: وفيه مبحثان:','المبحث الأول: التعريف بابن القيم.','الفصل الأول: حقيقة الإيمان، وفيه مبحثان:','المبحث الأول: تعريفه، وفيه مطلبان:','المطلب الأول: الإيمان قول وعمل.','الفصل الثاني: الزيادة والنقصان. المبحث الأول: أدلتها. المبحث الثاني: أسبابها.','الخاتمة: وفيها النتائج.','الفهارس: فهرس الآيات.','الجدول الزمني:','الفصل الأول: ثلاثة أشهر.'];
+      const R=planParse(L); return [R.title, R.items.map(x=>x.level+'|'+x.title), R.questions.length, R.goals.length, plDistribute(R.items, 100).reduce((a,b)=>a+b,0)]; })()`);
+    c.ok(r[0] === 'منهج ابن القيم في تقرير مسائل الإيمان', 'العنوان بعد «بعنوان»', r[0]);
+    c.ok(r[1].length === 10 && r[1][0] === 'مقدمة|المقدمة' && r[1][9] === 'خاتمة|الخاتمة', 'عشرة مواضع من المقدمة إلى الخاتمة، بلا الفهارس ولا الجدول الزمني', r[1].length + ' ' + r[1].slice(-1));
+    c.ok(r[1][3] === 'فصل|الفصل الأول: حقيقة الإيمان' && r[1][5] === 'مطلب|المطلب الأول: الإيمان قول وعمل', 'المستويات، وتُحذف «وفيه مبحثان»', r[1][3] + ' / ' + r[1][5]);
+    c.ok(r[1][7] === 'مبحث|المبحث الأول: أدلتها', 'سطر يجمع عدة مباحث يُقسَّم', r[1][7]);
+    c.ok(r[2] === 2 && r[3] === 2, 'سؤالان وهدفان', r[2] + ' ' + r[3]);
+    c.ok(Math.abs(r[4] - 100) <= 3, 'توزيع الصفحات على المواضع الأخيرة يساوي هدف الرسالة', String(r[4]));
+  } },
   { id: 'S07', ag: 's', su: 's', sev: 'P2', t: 'لوحة الفكرة تعرض قوتها ومعاييرها الثمانية ومسارها', run: async c => {
     qe('s', "__qa.reset('supervisor'); state.ideas.push(normIdea({title:'فكرة المختبر', checks:[{date:addDays(today(),-9),pct:50,sc:{prob:1,new:2,need:1,src:2,size:1,fit:2,scope:1,cap:2}},{date:today(),pct:78,sc:{prob:2,new:2,need:2,src:3,size:2,fit:3,scope:2,cap:2}}]})); state.ui.tab='ideas'; save(); render()"); await qsleep(150);
     c.step('لمس عنوان الفكرة في الخزانة'); qe('s', "document.querySelector('.idea .id-t').click()"); await qsleep(250);
@@ -9546,9 +9754,9 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
 })();
 (function () {
-  const V = '6.10';
+  const V = '6.12';
   if (PREVIEW || LAB || state.seenVer === V) return;
-  if (state.role === 'supervisor' && state.seenVer === '6.9') { state.seenVer = V; saveQuiet(); return; }
+  if (state.role === 'supervisor' && /^6\.(9|10)$/.test(state.seenVer)) { state.seenVer = V; saveQuiet(); return; }
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
     if (sheetStack.length) return;
@@ -9559,6 +9767,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
       ['book', 'صورة المطبوع', 'في نتيجة التحقق زر «صورة المطبوع»: صورة الصفحة من مصوّرة الطبعة نفسها في أرشيف الإنترنت، حيث رُبطت.'],
       ['notes', 'الحديث والعقيدة والمصطلحات', 'في «أدوات خزانة المعارف»: مواضع الحديث وأحكام المحدثين كما هي منسوبة إليهم، وأبواب المسألة العقدية بحسب المذاهب، وتعريف المصطلح والدراسات السابقة فيه.'],
     ] : [
+      ['plan', 'خطتك المعتمدة من القسم', 'في «الخطة» ارفع ملف خطتك التي أقرّها القسم، Word أو PDF، فيقرأ مَسار عنوانها وأبوابها وفصولها ومباحثها، ومشكلتها وأسئلتها وأهدافها ومنهجها. تراجع القراءة وتصحّحها، ثم تعتمدها، وتعدّلها متى شئت.'],
       ['plus', 'أضف مصادرك دفعة واحدة', 'في «مصادري» زر «أضف مصادر»: الصق قائمة مصادرك من Word كما هي، أو ارفع فصلًا فيستخرجها مَسار من قائمة المراجع والحواشي، أو ابحث عن الكتاب في خزانة المعارف، أو صوّر باركوده. وتراجع ما وُجد قبل حفظه.'],
       ['shield', 'النص القريب بفرق', 'إن سقطت من نقلك كلمة أو تغيّرت قال لك مَسار: «النص قريب، وفيه اختلاف عن لفظ الكتاب»، وميّز الكلمات المختلفة، وأبرز ما فيها من نفي أو استثناء أو شرط كسقوط «لا»، والحكم لك. ثم «اعتمد لفظ الكتاب» بلمسة، ولك التراجع.'],
       ['book', 'صورة المطبوع', 'في نتيجة التحقق زر «صورة المطبوع»: صورة الصفحة من مصوّرة الطبعة نفسها في أرشيف الإنترنت، حيث رُبطت، لتقابل نقلك بالمطبوع.'],
