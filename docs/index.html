@@ -1542,6 +1542,13 @@ body.dark .sa-tags i.warn{background:rgba(200,160,70,.16);color:#E8CD8E;border-c
 .scanframe.sa-bar{inset:32% 10%}
 .kz-opts{display:grid;gap:8px;margin:4px 0}.kz-opts>div{border:1px solid var(--border);border-radius:12px;padding:9px 12px;background:var(--paper)}.kz-opts b{display:block;font-size:14.5px}.kz-opts b i{font-style:normal;font-size:11.5px;font-weight:700;margin-inline-start:6px;padding:1px 8px;border-radius:99px;background:#EAF5EE;color:#20603F;border:1px solid #BFDCC9}.kz-opts span{display:block;font-size:13px;line-height:1.8;color:var(--ink2)}
 body.dark .kz-opts b i{background:rgba(80,160,110,.18);color:#A9DDBE;border-color:rgba(120,190,150,.45)}
+.mk-need{border:1px solid #E8D3A6;background:#FBF3E4;border-radius:12px;padding:10px 12px}.mk-need b{display:block;color:#6B4E0E;margin-bottom:2px}.mk-need span{font-size:13.5px;line-height:1.8;color:#5C4A22}
+body.dark .mk-need{background:rgba(200,160,70,.12);border-color:rgba(220,185,110,.4)}body.dark .mk-need b{color:#F1DCA6}body.dark .mk-need span{color:#E6D6B0}
+.mk-scope{margin-top:2px}.mk-scope>small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}.mk-scope .chips{flex-wrap:wrap;overflow:visible}.mk-rec{font-style:normal;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:99px;background:#EAF5EE;color:#20603F;margin-inline-start:4px}
+.mk-pick{display:grid;gap:6px;margin-top:8px;max-height:220px;overflow:auto;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--paper)}.mk-pick label{display:flex;gap:8px;align-items:center;font-size:13.5px}.mk-pick input{width:18px;height:18px;accent-color:var(--forest)}
+.mk-h3{display:flex;align-items:center;gap:8px}.mk-h3 .i{width:26px;height:26px}
+.i .mkshf{fill:#D9B45E;stroke:#8A6A22}.i .mkshc{stroke:#14473A;stroke-width:2.4;fill:none}
+body.dark .i .mkshf{fill:#E3C276;stroke:#F1DCA6}body.dark .i .mkshc{stroke:#0E2E26}
 .kz-pend{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--paper)}.kz-pend .mk-list{margin-top:6px}
 .kz-det summary{cursor:pointer;color:var(--forest);font-weight:700;margin:6px 0}
 
@@ -1713,7 +1720,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.10.2';
+const APP_VERSION = '6.11.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1860,6 +1867,7 @@ const IC = {
   word: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="m8 12 1.5 6 2.5-4.5 2.5 4.5 1.5-6"/>',
   archive: '<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  mihak: '<path class="mkshf" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path class="mkshc" d="M8.6 12.2l2.4 2.4 4.6-5"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
   pen: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
   cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
@@ -3646,7 +3654,7 @@ function viewJuth() {
   const wait = !u.jch && p.chapters.length ? items.filter(j => !(j.chapterIds || []).some(id => p.chapters.some(c => c.id === id))) : [], rest = items.filter(j => !wait.includes(j));
   const list = items.length ? (wait.length ? `<div class="jwait"><div class="jw-h"><b>تنتظر موضعها في خطتك</b><span>${cw(wait.length, W.juth)} لم تحدّد أين ستستعملها. المس ${ic('edit', 'sm')} واختر موضعها.</span></div>${wait.map(jcard).join('<div style="height:10px"></div>')}</div>` : '') + rest.map(jcard).join('<div style="height:10px"></div>') : `<div class="empty">${p.juthadat.length ? 'لا جذاذات تطابق البحث.' : 'لا جذاذات بعد. احفظ هنا ما تنقله وما تلخصه وما تعلّق به، مفصولًا بعضه عن بعض.'}</div>`;
   return `${projectChips()}
-  <div class="page-head"><div class="page-title">حقيبة الجذاذات</div><div class="row">${MKOK() ? `<button class="btn soft" data-act="mkOpen">${ic('shield', 'sm')} مِحَكّ${(() => { const n = mkStats(p).open.length; return n ? ` <span class="mk-badge">${ar(n)}</span>` : ''; })()}</button>` : ''}<button class="btn soft" data-act="srcList">${ic('book', 'sm')} المصادر${state.sources.length ? ' (' + ar(state.sources.length) + ')' : ''}</button><button class="btn soft" data-act="exportJ" ${p.juthadat.length ? '' : 'disabled'}>${ic('word', 'sm')} Word</button><button class="btn primary" data-act="newJ">${ic('plus')} جذاذة جديدة</button></div></div>
+  <div class="page-head"><div class="page-title">حقيبة الجذاذات</div><div class="row">${MKOK() ? `<button class="btn soft" data-act="mkOpen">${ic('mihak', 'sm')} مِحَكّ${(() => { const n = mkStats(p).open.length; return n ? ` <span class="mk-badge">${ar(n)}</span>` : ''; })()}</button>` : ''}<button class="btn soft" data-act="srcList">${ic('book', 'sm')} المصادر${state.sources.length ? ' (' + ar(state.sources.length) + ')' : ''}</button><button class="btn soft" data-act="exportJ" ${p.juthadat.length ? '' : 'disabled'}>${ic('word', 'sm')} Word</button><button class="btn primary" data-act="newJ">${ic('plus')} جذاذة جديدة</button></div></div>
   ${juthIntro()}
   <div class="card flat" style="margin-bottom:14px">
     <div class="row" style="flex-wrap:nowrap"><span class="muted">${ic('search')}</span><input class="input" type="search" placeholder="ابحث في نص الجذاذات ومصادرها" value="${esc(u.jq)}" data-input="jq" aria-label="بحث" /></div>
@@ -4340,7 +4348,7 @@ const mkFresh = j => j.mk && j.mk.h === mkHash(j);
 const mkOkCodes = j => { const c = j.mk.c; return j.category === 'تلخيص' ? c.length > 0 && c.every(x => ['V01', 'V02', 'V12'].includes(x)) : MIHAK.isMatch(c); };
 const mkReview = j => j.category === 'تلخيص' ? MIHAK.needsReview(j.mk.c.filter(x => x !== 'V12')) : MIHAK.needsReview(j.mk.c);
 function mkNorm(m) { if (!m || typeof m !== 'object') return null; return { at: num(m.at), h: String(m.h || ''), c: Array.isArray(m.c) ? m.c.filter(x => /^V\d\d$/.test(x)).slice(0, 8) : [], s: clamp(num(m.s), 0, 100), l: String(m.l || '').slice(0, 40), f: String(m.f || '').slice(0, 40), t: String(m.t || '').slice(0, 120), x: String(m.x || '').slice(0, 600), d: String(m.d || '').slice(0, 40), dec: ['fixed', 'kept', 'dismissed'].includes(m.dec) ? m.dec : '', why: String(m.why || '').slice(0, 200), by: m.by === 's' ? 's' : '' }; }
-function mkNormState(m) { m = m && typeof m === 'object' ? m : {}; return { docs: (Array.isArray(m.docs) ? m.docs : []).filter(d => d && d.id).map(d => ({ id: String(d.id), srcId: String(d.srcId || ''), title: String(d.title || '').slice(0, 200), edition: String(d.edition || '').slice(0, 120), pages: num(d.pages), words: num(d.words), maxPage: num(d.maxPage), at: num(d.at) || Date.now(), dev: String(d.dev || '') })), log: (Array.isArray(m.log) ? m.log : []).slice(-100).map(x => ({ at: num(x.at), n: num(x.n), from: String(x.from || '').slice(0, 600), to: String(x.to || '').slice(0, 600), lf: String(x.lf || '').slice(0, 40), lt: String(x.lt || '').slice(0, 40) })), hist: (Array.isArray(m.hist) ? m.hist : []).slice(-40).map(h => ({ id: String(h.id || uid('mh')), at: num(h.at), q: String(h.q || '').slice(0, 300), loc: String(h.loc || '').slice(0, 40), src: String(h.src || '').slice(0, 160), c: Array.isArray(h.c) ? h.c.slice(0, 8) : [] })), kz: kzNormSt(m.kz) }; }
+function mkNormState(m) { m = m && typeof m === 'object' ? m : {}; return { docs: (Array.isArray(m.docs) ? m.docs : []).filter(d => d && d.id).map(d => ({ id: String(d.id), srcId: String(d.srcId || ''), title: String(d.title || '').slice(0, 200), edition: String(d.edition || '').slice(0, 120), pages: num(d.pages), words: num(d.words), maxPage: num(d.maxPage), at: num(d.at) || Date.now(), dev: String(d.dev || '') })), log: (Array.isArray(m.log) ? m.log : []).slice(-100).map(x => ({ at: num(x.at), n: num(x.n), from: String(x.from || '').slice(0, 600), to: String(x.to || '').slice(0, 600), lf: String(x.lf || '').slice(0, 40), lt: String(x.lt || '').slice(0, 40) })), hist: (Array.isArray(m.hist) ? m.hist : []).slice(-40).map(h => ({ id: String(h.id || uid('mh')), at: num(h.at), q: String(h.q || '').slice(0, 300), loc: String(h.loc || '').slice(0, 40), src: String(h.src || '').slice(0, 160), c: Array.isArray(h.c) ? h.c.slice(0, 8) : [] })), kz: kzNormSt(m.kz), scope: { m: ['smart', 'all', 'some'].includes((m.scope || {}).m) ? m.scope.m : 'smart', ids: (Array.isArray((m.scope || {}).ids) ? m.scope.ids : []).map(String).slice(0, 200) } }; }
 
 /* ---------- خزانة المعارف: التحقق عبر خادم مَسار الوسيط ----------
  * لا يُرسل إلا ما يلزم: رقم الكتاب في الخزانة والموضع ونص النقل، أو عنوان الكتاب ومؤلفه للبحث عنه، بعد موافقة المستخدم.
@@ -4687,11 +4695,26 @@ function mkMetasFor(j) {
   const t = mkNormTitle(j.sourceId ? srcTitle(j.sourceId) : j.source); if (!t) return [];
   return D.filter(d => { const dt = mkNormTitle(d.title); return dt && (dt.includes(t) || t.includes(dt)); });
 }
+/* نطاق البحث: كتاب النقل أولًا ثم كل النصوص (الافتراضي)، أو كل النصوص، أو كتب يختارها الباحث */
+function mkScope() { const sc = (state.mk && state.mk.scope) || {}; return { m: sc.m || 'smart', ids: (sc.ids || []).filter(id => state.mk.docs.some(d => d.id === id)) }; }
+const mkLoad = async M => (await Promise.all(M.map(mkDocData))).filter(Boolean);
 async function mkCheckJ(j, opt) {
-  const metas = mkMetasFor(j), docs = (await Promise.all(metas.map(mkDocData))).filter(Boolean);
+  const metas = mkMetasFor(j), sc = mkScope(), all = state.mk.docs, q = plainInline(j.text);
   const src = state.sources.find(s => s.id === j.sourceId);
-  const r = MIHAK.check(plainInline(j.text), docs, { loc: j.location, mode: j.category === 'تلخيص' ? 'meaning' : '', edition: src ? src.edition : '', primary: metas[0] ? metas[0].id : '' });
-  if (metas.length && !docs.length) { r.codes = ['V13']; r.notes = ['نص هذا المصدر محفوظ على جهاز آخر لك، فافحصها هناك أو ارفع النص هنا']; }
+  const base = { loc: j.location, mode: j.category === 'تلخيص' ? 'meaning' : '', edition: src ? src.edition : '', primary: metas[0] ? metas[0].id : '' };
+  const pool = sc.m === 'all' ? all : sc.m === 'some' ? all.filter(d => sc.ids.includes(d.id) || metas.includes(d)) : metas;
+  const docs = await mkLoad(pool);
+  let r = MIHAK.check(q, docs, base);
+  if (sc.m === 'smart' && !r.found && all.length > metas.length) {
+    const r2 = MIHAK.check(q, await mkLoad(all.filter(d => !metas.includes(d))), base);
+    if (r2.found) r = r2; else if (!metas.length && r2.codes.includes('V14')) r = r2;
+  }
+  if (r.found && (j.sourceId || (j.source || '').trim()) && !metas.some(d => d.id === r.found.doc)) {
+    if (!r.codes.includes('V15')) r.codes.push('V15');
+    r.notes.unshift(metas.length ? `وُجد النص في «${r.found.title}»، لا في نص مصدرك المرفوع. تحقق من نسبته.` : `وُجد النص في «${r.found.title}» من نصوصك، ولم ترفع نص المصدر المذكور في الجذاذة. تأكد أنه مصدرك.`);
+  }
+  if (!r.found && metas.length && !docs.length) { r.codes = ['V13']; r.notes = ['نص هذا المصدر محفوظ على جهاز آخر لك، فافحصها هناك أو ارفع النص هنا']; }
+  if (!all.length) { r.codes = ['V13']; r.notes = ['لم ترفع نصوص مصادرك بعد. مِحَكّ يقابل نقولك بها، فارفع نص الكتاب من «نصوص مصادري».']; }
   return r;
 }
 function mkStore(j, r) {
@@ -4749,6 +4772,12 @@ function q3Card(p) {
 }
 
 /* ---------- لوحة مِحَكّ ---------- */
+const MK_SC = [['smart', 'كتاب كل نقل، ثم كل نصوصي', 'يبحث أولًا في نص الكتاب المذكور في الجذاذة، فإن لم يجده بحث في نصوصك كلها، ونبّهك إن وجده في كتاب آخر.'], ['all', 'كل نصوصي', 'يبحث في نصوص مصادرك كلها مرة واحدة، ويخبرك في أي كتاب وجد النقل.'], ['some', 'كتب أختارها', 'يبحث في الكتب التي تحددها أدناه، ومعها كتاب كل نقل.']];
+function mkScopeHtml() {
+  const sc = mkScope(), D = state.mk.docs, cur = MK_SC.find(x => x[0] === sc.m) || MK_SC[0];
+  return `<div class="mk-scope"><small>أين يبحث مِحَكّ؟</small><div class="chips">${MK_SC.map(([v, t]) => `<button class="chip" data-act="mkScope" data-v="${v}" aria-pressed="${sc.m === v}">${t}${v === 'smart' ? ' <i class="mk-rec">الأيسر</i>' : ''}</button>`).join('')}</div><p class="xs muted" style="margin:4px 0 0">${cur[2]}</p>
+    ${sc.m === 'some' ? `<div class="mk-pick">${D.map(d => `<label><input type="checkbox" data-change="mkScopeId" data-id="${d.id}" ${sc.ids.includes(d.id) ? 'checked' : ''} /> ${esc(d.title)}${d.edition ? ' · ' + esc(d.edition) : ''}</label>`).join('')}</div>` : ''}</div>`;
+}
 var MKB = { run: false, stop: false, i: 0, n: 0 };
 function mkDash() {
   const p = activeProject(); if (!p || !MKOK()) return null;
@@ -4760,7 +4789,7 @@ function mkDash() {
   const pc = S.chk.length ? Math.round(S.ok.length / S.chk.length * 100) : 0;
   const inner = `<small>سلامة النقول</small><b>${S.chk.length ? ar(pc) + '٪' : '—'}</b><span>${S.chk.length ? `${ar(S.ok.length)} من ${ar(S.chk.length)} مطابقة` : 'لم تُفحص بعد'}</span>`;
   const run = MKB.run ? `<div class="mk-prog"><div class="mk-bar"><i style="width:${MKB.n ? Math.round(MKB.i / MKB.n * 100) : 0}%"></i></div><span>يفحص ${ar(MKB.i)} من ${ar(MKB.n)}</span><button class="btn soft sm" data-act="mkStop">أوقف</button></div>` : '';
-  const primary = `<div class="dc dc-stage" style="padding:14px"><div class="mk-hero">${dashRing(pc, inner)}<div class="mk-hero-t"><h3>مِحَكّ | المدقّق العلمي</h3><p>يقابل كل نقل في جذاذاتك بنص مصدره كلمةً كلمة على جهازك، فيكشف السقط والزيادة وتغيّر المعنى وخطأ الصفحة، ولا يغيّر نصك إلا بإذنك.</p>${run || `<button class="btn primary" data-act="mkRunAll" ${S.Q.length ? '' : 'disabled'}>${ic('check', 'sm')} افحص نقولي (${ar(S.Q.length)})</button>`}<div class="mk-acts"><button class="btn soft" data-act="mkQuick">افحص اقتباسًا</button><button class="btn soft" data-act="mkOrigin">ابحث عن أصل نص</button><button class="btn soft" data-act="mkLib">نصوص مصادري (${ar(D.length)})</button></div></div></div></div>`;
+  const primary = `<div class="dc dc-stage" style="padding:14px"><div class="mk-hero">${dashRing(pc, inner)}<div class="mk-hero-t"><h3 class="mk-h3">${ic('mihak')} مِحَكّ | المدقّق العلمي</h3><p>يقابل كل نقل في جذاذاتك بنص مصدره كلمةً كلمة على جهازك، فيكشف السقط والزيادة وتغيّر المعنى وخطأ الصفحة، ولا يغيّر نصك إلا بإذنك.</p>${D.length ? '' : `<div class="mk-need"><b>ابدأ برفع نصوص مصادرك</b><span>مِحَكّ لا يعمل وحده: يقابل نقولك بنصوص الكتب التي ترفعها إليه. ارفع نص كتاب أو أكثر، منسوخًا من الشاملة أو ملف Word أو نص، ثم افحص.${kzOn() ? ' وما كان من كتب خزانة المعارف يُتحقق منه في الخزانة دون رفع.' : ''}</span></div>`}${run || (D.length ? `<button class="btn primary" data-act="mkRunAll" ${S.Q.length ? '' : 'disabled'}>${ic('check', 'sm')} افحص نقولي (${ar(S.Q.length)})</button>${mkScopeHtml()}` : `<button class="btn primary" data-act="mkLib">${ic('upload', 'sm')} ارفع نصوص مصادرك</button>`)}<div class="mk-acts"><button class="btn soft" data-act="mkQuick">افحص اقتباسًا</button><button class="btn soft" data-act="mkOrigin">ابحث عن أصل نص</button>${D.length ? `<button class="btn soft" data-act="mkLib">نصوص مصادري (${ar(D.length)})</button>` : ''}</div></div></div></div>`;
   const row = j => { const c = j.mk.c, P = MIHAK.primary(c); return `<button class="mk-row" data-act="mkCmp" data-id="${j.id}"><span class="mk-n">${ar(jNum(p, j))}</span><span class="mk-t"><b>${esc(plainInline(j.text).slice(0, 90))}</b><span>${esc(citeOf(j))}</span></span><span class="mk-cs">${c.filter(x => x !== 'V01' && x !== 'V02').slice(0, 3).map(mkCodeChip).join('')}</span></button>`; };
   const open = S.open.length ? `<div class="dc"><div class="dc-h"><div><b>تحتاج مراجعتك</b><small>مرتّبة بالأولوية: ما قد يغيّر المعنى أولًا</small></div></div><div class="mk-list">${S.open.slice(0, 40).map(row).join('')}</div></div>` : '';
   const nc = S.noCite.length ? `<div class="dc"><div class="dc-h"><div><b>نقول ناقصة التوثيق</b><small>بلا مصدر، أو بلا جزء وصفحة، أو بواسطة، أو بصفحة خارج النسخة</small></div></div><div class="mk-list">${S.noCite.slice(0, 20).map(j => `<button class="mk-row" data-act="editJ" data-id="${j.id}"><span class="mk-n">${ar(jNum(p, j))}</span><span class="mk-t"><b>${esc(plainInline(j.text).slice(0, 90))}</b><span>${esc(citeOf(j))} · ${esc(mkCiteWhy(j))}</span></span><span class="mk-cs"><span class="mkc mk-loc">${mkVia(j) || mkOob(j) ? 'تحقق' : 'أكمل التوثيق'}</span></span></button>`).join('')}</div></div>` : '';
@@ -4772,7 +4801,7 @@ function mkDash() {
   const hist = H.length ? `<details class="dc mk-det"><summary><b>سجل الفحوص السريعة</b><small>${ar(state.mk.hist.length)}</small></summary><div class="mk-list">${H.map(h => `<div class="mk-row" style="cursor:default"><span class="mk-t"><b>${esc(h.q.slice(0, 80))}</b><span>${esc([h.src, h.loc, fmtShort(isoOf(new Date(h.at)))].filter(Boolean).join(' · '))}</span></span><span class="mk-cs">${h.c.filter(c => c !== 'V02').slice(0, 2).map(mkCodeChip).join('')}</span></div>`).join('')}</div></details>` : '';
   const log = LG.length ? `<details class="dc mk-det"><summary><b>سجل التصحيحات</b><small>${ar(state.mk.log.length)}</small></summary><div class="mk-list">${LG.map(x => `<div class="mk-row" style="cursor:default"><span class="mk-n">${ar(x.n)}</span><span class="mk-t"><b>${esc(x.to.slice(0, 90))}</b><span>كان: ${esc(x.from.slice(0, 90))}${x.lf !== x.lt ? ` · الموضع: ${esc(x.lf || '—')} ← ${esc(x.lt)}` : ''} · ${fmtShort(isoOf(new Date(x.at)))}</span></span></div>`).join('')}</div></details>` : '';
   const exp = S.Q.length ? `<div class="row" style="gap:8px"><button class="btn soft sm" data-act="mkExport" data-v="csv">${ic('share', 'sm')} صدّر النتائج (جدول)</button><button class="btn soft sm" data-act="mkExport" data-v="json">JSON</button><button class="btn soft sm" data-act="mkExport" data-v="print">${ic('print', 'sm')} تقرير للطباعة</button></div>` : '';
-  return { title: 'مِحَكّ', dock: '', body: `<div class="mk-wrap">${stats}${primary}${kzCard(p)}${open}${nc}${un}${closed}${hist}${log}${exp}${how}</div>` };
+  return { title: 'مِحَكّ', dock: '', body: `<div class="mk-wrap">${D.length ? stats : ''}${primary}${kzCard(p)}${open}${nc}${un}${closed}${hist}${log}${exp}${how}</div>` };
 }
 async function mkRunAll() {
   const p = activeProject(); if (!p || MKB.run) return;
@@ -4853,27 +4882,44 @@ async function docxText(file) {
 function mkLibBody() {
   const D = state.mk.docs;
   const rows = D.length ? D.map(d => `<div class="item"><div class="item-main"><div class="item-t small">${esc(d.title)}${d.edition ? ' · ط ' + esc(d.edition) : ''}</div><div class="xs muted">${cw(d.pages, W.page)} · ${ar(d.words)} كلمة${d.srcId ? ' · مربوط بمصادري' : ''}</div></div><div class="item-acts"><button class="btn icon ghost" data-act="mkDocDel" data-id="${d.id}" aria-label="احذف النص">${ic('trash', 'sm')}</button></div></div>`).join('') : `<div class="empty small">لم ترفع نص مصدر بعد. انسخ صفحات الكتاب من الشاملة أو من ملف عندك والصقها هنا، ومعها أرقام الصفحات كما تأتي في الشاملة.</div>`;
-  const srcOpts = `<option value="">— اختر من مصادري —</option>` + state.sources.map(s => `<option value="${s.id}">${esc(s.title)}${s.edition ? ' · ' + esc(s.edition) : ''}</option>`).join('') + `<option value="__t">كتاب ليس في مصادري</option>`;
+  const srcOpts = `<option value="">يكتشفه مَسار من النص أو اسم الملف</option>` + state.sources.map(s => `<option value="${s.id}">${esc(s.title)}${s.edition ? ' · ' + esc(s.edition) : ''}</option>`).join('') + `<option value="__t">كتاب ليس في مصادري</option>`;
   return `<div class="list">${rows}</div>
   <div class="card stack" style="margin-top:14px"><div class="sec-title" style="margin:0">أضف نص مصدر</div>
-  <div class="field"><label for="mkSrc">الكتاب</label><select class="input" id="mkSrc" data-change="mkSrcSel">${srcOpts}</select></div>
+  <div class="field"><label for="mkSrc">الكتاب</label><select class="input" id="mkSrc" data-change="mkSrcSel">${srcOpts}</select><div class="hint">لا يلزمك الاختيار: إن كان في أول النص «الكتاب: …» كما في نسخ الشاملة، أو كان اسم الملف عنوان الكتاب، ربطه مَسار بمصدره.</div></div>
   <div class="field hidden" id="mkTitleF"><label for="mkTitle">عنوان الكتاب</label><input class="input" id="mkTitle" /></div>
   <div class="field"><label for="mkEd">الطبعة (اختياري)</label><input class="input" id="mkEd" placeholder="مثال: دار المعرفة، أو عطاءات العلم" /></div>
   <div class="field"><label for="mkText">نص الصفحات</label><textarea class="input" id="mkText" data-change="mkPaste" rows="7" placeholder="الصق الصفحات هنا. يتعرف مَسار على أرقام الصفحات بصيغ الشاملة مثل [ص: ٥٧] أو (ج٢، ص٤٥) أو «الجزء: ٢ - الصفحة: ٤٥»، ويفصل الحاشية عن المتن بالخط ‎_____"></textarea></div>
-  <div class="row" style="gap:8px;flex-wrap:wrap"><label class="btn soft" style="cursor:pointer">${ic('upload', 'sm')} أو اختر ملف TXT أو Word<input type="file" id="mkFile" accept=".txt,.docx,text/plain" data-change="mkFile" hidden /></label><span class="xs muted" id="mkFileN"></span></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><label class="btn soft" style="cursor:pointer">${ic('upload', 'sm')} أو اختر ملفًا أو عدة ملفات (TXT أو Word)<input type="file" id="mkFile" accept=".txt,.docx,text/plain" data-change="mkFile" multiple hidden /></label><span class="xs muted" id="mkFileN"></span></div>
   <p class="xs muted" id="mkPrev" style="margin:0"></p>
   <p class="xs muted" style="margin:0">النص يُحفظ على هذا الجهاز وحده، ولا يُرسل إلى أي جهة، ولا يدخل في المزامنة.</p></div>`;
 }
+/* عنوان الكتاب من رأس نسخة الشاملة أو من اسم الملف، ثم مطابقته بمصادري */
+function mkTitleOf(txt, fname) {
+  const m = String(txt || '').slice(0, 1500).match(/^\s*(?:الكتاب|اسم الكتاب|عنوان الكتاب)\s*[:：]\s*(.+)$/m);
+  if (m) return m[1].trim().slice(0, 200);
+  return String(fname || '').replace(/\.[a-z0-9]+$/i, '').replace(/[_\-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+}
+function mkGuessSrc(title) {
+  const t = mkNormTitle(title); if (!t || t.length < 3) return '';
+  const hit = state.sources.find(s => mkNormTitle(s.title) === t) || state.sources.find(s => { const st = mkNormTitle(s.title); return st && st.length >= 4 && (t.includes(st) || st.includes(t)); });
+  return hit ? hit.id : '';
+}
+async function mkAddDoc(title, srcId, edition, txt) {
+  const pages = MIHAK.parsePages(txt), words = MIHAK.prep(pages.map(p => p.text + ' ' + p.foot).join(' ')).length;
+  const id = uid('mkd'); await IDB.set('mkdoc:' + id, pages);
+  state.mk.docs.push({ id, srcId: srcId || '', title: srcId ? srcTitle(srcId) : title, edition: edition || '', pages: pages.length, words, maxPage: Math.max(0, ...pages.map(p => num(p.page))), at: Date.now(), dev: state.deviceId || '' });
+  return pages;
+}
+var MKF = { name: '' };
 async function mkSaveDoc() {
   if (!MKOK()) return;
-  const sel = val('mkSrc'), txt = ($('#mkText') || {}).value || '';
-  const title = sel && sel !== '__t' ? srcTitle(sel) : val('mkTitle');
-  if (!title) { toast('اختر الكتاب أو اكتب عنوانه'); return; }
+  let sel = val('mkSrc'); const txt = ($('#mkText') || {}).value || '';
   if (txt.trim().length < 20) { toast('الصق نص الصفحات أولًا'); return; }
-  const pages = MIHAK.parsePages(txt), words = MIHAK.prep(pages.map(p => p.text + ' ' + p.foot).join(' ')).length;
-  const id = uid('mkd'); try { await IDB.set('mkdoc:' + id, pages); } catch (e) { toast('تعذّر الحفظ على هذا الجهاز'); return; }
-  state.mk.docs.push({ id, srcId: sel && sel !== '__t' ? sel : '', title, edition: val('mkEd'), pages: pages.length, words, maxPage: Math.max(0, ...pages.map(p => num(p.page))), at: Date.now(), dev: state.deviceId || '' });
-  save(); closeSheet(); render(); dashRefresh();
+  let title = sel && sel !== '__t' ? srcTitle(sel) : val('mkTitle');
+  if (!sel) { const g = mkTitleOf(txt, MKF.name); sel = mkGuessSrc(g); title = sel ? srcTitle(sel) : g; }
+  if (!title) { const f = $('#mkTitleF'); if (f) f.classList.remove('hidden'); toast('لم أعرف الكتاب من النص: اختره أو اكتب عنوانه'); return; }
+  let pages; try { pages = await mkAddDoc(title, sel && sel !== '__t' ? sel : '', val('mkEd'), txt); } catch (e) { toast('تعذّر الحفظ على هذا الجهاز'); return; }
+  MKF.name = ''; save(); closeSheet(); render(); dashRefresh();
   const pg = pages.filter(p => p.page != null).length;
   toast(pg ? `حُفظ النص: ${cw(pages.length, W.page)} بأرقامها` : 'حُفظ النص صفحةً واحدة، إذ لم أجد فيه أرقام صفحات', { label: 'افحص نقولي', fn: () => { if (!dashAlive()) dashOpen('m', 'm'); mkRunAll(); } });
 }
@@ -7417,15 +7463,19 @@ const A = {
   mkQuick() {
     const D = state.mk.docs;
     openSheet('افحص اقتباسًا', `<div class="field"><label for="mkQ">النص المقتبس</label><textarea class="input" id="mkQ" rows="4" placeholder="الصق النص كما في بحثك، واستعمل ... حيث اختصرت"></textarea></div>
-      <div class="grid g2" style="gap:8px"><div class="field"><label for="mkQd">المصدر</label><select class="input" id="mkQd"><option value="">كل نصوص مصادري</option>${D.map(d => `<option value="${d.id}">${esc(d.title)}${d.edition ? ' · ' + esc(d.edition) : ''}</option>`).join('')}</select></div><div class="field"><label for="mkQl">الجزء والصفحة</label><input class="input" id="mkQl" placeholder="مثال: ٢/٤٥ أو ص٥٧" /></div></div>
+      <div class="grid g2" style="gap:8px"><div class="field"><label for="mkQd">ابحث في</label><select class="input" id="mkQd" data-change="mkQdSel"><option value="">كل نصوص مصادري</option>${D.length > 1 ? '<option value="__some">كتب أختارها…</option>' : ''}${D.map(d => `<option value="${d.id}">كتاب واحد: ${esc(d.title)}${d.edition ? ' · ' + esc(d.edition) : ''}</option>`).join('')}</select></div><div class="field"><label for="mkQl">الجزء والصفحة</label><input class="input" id="mkQl" placeholder="مثال: ٢/٤٥ أو ص٥٧" /></div></div>
       <div class="chips"><button class="chip" data-act="mkMode" data-v="" aria-pressed="true">نقل حرفي</button><button class="chip" data-act="mkMode" data-v="meaning" aria-pressed="false">نقل بالمعنى</button></div>
-      ${D.length ? '' : '<p class="small muted">لم ترفع نص مصدر بعد، فستكون النتيجة «نص المصدر غير متاح». ارفعه من «نصوص مصادري».</p>'}
+      <div class="mk-pick hidden" id="mkQsome">${D.map(d => `<label><input type="checkbox" class="mkQc" value="${d.id}" /> ${esc(d.title)}${d.edition ? ' · ' + esc(d.edition) : ''}</label>`).join('')}</div>
+      ${D.length ? '' : `<div class="mk-need"><b>لم ترفع نصوص مصادرك بعد</b><span>مِحَكّ يقابل الاقتباس بنصوص الكتب التي ترفعها، فبدونها لا يجد ما يقابله به. <button class="linkbtn" data-act="mkLib">ارفع نص كتاب</button></span></div>`}
       <div id="mkQr" style="margin-top:12px"></div>`, `<button class="btn primary" data-act="mkQuickGo">افحص</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
   },
+  mkScope(d) { state.mk.scope = Object.assign(mkScope(), { m: d.v }); save(); dashRefresh(); },
   mkMode(d, el) { $$('[data-act="mkMode"]').forEach(b => b.setAttribute('aria-pressed', String(b === el))); },
   async mkQuickGo() {
     const q = ($('#mkQ') || {}).value || ''; if (MIHAK.prep(q).length < 2) { toast('الصق النص المقتبس أولًا'); return; }
-    const sel = val('mkQd'), metas = sel ? state.mk.docs.filter(d => d.id === sel) : state.mk.docs, docs = (await Promise.all(metas.map(mkDocData))).filter(Boolean);
+    const sel = val('mkQd'), some = [...document.querySelectorAll('.mkQc:checked')].map(x => x.value);
+    if (sel === '__some' && !some.length) { toast('حدّد كتابًا واحدًا على الأقل'); return; }
+    const metas = sel === '__some' ? state.mk.docs.filter(d => some.includes(d.id)) : sel ? state.mk.docs.filter(d => d.id === sel) : state.mk.docs, docs = (await Promise.all(metas.map(mkDocData))).filter(Boolean);
     const mode = ($('[data-act="mkMode"][aria-pressed="true"]') || {}).dataset?.v || '';
     const r = MIHAK.check(q, docs, { loc: val('mkQl'), mode }); Object.assign(MKC, { id: '', r, q, meta: { loc: val('mkQl') } });
     const box = $('#mkQr'); if (box) box.innerHTML = mkCmpBody(r, q, MKC.meta) + (r.found ? `<div class="mk-foot" style="margin-top:10px"><button class="btn soft sm" data-act="mkCopyText">انسخ النص الصحيح</button><button class="btn soft sm" data-act="mkCopyCite">انسخ التوثيق</button></div>` : '');
@@ -8093,10 +8143,21 @@ const C = {
   exAl(d, el) { const e = state.exams.find(x => x.id === el.dataset.id); if (!e) return; e.alloc = Object.assign(exAlloc(e), { [el.dataset.k]: clamp(num(el.value), 0, 90) }); save(); render(); },
   exTxt(d, el) { const e = state.exams.find(x => x.id === el.dataset.id); if (!e) return; e.txt[el.dataset.k] = el.value; save(); },
   exRev(d, el) { const e = state.exams.find(x => x.id === el.dataset.id), v = e && e.revs.find(r => r.id === el.dataset.r); if (!v) return; v[el.dataset.k] = el.value; save(); if (el.dataset.k === 'st') render(); },
+  mkQdSel(d, el) { const b = $('#mkQsome'); if (b) b.classList.toggle('hidden', el.value !== '__some'); },
+  mkScopeId(d, el) { const sc = mkScope(); sc.ids = el.checked ? [...new Set(sc.ids.concat(d.id))] : sc.ids.filter(x => x !== d.id); state.mk.scope = sc; save(); },
   mkSrcSel(d, el) { const t = $('#mkTitleF'); if (t) t.classList.toggle('hidden', el.value !== '__t'); },
   async mkFile(d, el) {
-    const fl = el.files && el.files[0]; if (!fl) return; const n = $('#mkFileN'), ta = $('#mkText');
-    try { const txt = /\.docx$/i.test(fl.name) ? await docxText(fl) : await fl.text(); if (ta) ta.value = txt; if (n) n.textContent = fl.name; const pv = $('#mkPrev'); if (pv && MKOK()) { const P = MIHAK.parsePages(txt); pv.textContent = 'تعرّف مَسار على ' + cw(P.length, W.page) + (P.some(p => p.page != null) ? ' بأرقامها' : ' بلا أرقام') + (P.some(p => p.foot) ? '، وفيها حواشٍ مفصولة' : ''); } }
+    const FL = [...(el.files || [])]; if (!FL.length) return;
+    if (FL.length > 1) {
+      toast('يقرأ ' + cw(FL.length, W.file || { one: 'ملفًا', two: 'ملفين', few: 'ملفات', many: 'ملفًا', sing: 'ملف' }) + '…'); let ok = 0, linked = 0;
+      for (const f of FL.slice(0, 40)) { try { const txt = /\.docx$/i.test(f.name) ? await docxText(f) : await f.text(); if (txt.trim().length < 20) continue; const t = mkTitleOf(txt, f.name), sid = mkGuessSrc(t); await mkAddDoc(t, sid, '', txt); ok++; if (sid) linked++; } catch (e) {} }
+      el.value = ''; save(); render(); dashRefresh();
+      const sh = sheetStack[sheetStack.length - 1]; if (sh && $('.sheet-title', sh)?.textContent === 'نصوص مصادري') { const b = $('.sheet-body', sh); if (b) b.innerHTML = mkLibBody(); }
+      toast(`حُفظت نصوص ${cw(ok, W.source)}${linked ? `، رُبط ${ar(linked)} منها بمصادرك` : ''}`, ok ? { label: 'افحص نقولي', fn: () => { closeAllSheets(); if (!dashAlive()) dashOpen('m', 'm'); mkRunAll(); } } : undefined);
+      return;
+    }
+    const fl = FL[0]; MKF.name = fl.name; const n = $('#mkFileN'), ta = $('#mkText');
+    try { const txt = /\.docx$/i.test(fl.name) ? await docxText(fl) : await fl.text(); if (ta) ta.value = txt; if (n) n.textContent = fl.name; { const sel = $('#mkSrc'), sid = mkGuessSrc(mkTitleOf(txt, fl.name)); if (sel && !sel.value && sid) { sel.value = sid; if (n) n.textContent = fl.name + ' · رُبط بـ«' + srcTitle(sid) + '»'; } } const pv = $('#mkPrev'); if (pv && MKOK()) { const P = MIHAK.parsePages(txt); pv.textContent = 'تعرّف مَسار على ' + cw(P.length, W.page) + (P.some(p => p.page != null) ? ' بأرقامها' : ' بلا أرقام') + (P.some(p => p.foot) ? '، وفيها حواشٍ مفصولة' : ''); } }
     catch (e) { toast('تعذّرت قراءة الملف. جرّب نسخ النص ولصقه'); }
   },
   mkPaste(d, el) { const pv = $('#mkPrev'); if (pv && MKOK() && el.value.trim()) { const P = MIHAK.parsePages(el.value); pv.textContent = 'تعرّف مَسار على ' + cw(P.length, W.page) + (P.some(p => p.page != null) ? ' بأرقامها' : ' بلا أرقام') + (P.some(p => p.foot) ? '، وفيها حواشٍ مفصولة' : ''); } },
@@ -8727,8 +8788,8 @@ const QA_TESTS = [
     qe('r', 'closeAllSheets()');
   } },
   { id: 'R13', ag: 'r', su: 'r', sev: 'P1', t: 'ميكروفون مَسار العائم: يظهر في الشاشات، ويختفي فوق النوافذ، ويحفظ الفكرة جذاذةً', run: async c => {
-    qe('r', '__qa.seed()'); qe('r', "state.ui.tab='today'; render()"); await qsleep(150);
-    c.ok(qe('r', "!document.querySelector('#micFab').hidden"), 'الميكروفون ظاهر في «اليوم»', 'ظاهر');
+    qe('r', 'closeAllSheets()'); await qsleep(350); qe('r', '__qa.seed()'); qe('r', "state.ui.tab='today'; render()"); await qsleep(200);
+    c.ok(qe('r', "!document.querySelector('#micFab').hidden"), 'الميكروفون ظاهر في «اليوم»', qe('r', "[...document.querySelectorAll('.overlay')].map(o=>(o.querySelector('.sheet-title')||{}).textContent||o.className).join('/') || 'ظاهر'"));
     qe('r', 'A.logOpen ? A.logOpen() : A.newJ()'); await qsleep(200);
     c.ok(qe('r', "document.querySelector('#micFab').hidden"), 'يختفي حين تُفتح نافذة', 'مخفي');
     qe('r', 'closeAllSheets()'); await qsleep(250);
