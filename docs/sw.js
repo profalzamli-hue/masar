@@ -1,6 +1,6 @@
 // مَسار: يحفظ ملفات التطبيق ليفتح بلا إنترنت. بيانات المستخدم لا تمر هنا؛ هي في ذاكرة المتصفح على الجهاز.
-const CACHE = 'masar-v84';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './gdrive.png', './mihak.js', './icon-512.png', './apple-touch-icon.png', './favicon-64.png', './guide.html', './pilot.html', './privacy.html', './mark.svg', './mark-light.svg', './icon.svg', './wordmark.svg', './vendor/qrcode.min.js', './vendor/jsQR.min.js',
+const CACHE = 'masar-v85';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './gdrive.png', './mihak.js', './mrj.js', './icon-512.png', './apple-touch-icon.png', './favicon-64.png', './guide.html', './pilot.html', './privacy.html', './mark.svg', './mark-light.svg', './icon.svg', './wordmark.svg', './vendor/qrcode.min.js', './vendor/jsQR.min.js',
   './fonts/amiri-arabic-400-normal.woff2', './fonts/UthmanicHafs_V22.ttf', './fonts/amiri-arabic-700-normal.woff2',
   './fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2', './fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2',
   './fonts/ibm-plex-sans-arabic-latin-400-normal.woff2', './fonts/ibm-plex-sans-arabic-latin-500-normal.woff2', './fonts/ibm-plex-sans-arabic-latin-600-normal.woff2', './fonts/ibm-plex-sans-arabic-latin-700-normal.woff2'];
