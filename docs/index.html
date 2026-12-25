@@ -1743,7 +1743,7 @@ html.is-desk .dayhero .orb-wrap.core-panel{width:100%;margin-top:14px}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.13.1';
+const APP_VERSION = '6.13.2';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -1771,7 +1771,7 @@ const I18N = (() => {
   document.documentElement.lang = o.L.code; document.documentElement.dir = o.L.dir;
   return o;
 })();
-const LOC = I18N.L.loc, UI_AR = !I18N.on;
+const LOC = I18N.L.loc, UI_AR = !I18N.on, MIR = I18N.L.dir === 'ltr';   /* MIR: المؤشرات تمتلئ من اليسار في الواجهات اليسارية */
 let EXP_AR = false;   /* التصدير إلى Word بلغة البحث (العربية) مهما كانت لغة الواجهة */
 /* مفتاح البحث: مسافات موحدة، وأرقام القالب {0}… */
 const i18nNorm = s => String(s).replace(/[\u00A0\u202F\s]+/g, ' ').trim();
@@ -3110,12 +3110,12 @@ function rsPanel(c, aria) {
   const done = k === 'r' ? c.tr : c.tw, q = k === 'r' ? c.quotaR : c.quotaW, pr = q ? clamp(done / q, 0, 1) : (done ? 1 : 0);
   const COLS = 34, ROWS = 5, cx = 200, cy = 196, R0 = 118, gap = 13, lit = Math.round(pr * COLS);
   let dots = '';
-  for (let r = 0; r < ROWS; r++) { const R = R0 + r * gap, cols = Math.round(COLS * (R / (R0 + 2 * gap))); for (let i = 0; i < cols; i++) { const f = cols === 1 ? 0 : i / (cols - 1), a = Math.PI * f, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a), on = lit >= COLS || f <= lit / COLS - 1e-9; dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.1 + r * .25).toFixed(2)}" class="${on ? 'sd on' : 'sd'}" style="--d:${(f * .9).toFixed(2)}s"/>`; } }
+  for (let r = 0; r < ROWS; r++) { const R = R0 + r * gap, cols = Math.round(COLS * (R / (R0 + 2 * gap))); for (let i = 0; i < cols; i++) { const f = cols === 1 ? 0 : i / (cols - 1), a = Math.PI * (MIR ? 1 - f : f), x = cx + R * Math.cos(a), y = cy - R * Math.sin(a), on = lit >= COLS || f <= lit / COLS - 1e-9; dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.1 + r * .25).toFixed(2)}" class="${on ? 'sd on' : 'sd'}" style="--d:${(f * .9).toFixed(2)}s"/>`; } }
   /* أيامك الأربعة عشر الأخيرة على الحافة: ممتلئة إن تمّ الورد، ونصف إن بدأته، وخافتة إن لم تكتب */
   const RS = R0 + ROWS * gap + 14, D = 14;
   const days = Array.from({ length: D }, (_, j) => { const iso = addDays(today(), -(D - 1 - j)), L = dayLog(p, iso), w = sum(L, e => num(e.written)), rd = sum(L, e => num(e.read)); return { iso, w, rd }; });
   const dq = Math.max(1, c.quotaW || 1);
-  const lamps = days.map((d, j) => { const f = .04 + .92 * j / (D - 1), a = Math.PI * f, X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), cls = d.w >= dq ? 'on' : d.w > 0 || d.rd > 0 ? 'amber' : 'off'; return `<g class="rlamp" data-act="rsDay" data-d="${d.iso}" data-w="${d.w}" data-r="${d.rd}" role="button" tabindex="0" aria-label="${fmtShort(d.iso)}: ${ar(d.w)} صفحة"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="21" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${d.iso === today() ? 7 : 6}" class="sl ${cls}${d.iso === today() ? ' today' : ''}"/></g>`; }).join('');
+  const lamps = days.map((d, j) => { const f = .04 + .92 * j / (D - 1), a = Math.PI * (MIR ? 1 - f : f), X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), cls = d.w >= dq ? 'on' : d.w > 0 || d.rd > 0 ? 'amber' : 'off'; return `<g class="rlamp" data-act="rsDay" data-d="${d.iso}" data-w="${d.w}" data-r="${d.rd}" role="button" tabindex="0" aria-label="${fmtShort(d.iso)}: ${ar(d.w)} صفحة"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="21" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${d.iso === today() ? 7 : 6}" class="sl ${cls}${d.iso === today() ? ' today' : ''}"/></g>`; }).join('');
   const month = sum(p.log.filter(e => validIso(e.date) && daysSince(e.date) < 30), e => num(e.written));
   const stk = streak(p), S = MKOK() ? mkStats(p) : null;
   const mid = !q ? (done ? 'أتممت وردك' : 'لا ورد اليوم') : done >= q ? 'أتممت ورد اليوم' : `بقي ${cw(q - done, W.page)}`;
@@ -3130,7 +3130,7 @@ function rsPanel(c, aria) {
       <text x="${cx}" y="${cy - 82}" class="svh-gl">${k === 'r' ? 'ورد القراءة' : 'ورد الكتابة'} اليوم</text>
       <text x="${cx}" y="${cy - 14}" class="svh-gp">${ar(Math.round(pr * 100))}<tspan class="svh-gu" dx="4">٪</tspan></text>
       <text x="${cx}" y="${cy + 18}" class="svh-gs">${q ? `${ar(done)} من ${ar(q)} ${q === 1 ? 'صفحة' : 'صفحات'}` : esc(mid)}</text>
-      <text x="${cx + R0 + 2 * gap}" y="${cy + 30}" class="svh-ge">البداية</text><text x="${cx - R0 - 2 * gap}" y="${cy + 30}" class="svh-ge">تمام الورد</text></svg></button>
+      <text x="${cx + (MIR ? -1 : 1) * (R0 + 2 * gap)}" y="${cy + 30}" class="svh-ge">البداية</text><text x="${cx - (MIR ? -1 : 1) * (R0 + 2 * gap)}" y="${cy + 30}" class="svh-ge">تمام الورد</text></svg></button>
       <svg class="rsp-days" viewBox="0 0 400 236" aria-label="أيامك الأربعة عشر الأخيرة">${lamps}</svg>
       <div class="svh-st ${pr >= 1 ? 'gold' : done ? 'good' : ''}">${esc(mid)} · المس العدّاد لتسجّل</div></div>
     <div class="svh-side">${kB}${kD}</div>
@@ -3193,9 +3193,9 @@ const gArc = (f1, R) => { const [x0, y0] = gPt(0, R), [x1, y1] = gPt(Math.max(.0
    إبرة ذهبية بحركة زنبركية، وخلفها ظل شفاف لإيقاع اليوم، وبعد التمام منطقة «فضل». ويُسحب على الأوراق للتسجيل. */
 const GA = { f: null, odo: null, trip: null, tilt: 0, raf: 0, drag: null };
 const WG = { cx: 150, cy: 142, R: 100, A0: 35, SW: 250, FADL: .14 };
-const wgAng = f => WG.A0 - WG.SW * f;
+const wgAng = f => MIR ? 180 - (WG.A0 - WG.SW * f) : WG.A0 - WG.SW * f;
 const wgPt = (r, a) => { a = a * Math.PI / 180; return [WG.cx + r * Math.cos(a), WG.cy + r * Math.sin(a)]; };
-function wgArc(r, a1, a2) {           // a1 > a2 (يتناقص)، يُرسم من a2 إلى a1 مع اتجاه الساعة
+function wgArc(r, a1, a2) { if (a1 < a2) [a1, a2] = [a2, a1];           // a1 > a2 (يتناقص)، يُرسم من a2 إلى a1 مع اتجاه الساعة
   const [x1, y1] = wgPt(r, a2), [x2, y2] = wgPt(r, a1);
   return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${a1 - a2 > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
 }
@@ -3222,7 +3222,7 @@ function wgRemain(d) {
   return 'الباقي: ' + parts.join('، و');
 }
 function wgSegHtml(s, d) {
-  const g = 2.4, a1 = wgAng(s.f0) - g, a2 = wgAng(s.f1) + g, done = s.k === 'w' ? d.tw : d.tr;
+  const g = MIR ? -2.4 : 2.4, a1 = wgAng(s.f0) - g, a2 = wgAng(s.f1) + g, done = s.k === 'w' ? d.tw : d.tr;
   const lit = Math.min(1, Math.max(0, done / s.unit - s.j));
   return `<path class="wg-sg ${s.k}${lit >= 1 ? ' on' : lit > 0 ? ' half' : ''}" data-k="${s.k}" data-j="${s.j}" d="${wgArc(WG.R, a1, a2)}"/>`;
 }
@@ -3237,7 +3237,7 @@ function odoHtml(n, cls) {
 function gaugeHtml(c, aria, run) {
   const d = wgData(c), { segs, nW } = wgSegs(d.qw, d.qr), { cx, cy, R } = WG, p = activeProject();
   const week = p ? sum(weekDays(p), x => x.w) : 0;
-  const fadl = Array.from({ length: 5 }, (_, k) => { const a = wgAng(1) - 7 - k * 6.5, [x1, y1] = wgPt(R + 8, a), [x2, y2] = wgPt(R - 8, a); return `<line class="wg-fd" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="opacity:${(.8 - k * .13).toFixed(2)}"/>`; }).join('');
+  const fadl = Array.from({ length: 5 }, (_, k) => { const a = wgAng(1) + (MIR ? 1 : -1) * (7 + k * 6.5), [x1, y1] = wgPt(R + 8, a), [x2, y2] = wgPt(R - 8, a); return `<line class="wg-fd" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="opacity:${(.8 - k * .13).toFixed(2)}"/>`; }).join('');
   const lab = (t, f, cl) => { const [x, y] = wgPt(R + 35, wgAng(f)); return `<text class="wg-lb ${cl}" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}">${t}</text>`; };
   const big = !d.tot ? '<tspan class="wg-rest">راحة</tspan>' : `${ar(Math.min(d.dn, d.tot))}<tspan class="wg-of"> من ${ar(d.tot)}</tspan>`;
   return `<div class="orb-wrap core-gauge"><button class="gauge wgauge ${run}${d.done ? ' done' : ''}" id="orb" data-act="logOpen" data-tw="${c.tw}" data-qw="${c.quotaW}" data-p="${d.tot ? Math.min(1, d.dn / d.tot) : 1}" data-f="${d.f}" data-done="${d.done ? 1 : 0}" data-rem="${d.tot - Math.min(d.dn, d.tot)}" aria-label="${esc(wgRemain(d))}. المس العدّاد لتسجّل صفحاتك، أو اسحب على أوراقه">
@@ -3331,7 +3331,7 @@ function wgSegAt(svg, e) {
   const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
   const q = pt.matrixTransform(svg.getScreenCTM().inverse()), dx = q.x - WG.cx, dy = q.y - WG.cy, r = Math.hypot(dx, dy);
   if (r < WG.R - 34 || r > WG.R + 30) return null;
-  let a = Math.atan2(dy, dx) * 180 / Math.PI; let f = (WG.A0 - a) / WG.SW; while (f < -.2) f += 360 / WG.SW; while (f > 1.3) f -= 360 / WG.SW;
+  let a = Math.atan2(dy, dx) * 180 / Math.PI; if (MIR) a = 180 - a; let f = (WG.A0 - a) / WG.SW; while (f < -.2) f += 360 / WG.SW; while (f > 1.3) f -= 360 / WG.SW;
   if (f < -.02 || f > 1.02) return null;
   return { f: clamp(f, 0, .9999) };
 }
@@ -5667,10 +5667,10 @@ function supGauge(actAll) {
   /* العدّاد: خمسة صفوف من النقاط على نصف دائرة، يضيء منها ما يوافق النسبة، ابتداءً من اليمين */
   const COLS = 34, ROWS = 5, cx = 200, cy = 196, R0 = 118, gap = 13, lit = Math.round(p * COLS);
   let dots = '';
-  for (let r = 0; r < ROWS; r++) { const R = R0 + r * gap, cols = Math.round(COLS * (R / (R0 + 2 * gap))); for (let c = 0; c < cols; c++) { const f = cols === 1 ? 0 : c / (cols - 1), a = Math.PI * f, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a), on = f <= (lit / COLS) - 1e-9 || (lit === COLS); dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.1 + r * 0.25).toFixed(2)}" class="${on ? 'sd on' : 'sd'}" style="--d:${(f * .9).toFixed(2)}s"/>`; } }
+  for (let r = 0; r < ROWS; r++) { const R = R0 + r * gap, cols = Math.round(COLS * (R / (R0 + 2 * gap))); for (let c = 0; c < cols; c++) { const f = cols === 1 ? 0 : c / (cols - 1), a = Math.PI * (MIR ? 1 - f : f), x = cx + R * Math.cos(a), y = cy - R * Math.sin(a), on = f <= (lit / COLS) - 1e-9 || (lit === COLS); dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.1 + r * 0.25).toFixed(2)}" class="${on ? 'sd on' : 'sd'}" style="--d:${(f * .9).toFixed(2)}s"/>`; } }
   /* طلابك على الحافة: نقطة لكل طالب، لونها من حاله، تُلمس فيظهر خبره */
   const shown = act.slice().sort((a, b) => contactRatio(a) - contactRatio(b)).slice(0, 14), L = shown.length, RS = R0 + ROWS * gap + 14;
-  const lamps = shown.map((x, j) => { const f = L === 1 ? .5 : .04 + .92 * j / (L - 1), a = Math.PI * f, X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), k = contactRatio(x), st = studentStatus(x); return `<g class="glamp" data-act="beadTap" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.studentName)}: ${esc(st.label)}"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="21" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="6" class="sl ${k <= .75 ? 'on' : k <= 1 ? 'amber' : 'off'}${st.k === 'late' ? ' late' : ''}"/></g>`; }).join('');
+  const lamps = shown.map((x, j) => { const f = L === 1 ? .5 : .04 + .92 * j / (L - 1), a = Math.PI * (MIR ? 1 - f : f), X = cx + RS * Math.cos(a), Y = cy - RS * Math.sin(a), k = contactRatio(x), st = studentStatus(x); return `<g class="glamp" data-act="beadTap" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.studentName)}: ${esc(st.label)}"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="21" fill="transparent"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="6" class="sl ${k <= .75 ? 'on' : k <= 1 ? 'amber' : 'off'}${st.k === 'late' ? ' late' : ''}"/></g>`; }).join('');
   const st = !n ? ['لا طلاب في هذا القسم', ''] : p >= 1 ? ['طلابك جميعًا على تواصل', 'gold'] : p >= .6 ? ['إيقاع إشرافي حسن', 'good'] : ['بعض طلابك ينتظر لقاءً', 'warm'];
   const due = act.filter(x => daysSince(lastContact(x)) <= rhythm()).map(x => ({ x, left: rhythm() - daysSince(lastContact(x)) })).sort((a, b) => a.left - b.left)[0];
   const nm = s => esc(s.studentName.replace(/\s*\(.*\)\s*/, '').split(' ').slice(0, 2).join(' '));
@@ -5688,7 +5688,7 @@ function supGauge(actAll) {
       <text x="${cx}" y="${cy - 82}" class="svh-gl">على تواصل</text>
       <text x="${cx}" y="${cy - 14}" class="svh-gp">${ar(Math.round(p * 100))}<tspan class="svh-gu" dx="4">٪</tspan></text>
       <text x="${cx}" y="${cy + 18}" class="svh-gs">${ar(inR)} من ${ar(n)} في ${cw(rhythm(), W.day)}</text>
-      <text x="${cx + R0 + 2 * gap}" y="${cy + 30}" class="svh-ge">انقطاع</text><text x="${cx - R0 - 2 * gap}" y="${cy + 30}" class="svh-ge">تواصل تام</text></svg>
+      <text x="${cx + (MIR ? -1 : 1) * (R0 + 2 * gap)}" y="${cy + 30}" class="svh-ge">انقطاع</text><text x="${cx - (MIR ? -1 : 1) * (R0 + 2 * gap)}" y="${cy + 30}" class="svh-ge">تواصل تام</text></svg>
     <div class="svh-st ${st[1]}">${st[0]}${due ? ` · أقرب لقاء ينبغي: ${nm(due.x)} خلال ${cw(Math.max(0, due.left), W.day)}` : ''}</div></div>`;
   return `<div class="svh" aria-label="مؤشر الإشراف">
     <div class="svh-side">${kA}${relChips}${kC}</div>
