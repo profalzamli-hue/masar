@@ -9124,7 +9124,9 @@ function nwCR(m, kw) {
 }
 function nwDJ(r, kw) {
   const b = r.bibjson || {}, j = b.journal || {}, l = (b.link || []).find(x => x.url) || {}, id = (b.identifier || []).find(x => x.type === 'doi');
-  const d = b.year ? [b.year, String(b.month || 1).padStart(2, '0'), '01'].join('-') : (r.created_date || '').slice(0, 10);
+  const MO = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], mm = String(b.month || '').trim().toLowerCase();
+  const mi = /^\d{1,2}$/.test(mm) ? +mm : MO.indexOf(mm.slice(0, 3)) + 1;   /* DOAJ يكتب الشهر رقمًا أو اسمًا (September) */
+  const d = /^\d{4}$/.test(String(b.year || '')) ? [b.year, String(mi >= 1 && mi <= 12 ? mi : 1).padStart(2, '0'), '01'].join('-') : (r.created_date || '').slice(0, 10);
   return { t: b.title || '', d, src: j.title || '', issn: (j.issns || [])[0] || '', url: id ? 'https://doi.org/' + id.id : (l.url || ''), doi: id ? id.id : '', au: ((b.author || [])[0] || {}).name || '', from: 'DOAJ', kw };
 }
 async function nwFetch(onProg) {
