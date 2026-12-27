@@ -210,6 +210,21 @@ if(!localStorage.getItem('masar_hq_key')&&!(st.settings&&st.settings.stats===fal
   try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on-loop',e.isIntersecting)})});document.querySelectorAll('.loop').forEach(function(l){io.observe(l)});}}catch(e){}
 })();
 </script>
+<script>
+/* للباحثة والمشرفة: أسماء الأزرار المقتبسة بين «» تُعرض بصيغتها كما تراها في مَسار */
+(function(){
+  var g='',lang='ar',me='r';
+  try{var st=JSON.parse(localStorage.getItem('masar_research_lab_v2')||'{}');g=(st.profile&&st.profile.g)||'';me=st.role==='supervisor'?'s':'r';lang=localStorage.getItem('masar_lang')||'ar';}catch(e){}
+  if(g!=='f'||lang!=='ar'||!window.fetch)return;
+  fetch('i18n/ar-f.json').then(function(r){return r.ok?r.json():null}).then(function(J){
+    if(!J||!J.t)return; var D=J.t, C={};
+    Object.keys(D).forEach(function(k){var c=k.replace(/^(\{\d+\}\s*|[＋+]\s*)/,'').trim(); if(!(c in C)) C[c]=D[k].replace(/^(\{\d+\}\s*|[＋+]\s*)/,'').trim();});
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,L=[];
+    while((n=w.nextNode())){ var pe=n.parentElement,rr=pe&&pe.closest('[data-r]'); if(n.nodeValue.indexOf('«')>-1 && !pe.closest('script,style') && (!rr||rr.dataset.r.indexOf(me)>-1)) L.push(n); }
+    L.forEach(function(n){ n.nodeValue=n.nodeValue.replace(/«([^»]+)»/g,function(a,x){var f=D[x]||C[x]; return f?'«'+f+'»':a;}); });
+  }).catch(function(){});
+})();
+</script>
 <script>/* أيقونات مَسار: تتحرك ما دامت ظاهرة، وتثبت حين تخرج من الشاشة، ولا تتحرك أبدًا لمن أوقف الحركة في جهازه */
 (function(){var L=document.querySelectorAll('svg.ai');if(!L.length)return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
 if(!('IntersectionObserver' in window)){L.forEach(function(s){s.classList.add('on')});return;}
