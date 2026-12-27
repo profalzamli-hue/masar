@@ -120,7 +120,15 @@ body.dark .brand-name{color:var(--ink)}
   .nav-mob{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:3px 4px;border:1px solid rgba(255,255,255,.65);border-radius:28px;background:rgba(250,248,244,.8);-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);box-shadow:0 14px 34px -14px rgba(20,40,32,.4),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35)}
   body.dark .nav-mob{background:rgba(26,32,29,.8);border-color:rgba(255,255,255,.12);box-shadow:0 14px 34px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14)}
   .nav-mob button{min-height:54px}
+  /* الشريط السفلي مثبّت في أسفل الشاشة على غشاوة متدرجة، كما الرأس في أعلاها */
+  .nav-mob{bottom:max(6px,calc(env(safe-area-inset-bottom) - 12px))}
+  body{padding-bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom))}
+  .nav-fade{display:block;position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav-h) + 34px + env(safe-area-inset-bottom));z-index:44;pointer-events:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(0deg,#000 0,#000 50%,transparent 100%);mask-image:linear-gradient(0deg,#000 0,#000 50%,transparent 100%);background:linear-gradient(0deg,rgba(250,248,244,.94) 0%,rgba(250,248,244,.55) 55%,rgba(250,248,244,0) 100%)}
+  body.dark .nav-fade{background:linear-gradient(0deg,rgba(17,22,19,.94) 0%,rgba(17,22,19,.55) 55%,rgba(17,22,19,0) 100%)}
 }
+.nav-fade{display:none}
+html.is-desk .nav-fade{display:none!important}
+@media print{.nav-fade{display:none!important}}
 
 /* Layout */
 .wrap{max-width:1100px;margin:0 auto;padding:16px 16px 40px}
@@ -1739,6 +1747,7 @@ body.dark .tk-btn.pulse::before{border-color:#8FC9AE}body.dark .tk-btn{color:#CF
 .msg-b{max-width:82%;border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.8}.msg-b small{display:block;font-size:11px;opacity:.7;margin-top:2px}
 .msg-b.out{align-self:flex-start;background:var(--forest);color:#fff;border-end-start-radius:4px}.msg-b.in{align-self:flex-end;background:var(--paper);border:1px solid var(--border);border-end-end-radius:4px}
 html[dir=ltr] .msg-b.out{align-self:flex-end}html[dir=ltr] .msg-b.in{align-self:flex-start}
+.tk-fresh{display:flex;align-items:center;gap:10px;width:100%;text-align:start;margin:0 0 12px;padding:11px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:linear-gradient(135deg,#FBF5E6,#F3E6C6);color:var(--ink);font:inherit;cursor:pointer}.tk-fresh .i{color:#7D6431;flex:none}.tk-fresh span{flex:1;min-width:0}.tk-fresh b{display:block}.tk-fresh small{color:var(--muted);font-size:12px}body.dark .tk-fresh{background:rgba(216,195,142,.1);border-color:rgba(216,195,142,.35)}
 .nw-btn{position:relative}.nw-btn svg,.idn-btn svg{width:21px;height:21px}
 .nw-btn.dot{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}
 .nwov .sheet{max-width:780px}.nw-lead{color:var(--ink2);line-height:1.9;margin:0 0 10px}
@@ -1828,6 +1837,7 @@ html[dir=ltr] .msg-b.out{align-self:flex-end}html[dir=ltr] .msg-b.in{align-self:
 </header>
 <main id="app" class="wrap" tabindex="-1"></main>
 <nav class="nav nav-mob" id="navMob" aria-label="الأقسام"></nav>
+<div class="nav-fade" aria-hidden="true"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAct" class="hidden"></button></div>
 <div class="install-bar hidden" id="installBar" role="dialog" aria-label="تثبيت مَسار">
@@ -3789,7 +3799,8 @@ function renderChrome() {
   document.documentElement.style.setProperty('--nav-h', role && window.matchMedia('(max-width:760px)').matches ? '64px' : '0px');
   $('#brandSub').textContent = brandLine(role);
   let gSeen = false; try { gSeen = !!localStorage.getItem('masar_guide_seen'); } catch (e) {}
-  $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث" title="أدوات الباحث">${ic('toolbox')}</button>${role === 'researcher' ? `<button class="btn icon ghost idn-btn" data-act="idnOpen" aria-label="هويتي البحثية" title="هويتي البحثية">${ic('finger')}</button><button class="btn icon ghost nw-btn ${nwNewCount() ? 'dot' : ''}" data-act="nwOpen" aria-label="المستجدات في موضوعك" title="المستجدات في موضوعك">${ic('news')}</button>` : ''}${msgBtnHtml()}<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
+  /* الرأس للأساسيات وحدها: الحقيبة، والرسائل حين يرتبط الحساب، والإعدادات. والدليل يظهر للجديد حتى يفتحه مرة، ثم يسكن الحقيبة والإعدادات */
+  $('#topActions').innerHTML = (gSeen && role ? '' : `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>`) + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث${tkNewN() ? '، فيها جديد' : ''}" title="أدوات الباحث">${ic('toolbox')}</button>${msgBtnHtml()}<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
 }
 let tiltBound = false;
 /* نسبة العدّاد: الرقم والعلامة نصّان مستقلان؛ Safari يضع tspan ذا الإزاحة في النص العربي في غير موضعه */
@@ -9063,6 +9074,7 @@ const TK = [
   { id: "mic", cat: "write", r: 'rs', icon: "mic", name: "فكرة صوتية", desc: "سجّل فكرتك بصوتك فتُحفظ جذاذةً أو فكرة في الخزانة", when: "حين تخطر فكرة في الطريق أو بعيدًا عن الكتابة", go: () => { A.micSheet(); } },
   { id: 'msg', cat: 'sup', r: 'r', icon: 'mail', nu: 1, name: 'الرسائل مع مشرفك', desc: 'اربط حسابك بمشرفك مرة واحدة، وتراسلا مشفّرًا، ويصله تقريرك وتصلك ملاحظاته دون روابط', when: 'بعد أول لقاء بمشرفك', go: () => A.msgOpen() },
   { id: 'msg-s', cat: 'super', r: 's', icon: 'mail', nu: 1, name: 'الرسائل مع طلابك', desc: 'ادعُ طلابك برمز مرة واحدة، وتراسلوا مشفّرًا، وتصلك تقاريرهم ويصلهم المحضر', when: 'لكل طالب جديد', go: () => A.msgOpen() },
+  { id: 'guide', cat: 'plan', r: 'rs', icon: 'help', name: 'دليل الاستخدام', desc: 'شرح أقسام مَسار وأدواته خطوة خطوة، بالصور', when: 'حين تريد أن تعرف ما تصنعه أداة أو أين تجدها', go: () => { try { localStorage.setItem('masar_guide_seen', '1'); } catch (e) {} location.href = 'guide.html'; } },
   { id: 'news', cat: 'sources', r: 'r', icon: 'news', nu: 1, name: 'المستجدات في موضوعك', desc: 'الجديد في موضوعك من القواعد العلمية المفتوحة والمجلات التي تتابعها، وكتب من خزانة المعارف', when: 'كل أسبوع، وقبل كتابة الدراسات السابقة', go: () => A.nwOpen() },
   { id: 'idn', cat: 'plan', r: 'r', icon: 'finger', nu: 1, name: 'هويتي البحثية', desc: 'من أنت باحثًا، وخلاصة الصنعة من كتب البحث العلمي بحسب مرحلتك، ودفتر خبرتك', when: 'كل يوم: بطاقة اليوم من خلاصة الصنعة', go: () => A.idnOpen() },
   { id: 'ai-log', cat: 'ai', r: 'r', icon: 'notes', nu: 1, name: 'سجل الاستعانة بالذكاء الاصطناعي', desc: 'وثّق كل استعانة: ماذا طلبت وقبلت ورددت ولماذا، ومنه بيان إفصاح جاهز بصيغ الجامعة والمجلة', when: 'بعد كل استعانة بأداة ذكاء، وعند إعداد صفحة الإفصاح', need: 'p', go: () => A.ailOpen() },
@@ -9091,14 +9103,15 @@ const TKU = 'masar_tk_use';
 function tkUses() { try { return JSON.parse(localStorage.getItem(TKU) || '{}') || {}; } catch (e) { return {}; } }
 function tkMine() { const r = state.role === 'supervisor' ? 's' : 'r'; return TK.filter(t => t.r.includes(r) && (t.id !== 'drive' || (typeof driveReady === 'function' && driveReady()))); }
 function tkCard(t) {
-  return `<button type="button" class="tk-card" data-act="tkRun" data-id="${t.id}"><span class="tk-ic">${ic(t.icon)}</span><span class="tk-tx"><b>${esc(t.name)}${t.nu ? ' <em class="tk-new">جديد</em>' : ''}</b><span>${esc(t.desc)}</span><small><i>متى؟</i> ${esc(t.when)}</small></span></button>`;
+  return `<button type="button" class="tk-card" data-act="tkRun" data-id="${t.id}"><span class="tk-ic">${ic(t.icon)}</span><span class="tk-tx"><b>${esc(t.name)}${t.id === 'news' && tkNewN() ? ` <em class="tk-new">${ar(tkNewN())} جديد</em>` : t.nu ? ' <em class="tk-new">جديد</em>' : ''}</b><span>${esc(t.desc)}</span><small><i>متى؟</i> ${esc(t.when)}</small></span></button>`;
 }
 function tkBody(q) {
   const L = tkMine(), qq = MRJ.base(q || '').trim();
   const hit = t => !qq || [t.name, t.desc, t.when].some(x => MRJ.base(x).includes(qq));
   const U = tkUses(), recent = L.filter(t => U[t.id]).sort((a, b) => U[b.id] - U[a.id]).slice(0, 4);
   const sec = TK_CATS.map(c => { const T = L.filter(t => t.cat === c.id && hit(t)); return T.length ? `<section class="tk-cat"><div class="tk-ch"><b>${esc(c.name)}</b><span>${esc(c.desc)}</span></div><div class="tk-grid">${T.map(tkCard).join('')}</div></section>` : ''; }).join('');
-  return `${!qq && recent.length ? `<div class="tk-recent"><span>استعملتها مؤخرًا</span>${recent.map(t => `<button type="button" class="chip" data-act="tkRun" data-id="${t.id}">${ic(t.icon, 'sm')} ${esc(t.name)}</button>`).join('')}</div>` : ''}${sec || `<div class="empty small">لا أداة بهذا الاسم. جرّب كلمة أخرى.</div>`}`;
+  const nn = !qq ? tkNewN() : 0;
+  return `${nn ? `<button type="button" class="tk-fresh" data-act="tkRun" data-id="news">${ic('news', 'sm')}<span><b>${ar(nn)} ${nn === 1 ? 'بحث جديد' : nn === 2 ? 'بحثان جديدان' : nn <= 10 ? 'بحوث جديدة' : 'بحثًا جديدًا'} في موضوعك</b><small>منذ زيارتك الأخيرة للمستجدات</small></span>${ic('chev', 'sm')}</button>` : ''}${!qq && recent.length ? `<div class="tk-recent"><span>استعملتها مؤخرًا</span>${recent.map(t => `<button type="button" class="chip" data-act="tkRun" data-id="${t.id}">${ic(t.icon, 'sm')} ${esc(t.name)}</button>`).join('')}</div>` : ''}${sec || `<div class="empty small">لا أداة بهذا الاسم. جرّب كلمة أخرى.</div>`}`;
 }
 function tkNeed(t) {
   if (t.need === 'p' && !activeProject()) return 'أنشئ مشروع رسالتك أولًا، ثم تعمل هذه الأداة';
@@ -9394,7 +9407,7 @@ function nwNewCount() { const N = nwCfg(); if (!N.on) return 0; const c = nwCach
 function nwAuto() {
   const N = nwCfg(); if (!N.on || !N.kw.length || PREVIEW || !navigator.onLine) return;
   if (Date.now() - nwCache().at < 12 * 36e5) return;
-  setTimeout(() => nwFetch().then(() => { const b = $('.nw-btn'); if (b) b.classList.toggle('dot', nwNewCount() > 0); }).catch(() => {}), 4000);
+  setTimeout(() => nwFetch().then(() => { tkRefresh(); const g = $('#tkBody'); if (g) g.innerHTML = tkBody($('#tkQ') ? $('#tkQ').value : ''); }).catch(() => {}), 4000);
 }
 let NWV = { tab: 'new', busy: false, p: 0 };
 function nwItem(x, N) {
@@ -9432,7 +9445,7 @@ Object.assign(A, {
     const N = nwCfg(); NWV.tab = 'new';
     const ov = openSheet('المستجدات في موضوعك', `<div id="nwBody">${nwBody()}</div>`, `<div id="nwFoot" class="row">${nwFootHtml()}</div>`); ov.classList.add('nwov');
     if (N.on && Date.now() - nwCache().at > 12 * 36e5) A.nwRefresh();
-    setTimeout(() => { if (N.on) { N.seen = Date.now(); save(); const b = $('.nw-btn'); if (b) b.classList.remove('dot'); } }, 2500);
+    setTimeout(() => { if (N.on) { N.seen = Date.now(); save(); tkRefresh(); } }, 2500);
   },
   nwOn() { const kw = nwReadKw(); if (!kw.length) { toast('اكتب عبارة واحدة على الأقل من موضوعك'); return; } const N = nwCfg(); N.on = true; N.kw = kw; N.seen = 0; save(); nwRefreshUI(); A.nwRefresh(); },
   nwOff() { const N = nwCfg(); N.on = false; save(); try { localStorage.removeItem(NWK); } catch (e) {} nwRefreshUI(); toast('أُوقفت المستجدات، وحُذف ما جُمع على جهازك'); },
@@ -9461,10 +9474,13 @@ function tkStageTool() {
   if (!(p.juthadat || []).length && c.written > 0) return 'new-juth';
   return null;
 }
+/* ما جدّ داخل الحقيبة نفسها: المستجدات في موضوع الباحث */
+function tkNewN() { try { return state.role === 'researcher' ? nwNewCount() : 0; } catch (e) { return 0; } }
+function tkRefresh() { const b = $('.tk-btn'); if (b) b.className = 'btn icon ghost tk-btn ' + tkPulse(); }
 function tkPulse() {
   if (!state.role || !state.onboarded) return '';
   if ((+tkLS(TKP.n) || 0) < 3) return 'pulse';
-  if (tkLS(TKP.v) !== tkNewVer()) return 'pulse dot';
+  if (tkLS(TKP.v) !== tkNewVer() || tkNewN()) return 'pulse dot';
   const st = tkStageTool(), last = +tkLS(TKP.s) || 0;
   if (st && TK.some(t => t.id === st) && Date.now() - last > 7 * 864e5) return 'pulse';
   return '';
@@ -9472,7 +9488,7 @@ function tkPulse() {
 function tkOpened() {
   tkLS(TKP.n, String((+tkLS(TKP.n) || 0) + 1)); tkLS(TKP.v, tkNewVer());
   if (tkStageTool()) tkLS(TKP.s, String(Date.now()));
-  const b = $('.tk-btn'); if (b) b.classList.remove('pulse', 'dot');
+  const b = $('.tk-btn'); if (b) { b.classList.remove('pulse'); b.classList.toggle('dot', tkNewN() > 0); }
 }
 
 /* ===================== هويتي البحثية ===================== */
