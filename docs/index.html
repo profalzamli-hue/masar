@@ -1728,6 +1728,17 @@ body.dark .mrj-note.warn{background:rgba(217,165,60,.16);color:#F1DCA6}
 @keyframes tkg{0%,100%{opacity:0}35%{opacity:1}}
 body.dark .tk-btn.pulse::before{border-color:#8FC9AE}body.dark .tk-btn{color:#CFE3D8}
 @media (prefers-reduced-motion:reduce){.tk-btn.pulse::before,.tk-btn.pulse::after{animation:none;opacity:0}.tk-btn.pulse{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}}
+.msg-btn{position:relative}.msg-btn svg{width:21px;height:21px}
+.msg-n{position:absolute;top:2px;inset-inline-end:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#B23B2E;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--bg)}
+.msg-th .msg-n{position:static;box-shadow:none}
+.msgov .sheet{max-width:680px}
+.msg-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.msg-th{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;width:100%}.msg-th>div{display:flex;flex-direction:column;gap:2px;min-width:0}.msg-th span{font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msg-th small{font-size:11.5px;color:var(--muted)}
+.msg-req{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(185,154,97,.55);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:rgba(185,154,97,.08)}.msg-req>div:first-child{display:flex;flex-direction:column}.msg-req span{font-size:12.5px;color:var(--ink2)}
+.msg-tt{display:flex;align-items:center;gap:8px;margin-bottom:8px}.msg-tt b{flex:1;font-size:15px;color:var(--forest)}
+.msg-thread{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding:4px 2px}
+.msg-b{max-width:82%;border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.8}.msg-b small{display:block;font-size:11px;opacity:.7;margin-top:2px}
+.msg-b.out{align-self:flex-start;background:var(--forest);color:#fff;border-end-start-radius:4px}.msg-b.in{align-self:flex-end;background:var(--paper);border:1px solid var(--border);border-end-end-radius:4px}
+html[dir=ltr] .msg-b.out{align-self:flex-end}html[dir=ltr] .msg-b.in{align-self:flex-start}
 .nw-btn{position:relative}.nw-btn svg,.idn-btn svg{width:21px;height:21px}
 .nw-btn.dot{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}
 .nwov .sheet{max-width:780px}.nw-lead{color:var(--ink2);line-height:1.9;margin:0 0 10px}
@@ -2072,6 +2083,7 @@ document.addEventListener('change', e => {
 
 /* ===================== أيقونات ===================== */
 const IC = {
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
   finger: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
   toolbox: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/><path d="M10 12v3h4v-3"/>',
@@ -2577,7 +2589,7 @@ function viewSupNotes() {
   ${n.nx ? `<label class="check" style="margin-top:6px">${m ? `<input type="checkbox" data-change="toggleMs" data-id="${m.id}" ${m.done ? 'checked' : ''} />` : ''}<span class="small"><span class="badge b-neutral">عليّ</span> ${esc(n.nx)}${validIso(n.nd) ? ' — ' + fmtShort(n.nd) : ''} ${stBadge(dueState(n.nd, m && m.done))}</span></label>` : ''}
   ${n.sx ? `<div class="small" style="margin-top:6px"><span class="badge b-gold">على المشرف</span> ${esc(n.sx)}${validIso(n.sd) ? ' — ' + fmtShort(n.sd) : ''} ${stBadge(dueState(n.sd, n.sdn))}</div>` : ''}</div>`; }).join('')}</div>` : `<div class="empty"><div class="card-t" style="color:var(--ink)">لا ملاحظات من مشرفك بعد</div><div class="small">بعد كل لقاء يرسل لك مشرفك المحضر رابطًا. اضغطه فيصل إلى هنا، ويصير «المطلوب التالي» مهمة في خطتك بموعدها.</div></div>`;
   return `${projectChips()}
-  <div class="page-head"><div class="page-title">ملاحظات المشرف</div><div class="row"><button class="btn soft" data-act="receiveNote">${ic('inbox', 'sm')} استقبل ملاحظة</button><button class="btn primary" data-act="reportSheet">${ic('share', 'sm')} أرسل تقريرًا لمشرفك</button></div></div>
+  <div class="page-head"><div class="page-title">ملاحظات المشرف</div><div class="row"><button class="btn soft" data-act="msgOpen">${ic('mail', 'sm')} الرسائل</button><button class="btn soft" data-act="receiveNote">${ic('inbox', 'sm')} استقبل ملاحظة</button><button class="btn primary" data-act="reportSheet">${ic('share', 'sm')} أرسل تقريرًا لمشرفك</button></div></div>
   <div class="card" style="margin-bottom:14px"><div class="sec-title">المطلوبات</div><div class="xs muted" style="margin-bottom:4px">ما عليك وما على مشرفك، من محاضر اللقاءات.</div>${itemsTable(itemsForProject(p), 'res')}</div>
   <div class="card"><div class="sec-title" style="margin-bottom:8px">محاضر اللقاءات</div>${list}</div>`;
 }
@@ -3777,7 +3789,7 @@ function renderChrome() {
   document.documentElement.style.setProperty('--nav-h', role && window.matchMedia('(max-width:760px)').matches ? '64px' : '0px');
   $('#brandSub').textContent = brandLine(role);
   let gSeen = false; try { gSeen = !!localStorage.getItem('masar_guide_seen'); } catch (e) {}
-  $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث" title="أدوات الباحث">${ic('toolbox')}</button>${role === 'researcher' ? `<button class="btn icon ghost idn-btn" data-act="idnOpen" aria-label="هويتي البحثية" title="هويتي البحثية">${ic('finger')}</button><button class="btn icon ghost nw-btn ${nwNewCount() ? 'dot' : ''}" data-act="nwOpen" aria-label="المستجدات في موضوعك" title="المستجدات في موضوعك">${ic('news')}</button>` : ''}<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
+  $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث" title="أدوات الباحث">${ic('toolbox')}</button>${role === 'researcher' ? `<button class="btn icon ghost idn-btn" data-act="idnOpen" aria-label="هويتي البحثية" title="هويتي البحثية">${ic('finger')}</button><button class="btn icon ghost nw-btn ${nwNewCount() ? 'dot' : ''}" data-act="nwOpen" aria-label="المستجدات في موضوعك" title="المستجدات في موضوعك">${ic('news')}</button>` : ''}${msgBtnHtml()}<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
 }
 let tiltBound = false;
 /* نسبة العدّاد: الرقم والعلامة نصّان مستقلان؛ Safari يضع tspan ذا الإزاحة في النص العربي في غير موضعه */
@@ -6048,7 +6060,7 @@ function viewStudents() {
     ? `<div class="kpi"><b>${ar(active.length)}</b><span>طلاب الإرشاد</span></div><div class="kpi"><b>${ar(pending)}</b><span>خطط قيد الاعتماد</span></div><div class="kpi ${planLate ? 'warn' : ''}"><b>${ar(planLate)}</b><span>تأخّر في الاعتماد</span></div><div class="kpi"><b>${ar(approvedN)}</b><span>خطط معتمدة</span></div>`
     : `<div class="kpi"><b>${ar(active.length)}</b><span>قيد الإشراف</span></div><div class="kpi ${need ? 'warn' : ''}"><b>${ar(need)}</b><span>يحتاجون متابعة</span></div><div class="kpi ${mineLate ? 'warn' : ''}"><b>${ar(mineLate)}</b><span>تأخّر ردّي</span></div><div class="kpi"><b>${pct(avg)}</b><span>متوسط الإنجاز</span></div>`;
   return `<button class="linkbtn backhome" data-act="supHome">${ic('back', 'sm')} مسارك الإشرافي</button>
-  <div class="page-head"><div class="page-title">طلابي</div><div class="row">${adv ? '' : `<button class="btn soft" data-act="receiveSheet">${ic('inbox', 'sm')} استقبل تقريرًا</button>`}<button class="btn primary" data-act="newStudent">${ic('plus')} ${adv ? 'طالب إرشاد' : 'طالب'}</button></div></div>
+  <div class="page-head"><div class="page-title">طلابي</div><div class="row"><button class="btn soft" data-act="msgOpen">${ic('mail', 'sm')} الرسائل</button>${adv ? '' : `<button class="btn soft" data-act="receiveSheet">${ic('inbox', 'sm')} استقبل تقريرًا</button>`}<button class="btn primary" data-act="newStudent">${ic('plus')} ${adv ? 'طالب إرشاد' : 'طالب'}</button></div></div>
   <div class="seg relseg" role="group" aria-label="نوع الطلاب"><button data-act="srel" data-v="sup" aria-pressed="${!adv}">طلاب الإشراف<span class="n">${ar(nSup)}</span></button><button data-act="srel" data-v="adv" aria-pressed="${adv}">طلاب الإرشاد<span class="n">${ar(nAdv)}</span></button></div>
   <div style="margin-bottom:12px;text-align:left"><button class="linkbtn" data-act="deptView">مؤشرات القسم بلا أسماء</button></div>
   <div class="between" style="margin-bottom:14px;flex-wrap:wrap"><div class="chips">${[['all', 'الكل'], ['follow', 'يحتاج متابعة'], ['ok', 'منتظم'], ['archived', 'المؤرشفون']].map(([k, l]) => `<button class="chip" data-act="sfilter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div><div class="seg mini" role="group" aria-label="طريقة العرض"><button data-act="sview" data-v="cards" aria-pressed="${state.ui.sview !== 'table'}">بطاقات</button><button data-act="sview" data-v="table" aria-pressed="${state.ui.sview === 'table'}">جدول</button></div></div>
@@ -6314,7 +6326,7 @@ function importReportFlow(r) {
   $('[data-no]', ov).onclick = closeSheet;
 }
 function handleHash() {
-  if (/^#(?:[rmkt]z=|[kt]=)/.test(location.hash)) {
+  if (/^#(?:[rmkt]z=|[ktp]=)/.test(location.hash)) {
     const h = location.hash; history.replaceState(null, '', location.pathname + location.search);
     decodeAnyLink(h).then(routeLink); return;
   }
@@ -6752,7 +6764,7 @@ async function shortLink(kind, obj) {
 }
 async function decodeAnyLink(txt) {
   txt = String(txt || '').trim();
-  const m = txt.match(/#([rmkt])z=([A-Za-z0-9_-]+)/) || txt.match(/#([rmkt])=([A-Za-z0-9_-]+)/);
+  const m = txt.match(/#([rmkt])z=([A-Za-z0-9_-]+)/) || txt.match(/#([rmktp])=([A-Za-z0-9_-]+)/);
   if (!m) return null;
   try { const raw = /#[rmkt]z=/.test(m[0]) ? await inflateB64(m[2]) : unb64u(m[2]); return { kind: m[1], data: JSON.parse(raw) }; } catch (e) { return null; }
 }
@@ -6793,6 +6805,7 @@ function routeLink(got) {
   else if (got.kind === 'm') { if (got.data?.type !== 'm') return toast('رابط الملاحظة غير مكتمل'); importNoteFlow(got.data); }
   else if (got.kind === 'k') importAggFlow(got.data);
   else if (got.kind === 't') importTplFlow(got.data);
+  else if (got.kind === 'p') msgPairFlow(got.data);
 }
 
 /* ===================== قوالب الجامعات والأقسام ===================== */
@@ -8366,6 +8379,8 @@ const A = {
     const cad = `<div class="field" style="margin-top:12px"><span class="lbl">إيقاع تقاريرك (تقترحه أنت ويراه مشرفك)</span><div class="seg" id="rCad">${[[0, 'بلا موعد'], [7, 'كل أسبوع'], [14, 'كل أسبوعين'], [30, 'كل شهر']].map(([k, l]) => `<button type="button" data-act="cadPick" data-v="${k}" aria-pressed="${(p.cadence || 0) === k}">${l}</button>`).join('')}</div><div class="hint">يذكّرك مَسار بموعد تقريرك القادم بلطف، ولا يُرسل شيئًا من نفسه.</div></div>`;
     const aiN = (p.aiLog || []).length, aiBox = aiN ? `<label class="ail-share"><input type="checkbox" data-change="ailShare" ${p.aiShare ? 'checked' : ''} /> <span>أرفق موجز استعانتي بالذكاء الاصطناعي (${cw(aiN, { one: 'استعانة واحدة', two: 'استعانتان', few: 'استعانات', many: 'استعانة', sing: 'استعانة' })}): الأنواع والعدد والأدوات، دون ما طلبته</span></label>` : '';
     const ov = openSheet('تقرير لمشرفك', cad + aiBox + `<p class="small" style="color:var(--ink2);margin-bottom:10px">أرسل الرابط لمشرفك في واتساب أو البريد. إذا كان يستخدم مَسار، يضغطه فيدخل تقريرك إلى لوحته مباشرة.</p><div class="box" style="white-space:pre-line;line-height:1.9;max-height:40vh;overflow:auto">${esc(text)}</div>`, `<button class="btn primary" data-share>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-qr>${ic('qr', 'sm')} اعرضه رمزًا</button><button class="btn soft" data-copy>${ic('link', 'sm')} نسخ الرابط</button><button class="btn soft" data-text>${ic('copy', 'sm')} نسخ النص</button>${driveReady() ? `<button class="btn soft" data-act="driveSheet">${ic('cloud', 'sm')} عبر Drive</button>` : ''}`);
+    const mp = msgPeers().find(x => x.role === 'sup' && x.ok !== false);
+    if (mp) { const f = ov.querySelector('.sheet-foot') || ov.querySelector('.sheet'); const bt = document.createElement('button'); bt.className = 'btn primary'; bt.innerHTML = ic('mail', 'sm') + ' أرسله عبر الرسائل'; bt.onclick = async () => { try { await msgSendTo(mp, { t: 'report', b: r }); closeSheet(); toast('وصل تقريرك إلى صندوق مشرفك'); } catch (e) { toast(msgErr(e)); } }; f.prepend(bt); }
     $('[data-qr]', ov).onclick = async () => showQR(await shortLink('r', r), 'رمز تقريرك', 'يمسحه مشرفك من تطبيق مَسار بزر «امسح رمزًا» في قسم الطلاب، فيدخل تقريرك إلى لوحته.');
     $('[data-share]', ov).onclick = async () => { const msg = `تقريري المرحلي في «${p.title}» من مَسار:`; if (navigator.share) { try { await navigator.share({ title: 'تقرير من مَسار', text: msg, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } } copyText(msg + '\n' + link, 'نُسخ الرابط. الصقه في محادثة مشرفك.'); };
     $('[data-copy]', ov).onclick = () => copyText(link, 'نُسخ رابط التقرير');
@@ -8834,7 +8849,9 @@ const A = {
       return;
     }
     const n = buildNote(l), link = noteLink(n), text = noteText(n);
+    const mp = msgPeers().find(x => x.sid && x.sid === l.studentId && x.ok !== false);
     const ov = openSheet('أرسل المحضر للطالب', `<p class="small" style="color:var(--ink2);margin-bottom:10px">يصل الرابط إلى «ملاحظات المشرف» في تطبيق الطالب، ويصير المطلوب التالي مهمة في خطته بموعدها. وإن عدّلت المحضر وأرسلته مرة أخرى، يُحدَّث عنده ولا يتكرر.</p><div class="box sup" style="white-space:pre-line;line-height:1.9">${esc(text)}</div>`, `<button class="btn primary" data-share>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-qr>${ic('qr', 'sm')} اعرضه رمزًا</button><button class="btn soft" data-copy>${ic('link', 'sm')} نسخ الرابط</button><button class="btn soft" data-text>${ic('copy', 'sm')} نسخ النص</button>`);
+    if (mp) { const f = ov.querySelector('.sheet-foot') || ov.querySelector('.sheet'); const bt = document.createElement('button'); bt.className = 'btn primary'; bt.innerHTML = ic('mail', 'sm') + ' أرسله عبر الرسائل'; bt.onclick = async () => { try { await msgSendTo(mp, { t: 'note', b: n }); closeSheet(); toast('وصل المحضر إلى صندوق الطالب'); } catch (e) { toast(msgErr(e)); } }; f.prepend(bt); }
     $('[data-qr]', ov) && ($('[data-qr]', ov).onclick = async () => showQR(await shortLink('m', n), 'رمز المحضر', 'يمسحه الطالب من مَسار بزر «امسح رمزًا» في قسم «المشرف»، فيصل المحضر إلى تطبيقه.'));
     $('[data-share]', ov).onclick = async () => { const msg = `ملاحظات لقاء ${fmtShort(l.date)} من مَسار:`; if (navigator.share) { try { await navigator.share({ title: 'ملاحظات المشرف', text: msg, url: link }); return; } catch (e) { if (e.name === 'AbortError') return; } } copyText(msg + '\n' + link, 'نُسخ الرابط. الصقه في محادثة الطالب.'); };
     $('[data-copy]', ov).onclick = () => copyText(link, 'نُسخ رابط المحضر');
@@ -9044,6 +9061,8 @@ const TK = [
   { id: "focus", cat: "write", r: 'r', icon: "clock", name: "جلسة التركيز", desc: "مؤقت عمل مركّز بملء الشاشة، ومجلس الكتابة يريك من يكتب معك", when: "حين تبدأ الكتابة وتريد إبعاد المشتتات", need: "p", go: () => { A.timerToggle(); } },
   { id: "focus10", cat: "write", r: 'r', icon: "play", name: "عشر دقائق فقط", desc: "ابدأ بجلسة قصيرة من عشر دقائق حين تثقل البداية", when: "في أيام الفتور أو بعد انقطاع", need: "p", go: () => { A.compassGo({a:'focus10'}); } },
   { id: "mic", cat: "write", r: 'rs', icon: "mic", name: "فكرة صوتية", desc: "سجّل فكرتك بصوتك فتُحفظ جذاذةً أو فكرة في الخزانة", when: "حين تخطر فكرة في الطريق أو بعيدًا عن الكتابة", go: () => { A.micSheet(); } },
+  { id: 'msg', cat: 'sup', r: 'r', icon: 'mail', nu: 1, name: 'الرسائل مع مشرفك', desc: 'اربط حسابك بمشرفك مرة واحدة، وتراسلا مشفّرًا، ويصله تقريرك وتصلك ملاحظاته دون روابط', when: 'بعد أول لقاء بمشرفك', go: () => A.msgOpen() },
+  { id: 'msg-s', cat: 'super', r: 's', icon: 'mail', nu: 1, name: 'الرسائل مع طلابك', desc: 'ادعُ طلابك برمز مرة واحدة، وتراسلوا مشفّرًا، وتصلك تقاريرهم ويصلهم المحضر', when: 'لكل طالب جديد', go: () => A.msgOpen() },
   { id: 'news', cat: 'sources', r: 'r', icon: 'news', nu: 1, name: 'المستجدات في موضوعك', desc: 'الجديد في موضوعك من القواعد العلمية المفتوحة والمجلات التي تتابعها، وكتب من خزانة المعارف', when: 'كل أسبوع، وقبل كتابة الدراسات السابقة', go: () => A.nwOpen() },
   { id: 'idn', cat: 'plan', r: 'r', icon: 'finger', nu: 1, name: 'هويتي البحثية', desc: 'من أنت باحثًا، وخلاصة الصنعة من كتب البحث العلمي بحسب مرحلتك، ودفتر خبرتك', when: 'كل يوم: بطاقة اليوم من خلاصة الصنعة', go: () => A.idnOpen() },
   { id: 'ai-log', cat: 'ai', r: 'r', icon: 'notes', nu: 1, name: 'سجل الاستعانة بالذكاء الاصطناعي', desc: 'وثّق كل استعانة: ماذا طلبت وقبلت ورددت ولماذا، ومنه بيان إفصاح جاهز بصيغ الجامعة والمجلة', when: 'بعد كل استعانة بأداة ذكاء، وعند إعداد صفحة الإفصاح', need: 'p', go: () => A.ailOpen() },
@@ -9087,6 +9106,214 @@ function tkNeed(t) {
   if (t.need === 'stu' && !(state.students || []).length) return 'أضف طالبًا أولًا';
   return '';
 }
+
+/* الورقة المغلقة تبقى في الصفحة لحظة اختفائها، فيُطلب العنصر من أحدث ورقة لا من أولها */
+const $last = sel => { const L = document.querySelectorAll(sel); return L[L.length - 1] || null; };
+/* ===================== الرسائل المشفّرة بين المرشد وطلابه =====================
+   ربط بلا بريد ولا كلمة مرور: يمسح الطالب رمز مشرفه مرة، فيتبادل الجهازان مفتاحي تشفير (ECDH P-256)، وتُشفَّر كل رسالة
+   على الجهاز (AES-GCM) قبل أن تمر بخادم مَسار، فلا يقرؤها الخادم ولا غيره، ويحذفها حين تصل. كل ما يخص الرسائل على هذا الجهاز وحده:
+   المفاتيح والصناديق والرسائل، فلا يدخل في النسخ الاحتياطية ولا في المزامنة. ولا علامة «قُرئ»، ولا إشعار يقطع عليك. */
+const MSK = { id: 'masar_msg_id', peers: 'masar_msg_peers', log: 'masar_msg_log', inv: 'masar_msg_inv', req: 'masar_msg_req' };
+const msgLS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+const msgSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const u8b64 = u => { let s = ''; u.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const rnd64 = n => u8b64(crypto.getRandomValues(new Uint8Array(n)));
+const msgPeers = () => msgLS(MSK.peers, []);
+const msgLog = () => msgLS(MSK.log, {});
+const msgReqs = () => msgLS(MSK.req, []);
+const msgOn = () => msgPeers().length > 0 || msgReqs().length > 0 || msgLS(MSK.inv, []).length > 0;
+async function msgPost(o) {
+  if (!HQ.url) throw new Error('nourl');
+  const r = await fetch(HQ.url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ t: 'msg' }, o)) }).then(x => x.json());
+  if (!r || !r.ok) { const e = new Error((r && r.err) || 'msg'); throw e; }
+  return r;
+}
+let MSGID = null;
+async function msgId() {
+  if (MSGID) return MSGID;
+  let I = msgLS(MSK.id, null);
+  if (!I || !I.box || !I.priv) {
+    const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+    I = { box: rnd64(16), tok: rnd64(32), priv: await crypto.subtle.exportKey('jwk', kp.privateKey), pub: u8b64(new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey))), reg: false };
+    msgSet(MSK.id, I);
+  }
+  if (!I.reg) { await msgPost({ op: 'reg', box: I.box, tok: I.tok }); I.reg = true; msgSet(MSK.id, I); }
+  I.key = await crypto.subtle.importKey('jwk', I.priv, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveKey']);
+  MSGID = I; return I;
+}
+const MSGK = new Map();
+async function msgKey(pk) {
+  if (MSGK.has(pk)) return MSGK.get(pk);
+  const I = await msgId(), pub = await crypto.subtle.importKey('raw', b64uBytes(pk), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const k = await crypto.subtle.deriveKey({ name: 'ECDH', public: pub }, I.key, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  MSGK.set(pk, k); return k;
+}
+async function msgSeal(pk, obj, withPk) {
+  const I = await msgId(), iv = crypto.getRandomValues(new Uint8Array(12)), k = await msgKey(pk);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(JSON.stringify(obj))));
+  const e = { v: 1, f: I.box, i: u8b64(iv), c: u8b64(ct) }; if (withPk) e.k = I.pub;
+  return JSON.stringify(e);
+}
+async function msgOpen(pk, e) {
+  const k = await msgKey(pk), pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64uBytes(e.i) }, k, b64uBytes(e.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function msgAdd(box, m) { const L = msgLog(); (L[box] = L[box] || []).push(m); if (L[box].length > 300) L[box] = L[box].slice(-300); msgSet(MSK.log, L); }
+async function msgSendTo(peer, obj) {
+  const I = await msgId(), body = Object.assign({ at: Date.now() }, obj), p = await msgSeal(peer.pk, body, !!obj.hello);
+  if (p.length > 45000) throw new Error('big');
+  await msgPost({ op: 'send', box: peer.id, from: I.box, tok: I.tok, p });
+  if (obj.t !== 'hello' && obj.t !== 'accept' && obj.t !== 'bye') msgAdd(peer.id, { id: uid('m'), dir: 'out', at: body.at, t: obj.t, b: obj.b, rd: true });
+}
+let MSGBUSY = false;
+async function msgPull() {
+  if (MSGBUSY || !msgOn() || PREVIEW || !HQ.url) return 0;
+  MSGBUSY = true; let n = 0;
+  try {
+    const I = await msgId(), r = await msgPost({ op: 'pull', box: I.box, tok: I.tok });
+    const peers = msgPeers();
+    for (const m of r.m || []) {
+      let e; try { e = JSON.parse(m.p); } catch (x) { continue; }
+      let peer = peers.find(x => x.id === e.f);
+      if (!peer && e.k) {   /* طلب ربط جديد: يُقبل فقط إن حمل رمز دعوة قائمة صدرت من هذا الجهاز */
+        let o; try { o = await msgOpen(e.k, e); } catch (x) { continue; }
+        const inv = msgLS(MSK.inv, []), iv = inv.find(x => x.code === o.code && Date.now() - x.at < 14 * 864e5);
+        if (o.t !== 'hello' || !iv) continue;
+        const R = msgReqs().filter(x => x.id !== e.f); R.push({ id: e.f, pk: e.k, name: String(o.n || 'باحث').slice(0, 80), title: String(o.title || '').slice(0, 200), sid: iv.sid || '', code: iv.code, at: m.at }); msgSet(MSK.req, R); n++;
+        continue;
+      }
+      if (!peer) continue;
+      let o; try { o = await msgOpen(peer.pk, e); } catch (x) { continue; }
+      if (o.t === 'accept') { peer.ok = true; if (o.n) peer.name = String(o.n).slice(0, 80); msgSet(MSK.peers, peers); continue; }
+      if (o.t === 'bye') { msgSet(MSK.peers, peers.filter(x => x.id !== peer.id)); continue; }
+      if (!['text', 'report', 'note'].includes(o.t)) continue;
+      msgAdd(peer.id, { id: uid('m'), dir: 'in', at: num(o.at) || m.at, t: o.t, b: o.t === 'text' ? String(o.b || '').slice(0, 4000) : o.b, rd: false }); n++;
+    }
+  } catch (e) {} finally { MSGBUSY = false; }
+  if (n) { msgBadge(); const b = $last('#msgBody'); if (b) b.innerHTML = MSGV.peer ? msgThreadBody(MSGV.peer) : msgHomeBody(); }
+  return n;
+}
+function msgUnread() { const L = msgLog(); return Object.values(L).reduce((a, arr) => a + arr.filter(m => m.dir === 'in' && !m.rd).length, 0) + msgReqs().length; }
+function msgBadge() { const b = $('.msg-btn'); if (!b) return; const n = msgUnread(); let s = b.querySelector('.msg-n'); if (n) { if (!s) { s = document.createElement('span'); s.className = 'msg-n'; b.appendChild(s); } s.textContent = ar(n > 99 ? 99 : n); b.setAttribute('aria-label', `الرسائل، ${ar(n)} غير مقروءة`); } else { s && s.remove(); b.setAttribute('aria-label', 'الرسائل'); } }
+function msgBtnHtml() { if (!msgOn()) return ''; const n = msgUnread(); return `<button class="btn icon ghost msg-btn" data-act="msgOpen" aria-label="الرسائل${n ? '، ' + ar(n) + ' غير مقروءة' : ''}" title="الرسائل">${ic('mail')}${n ? `<span class="msg-n">${ar(n > 99 ? 99 : n)}</span>` : ''}</button>`; }
+let MSGT = null;
+function msgStart() {
+  if (MSGT || PREVIEW) return;
+  const tick = () => { if (document.visibilityState === 'visible' && msgOn()) msgPull(); };
+  setTimeout(tick, 2500); MSGT = setInterval(tick, 90000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); });
+}
+let MSGV = { peer: null };
+const msgPeerName = p => { if (p.sid) { const s = state.students.find(x => x.id === p.sid); if (s) return s.studentName; } return p.name || (p.role === 'sup' ? 'مشرفك' : 'طالب'); };
+function msgHomeBody() {
+  const P = msgPeers(), R = msgReqs(), L = msgLog(), sup = state.role === 'supervisor';
+  const reqs = R.map(r => `<div class="msg-req"><div><b>${esc(r.name)}</b><span>${r.title ? esc(r.title) : 'يطلب ربط حسابه بك'}</span></div><div class="row"><button class="btn primary sm" data-act="msgAccept" data-id="${esc(r.id)}">اقبل</button><button class="btn ghost sm" data-act="msgReject" data-id="${esc(r.id)}">ارفض</button></div></div>`).join('');
+  const th = P.map(p => { const arr = L[p.id] || [], last = arr[arr.length - 1], un = arr.filter(m => m.dir === 'in' && !m.rd).length;
+    return `<button type="button" class="msg-th" data-act="msgThread" data-id="${esc(p.id)}"><div><b>${esc(msgPeerName(p))}</b><span>${last ? esc(msgPrev(last)) : p.ok === false ? 'في انتظار قبول الربط' : 'لا رسائل بعد'}</span></div>${un ? `<i class="msg-n">${ar(un)}</i>` : last ? `<small>${esc(fmtShort(new Date(last.at).toISOString().slice(0, 10)))}</small>` : ''}</button>`; }).join('');
+  const how = `<div class="ail-warn">${ic('shield', 'sm')} تُشفَّر الرسالة على جهازك قبل أن تخرج، ولا يقرؤها خادم مَسار ولا غيره، وتُحذف منه حين تصل. ولا يرى الطرف الآخر هل قرأتها.</div>`;
+  const act = sup ? `<button class="btn primary" data-act="msgInvite">${ic('plus', 'sm')} ادعُ طالبًا</button>` : `<button class="btn primary" data-act="msgScan">${ic('camera', 'sm')} امسح رمز مشرفك</button><button class="btn soft" data-act="msgPasteLink">الصق رابط الربط</button>`;
+  return `${reqs ? `<div class="idn-st">طلبات ربط</div>${reqs}` : ''}${P.length ? `<div class="msg-list">${th}</div>` : `<p class="nw-lead">${sup ? 'ادعُ طلابك واحدًا واحدًا: يمسح الطالب رمزك مرة واحدة، أو يفتح رابط الدعوة، ثم تقبل طلبه، فتتراسلان من داخل مَسار. وتصلك تقاريرهم، ويصلهم المحضر ومطلوبه، دون نسخ روابط.' : 'اربط حسابك بمشرفك: اطلب منه أن يعرض رمز الدعوة من مَسار، وامسحه مرة واحدة، فتتراسلان من داخل التطبيق، ويصله تقريرك وتصلك ملاحظاته دون نسخ روابط.'}</p>`}${how}<div class="row" style="margin-top:10px">${act}</div>`;
+}
+function msgPrev(m) { return m.t === 'report' ? (m.dir === 'in' ? 'وصل تقرير' : 'أرسلت تقريرك') : m.t === 'note' ? (m.dir === 'in' ? 'وصل محضر لقاء' : 'أرسلت محضر اللقاء') : String(m.b || '').slice(0, 70); }
+function msgThreadBody(id) {
+  const p = msgPeers().find(x => x.id === id); if (!p) return msgHomeBody();
+  const L = msgLog(), arr = L[id] || []; let ch = false; arr.forEach(m => { if (m.dir === 'in' && !m.rd) { m.rd = true; ch = true; } }); if (ch) { msgSet(MSK.log, L); setTimeout(msgBadge, 50); }
+  const sup = state.role === 'supervisor';
+  const bub = m => {
+    const when = new Date(m.at), tm = fmtShort(when.toISOString().slice(0, 10)) + ' ' + ar(String(when.getHours()).padStart(2, '0') + ':' + String(when.getMinutes()).padStart(2, '0'));
+    const body = m.t === 'text' ? `<div dir="auto" translate="no">${esc(m.b).replace(/\n/g, '<br>')}</div>`
+      : m.t === 'report' ? `<div><b>${m.dir === 'in' ? 'تقرير مرحلي' : 'أرسلت تقريرك المرحلي'}</b>${m.dir === 'in' ? `<button class="btn soft sm" data-act="msgOpenItem" data-peer="${esc(id)}" data-id="${m.id}" style="margin-top:6px">افتح التقرير</button>` : ''}</div>`
+      : `<div><b>${m.dir === 'in' ? 'محضر لقاء ومطلوبه' : 'أرسلت محضر اللقاء'}</b>${m.dir === 'in' ? `<button class="btn soft sm" data-act="msgOpenItem" data-peer="${esc(id)}" data-id="${m.id}" style="margin-top:6px">أضفه إلى ملاحظاتي</button>` : ''}</div>`;
+    return `<div class="msg-b ${m.dir}">${body}<small>${tm}</small></div>`;
+  };
+  return `<div class="msg-tt"><button class="btn ghost sm" data-act="msgHome">${ic('back', 'sm')} الرسائل</button><b>${esc(msgPeerName(p))}</b><button class="linkbtn danger" data-act="msgUnlink" data-id="${esc(id)}">ألغِ الربط</button></div>
+    ${p.ok === false ? '<p class="xs muted">أُرسل طلب الربط، ويكتمل حين يقبله مشرفك، فتظهر هنا خانة الكتابة.</p>' : ''}
+    <div class="msg-thread">${arr.map(bub).join('') || '<p class="xs muted" style="text-align:center">لا رسائل بعد.</p>'}</div>
+    ${p.ok === false ? '' : `<div class="field" style="margin-top:10px"><label for="msgTx">رسالتك</label><textarea class="input" id="msgTx" rows="3" dir="auto" maxlength="4000" placeholder="${sup ? 'مثل: قرأت المبحث الأول، ونلتقي الأحد بعد العصر' : 'مثل: أرسلت المبحث الثاني، وأحتاج رأيك في تقسيمه'}"></textarea></div>
+    <div class="row"><button class="btn primary" data-act="msgSend" data-id="${esc(id)}">أرسل</button>${sup ? `<button class="btn soft" data-act="msgSendNote" data-id="${esc(id)}">${ic('notes', 'sm')} أرسل محضر لقاء</button>` : `<button class="btn soft" data-act="msgSendReport" data-id="${esc(id)}">${ic('share', 'sm')} أرسل تقريري</button>`}</div>`}`;
+}
+function msgRefresh() { const b = $last('#msgBody'); if (b) b.innerHTML = MSGV.peer ? msgThreadBody(MSGV.peer) : msgHomeBody(); }
+function msgErr(e) { const m = e && e.message; return m === 'big' ? 'الرسالة أطول من أن تُرسل' : m === 'limit' ? 'بلغت حدّ الإرسال اليومي، ويتجدد غدًا' : m === 'full' ? 'صندوق الطرف الآخر ممتلئ حتى يفتح تطبيقه' : m === 'nobox' ? 'لم يُعثر على صندوق الطرف الآخر. أعد الربط' : 'تعذّر الإرسال. تحقق من الاتصال'; }
+async function msgPairFlow(d) {
+  if (!d || !d.b || !d.k || !d.c) { toast('رابط الربط غير مكتمل'); return; }
+  if (msgPeers().some(p => p.id === d.b)) { toast('حسابك مربوط بهذا المشرف من قبل'); A.msgOpen(); return; }
+  const ov = openSheet('ربط حسابك بمشرفك', `<p class="nw-lead">يربط هذا حسابك في مَسار بـ<b>${esc(d.n || 'مشرفك')}</b>، فتتراسلان من داخل التطبيق: يصله تقريرك، وتصلك ملاحظاته ومحاضر لقاءاتكما. والرسائل مشفّرة من جهازك إلى جهازه.</p><p class="xs muted">يُرسل مع الطلب اسمك وعنوان بحثك، مشفّرين، ليعرفك مشرفك فيقبل.</p>`, `<button class="btn primary" data-ok>اربط</button><button class="btn soft" data-act="closeSheet">ليس الآن</button>`);
+  $('[data-ok]', ov).onclick = async () => {
+    const p = activeProject(), peer = { id: d.b, pk: d.k, name: String(d.n || '').slice(0, 80), role: 'sup', ok: false, at: Date.now() };
+    try {
+      await msgId();
+      const P = msgPeers().filter(x => x.id !== peer.id); P.push(peer); msgSet(MSK.peers, P);
+      await msgSendTo(peer, { t: 'hello', hello: true, code: d.c, n: state.profile.name || 'باحث', title: p ? p.title : '' });
+      closeSheet(); toast('أُرسل طلب الربط، ويكتمل حين يقبله مشرفك'); renderChrome(); msgStart(); A.msgOpen();
+    } catch (e) { msgSet(MSK.peers, msgPeers().filter(x => x.id !== peer.id)); toast(msgErr(e)); }
+  };
+}
+Object.assign(A, {
+  msgOpen() { MSGV.peer = null; const ov = openSheet('الرسائل', `<div id="msgBody">${msgHomeBody()}</div>`, ''); ov.classList.add('msgov'); msgPull(); },
+  msgHome() { MSGV.peer = null; msgRefresh(); },
+  msgThread(d) { MSGV.peer = d.id; msgRefresh(); setTimeout(() => { const t = $('.msg-thread'); if (t) t.scrollTop = t.scrollHeight; }, 30); },
+  async msgInvite(d) {
+    if (!HQ.url) { toast('الرسائل تحتاج الاتصال بخادم مَسار'); return; }
+    if (!state.profile.name) { const ov = openSheet('اسمك في الدعوة', `<div class="field"><label for="rName">اكتب اسمك كما يعرفه طلابك</label><input class="input" id="rName" placeholder="مثال: د. أحمد" /></div>`, `<button class="btn primary" data-ok>متابعة</button>`); $('[data-ok]', ov).onclick = () => { const n = val('rName'); if (!n) return; state.profile.name = n; save(); closeSheet(); A.msgInvite(d); }; return; }
+    let I; try { I = await msgId(); } catch (e) { toast('تعذّر الاتصال بالخادم. حاول بعد قليل'); return; }
+    const code = rnd64(9), inv = msgLS(MSK.inv, []).filter(x => Date.now() - x.at < 14 * 864e5); inv.push({ code, at: Date.now(), sid: d && d.sid || '' }); msgSet(MSK.inv, inv);
+    const link = location.origin + location.pathname + '#p=' + b64u(JSON.stringify({ v: 1, b: I.box, k: I.pub, n: state.profile.name, c: code }));
+    try { await loadScript('vendor/qrcode.min.js'); } catch (e) {}
+    let svg = ''; try { const q = qrcode(0, 'L'); q.addData(link); q.make(); svg = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {}
+    const ov = openSheet('دعوة طالب إلى الرسائل', `${svg ? `<div class="qrbox">${svg}</div>` : ''}<p class="small" style="text-align:center;color:var(--ink2);margin-top:10px">يمسحه الطالب من مَسار: «المشرف» ← «الرسائل» ← «امسح رمز مشرفك». أو أرسل إليه الرابط. ثم يصلك طلبه فتقبله. والدعوة صالحة أسبوعين.</p>`, `<button class="btn soft" data-copy>${ic('copy', 'sm')} انسخ رابط الدعوة</button><button class="btn ghost" data-act="closeSheet">تم</button>`);
+    $('[data-copy]', ov).onclick = () => copyText(link, 'نُسخ رابط الدعوة'); renderChrome(); msgStart();
+  },
+  msgScan() { closeAllSheets(); scanQR('امسح رمز مشرفك'); },
+  msgPasteLink() {
+    const ov = openSheet('الصق رابط الربط', `<div class="field"><label for="msgLk">رابط الدعوة الذي أرسله مشرفك</label><textarea class="input" id="msgLk" rows="3" dir="ltr"></textarea></div>`, `<button class="btn primary" data-ok>متابعة</button>`);
+    $('[data-ok]', ov).onclick = async () => { const g = await decodeAnyLink(val('msgLk')); if (!g || g.kind !== 'p') { toast('هذا ليس رابط دعوة من مَسار'); return; } closeAllSheets(); routeLink(g); };
+  },
+  async msgAccept(d) {
+    const R = msgReqs(), r = R.find(x => x.id === d.id); if (!r) return;
+    const opts = [['', '— طالب جديد باسمه —']].concat(state.students.filter(s => !s.demo).map(s => [s.id, s.studentName]));
+    const ov = openSheet('قبول طلب الربط', `<p class="nw-lead"><b>${esc(r.name)}</b>${r.title ? ` — ${esc(r.title)}` : ''}</p><div class="field"><label for="msgSid">اربطه بأي طالب في قائمتك؟</label>${selectHtml('msgSid', opts, r.sid || '')}</div>`, `<button class="btn primary" data-ok>اقبل</button>`);
+    $('[data-ok]', ov).onclick = async () => {
+      let sid = $('#msgSid', ov).value;
+      if (!sid) { const s = normStudent({ studentName: r.name, thesisTitle: r.title }); state.students.push(s); sid = s.id; save(); }
+      const peer = { id: r.id, pk: r.pk, name: r.name, role: 'stu', sid, ok: true, at: Date.now() };
+      try {
+        const P = msgPeers().filter(x => x.id !== peer.id); P.push(peer); msgSet(MSK.peers, P);
+        await msgSendTo(peer, { t: 'accept', n: state.profile.name || '' });
+        msgSet(MSK.req, msgReqs().filter(x => x.id !== r.id)); msgSet(MSK.inv, msgLS(MSK.inv, []).filter(x => x.code !== r.code));
+        closeSheet(); toast('قُبل الربط. تراسلا الآن من «الرسائل»'); render(); msgRefresh(); msgBadge();
+      } catch (e) { toast(msgErr(e)); }
+    };
+  },
+  msgReject(d) { msgSet(MSK.req, msgReqs().filter(x => x.id !== d.id)); msgRefresh(); msgBadge(); toast('رُفض الطلب'); },
+  async msgSend(d) {
+    const p = msgPeers().find(x => x.id === d.id), tx = ($('#msgTx')?.value || '').trim(); if (!p || !tx) { if (!tx) toast('اكتب رسالتك أولًا'); return; }
+    const b = $('[data-act="msgSend"]'); if (b) b.disabled = true;
+    try { await msgSendTo(p, { t: 'text', b: tx.slice(0, 4000) }); msgRefresh(); setTimeout(() => { const t = $('.msg-thread'); if (t) t.scrollTop = t.scrollHeight; }, 30); } catch (e) { toast(msgErr(e)); if (b) b.disabled = false; }
+  },
+  async msgSendReport(d) {
+    const peer = msgPeers().find(x => x.id === d.id), p = activeProject(); if (!peer || !p) return;
+    try { await msgSendTo(peer, { t: 'report', b: buildReport(p) }); toast('وصل تقريرك إلى صندوق مشرفك'); msgRefresh(); } catch (e) { toast(msgErr(e)); }
+  },
+  msgSendNote(d) {
+    const peer = msgPeers().find(x => x.id === d.id); if (!peer) return;
+    const L = state.supervisionLogs.filter(l => !peer.sid || l.studentId === peer.sid).sort((a, b) => dnum(b.date) - dnum(a.date)).slice(0, 12);
+    if (!L.length) { toast('لا محضر لقاء لهذا الطالب بعد. سجّله من صفحة الطالب'); return; }
+    const ov = openSheet('أي محضر ترسل؟', `<div class="list">${L.map(l => `<button type="button" class="msg-th" data-log="${l.id}"><div><b>${esc(fmtShort(l.date))}</b><span>${esc(l.nextAction || l.supervisorDecision || '').slice(0, 90)}</span></div></button>`).join('')}</div>`, '');
+    $$('[data-log]', ov).forEach(b => b.onclick = async () => { const l = state.supervisionLogs.find(x => x.id === b.dataset.log); closeSheet(); try { await msgSendTo(peer, { t: 'note', b: buildNote(l) }); toast('أُرسل المحضر'); msgRefresh(); } catch (e) { toast(msgErr(e)); } });
+  },
+  msgOpenItem(d) {
+    const m = (msgLog()[d.peer] || []).find(x => x.id === d.id); if (!m) return;
+    if (m.t === 'report' && m.b && m.b.t) importReportFlow(m.b);
+    else if (m.t === 'note' && m.b && m.b.type === 'm') importNoteFlow(m.b);
+  },
+  async msgUnlink(d) {
+    const p = msgPeers().find(x => x.id === d.id); if (!p) return;
+    if (!(await confirmBox('إلغاء الربط', `تتوقف الرسائل بينك وبين «${msgPeerName(p)}»، وتُحذف المحادثة من هذا الجهاز.`, 'ألغِ الربط', true))) return;
+    try { await msgSendTo(p, { t: 'bye' }); } catch (e) {}
+    msgSet(MSK.peers, msgPeers().filter(x => x.id !== p.id)); const L = msgLog(); delete L[p.id]; msgSet(MSK.log, L);
+    MSGV.peer = null; msgRefresh(); renderChrome(); toast('أُلغي الربط');
+  }
+});
 
 /* ===================== المستجدات: الجديد في موضوع الباحث من القواعد العلمية المفتوحة والمجلات وخزانة المعارف ===================== */
 /* لا يعمل إلا بعد أن يفعّله الباحث. يرسل جهازه كلمات موضوعه إلى OpenAlex وCrossref وDOAJ مباشرة، وإلى الخزانة عبر خادم مَسار.
@@ -9194,7 +9421,7 @@ function nwBody() {
     <div class="row"><button class="btn primary sm" data-act="nwKwSave">احفظ وحدّث</button><button class="btn ghost sm danger" data-act="nwOff">أوقف المستجدات</button></div>`;
   return head + `<div class="nw-list">${body}</div>`;
 }
-function nwRefreshUI() { const b = $('#nwBody'); if (b) b.innerHTML = nwBody(); const f = $('#nwFoot'); if (f) f.innerHTML = nwFootHtml(); }
+function nwRefreshUI() { const b = $last('#nwBody'); if (b) b.innerHTML = nwBody(); const f = $last('#nwFoot'); if (f) f.innerHTML = nwFootHtml(); }
 function nwFootHtml() { return nwCfg().on ? '' : `<button class="btn primary" data-act="nwOn">فعّل المستجدات</button>`; }
 function nwReadKw() { return ($('#nwKw')?.value || '').split(/\n|،|,/).map(x => x.trim()).filter(x => x.length >= 2).slice(0, 6).map(x => x.slice(0, 80)); }
 Object.assign(A, {
@@ -9326,14 +9553,14 @@ Object.assign(A, {
     const ov = openSheet('عرّف بنفسك باحثًا', `<div class="field"><label for="inSpec">تخصصك الدقيق</label><input class="input" id="inSpec" value="${esc(I.spec)}" placeholder="مثل: العقيدة والمذاهب المعاصرة" /></div>
       <div class="field"><label for="inMeth">منهجك في هذا البحث</label><input class="input" id="inMeth" value="${esc(I.method)}" placeholder="مثل: الاستقرائي التحليلي" /></div>
       <div class="field"><label for="inKw">اهتماماتك البحثية</label><input class="input" id="inKw" value="${esc(I.kw.join('، '))}" placeholder="كلمات تفصل بينها فاصلة" /><div class="hint">تبقى على جهازك.</div></div>`, `<button class="btn primary" data-ok>احفظ</button>`);
-    $('[data-ok]', ov).onclick = () => { I.spec = val('inSpec').slice(0, 120); I.method = val('inMeth').slice(0, 120); I.kw = val('inKw').split(/[،,؛;\n]+/).map(x => x.trim()).filter(Boolean).slice(0, 12).map(x => x.slice(0, 60)); save(); closeSheet(); const b = $('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُفظ تعريفك'); };
+    $('[data-ok]', ov).onclick = () => { I.spec = val('inSpec').slice(0, 120); I.method = val('inMeth').slice(0, 120); I.kw = val('inKw').split(/[،,؛;\n]+/).map(x => x.trim()).filter(Boolean).slice(0, 12).map(x => x.slice(0, 60)); save(); closeSheet(); const b = $last('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُفظ تعريفك'); };
   },
   lsnEdit(d) {
     idnState(); const old = d && d.id ? state.lessons.find(l => l.id === d.id) : null;
     const ov = openSheet(old ? 'درس من دفترك' : 'درس تعلمته', `<div class="field"><label for="lsnX">ماذا تعلمت؟</label><textarea class="input" id="lsnX" rows="4" dir="auto" placeholder="مثل: أن إرسال المبحث إلى المشرف قبل اللقاء بأيام يجعل ملاحظاته أدق">${esc(old ? old.x : '')}</textarea></div>`,
       `<button class="btn primary" data-ok>احفظ</button>${old ? `<button class="btn soft danger" data-del>${ic('trash', 'sm')} احذف</button>` : ''}`);
-    $('[data-ok]', ov).onclick = () => { const x = $('#lsnX', ov).value.trim().slice(0, 600); if (!x) { toast('اكتب الدرس أولًا'); return; } if (old) old.x = x; else state.lessons.push({ id: uid('l'), d: today(), x }); save(); closeSheet(); const b = $('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُفظ في دفترك'); };
-    const del = $('[data-del]', ov); if (del) del.onclick = async () => { closeSheet(); if (!(await confirmBox('حذف الدرس', 'يُحذف هذا الدرس من دفترك.', 'احذف', true))) return; state.lessons = state.lessons.filter(l => l.id !== old.id); save(); const b = $('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُذف الدرس'); };
+    $('[data-ok]', ov).onclick = () => { const x = $('#lsnX', ov).value.trim().slice(0, 600); if (!x) { toast('اكتب الدرس أولًا'); return; } if (old) old.x = x; else state.lessons.push({ id: uid('l'), d: today(), x }); save(); closeSheet(); const b = $last('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُفظ في دفترك'); };
+    const del = $('[data-del]', ov); if (del) del.onclick = async () => { closeSheet(); if (!(await confirmBox('حذف الدرس', 'يُحذف هذا الدرس من دفترك.', 'احذف', true))) return; state.lessons = state.lessons.filter(l => l.id !== old.id); save(); const b = $last('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُذف الدرس'); };
   },
   lsnCopy() { const L = state.lessons || []; copyText(['دفتر خبرتي في البحث' + (state.profile.name ? ' — ' + state.profile.name : ''), ...L.map((l, i) => `${ar(i + 1)}. ${l.x}`)].join('\n'), 'نُسخ دفترك'); }
 });
@@ -9362,7 +9589,7 @@ function ailBody(p) {
     <div class="ail-cs">${kc}</div><div class="ail-st">${sc}</div>
     <div class="ail-list">${L.map(row).join('')}</div>`;
 }
-function ailRefresh() { const p = activeProject(), b = $('#ailBody'); if (p && b) b.innerHTML = ailBody(p); const f = $('#ailFoot'); if (f) f.innerHTML = ailFootHtml(p); }
+function ailRefresh() { const p = activeProject(), b = $last('#ailBody'); if (p && b) b.innerHTML = ailBody(p); const f = $last('#ailFoot'); if (f) f.innerHTML = ailFootHtml(p); }
 function ailFootHtml(p) { const n = p && (p.aiLog || []).length; return `<button class="btn primary" data-act="ailForm">${ic('plus', 'sm')} سجّل استعانة</button>${n ? `<button class="btn soft" data-act="ailDisc">${ic('shield', 'sm')} بيان الإفصاح</button>` : ''}`; }
 const arJoin = a => a.length ? a[0] + a.slice(1).map(x => '، و' + x).join('') : '';
 const enJoin = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + (a.length > 2 ? ',' : '') + ' and ' + a[a.length - 1];
@@ -9486,7 +9713,7 @@ function prlBody() {
     <div class="prl-f"><span>نوع الاستعانة</span><div class="chips">${chip('prlK', '', 'كل الأنواع', !F.k)}${AIK.slice(0, 6).map(k => chip('prlK', k[0], k[1], F.k === k[0])).join('')}</div></div>
     <div class="prl-list">${L.map(t => `<button type="button" class="prl-card" data-act="prlOne" data-id="${t.id}"><b>${esc(t.t)}${t.mine ? ' <em class="tk-new">قالبي</em>' : ''}</b><span>${esc(t.g || '')}</span><small>${esc(aiSL(t.st))} · ${esc(t.k.map(aiKL).join('، '))}</small></button>`).join('') || `<div class="empty small">لا قالب بهذا الوصف${F.st !== 'all' ? '. جرّب «الكل»' : ''}.</div>`}</div>`;
 }
-function prlRefresh() { const b = $('#prlBody'); if (b) b.innerHTML = prlBody(); }
+function prlRefresh() { const b = $last('#prlBody'); if (b) b.innerHTML = prlBody(); }
 function aiDiscBuild(p) { const o = EXP_AR; EXP_AR = AIDF.lang === 'ar'; try { return aiDisclosure(p, AIDF.fmt, AIDF.lang); } finally { EXP_AR = o; } }
 Object.assign(A, {
   ailOpen() {
@@ -9519,14 +9746,14 @@ Object.assign(A, {
       const st = $('#alSt', ov).value;
       const x = normAi(Object.assign({}, e, { d: readH('alD') || today(), tool: val('alTool'), st, stn: st === g.st ? g.stn : (old ? old.stn : ''), k, ko, ask, took: val('alTook'), rej: val('alRej'), why: val('alWhy'), chId: $('#alCh', ov).value, where: val('alWhere'), at: old ? old.at : Date.now() }));
       p.aiLog = (p.aiLog || []).filter(y => y.id !== x.id).concat([x]);
-      save(); closeSheet(); ailRefresh(); const b = $('#ailDiscBtn'); if (b) b.disabled = false;
+      save(); closeSheet(); ailRefresh(); const b = $last('#ailDiscBtn'); if (b) b.disabled = false;
       toast(old ? 'حُفظ التعديل' : 'سُجّلت الاستعانة'); if (!old) hqEvt('ai_log');
     };
     const del = $('[data-del]', ov);
     if (del) del.onclick = async () => {
       closeSheet();
       if (!(await confirmBox('حذف الاستعانة', 'تُحذف هذه الاستعانة من سجلك، ولا تظهر بعدُ في بيان الإفصاح.', 'احذف', true))) return;
-      p.aiLog = p.aiLog.filter(y => y.id !== old.id); save(); ailRefresh(); const b = $('#ailDiscBtn'); if (b) b.disabled = !p.aiLog.length; toast('حُذفت الاستعانة');
+      p.aiLog = p.aiLog.filter(y => y.id !== old.id); save(); ailRefresh(); const b = $last('#ailDiscBtn'); if (b) b.disabled = !p.aiLog.length; toast('حُذفت الاستعانة');
     };
   },
   ailK(d, el) { el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true')); },
@@ -9538,8 +9765,8 @@ Object.assign(A, {
     $('[data-word]', ov).onclick = () => { deliverFile(aiDiscDocx(D(), AIDF.lang), AIDF.lang === 'en' ? 'AI use disclosure.docx' : 'بيان الإفصاح عن الذكاء الاصطناعي.docx').then(ok => ok && toast('صُدّر البيان إلى Word')); hqEvt('ai_disc'); };
     $('[data-pdf]', ov).onclick = () => { $('#printArea').innerHTML = aiDiscHtml(D(), AIDF.lang); hqEvt('ai_disc'); setTimeout(() => window.print(), 60); };
   },
-  ailFmt(d) { AIDF.fmt = d.v; const p = activeProject(), b = $('#ailDB'); if (b && p) b.innerHTML = ailDiscBody(p); },
-  ailLang(d) { AIDF.lang = d.v === 'en' ? 'en' : 'ar'; const p = activeProject(), b = $('#ailDB'); if (b && p) b.innerHTML = ailDiscBody(p); },
+  ailFmt(d) { AIDF.fmt = d.v; const p = activeProject(), b = $last('#ailDB'); if (b && p) b.innerHTML = ailDiscBody(p); },
+  ailLang(d) { AIDF.lang = d.v === 'en' ? 'en' : 'ar'; const p = activeProject(), b = $last('#ailDB'); if (b && p) b.innerHTML = ailDiscBody(p); },
   prlOpen() {
     PRF = null;
     openSheet('مكتبة الأوامر', `<input class="input prl-q" type="search" data-input="prlQ" placeholder="ابحث في القوالب" aria-label="ابحث في القوالب" /><div id="prlBody">${prlBody()}</div>`, `<button class="btn soft" data-act="prlEdit">${ic('plus', 'sm')} قالب خاص بك</button>`);
@@ -11371,6 +11598,7 @@ window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; })
 render();
 i18nStart();
 try { nwAuto(); } catch (e) {}
+try { if (msgOn()) msgStart(); } catch (e) {}
 /* في العربية تشبه النقطة الوسطى «·» الصفرَ العربي «٠» بجوار الأرقام، فتُعرض فاصلًا عموديًا رفيعًا (للعرض فقط) */
 (function sepFix() {
   if (!UI_AR) return;
@@ -11428,6 +11656,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
       ['book', 'صورة المطبوع', 'في نتيجة التحقق زر «صورة المطبوع»: صورة الصفحة من مصوّرة الطبعة نفسها في أرشيف الإنترنت، حيث رُبطت.'],
       ['notes', 'الحديث والعقيدة والمصطلحات', 'في «أدوات خزانة المعارف»: مواضع الحديث وأحكام المحدثين كما هي منسوبة إليهم، وأبواب المسألة العقدية بحسب المذاهب، وتعريف المصطلح والدراسات السابقة فيه.'],
     ] : [
+      ['mail', 'الرسائل بين المرشد وطلابه', 'ربط برمز واحد بلا بريد ولا كلمة مرور، ورسائل مشفّرة من جهاز إلى جهاز، ويصل التقرير والمحضر دون روابط، وعدد ما لم تقرأ على أيقونة الظرف.'],
       ['news', 'المستجدات في موضوعك', 'أيقونة الصحيفة: الجديد في موضوعك من OpenAlex وCrossref وDOAJ ومن المجلات التي تتابعها، وكتب في موضوعك من خزانة المعارف. تتجدد وحدها، ولا تعمل إلا بعد أن تفعّلها.'],
       ['finger', 'هويتي البحثية', 'أيقونة البصمة بجوار الحقيبة: من أنت باحثًا، وخلاصة الصنعة من كتب البحث العلمي وتجارب الباحثين بحسب مرحلتك، ودفتر خبرتك.'],
       ['notes', 'سجل الاستعانة بالذكاء الاصطناعي', 'وثّق كل استعانة: ماذا طلبت وقبلت ورددت ولماذا، ومنه بيان إفصاح جاهز بصيغ الجامعة والمجلة، بالعربية والإنجليزية، تنسخه أو تصدّره إلى Word وPDF.'],
