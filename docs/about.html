@@ -440,6 +440,66 @@ body{background:#0C2A21}
 .fr-tag.t4{bottom:9%;left:max(0px,calc(50% - min(41vw,232px) - 28px));transform:rotate(-3deg);background:var(--g);color:#F3EBD9;border-color:var(--g)}
 .fr-new{position:absolute;z-index:2;top:3%;right:calc(50% - 30px);background:var(--gold);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px}
 @media (prefers-reduced-motion:reduce){.l2-env{animation:none;opacity:0}}
+/* أيقونات مَسار المتحركة: لونان، وخط واحد، وجزء واحد يتحرك؛ تتوقف خارج الشاشة، وتثبت مكتملة لمن أوقف الحركة */
+.ai{--aiF:#194B3C;--aiG:#B99B60;display:inline-block;width:40px;height:40px;flex:none;overflow:visible;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ai .f{stroke:var(--aiF)}.ai .g{stroke:var(--aiG)}.ai .gf{fill:var(--aiG);stroke:none}.ai .ff{fill:var(--aiF);stroke:none}
+.ai .m{transform-box:view-box;animation-duration:3.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-delay:var(--d,0s);animation-fill-mode:both}
+.ai-bell.on .m{animation-name:aiRing}.ai-bell .m{transform-origin:32px 15px}
+.ai-lock.on .m{animation-name:aiLock}.ai-lock .m{transform-origin:32px 29px}
+.ai-coin.on .m{animation-name:aiCoin}.ai-coin .m{transform-origin:32px 24px}
+.ai-cal.on .m{animation-name:aiPulse}.ai-cal .m{transform-origin:36px 43px}
+.ai-bars.on .m{animation-name:aiGrow}.ai-bars .m{transform-origin:32px 49px}
+.ai-print.on .m{animation-name:aiPrint}.ai-print .m{transform-origin:32px 36px}
+.ai-scale.on .m{animation-name:aiSway}.ai-scale .m{transform-origin:32px 22px}
+.ai-watch.on .m{animation-name:aiTick}.ai-watch .m{transform-origin:32px 36px}
+.ai-bottle.on .m{animation-name:aiFill}.ai-bottle .m{transform-origin:32px 49.5px}
+.ai-cards.on .m{animation-name:aiDrop}.ai-cards .m{transform-origin:32px 20px}
+.ai-link.on .m{animation-name:aiLink}.ai-link .m{transform-origin:41px 32px}
+.ai-spark.on .m{animation-name:aiTwinkle}.ai-spark .m{transform-origin:49px 17.6px}
+.ai-steps.on .m{animation-name:aiHop}.ai-steps .m{transform-origin:15px 47px}
+.ai-pen.on .m{animation-name:aiWrite}.ai-pen .m{transform-origin:30px 40px}
+.ai-cap.on .m{animation-name:aiSwing}.ai-cap .m{transform-origin:50px 29px}
+.ai-sun.on .m{animation-name:aiRise}.ai-sun .m{transform-origin:32px 38px}
+.ai-bulb.on .m{animation-name:aiGlow}.ai-bulb .m{transform-origin:32px 28px}
+.ai-star.on .m{animation-name:aiPop}.ai-star .m{transform-origin:32px 29px}
+.ai-chat.on .m{animation-name:aiReply}.ai-chat .m{transform-origin:49px 53px}
+.ai-refresh.on .m{animation-name:aiSpin}.ai-refresh .m{transform-origin:49px 48px}
+.ai-finger.on .m{animation-name:aiScan}.ai-finger .m{transform-origin:32px 22px}
+.ai-type.on .m{animation-name:aiType}.ai-type .m{transform-origin:40px 40px}
+.ai-panel.on .m{animation-name:aiSlide}.ai-panel .m{transform-origin:50px 32px}
+.ai-toolbox.on .m{animation-name:aiLift}.ai-toolbox .m{transform-origin:32px 24px}
+.ai-lens.on .m{animation-name:aiSweep}.ai-lens .m{transform-origin:42px 32px}
+.ai-stamp.on .m{animation-name:aiPress}.ai-stamp .m{transform-origin:32px 30px}
+.ai-compass.on .m{animation-name:aiNeedle}.ai-compass .m{transform-origin:32px 32px}
+@keyframes aiRing{0%,64%,100%{transform:rotate(0)}12%{transform:rotate(14deg)}26%{transform:rotate(-11deg)}39%{transform:rotate(7deg)}52%{transform:rotate(-3deg)}}
+@keyframes aiLock{0%,38%{transform:translateY(-6px)}58%,90%{transform:translateY(0)}100%{transform:translateY(-6px)}}
+@keyframes aiCoin{0%{transform:translateY(-12px);opacity:0}22%,55%{transform:translateY(0);opacity:1}80%,100%{transform:translateY(17px);opacity:0}}
+@keyframes aiPulse{0%,62%,100%{transform:scale(1)}36%{transform:scale(1.4)}}
+@keyframes aiGrow{0%,100%{transform:scaleY(.3)}46%,80%{transform:scaleY(1)}}
+@keyframes aiPrint{0%{transform:translateY(-18px);opacity:1}56%,86%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes aiSway{0%,100%{transform:rotate(0)}25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+@keyframes aiTick{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes aiFill{0%,100%{transform:scaleY(.15)}56%,84%{transform:scaleY(1)}}
+@keyframes aiDrop{0%{transform:translateY(-8px);opacity:0}24%,58%{transform:translateY(0);opacity:1}84%,100%{transform:translateY(15px);opacity:0}}
+@keyframes aiLink{0%,100%{transform:translateX(9px)}42%,78%{transform:translateX(0)}}
+@keyframes aiTwinkle{0%,100%{transform:scale(.55) rotate(0);opacity:.55}50%{transform:scale(1.08) rotate(45deg);opacity:1}}
+@keyframes aiHop{0%{transform:translate(0,0);opacity:0}8%,18%{transform:translate(0,0);opacity:1}30%,40%{transform:translate(10px,-10px)}52%,62%{transform:translate(20px,-20px)}74%,84%{transform:translate(30px,-30px);opacity:1}94%,100%{transform:translate(30px,-30px);opacity:0}}
+@keyframes aiWrite{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}50%{transform:translate(-8px,0)}75%{transform:translate(-4px,-1px)}}
+@keyframes aiSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-16deg)}}
+@keyframes aiRise{0%{transform:translateY(16px);opacity:0}32%,82%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes aiGlow{0%,100%{transform:scale(.88);opacity:.2}50%{transform:scale(1);opacity:1}}
+@keyframes aiPop{0%{transform:scale(.35);opacity:0}28%{transform:scale(1.15);opacity:1}40%,88%{transform:scale(1);opacity:1}100%{transform:scale(.35);opacity:0}}
+@keyframes aiReply{0%{transform:scale(.4);opacity:0}24%{transform:scale(1.06);opacity:1}34%,86%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes aiSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes aiScan{0%{transform:translateY(-4px);opacity:0}12%{opacity:1}50%{transform:translateY(30px)}88%{opacity:1}100%{transform:translateY(-4px);opacity:0}}
+@keyframes aiType{0%{transform:scaleX(0);opacity:1}56%,86%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes aiSlide{0%{transform:translateX(11px);opacity:0}30%,86%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+@keyframes aiLift{0%,24%,100%{transform:translateY(0)}46%,62%{transform:translateY(-4px)}}
+@keyframes aiSweep{0%,100%{transform:translateX(0)}50%{transform:translateX(-19px)}}
+@keyframes aiPress{0%,30%,84%,100%{transform:translateY(0)}48%,62%{transform:translateY(9px)}}
+@keyframes aiNeedle{0%,100%{transform:rotate(-26deg)}28%{transform:rotate(16deg)}52%{transform:rotate(-7deg)}72%,90%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.ai .m{animation:none!important}}
+.kick .ai{width:34px;height:34px;margin-inline-end:9px;vertical-align:-11px}.vault .ai,.don2 .ai{--aiF:#EDE6D3;--aiG:#E6B94A}
 </style>
 </head>
 <body>
@@ -499,35 +559,35 @@ body{background:#0C2A21}
 
 <section class="wrap feats" aria-label="المزايا">
 <div class="feat">
-<div class="txt"><p class="kick">الزجاجة والعدّاد</p><h2 class="h2">وِرد اليوم أمام عينك.</h2><p class="sub">زجاجة تمتلئ بما كتبت، أو عدّاد تتقدّم إبرته ورقةً ورقة. المسه أو اسحب عليه لتسجّل.</p></div>
+<div class="txt"><p class="kick"><svg class="ai ai-bottle" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:0.0s"><path class="f" d="M27 10h10M28.5 10v8.5c0 2-7.5 4.5-7.5 10.5v19a4 4 0 0 0 4 4h14a4 4 0 0 0 4-4V29c0-6-7.5-8.5-7.5-10.5V10"/><g class="m"><rect class="gf" x="24.5" y="33" width="15" height="16.5" rx="2"/></g></svg>الزجاجة والعدّاد</p><h2 class="h2">وِرد اليوم أمام عينك.</h2><p class="sub">زجاجة تمتلئ بما كتبت، أو عدّاد تتقدّم إبرته ورقةً ورقة. المسه أو اسحب عليه لتسجّل.</p></div>
 <div class="vis"><div class="pair"><span class="ph"><img src="about/glass.jpg" alt="الزجاجة" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/gauge.jpg" alt="عدّاد الوِرد" width="780" height="1688" loading="lazy"></span></div></div>
 </div>
 <div class="feat rev">
-<div class="txt"><p class="kick">ساعة التركيز</p><h2 class="h2">أغلق المشتتات، وافتح الرسالة.</h2><p class="sub">٢٥ دقيقة لك ولرسالتك، وما حولك يغبش.</p></div>
+<div class="txt"><p class="kick"><svg class="ai ai-watch" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:-0.5s"><circle class="f" cx="32" cy="36" r="16"/><path class="f" d="M28 13h8M32 13v7M45 22l3-3"/><g class="m"><path class="g" d="M32 36V26"/><circle class="gf" cx="32" cy="36" r="2.4"/></g></svg>ساعة التركيز</p><h2 class="h2">أغلق المشتتات، وافتح الرسالة.</h2><p class="sub">٢٥ دقيقة لك ولرسالتك، وما حولك يغبش.</p></div>
 <div class="vis"><span class="ph"><img src="about/focus.jpg" alt="ساعة التركيز" width="780" height="1688" loading="lazy"></span></div>
 </div>
 <div class="feat">
-<div class="txt"><p class="kick">الخطة ومنحنى التقدم</p><h2 class="h2">منحنى يقول لك الحقيقة.</h2><p class="sub">خطتك بأبوابها ومراحلها ومهامها، تتلوّن وحدها كلما قرب موعد. ومنحنى يريك أيام نشاطك وانقطاعك، وموعد وصولك المتوقع، بلا لوم.</p></div>
+<div class="txt"><p class="kick"><svg class="ai ai-bars" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:-1.0s"><path class="f" d="M11 53h42"/><g class="m"><rect class="f" x="15" y="36" width="8" height="13" rx="2"/><rect class="f" x="28" y="27" width="8" height="22" rx="2"/><rect class="gf" x="41" y="15" width="8" height="34" rx="2"/></g></svg>الخطة ومنحنى التقدم</p><h2 class="h2">منحنى يقول لك الحقيقة.</h2><p class="sub">خطتك بأبوابها ومراحلها ومهامها، تتلوّن وحدها كلما قرب موعد. ومنحنى يريك أيام نشاطك وانقطاعك، وموعد وصولك المتوقع، بلا لوم.</p></div>
 <div class="vis"><div class="pair"><span class="ph"><img src="about/report.jpg" alt="تقرير التقدم ومنحناه" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/plan.jpg" alt="خطة البحث وأبوابها" width="780" height="1688" loading="lazy"></span></div><span class="callout cp">موعد الوصول المتوقع</span></div>
 </div>
 <div class="feat rev">
-<div class="txt"><p class="kick">الجذاذات</p><h2 class="h2">كل فائدة في مكانها من رسالتك.</h2><p class="sub">الجذاذة: معلومة واحدة من مصدر واحد، تُحفظ في مبحثها. تُدرج فيها الآية بالرسم العثماني، وتبحث في كتب التراث، ثم تُصدَّر إلى Word بحواشيها.</p></div>
+<div class="txt"><p class="kick"><svg class="ai ai-cards" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:-1.5s"><rect class="f" x="14" y="36" width="36" height="16" rx="3"/><path class="f" d="M17 31.5h30"/><g class="m"><rect class="g" x="14" y="12" width="36" height="16" rx="3"/><path class="g" d="M20 18h16M20 23h10"/></g></svg>الجذاذات</p><h2 class="h2">كل فائدة في مكانها من رسالتك.</h2><p class="sub">الجذاذة: معلومة واحدة من مصدر واحد، تُحفظ في مبحثها. تُدرج فيها الآية بالرسم العثماني، وتبحث في كتب التراث، ثم تُصدَّر إلى Word بحواشيها.</p></div>
 <div class="vis"><span class="ph"><img src="about/juth.jpg" alt="الجذاذات" width="780" height="1688" loading="lazy"></span></div>
 </div>
 <div class="feat">
-<div class="txt"><p class="kick">مصادرك بين مَسْنَد ومَسار</p><h2 class="h2">مراجعك تنتقل معك، وحواشيك على الصيغة التراثية.</h2><p class="sub">استورد مراجعك من مَسْنَد أو Zotero أو EndNote بملف RIS أو BibTeX، وصدّرها إليها. وتخرج جذاذاتك إلى Word بحاشية كاملة أول مرة: المؤلف. العنوان، تحقيق، الناشر، السنة، الجزء والصفحة.</p></div>
+<div class="txt"><p class="kick"><svg class="ai ai-link" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:-2.0s"><rect class="f" x="9" y="25" width="27" height="14" rx="7"/><g class="m"><rect class="g" x="28" y="25" width="27" height="14" rx="7"/></g></svg>مصادرك بين مَسْنَد ومَسار</p><h2 class="h2">مراجعك تنتقل معك، وحواشيك على الصيغة التراثية.</h2><p class="sub">استورد مراجعك من مَسْنَد أو Zotero أو EndNote بملف RIS أو BibTeX، وصدّرها إليها. وتخرج جذاذاتك إلى Word بحاشية كاملة أول مرة: المؤلف. العنوان، تحقيق، الناشر، السنة، الجزء والصفحة.</p></div>
 <div class="vis"><span class="ph"><img src="about/refs.jpg" alt="مصادري: الاستيراد والتصدير مع مَسْنَد" width="780" height="1688" loading="lazy"></span></div>
 </div>
 <div class="feat rev">
-<div class="txt"><p class="kick">المشرف المساعد</p><h2 class="h2">الآية تُطابَق بالمصحف قبل أن تُطبع.</h2><p class="sub">يجهّز لمساعدك الذكي تقييم مبحثك بسبعة معايير قبل أن تسلّمه، ويعرف الحديث الذي لا تخريج بعده، ويذكّرك بملاحظات مشرفك. ثم يجلسك أمام لجنة تجريبية: موافق ومعترض ومنهجي. بحسابك أنت، ولا يمر نصك بخادم مَسار.</p></div>
+<div class="txt"><p class="kick"><svg class="ai ai-spark" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:0.0s"><rect class="f" x="12" y="14" width="30" height="38" rx="4"/><path class="f" d="M19 24h16M19 31h16M19 38h10"/><g class="m"><path class="gf" d="M49 10c1 5 2.6 6.6 7.6 7.6-5 1-6.6 2.6-7.6 7.6-1-5-2.6-6.6-7.6-7.6 5-1 6.6-2.6 7.6-7.6z"/></g></svg>المشرف المساعد</p><h2 class="h2">الآية تُطابَق بالمصحف قبل أن تُطبع.</h2><p class="sub">يجهّز لمساعدك الذكي تقييم مبحثك بسبعة معايير قبل أن تسلّمه، ويعرف الحديث الذي لا تخريج بعده، ويذكّرك بملاحظات مشرفك. ثم يجلسك أمام لجنة تجريبية: موافق ومعترض ومنهجي. بحسابك أنت، ولا يمر نصك بخادم مَسار.</p></div>
 <div class="vis"><div class="pair"><span class="ph"><img src="about/guard.jpg" alt="حارس العزو يطابق الآيات بالمصحف" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/viva.jpg" alt="المناقشة التجريبية" width="780" height="1688" loading="lazy"></span></div></div>
 </div>
 <div class="feat">
-<div class="txt"><p class="kick">بينك وبين مشرفك</p><h2 class="h2">ما يُقال في اللقاء لا يضيع.</h2><p class="sub">أرسل تقريرك برابط أو رمز، فيصل إلى لوحة مشرفك. ويعود إليك محضره، فيصير ما طلبه مهمةً بموعدها. ولا تغادر جذاذاتك ونصوصك جهازك.</p></div>
+<div class="txt"><p class="kick"><svg class="ai ai-print" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:-0.5s"><clipPath id="aic27"><rect x="0" y="36" width="64" height="28"/></clipPath><path class="f" d="M22 20v-8h20v8"/><rect class="f" x="12" y="20" width="40" height="16" rx="4"/><path class="f" d="M44 27h.01"/><g clip-path="url(#aic27)"><g class="m"><path class="g" d="M22 36v18l3.3-2 3.3 2 3.4-2 3.3 2 3.4-2 3.3 2V36"/><path class="g" d="M27 42h10M27 47h6"/></g></g></svg>بينك وبين مشرفك</p><h2 class="h2">ما يُقال في اللقاء لا يضيع.</h2><p class="sub">أرسل تقريرك برابط أو رمز، فيصل إلى لوحة مشرفك. ويعود إليك محضره، فيصير ما طلبه مهمةً بموعدها. ولا تغادر جذاذاتك ونصوصك جهازك.</p></div>
 <div class="vis"><span class="ph"><img src="about/notes.jpg" alt="ملاحظات المشرف: ما عليك وما على مشرفك" width="780" height="1688" loading="lazy"></span></div>
 </div>
 <div class="feat rev">
-<div class="txt"><p class="kick">حين يتعثر الطريق</p><h2 class="h2">قليلٌ دائم خيرٌ من كثيرٍ منقطع.</h2><p class="sub">إذا عدت بعد انقطاع استقبلك مَسار بخطوة صغيرة لا بقائمة. وإذا صار المتبقي أكبر من الوقت لم يعرض رقمًا مستحيلًا، بل خيارات صادقة: موعد شخصي جديد، أو نطاق أصغر، أو رسالة لمشرفك. وإيقاف مؤقت للسفر والمرض، ووِرد رحيم حين تتعب، وفي ساعة التركيز ترى كم باحثًا يكتب معك الآن.</p></div>
+<div class="txt"><p class="kick"><svg class="ai ai-steps" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:-1.0s"><path class="f" d="M10 52h10V42h10V32h10V22h10v-12l-7 3 7 3"/><g class="m"><circle class="gf" cx="15" cy="47" r="3.4"/></g></svg>حين يتعثر الطريق</p><h2 class="h2">قليلٌ دائم خيرٌ من كثيرٍ منقطع.</h2><p class="sub">إذا عدت بعد انقطاع استقبلك مَسار بخطوة صغيرة لا بقائمة. وإذا صار المتبقي أكبر من الوقت لم يعرض رقمًا مستحيلًا، بل خيارات صادقة: موعد شخصي جديد، أو نطاق أصغر، أو رسالة لمشرفك. وإيقاف مؤقت للسفر والمرض، ووِرد رحيم حين تتعب، وفي ساعة التركيز ترى كم باحثًا يكتب معك الآن.</p></div>
 <div class="vis"><div class="pair"><span class="ph"><img src="about/ease.jpg" alt="عرض تخفيف الوِرد أسبوعًا" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/council.jpg" alt="ساعة التركيز ومجلس الكتابة" width="780" height="1688" loading="lazy"></span></div></div>
 </div>
 <div class="feat">
@@ -559,7 +619,7 @@ body{background:#0C2A21}
 
 <section class="fresh" id="news" aria-labelledby="newsh">
 <div class="wrap fr-grid">
-<div class="fr-txt"><p class="kick">المستجدات في موضوعك</p><h2 class="h2" id="newsh">ما نُشر في موضوعك يأتيك وحده.</h2><p class="sub">اكتب عبارات بحثك مرة، فيجمع مَسار ما نُشر في الأشهر الأخيرة من قواعد علمية مفتوحة فيها آلاف المجلات المحكّمة، ومنها مجلات عربية كثيرة، ويعلّم لك الجديد منذ زيارتك الأخيرة.</p>
+<div class="fr-txt"><p class="kick"><svg class="ai ai-refresh" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:-1.5s"><path class="f" d="M14 10h18l8 8v26a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path class="f" d="M32 10v8h8M17 25h14M17 32h9"/><g class="m"><path class="g" d="M57 48a8 8 0 1 1-2.6-5.9"/><path class="g" d="M55.2 37.4v4.9h-4.9"/></g></svg>المستجدات في موضوعك</p><h2 class="h2" id="newsh">ما نُشر في موضوعك يأتيك وحده.</h2><p class="sub">اكتب عبارات بحثك مرة، فيجمع مَسار ما نُشر في الأشهر الأخيرة من قواعد علمية مفتوحة فيها آلاف المجلات المحكّمة، ومنها مجلات عربية كثيرة، ويعلّم لك الجديد منذ زيارتك الأخيرة.</p>
 <ul class="fr-list">
 <li><b>مجلاتي</b> تابع المجلة التي تعنيك، فيأتيك كل جديدها.</li>
 <li><b>من خزانة المعارف</b> كتب في موضوعك لتراجعها في مصادرك.</li>
@@ -573,7 +633,7 @@ body{background:#0C2A21}
 
 <section class="remsec" id="remind" aria-labelledby="remh">
 <div class="wrap grid2">
-<div><p class="kick">تذكير مَسار</p><h2 class="h2" id="remh">تذكيرٌ يعرف متى يصمت.</h2><p class="sub">سطر واحد في وقتك، ثم صمت. لا يقاطع صلاتك ولا ليلك، ولا يزورك يومًا كتبت فيه.</p>
+<div><p class="kick"><svg class="ai ai-bell" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:-2.0s"><path class="f" d="M32 9v6"/><g class="m"><path class="f" d="M32 15c-7.2 0-11.5 5.3-11.5 12.5v9L16 43h32l-4.5-6.5v-9C43.5 20.3 39.2 15 32 15z"/><circle class="gf" cx="32" cy="48.5" r="3.4"/></g></svg>تذكير مَسار</p><h2 class="h2" id="remh">تذكيرٌ يعرف متى يصمت.</h2><p class="sub">سطر واحد في وقتك، ثم صمت. لا يقاطع صلاتك ولا ليلك، ولا يزورك يومًا كتبت فيه.</p>
 <ul><li>موعد تضربه أنت مع رسالتك: بعد الفجر، أو بعد العصر، أو ساعة تختارها.</li><li>لا لوم ولا عدّ للأيام الضائعة، بل دعوة إلى سطر بعد سطر.</li><li>إن تجاهلته تراجع من تلقاء نفسه، وتوقفه بضغطة.</li></ul></div>
 <div><svg class="remart" viewBox="0 0 420 470" role="img" aria-labelledby="remartT2" xmlns="http://www.w3.org/2000/svg"><title id="remartT2">يوم واحد في ساعة: الليل وأوقات الصلاة صامتة، ونقطة ذهبية واحدة هي تذكيرك بعد الفجر</title><defs><radialGradient id="raBg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#16473A"/><stop offset="1" stop-color="#0B2720"/></radialGradient><radialGradient id="raGlow"><stop offset="0" stop-color="#F3D58C" stop-opacity=".9"/><stop offset="1" stop-color="#F3D58C" stop-opacity="0"/></radialGradient></defs><rect width="420" height="470" rx="28" fill="url(#raBg)"/><circle cx="210" cy="206" r="150" fill="none" stroke="#2F5E50" stroke-width="10"/><path d="M135.0 76.1A150 150 0 0 1 339.9 131.0" fill="none" stroke="#071C16" stroke-width="10" stroke-linecap="round"/><path d="M356.0 171.6A150 150 0 0 1 359.7 196.1" fill="none" stroke="#5E7F70" stroke-width="10" stroke-linecap="butt"/><path d="M217.2 355.8A150 150 0 0 1 192.5 355.0" fill="none" stroke="#5E7F70" stroke-width="10" stroke-linecap="butt"/><path d="M109.6 317.5A150 150 0 0 1 92.7 299.5" fill="none" stroke="#5E7F70" stroke-width="10" stroke-linecap="butt"/><path d="M64.0 240.4A150 150 0 0 1 60.3 215.9" fill="none" stroke="#5E7F70" stroke-width="10" stroke-linecap="butt"/><path d="M62.0 181.9A150 150 0 0 1 67.9 157.9" fill="none" stroke="#5E7F70" stroke-width="10" stroke-linecap="butt"/><line x1="210.0" y1="70.0" x2="210.0" y2="76.0" stroke="#7FA393" stroke-opacity="0.8" stroke-width="1.4"/><line x1="245.2" y1="74.6" x2="244.4" y2="77.5" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="278.0" y1="88.2" x2="276.5" y2="90.8" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="306.2" y1="109.8" x2="304.0" y2="112.0" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="327.8" y1="138.0" x2="325.2" y2="139.5" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="341.4" y1="170.8" x2="338.5" y2="171.6" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="346.0" y1="206.0" x2="340.0" y2="206.0" stroke="#7FA393" stroke-opacity="0.8" stroke-width="1.4"/><line x1="341.4" y1="241.2" x2="338.5" y2="240.4" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="327.8" y1="274.0" x2="325.2" y2="272.5" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="306.2" y1="302.2" x2="304.0" y2="300.0" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="278.0" y1="323.8" x2="276.5" y2="321.2" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="245.2" y1="337.4" x2="244.4" y2="334.5" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="210.0" y1="342.0" x2="210.0" y2="336.0" stroke="#7FA393" stroke-opacity="0.8" stroke-width="1.4"/><line x1="174.8" y1="337.4" x2="175.6" y2="334.5" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="142.0" y1="323.8" x2="143.5" y2="321.2" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="113.8" y1="302.2" x2="116.0" y2="300.0" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="92.2" y1="274.0" x2="94.8" y2="272.5" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="78.6" y1="241.2" x2="81.5" y2="240.4" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="74.0" y1="206.0" x2="80.0" y2="206.0" stroke="#7FA393" stroke-opacity="0.8" stroke-width="1.4"/><line x1="78.6" y1="170.8" x2="81.5" y2="171.6" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="92.2" y1="138.0" x2="94.8" y2="139.5" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="113.8" y1="109.8" x2="116.0" y2="112.0" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="142.0" y1="88.2" x2="143.5" y2="90.8" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><line x1="174.8" y1="74.6" x2="175.6" y2="77.5" stroke="#7FA393" stroke-opacity="0.35" stroke-width="1.4"/><text x="379.9" y="172.3" text-anchor="middle" class="ra-l">الفجر</text><text x="216.1" y="383.9" text-anchor="middle" class="ra-l">الظهر</text><text x="91.9" y="337.8" text-anchor="middle" class="ra-l">العصر</text><text x="40.1" y="247.7" text-anchor="middle" class="ra-l">المغرب</text><text x="38.6" y="179.8" text-anchor="middle" class="ra-l">العشاء</text><text x="340.8" y="88.2" text-anchor="middle" class="ra-l ra-dim">الليل</text><circle class="ra-glow" cx="359.9" cy="199.5" r="26" fill="url(#raGlow)"/><circle cx="359.9" cy="199.5" r="8.5" fill="#E6B94A" stroke="#FFF3D1" stroke-width="2"/><path class="ra-link" d="M349.9 201.5 C 299.9 229.5, 300 170, 286 178" fill="none" stroke="#E6B94A" stroke-width="1.4" stroke-dasharray="3 4" opacity=".75"/><g class="ra-card"><rect x="92" y="168" width="236" height="78" rx="18" fill="#F7F1E3"/><rect x="290" y="182" width="26" height="26" rx="7" fill="#194B3C"/><path d="M297 201l5-11h6l-5 11z" fill="#E6B94A"/><text x="280" y="196" text-anchor="start" class="ra-t">موعدك مع رسالتك</text><text x="280" y="217" text-anchor="start" class="ra-b">صفحتان اليوم، وتقترب الغاية</text><text x="280" y="235" text-anchor="start" class="ra-b">مسافة تُرى.</text><text x="104" y="196" class="ra-time" text-anchor="end">٥:٥٠ ص</text></g><g class="ra-leg" transform="translate(0,410)"><circle cx="330" cy="14" r="6" fill="#E6B94A"/><text x="318" y="19" text-anchor="start" class="ra-l">تذكيرك</text><rect x="214" y="9" width="22" height="10" rx="3" fill="#5E7F70"/><text x="206" y="19" text-anchor="start" class="ra-l">وقت الصلاة</text><rect x="100" y="9" width="22" height="10" rx="3" fill="#071C16" stroke="#2F5E50"/><text x="92" y="19" text-anchor="start" class="ra-l">الليل</text></g></svg></div>
 </div>
@@ -627,7 +687,7 @@ body{background:#0C2A21}
 <div class="frame" aria-hidden="true"></div>
 <div class="wrap">
 <div class="vhead">
-<p class="kick">ما ليس في مَسار</p>
+<p class="kick"><svg class="ai ai-lock" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:0.0s"><rect class="f" x="17" y="29" width="30" height="23" rx="5"/><circle class="ff" cx="32" cy="39" r="2.8"/><path class="f" d="M32 41.5v4.5"/><g class="m"><path class="g" d="M23 29v-6.5a9 9 0 0 1 18 0V29"/></g></svg>ما ليس في مَسار</p>
 <h2 id="trusth" class="foil">لأن رسالتك أمانة.</h2>
 <p>سنوات من جهدك لا تُودَع عند غيرك. كل ما تكتبه في مَسار يبقى على جهازك أنت.</p>
 </div>
@@ -701,7 +761,7 @@ body{background:#0C2A21}
 <section class="don2" id="support" aria-labelledby="donh">
 <div class="nib" role="img" aria-label="سنّ قلم ذهبي"></div>
 <div class="wrap">
-<p class="kick">مَسار مجاني، وسيبقى مجانيًا</p>
+<p class="kick"><svg class="ai ai-coin" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--d:-0.5s"><path class="f" d="M26 37H13v13a3 3 0 0 0 3 3h32a3 3 0 0 0 3-3V37H38"/><g class="m"><circle class="gf" cx="32" cy="24" r="6.5"/></g></svg>مَسار مجاني، وسيبقى مجانيًا</p>
 <h2 id="donh" class="foil">أقل من كوب قهوة في الشهر.</h2>
 <p class="lead">يبقى به مَسار مجانيًا، ويصل إلى باحث بعدك. يذهب تبرعك إلى جمعية قلم العلمية مباشرة.</p>
 <div class="bankwrap">
@@ -850,5 +910,9 @@ const cp=document.getElementById('copy'),cn=document.getElementById('copyNote');
 cp.onclick=async()=>{hqPing('iban_copy');const v='SA5180000532608016664663';try{await navigator.clipboard.writeText(v)}catch(e){}cn.textContent='نُسخ الرقم، جزاك الله خيرًا';setTimeout(()=>cn.textContent='يظهر الرقم بعد اعتماد الجمعية، ويمكنك نسخه الآن بلمسة',3500);};
 })();
 </script>
+<script>/* أيقونات مَسار: تتحرك ما دامت ظاهرة، وتثبت حين تخرج من الشاشة، ولا تتحرك أبدًا لمن أوقف الحركة في جهازه */
+(function(){var L=document.querySelectorAll('svg.ai');if(!L.length)return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+if(!('IntersectionObserver' in window)){L.forEach(function(s){s.classList.add('on')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'40px'});L.forEach(function(s){io.observe(s)});})();</script>
 </body>
 </html>
