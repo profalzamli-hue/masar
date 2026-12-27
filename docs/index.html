@@ -1720,6 +1720,27 @@ body.dark .mrj-note.warn{background:rgba(217,165,60,.16);color:#F1DCA6}
 .prl-r{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:13.5px;line-height:1.8}.prl-r b{font-size:12.5px;color:var(--muted)}.prl-r.warn span{color:var(--ink2)}
 .prl-end{display:flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--forest);font-weight:600}
 .xt-back{margin:-4px 0 6px}
+.tk-btn{position:relative;color:var(--forest)}
+.tk-btn.pulse::before{content:'';position:absolute;inset:3px;border-radius:12px;border:2px solid var(--forest);opacity:0;pointer-events:none;animation:tkp 2.6s cubic-bezier(.2,.6,.3,1) 1.2s 8}
+.tk-btn.pulse::after{content:'';position:absolute;inset:3px;border-radius:12px;background:rgba(31,78,61,.10);opacity:0;pointer-events:none;animation:tkg 2.6s ease-in-out 1.2s 8}
+.tk-btn.dot{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}
+@keyframes tkp{0%{transform:scale(.85);opacity:.55}70%{transform:scale(1.45);opacity:0}100%{opacity:0}}
+@keyframes tkg{0%,100%{opacity:0}35%{opacity:1}}
+body.dark .tk-btn.pulse::before{border-color:#8FC9AE}body.dark .tk-btn{color:#CFE3D8}
+@media (prefers-reduced-motion:reduce){.tk-btn.pulse::before,.tk-btn.pulse::after{animation:none;opacity:0}.tk-btn.pulse{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}}
+.idn-btn svg{width:21px;height:21px}
+.idnov .sheet{max-width:760px}
+.idn-me{border:1px solid var(--border);border-radius:18px;padding:14px;background:linear-gradient(160deg,rgba(31,78,61,.06),rgba(185,154,97,.08));margin-bottom:14px}
+.idn-h{display:flex;flex-direction:column;gap:2px}.idn-h b{font-size:18px;color:var(--forest)}.idn-h span{font-size:13px;color:var(--ink2)}
+.idn-t{font-size:14px;color:var(--ink);margin:6px 0 10px;line-height:1.7}
+.idn-ss{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.idn-s{text-align:center;background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:8px 4px}.idn-s b{display:block;font-size:18px;color:var(--forest)}.idn-s span{font-size:11.5px;color:var(--muted)}
+.idn-l{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}.idn-l div{display:flex;gap:8px;font-size:13px}.idn-l span{color:var(--muted);min-width:118px}.idn-l b{color:var(--ink);font-weight:600}
+.idn-sec{margin-top:6px;margin-bottom:16px}.idn-st{font-size:15px;font-weight:700;color:var(--forest);margin-bottom:8px}
+.cr-card{border:1px solid var(--border);border-radius:14px;padding:11px 13px;margin-bottom:8px;background:var(--paper)}.cr-card b{font-size:14.5px}.cr-card p{margin:4px 0 6px;font-size:13.5px;line-height:1.85;color:var(--ink2)}
+.cr-card.big{border-color:rgba(185,154,97,.55);background:linear-gradient(160deg,rgba(185,154,97,.10),transparent)}.cr-card.big b{font-size:16px}
+.cr-f{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.cr-s{font-size:11.5px;color:var(--muted)}
+.idn-all summary{cursor:pointer;font-size:13.5px;color:var(--forest);margin:4px 0 8px}.idn-gt{font-size:13px;font-weight:700;color:var(--ink);margin:10px 0 6px}
+.idn-ls{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.idn-lsn{display:flex;flex-direction:column;gap:2px;text-align:start;border:1px solid var(--border);border-radius:12px;padding:9px 12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}.idn-lsn span{font-size:13.5px;line-height:1.8}.idn-lsn small{font-size:11.5px;color:var(--muted)}
 .wk-heavy{margin-top:10px;text-align:start}.wk-heavy>span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}.wk-heavy .chips{display:flex;flex-wrap:wrap;gap:6px}.wk-heavy .chip{min-height:34px;padding:5px 12px}.wk-heavy .chip[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
 .wk-mir{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px}
 .mir-best{padding:12px 14px;border-radius:14px;background:var(--forest-soft);display:grid;gap:3px;margin-bottom:12px}.mir-best b{font-size:15.5px;color:var(--forest)}.mir-best span{font-size:13px;color:var(--ink2)}
@@ -2042,6 +2063,7 @@ document.addEventListener('change', e => {
 
 /* ===================== أيقونات ===================== */
 const IC = {
+  finger: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
   toolbox: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/><path d="M10 12v3h4v-3"/>',
   bookx: '<path d="M5 5a2 2 0 0 1 2-2h11v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1h11v-3"/><path d="m9.5 7.5 4 4m0-4-4 4"/>',
   chart: '<path d="M4 19h16"/><path d="m5 15 4-4 3 3 7-7"/><path d="M15 7h4v4"/>',
@@ -2214,6 +2236,8 @@ function migrate(raw) {
   { const g = raw.langs || {}, ok = v => /^[a-z]{2}(-[A-Za-z]+)?$/.test(v || ''); s.langs = { research: ok(g.research) ? g.research : 'ar', source: ok(g.source) ? g.source : '', ai: ok(g.ai) ? g.ai : '' }; }
   s.core = ['gauge', 'panel'].includes(raw.core) ? raw.core : 'glass';
   s.tilt = !!raw.tilt;
+  s.idn = raw.idn && typeof raw.idn === 'object' ? { spec: String(raw.idn.spec || '').slice(0, 120), method: String(raw.idn.method || '').slice(0, 120), kw: Array.isArray(raw.idn.kw) ? raw.idn.kw.map(x => String(x).slice(0, 60)).slice(0, 12) : [] } : { spec: '', method: '', kw: [] };
+  s.lessons = Array.isArray(raw.lessons) ? raw.lessons.slice(-300).map(l => ({ id: String(l.id || uid('l')), d: validIso(l.d) ? l.d : today(), x: String(l.x || '').slice(0, 600) })).filter(l => l.x) : [];
   s.prompts = Array.isArray(raw.prompts) ? raw.prompts.slice(0, 200).map(normPr) : [];
   s.seenVer = typeof raw.seenVer === 'string' ? raw.seenVer : '';
   s.deviceId = raw.deviceId || s.deviceId;
@@ -3742,7 +3766,7 @@ function renderChrome() {
   document.documentElement.style.setProperty('--nav-h', role && window.matchMedia('(max-width:760px)').matches ? '64px' : '0px');
   $('#brandSub').textContent = brandLine(role);
   let gSeen = false; try { gSeen = !!localStorage.getItem('masar_guide_seen'); } catch (e) {}
-  $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost tk-btn" data-act="tkOpen" aria-label="أدوات الباحث" title="أدوات الباحث">${ic('toolbox')}</button><button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
+  $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث" title="أدوات الباحث">${ic('toolbox')}</button>${role === 'researcher' ? `<button class="btn icon ghost idn-btn" data-act="idnOpen" aria-label="هويتي البحثية" title="هويتي البحثية">${ic('finger')}</button>` : ''}<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
 }
 let tiltBound = false;
 /* نسبة العدّاد: الرقم والعلامة نصّان مستقلان؛ Safari يضع tspan ذا الإزاحة في النص العربي في غير موضعه */
@@ -9009,6 +9033,7 @@ const TK = [
   { id: "focus", cat: "write", r: 'r', icon: "clock", name: "جلسة التركيز", desc: "مؤقت عمل مركّز بملء الشاشة، ومجلس الكتابة يريك من يكتب معك", when: "حين تبدأ الكتابة وتريد إبعاد المشتتات", need: "p", go: () => { A.timerToggle(); } },
   { id: "focus10", cat: "write", r: 'r', icon: "play", name: "عشر دقائق فقط", desc: "ابدأ بجلسة قصيرة من عشر دقائق حين تثقل البداية", when: "في أيام الفتور أو بعد انقطاع", need: "p", go: () => { A.compassGo({a:'focus10'}); } },
   { id: "mic", cat: "write", r: 'rs', icon: "mic", name: "فكرة صوتية", desc: "سجّل فكرتك بصوتك فتُحفظ جذاذةً أو فكرة في الخزانة", when: "حين تخطر فكرة في الطريق أو بعيدًا عن الكتابة", go: () => { A.micSheet(); } },
+  { id: 'idn', cat: 'plan', r: 'r', icon: 'finger', nu: 1, name: 'هويتي البحثية', desc: 'من أنت باحثًا، وخلاصة الصنعة من كتب البحث العلمي بحسب مرحلتك، ودفتر خبرتك', when: 'كل يوم: بطاقة اليوم من خلاصة الصنعة', go: () => A.idnOpen() },
   { id: 'ai-log', cat: 'ai', r: 'r', icon: 'notes', nu: 1, name: 'سجل الاستعانة بالذكاء الاصطناعي', desc: 'وثّق كل استعانة: ماذا طلبت وقبلت ورددت ولماذا، ومنه بيان إفصاح جاهز بصيغ الجامعة والمجلة', when: 'بعد كل استعانة بأداة ذكاء، وعند إعداد صفحة الإفصاح', need: 'p', go: () => A.ailOpen() },
   { id: 'prl', cat: 'ai', r: 'rs', icon: 'spark', nu: 1, name: 'مكتبة الأوامر', desc: 'قوالب أوامر مصنفة بمراحل البحث وأنواع الاستعانة، لكل قالب غرضه وما تتحقق منه بعده', when: 'حين تستعين بأداة ذكاء وتريد أمرًا محكمًا يبقي الحكم لك', go: () => A.prlOpen() },
   { id: "ai-eval", cat: "ai", r: 'r', icon: "spark", name: "تقييم المبحث", desc: "تقييم بسبعة معايير لكل معيار درجة وشاهد وتوجيه، مع فحص سريع محلي", when: "بعد إتمام مبحث وقبل عرضه على مشرفك", need: "p", go: () => { A.aiMode({m:'eval'}); closeAllSheets(); A.tab({tab:'ai'}); } },
@@ -9050,6 +9075,125 @@ function tkNeed(t) {
   if (t.need === 'stu' && !(state.students || []).length) return 'أضف طالبًا أولًا';
   return '';
 }
+
+/* ===================== نبض الحقيبة ===================== */
+/* ينبض زر الحقيبة حتى يفتحها الباحث ثلاث مرات، ثم لا ينبض إلا لأداة جديدة أو لأداة تناسب مرحلته (مرة في الأسبوع على الأكثر) */
+const TKP = { n: 'masar_tk_n', v: 'masar_tk_v', s: 'masar_tk_stage' };
+const tkLS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+const tkNewVer = () => TK.filter(t => t.nu).map(t => t.id).join(',');
+function tkStageTool() {
+  const p = state.role === 'researcher' && activeProject(); if (!p || PREVIEW) return null;
+  const c = calc(p);
+  if (c.donePct >= 80) return 'mrj';
+  if (!(p.juthadat || []).length && c.written > 0) return 'new-juth';
+  return null;
+}
+function tkPulse() {
+  if (!state.role || !state.onboarded) return '';
+  if ((+tkLS(TKP.n) || 0) < 3) return 'pulse';
+  if (tkLS(TKP.v) !== tkNewVer()) return 'pulse dot';
+  const st = tkStageTool(), last = +tkLS(TKP.s) || 0;
+  if (st && TK.some(t => t.id === st) && Date.now() - last > 7 * 864e5) return 'pulse';
+  return '';
+}
+function tkOpened() {
+  tkLS(TKP.n, String((+tkLS(TKP.n) || 0) + 1)); tkLS(TKP.v, tkNewVer());
+  if (tkStageTool()) tkLS(TKP.s, String(Date.now()));
+  const b = $('.tk-btn'); if (b) b.classList.remove('pulse', 'dot');
+}
+
+/* ===================== هويتي البحثية ===================== */
+/* صفحة الباحث نفسه: من أنا باحثًا، وخلاصة الصنعة من كتب البحث العلمي وتجارب الباحثين بحسب مرحلته، ودفتر خبرته. كله على جهازه */
+const IDN_ST = [['idea', 'اختيار الموضوع والإشكال'], ['lit', 'الجمع والقراءة'], ['method', 'المنهج والخطة'], ['write', 'الكتابة والتحرير'], ['verify', 'التوثيق والمراجعة'], ['viva', 'المناقشة والنشر'], ['adab', 'أدب الباحث وعادته']];
+const IDN_MAP = { idea: 'idea', lit: 'lit', read: 'lit', method: 'method', quant: 'method', qual: 'method', write: 'write', verify: 'verify', viva: 'viva' };
+/* لإضافة بطاقة: st مرحلتها، t عنوانها، x خلاصتها بعبارتنا، s مصدر الفكرة (كتاب ومؤلف) أو «من تجارب الباحثين»، go أداة في مَسار تعين عليها */
+const CRAFT = [
+  { id: 'c-khaldun', st: 'idea', t: 'لماذا تؤلف؟', x: 'عدّ ابن خلدون للتأليف المعتبر مقاصد: أن تستنبط علمًا جديدًا أو ترتّبه، أو تشرح مغلقًا، أو تصحح خطأ من سبقك، أو تتمّ ناقصًا، أو ترتّب مختلطًا، أو تجمع متفرقًا، أو تختصر مطوّلًا. اسأل نفسك: أيّها مقصد رسالتي؟', s: 'المقدمة، ابن خلدون' },
+  { id: 'c-craft', st: 'idea', t: 'من الموضوع إلى المشكلة', x: 'الموضوع وحده لا يصنع بحثًا. صُغه في جملة من ثلاثة أجزاء: أدرس كذا، لأنني أريد أن أعرف كذا، كي يفهم القارئ كذا. فإن لم تكتمل الجملة الثالثة فلم تصل إلى المشكلة بعد.', s: 'The Craft of Research، Booth وColomb وWilliams' },
+  { id: 'c-eco', st: 'idea', t: 'ضيّق ثم ضيّق', x: 'كلما ضاق ميدان البحث أمكن إتقانه، وكلما اتسع صار عرضًا عامًا لا يضيف. الموضوع الضيق المحكم خير من الواسع الذي لا تبلغ أطرافه.', s: 'كيف تكتب رسالة جامعية، أمبرتو إيكو' },
+  { id: 'c-ishkal', st: 'idea', t: 'الإشكال قلب البحث', x: 'البحث جواب عن سؤال مشكل، لا جمع لمعلومات. إن لم تستطع أن تصوغ إشكالك في سؤال واضح، فكل ما تجمعه بعدُ بلا وجهة.', s: 'أبجديات البحث في العلوم الشرعية، فريد الأنصاري' },
+  { id: 'c-prior', st: 'idea', t: 'ابحث عن سابقيك أولًا', x: 'قبل أن تستقر على موضوعك، ابحث في قواعد الرسائل والمجلات عمّن كتب فيه. وجود دراسة سابقة لا يغلق الباب، لكنه يحدد ما ستضيفه أنت.', s: 'من تجارب الباحثين' },
+  { id: 'c-cards', st: 'lit', t: 'البطاقة قبل الفصل', x: 'اجعل لكل فكرة أو نص بطاقة واحدة تحمل مصدرها كاملًا وموضعها. فإذا جاء وقت الكتابة رتّبت البطاقات ولم تبحث عن نص قرأته ونسيت موضعه.', s: 'كيف تكتب رسالة جامعية، أمبرتو إيكو', go: 'new-juth' },
+  { id: 'c-primary', st: 'lit', t: 'من المصدر لا من الناقل', x: 'انقل القول من كتاب صاحبه ما استطعت، ولا تكتفِ بمن نقله عنه؛ فالنقل بالواسطة يحمل أخطاء الواسطة. وإذا اضطررت فصرّح بأنك نقلت بالواسطة.', s: 'البحث العلمي: حقيقته ومصادره ومادته ومناهجه وكتابته، عبدالعزيز الربيعة' },
+  { id: 'c-readq', st: 'lit', t: 'اقرأ بسؤال', x: 'القراءة بلا سؤال تستنزف الوقت. اكتب قبل كل كتاب ما تريده منه، واقرأ فهرسه ومقدمته أولًا، ثم انتقِ الفصول التي تجيب عن سؤالك.', s: 'من تجارب الباحثين' },
+  { id: 'c-opp', st: 'lit', t: 'اقرأ المخالف بإنصاف', x: 'اعرض قول المخالف من كتبه هو وبأقوى صوره قبل أن تنقده؛ فالنقد الذي يرد على صورة ضعيفة لا يقنع المناقش ولا القارئ.', s: 'من أدب البحث والمناظرة', go: 'ai-fair' },
+  { id: 'c-ms', st: 'method', t: 'النسخة الأم في التحقيق', x: 'في تحقيق النصوص ابدأ بجمع نسخ الكتاب ووصفها، ثم اختر أوثقها أصلًا تقابل عليه الباقي، وأثبت الفروق المؤثرة في الحاشية دون أن تثقل النص بالتافه منها.', s: 'تحقيق النصوص ونشرها، عبدالسلام هارون' },
+  { id: 'c-fit', st: 'method', t: 'المنهج يتبع السؤال', x: 'لا تختر منهجك لأنه مألوف في قسمك، بل لأنه يجيب عن سؤالك. اسأل لكل سؤال فرعي: ما النصوص أو البيانات التي تجيب عنه، وكيف سأعالجها؟', s: 'من تجارب الباحثين' },
+  { id: 'c-plan', st: 'method', t: 'الخطة فرضية لا قيد', x: 'خطة البحث تصورك الأول، وستتغير وأنت تكتب. غيّرها بوعي واذكر لمشرفك سبب التغيير، ولا تتمسك بتقسيم ظهر لك ضعفه.', s: 'من تجارب الباحثين' },
+  { id: 'c-small', st: 'method', t: 'الرسالة سلسلة مهام صغيرة', x: 'الرسالة الكبيرة لا تُكتب دفعة، بل تُفكَّك إلى مهام صغيرة واضحة، تُنجز واحدة بعد أخرى. المهمة التي تُنجز في جلسة واحدة أسهل بدءًا من مهمة غامضة كبيرة.', s: 'Destination Dissertation، Sonja Foss وWilliam Waters' },
+  { id: 'c-silvia', st: 'write', t: 'جدول لا إلهام', x: 'من يكتب كثيرًا لا ينتظر الرغبة، بل يخصص للكتابة وقتًا ثابتًا في جدوله ويحميه كما يحمي موعد محاضرة. أعذار «لا وقت عندي» تذوب حين يصير الوقت مجدولًا.', s: 'How to Write a Lot، Paul Silvia', go: 'mirror' },
+  { id: 'c-bolker', st: 'write', t: 'ربع ساعة كل يوم', x: 'الكتابة القليلة كل يوم تتراكم أكثر من الجلسات الطويلة المتباعدة، وتبقي البحث حيًا في ذهنك. ابدأ بمسودة صفرية لا تحاسب نفسك عليها، ثم حسّنها.', s: 'Writing Your Dissertation in Fifteen Minutes a Day، Joan Bolker' },
+  { id: 'c-becker', st: 'write', t: 'اكتب مبكرًا وراجع كثيرًا', x: 'الكتابة نفسها طريقة تفكير؛ فلا تنتظر أن تكتمل الفكرة في رأسك قبل أن تكتبها. المسودة الأولى للفهم، والمراجعة للقارئ.', s: 'Writing for Social Scientists، Howard Becker' },
+  { id: 'c-claim', st: 'write', t: 'دعوى ودليل ووجه دلالة', x: 'كل فقرة حجاجية تحتاج دعوى واضحة، ودليلًا عليها، وبيان وجه دلالة الدليل على الدعوى، ثم جوابًا عن أقوى اعتراض. وأكثر ما يُنتقد في الرسائل الدعوى بلا دليل أو الدليل بلا وجه دلالة.', s: 'The Craft of Research، Booth وColomb وWilliams' },
+  { id: 'c-reader', st: 'write', t: 'اكتب لقارئ لا لنفسك', x: 'تخيّل قارئًا ذكيًا غير متخصص في مسألتك: هل يفهم لماذا تبدأ بهذا وتنتهي بذاك؟ الانتقال بين الفقرات يحمل منطق بحثك، فلا تتركه للقارئ يستنتجه.', s: 'من تجارب الباحثين' },
+  { id: 'c-cite', st: 'verify', t: 'وثّق ساعة النقل', x: 'اكتب التوثيق كاملًا لحظة النقل لا بعده؛ فأشق ما في آخر الرسالة البحث عن مصدر نص نُقل بلا موضع. وكل نقل بلا توثيق نقطة ضعف أمام المناقش.', s: 'كتابة البحث العلمي: صياغة جديدة، عبدالوهاب أبو سليمان', go: 'guard' },
+  { id: 'c-verify', st: 'verify', t: 'ما لم تره بعينك فلا تنقله', x: 'قابل كل اقتباس بأصله قبل التسليم: اللفظ، والجزء والصفحة، والطبعة. والأداة التي تقترح نصًا أو مرجعًا لا تُغني عن رؤيته في مصدره.', s: 'من تجارب الباحثين', go: 'mihak' },
+  { id: 'c-cold', st: 'verify', t: 'راجع ببرود', x: 'اترك الفصل أيامًا قبل مراجعته، ثم اقرأه كأنك مناقش لا مؤلف. واقرأه بصوت مسموع؛ فالأذن تلتقط الركاكة التي تفوت العين.', s: 'من تجارب الباحثين' },
+  { id: 'c-contrib', st: 'viva', t: 'أين إضافتك؟', x: 'المناقش يسأل أولًا: ما الذي أضافته الرسالة؟ فاكتب إضافتك في نقاط واضحة قبل المناقشة، وميّز ما سبقك إليه غيرك مما انفردت به.', s: 'How to Get a PhD، Estelle Phillips وDerek Pugh', go: 'ai-viva' },
+  { id: 'c-defend', st: 'viva', t: 'المناقشة حوار لا محاكمة', x: 'استقبل الملحوظة بشكر، وافصل بين ما تقبله وما تتمسك به مع دليله. الاعتراف بحدود البحث يرفع قدرك عند اللجنة ولا يضعه.', s: 'من تجارب الباحثين' },
+  { id: 'c-after', st: 'viva', t: 'لا تتركها على الرف', x: 'الرسالة التي لا تُنشر يقل أثرها. استخرج منها بحوثًا محكّمة، وأعد صياغتها كتابًا لقارئ أوسع، وابدأ وهي حاضرة في ذهنك.', s: 'من تجارب الباحثين', go: 'ai-after' },
+  { id: 'c-adab', st: 'adab', t: 'أدب الطالب مع شيخه', x: 'من أدب طالب العلم أن يتخير شيخه، ويوقّره، ويصبر على جفوته، ويحسن السؤال ولا يُكثر في وقت الضيق. ومشرفك اليوم في موضع الشيخ، فأحسن عرض عملك عليه.', s: 'تذكرة السامع والمتكلم، ابن جماعة' },
+  { id: 'c-meet', st: 'adab', t: 'ادخل اللقاء بجدول', x: 'احمل إلى لقاء المشرف ما أنجزت، وما أشكل عليك، وما تريد قراره فيه، في ورقة واحدة. ودوّن ملحوظاته في اللقاء نفسه ثم أرسل له خلاصتها.', s: 'من تجارب الباحثين', go: 'report' },
+  { id: 'c-backup', st: 'adab', t: 'نسختان في مكانين', x: 'كم من رسالة ضاعت بضياع جهاز. احفظ عملك في مكانين مختلفين على الأقل، ودوريًا لا عند الخوف.', s: 'من تجارب الباحثين', go: 'backup' },
+  { id: 'c-diary', st: 'adab', t: 'يوميات البحث', x: 'دوّن كل يوم سطرين: ماذا فعلت، وماذا تعلمت، وما الخطوة التالية. فإذا انقطعت أيامًا عرفت من أين تعود، وإذا كتبت المقدمة وجدت قصة بحثك مكتوبة.', s: 'من تجارب الباحثين' },
+  { id: 'c-intent', st: 'adab', t: 'صحح نيتك', x: 'طلب العلم عبادة إذا صحت فيه النية، وتعبه أجر. وتجديد النية عند الفتور من أعظم ما يعين على الاستمرار.', s: 'حلية طالب العلم، بكر أبو زيد' },
+  { id: 'c-rest', st: 'adab', t: 'الراحة جزء من العمل', x: 'السهر المتصل يُضعف التفكير أكثر مما يزيد الإنتاج. نم كفايتك، واجعل أصعب أعمالك في أنشط ساعاتك.', s: 'من تجارب الباحثين', go: 'mirror' }
+];
+const IDNK = 'masar_idn_day';
+function idnState() { state.idn = state.idn || { spec: '', method: '', kw: [] }; state.lessons = Array.isArray(state.lessons) ? state.lessons : []; return state.idn; }
+function craftForStage() {
+  const p = activeProject(), g = aiStageGuess(p), st = IDN_MAP[g.st] || 'write';
+  return { st, stn: g.stn, L: CRAFT.filter(c => c.st === st), A: CRAFT.filter(c => c.st === 'adab') };
+}
+function craftOfDay() {
+  const { L, A } = craftForStage(), pool = L.concat(A), d = Math.floor(Date.now() / 864e5);
+  return pool[d % pool.length];
+}
+function craftCard(c, big) {
+  const t = c.go && TK.find(x => x.id === c.go);
+  return `<div class="cr-card${big ? ' big' : ''}"><b>${esc(c.t)}</b><p>${esc(c.x)}</p><div class="cr-f"><span class="cr-s">${esc(c.s)}</span>${t ? `<button class="linkbtn" data-act="tkRun" data-id="${t.id}">${esc(t.name)}</button>` : ''}</div></div>`;
+}
+function idnMe() {
+  const p = activeProject(), I = idnState(), name = (state.profile.name || '').trim();
+  if (!p) return `<div class="idn-me"><b>${esc(name || 'الباحث')}</b><span class="xs muted">أنشئ مشروعك لتظهر هنا خلاصة رحلتك.</span></div>`;
+  const c = calc(p), cur = currentStage(p.stages || []), days = new Set((p.log || []).filter(e => (+e.written || 0) + (+e.read || 0) > 0).map(e => e.date)).size;
+  const mir = mirrorOf ? mirrorOf(p) : null, best = mir && mir.best ? mir.best.l : '';
+  const stat = (n, l) => `<div class="idn-s"><b>${n}</b><span>${l}</span></div>`;
+  return `<div class="idn-me"><div class="idn-h"><b>${esc(name || 'الباحث')}</b>${I.spec ? `<span>${esc(I.spec)}</span>` : ''}</div>
+    <div class="idn-t">${esc(p.title || '')}</div>
+    <div class="idn-ss">${stat(ar(c.written), 'صفحة كتبتها')}${stat(ar(days), 'يوم عمل')}${stat(ar((p.juthadat || []).length), 'جذاذة')}${stat(ar(c.donePct) + '٪', 'من الرسالة')}</div>
+    <div class="idn-l">${cur ? `<div><span>مرحلتك</span><b>${esc(cur.name)}</b></div>` : ''}${I.method ? `<div><span>منهجك</span><b>${esc(I.method)}</b></div>` : ''}${best ? `<div><span>تكتب في أحسن أحوالك</span><b>${esc(best)}</b></div>` : ''}${I.kw.length ? `<div><span>اهتماماتك</span><b>${esc(I.kw.join('، '))}</b></div>` : ''}</div>
+    <button class="linkbtn" data-act="idnEdit">${ic('edit', 'sm')} ${I.spec || I.kw.length ? 'عدّل تعريفك' : 'عرّف بنفسك باحثًا'}</button></div>`;
+}
+function idnBody() {
+  const S = craftForStage(), day = craftOfDay(), stL = (IDN_ST.find(x => x[0] === S.st) || IDN_ST[3])[1];
+  const lessons = state.lessons || [];
+  return `${idnMe()}
+    <div class="idn-sec"><div class="idn-st">خلاصة الصنعة لمرحلتك: ${esc(stL)}</div>${craftCard(day, true)}
+      <div class="cr-list">${S.L.filter(c => c.id !== day.id).map(c => craftCard(c)).join('')}</div>
+      <details class="idn-all"><summary>كل الخلاصة (${ar(CRAFT.length)} بطاقة)</summary>${IDN_ST.map(([k, l]) => `<div class="idn-g"><div class="idn-gt">${esc(l)}</div>${CRAFT.filter(c => c.st === k).map(c => craftCard(c)).join('')}</div>`).join('')}</details></div>
+    <div class="idn-sec"><div class="idn-st">دفتر خبرتي</div><p class="xs muted">ما تتعلمه في رحلتك، بعبارتك. يبقى على جهازك، وتنسخه لمن بعدك إن شئت.</p>
+      ${lessons.length ? `<div class="idn-ls">${lessons.slice().reverse().map(l => `<button type="button" class="idn-lsn" data-act="lsnEdit" data-id="${l.id}"><span dir="auto">${esc(l.x)}</span><small>${esc(fmtShort(l.d))}</small></button>`).join('')}</div>` : ''}
+      <div class="row"><button class="btn soft sm" data-act="lsnEdit">${ic('plus', 'sm')} درس تعلمته</button>${lessons.length ? `<button class="btn ghost sm" data-act="lsnCopy">${ic('copy', 'sm')} انسخ دفتري</button>` : ''}</div></div>`;
+}
+Object.assign(A, {
+  idnOpen() { const ov = openSheet('هويتي البحثية', `<div id="idnBody">${idnBody()}</div>`, ''); ov.classList.add('idnov'); },
+  idnEdit() {
+    const I = idnState();
+    const ov = openSheet('عرّف بنفسك باحثًا', `<div class="field"><label for="inSpec">تخصصك الدقيق</label><input class="input" id="inSpec" value="${esc(I.spec)}" placeholder="مثل: العقيدة والمذاهب المعاصرة" /></div>
+      <div class="field"><label for="inMeth">منهجك في هذا البحث</label><input class="input" id="inMeth" value="${esc(I.method)}" placeholder="مثل: الاستقرائي التحليلي" /></div>
+      <div class="field"><label for="inKw">اهتماماتك البحثية</label><input class="input" id="inKw" value="${esc(I.kw.join('، '))}" placeholder="كلمات تفصل بينها فاصلة" /><div class="hint">تبقى على جهازك.</div></div>`, `<button class="btn primary" data-ok>احفظ</button>`);
+    $('[data-ok]', ov).onclick = () => { I.spec = val('inSpec').slice(0, 120); I.method = val('inMeth').slice(0, 120); I.kw = val('inKw').split(/[،,؛;\n]+/).map(x => x.trim()).filter(Boolean).slice(0, 12).map(x => x.slice(0, 60)); save(); closeSheet(); const b = $('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُفظ تعريفك'); };
+  },
+  lsnEdit(d) {
+    idnState(); const old = d && d.id ? state.lessons.find(l => l.id === d.id) : null;
+    const ov = openSheet(old ? 'درس من دفترك' : 'درس تعلمته', `<div class="field"><label for="lsnX">ماذا تعلمت؟</label><textarea class="input" id="lsnX" rows="4" dir="auto" placeholder="مثل: أرسل للمشرف المبحث قبل اللقاء بثلاثة أيام">${esc(old ? old.x : '')}</textarea></div>`,
+      `<button class="btn primary" data-ok>احفظ</button>${old ? `<button class="btn soft danger" data-del>${ic('trash', 'sm')} احذف</button>` : ''}`);
+    $('[data-ok]', ov).onclick = () => { const x = $('#lsnX', ov).value.trim().slice(0, 600); if (!x) { toast('اكتب الدرس أولًا'); return; } if (old) old.x = x; else state.lessons.push({ id: uid('l'), d: today(), x }); save(); closeSheet(); const b = $('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُفظ في دفترك'); };
+    const del = $('[data-del]', ov); if (del) del.onclick = async () => { closeSheet(); if (!(await confirmBox('حذف الدرس', 'يُحذف هذا الدرس من دفترك.', 'احذف', true))) return; state.lessons = state.lessons.filter(l => l.id !== old.id); save(); const b = $('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُذف الدرس'); };
+  },
+  lsnCopy() { const L = state.lessons || []; copyText(['دفتر خبرتي في البحث' + (state.profile.name ? ' — ' + state.profile.name : ''), ...L.map((l, i) => `${ar(i + 1)}. ${l.x}`)].join('\n'), 'نُسخ دفترك'); }
+});
 
 /* ===================== سجل الاستعانة بالذكاء الاصطناعي وبيان الإفصاح ===================== */
 /* السجل في مشروع الباحث على جهازه، ولا يخرج منه إلا بفعل صريح: نسخ البيان أو تصديره، أو إرفاق موجزه بتقرير المشرف */
@@ -9462,6 +9606,7 @@ function mrjTableBlob() {
 
 Object.assign(A, {
   tkOpen() {
+    tkOpened();
     const ov = openSheet('أدوات الباحث', `<p class="small tk-lead">كل أدوات مَسار في حقيبة واحدة: اختر الأداة فتعمل مباشرة.</p><div class="tk-search">${ic('search', 'sm')}<input class="input" type="search" id="tkQ" data-input="tkQ" placeholder="ابحث عن أداة: فحص، Word، تقرير…" autocomplete="off"></div><div id="tkBody">${tkBody('')}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
     ov.classList.add('tkov');
   },
@@ -11138,6 +11283,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
       ['book', 'صورة المطبوع', 'في نتيجة التحقق زر «صورة المطبوع»: صورة الصفحة من مصوّرة الطبعة نفسها في أرشيف الإنترنت، حيث رُبطت.'],
       ['notes', 'الحديث والعقيدة والمصطلحات', 'في «أدوات خزانة المعارف»: مواضع الحديث وأحكام المحدثين كما هي منسوبة إليهم، وأبواب المسألة العقدية بحسب المذاهب، وتعريف المصطلح والدراسات السابقة فيه.'],
     ] : [
+      ['finger', 'هويتي البحثية', 'أيقونة البصمة بجوار الحقيبة: من أنت باحثًا، وخلاصة الصنعة من كتب البحث العلمي وتجارب الباحثين بحسب مرحلتك، ودفتر خبرتك.'],
       ['notes', 'سجل الاستعانة بالذكاء الاصطناعي', 'وثّق كل استعانة: ماذا طلبت وقبلت ورددت ولماذا، ومنه بيان إفصاح جاهز بصيغ الجامعة والمجلة، بالعربية والإنجليزية، تنسخه أو تصدّره إلى Word وPDF.'],
       ['spark', 'مكتبة الأوامر', 'قوالب مصنفة بمراحل البحث وأنواع الاستعانة، لكل قالب غرضه وما تتحقق منه بعده، وتبدأ بقوالب مرحلتك. في حقيبة الأدوات ← المساعد الذكي.'],
       ['compass', 'مَسار يراعي حالك', 'بعد الانقطاع يستقبلك بخطوة صغيرة، وبعد ملاحظات المشرف يقسّمها ثلاث خطوات ويمهلك يومًا، ولا يقطع جلسة التركيز باحتفال. وتحت كل رسالة من هذا النوع «لماذا أرى هذا؟»، ومنها تُوقفها.'],
