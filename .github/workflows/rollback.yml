@@ -37,6 +37,10 @@ jobs:
             exit 1
           fi
           git fetch --force --no-tags origin "refs/tags/$TAG:refs/tags/$TAG" 2>/dev/null || true
+          # يقبل معرّف commit (٧–٤٠ حرفًا ست عشريًا) لإصدارات ما قبل الوسوم: يُنشأ له وسم محلي بالاسم نفسه
+          if ! git rev-parse -q --verify "refs/tags/$TAG^{commit}" >/dev/null && [[ "$TAG" =~ ^[0-9a-f]{7,40}$ ]] && git rev-parse -q --verify "$TAG^{commit}" >/dev/null; then
+            git tag "$TAG" "$TAG^{commit}"
+          fi
           if ! git rev-parse -q --verify "refs/tags/$TAG^{commit}" >/dev/null; then
             echo "::error::الوسم $TAG غير موجود في المستودع. الوسوم المتاحة:"
             git tag --list --sort=-v:refname | sed -n '1,30p'
