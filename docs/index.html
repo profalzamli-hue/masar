@@ -1778,6 +1778,8 @@ html[dir=ltr] .msg-b.out{align-self:flex-end}html[dir=ltr] .msg-b.in{align-self:
 .bp-qa{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}.bp-q{font-weight:700;margin-bottom:8px;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--forest-soft);display:inline-block;max-width:100%}
 .bp-ans{font-size:14.5px;line-height:1.95;background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:6px}
 .bp-src-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--border);background:var(--paper);font-size:13.5px;line-height:1.7;margin-bottom:6px}.bp-src-row span{flex:1;min-width:0}.bp-src-row .i{color:var(--forest);flex:none}
+.wd-opt{display:flex;flex-direction:column;gap:10px}.wd-o{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}.wd-o .i{color:var(--forest);flex:none}.wd-o span{flex:1;min-width:0}.wd-o b{display:block}.wd-o small{color:var(--muted);font-size:12.5px;line-height:1.6}
+.wd-steps{margin:0 0 12px;padding-inline-start:20px}.wd-steps li{margin-bottom:6px;line-height:1.8;font-size:14px}
 .wd-chip{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0;padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;text-align:start}.wd-chip span{flex:1;min-width:0}.wd-chip b{color:var(--forest)}.wd-chip .i{color:var(--forest)}
 .wd-sum b{display:block;font-family:'Amiri',serif;font-size:30px;color:var(--forest)}.wd-sum span{font-size:14px;line-height:1.8}
 .idn-me{border:1px solid var(--border);border-radius:18px;padding:14px;background:linear-gradient(160deg,rgba(31,78,61,.06),rgba(185,154,97,.08));margin-bottom:14px}
@@ -1887,7 +1889,7 @@ html[dir=ltr] .msg-b.out{align-self:flex-end}html[dir=ltr] .msg-b.in{align-self:
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.18.0';
+const APP_VERSION = '6.18.1';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -9100,7 +9102,7 @@ const TK = [
   { id: 'guide', cat: 'plan', r: 'rs', icon: 'help', name: 'دليل الاستخدام', desc: 'شرح أقسام مَسار وأدواته خطوة خطوة، بالصور', when: 'حين تريد أن تعرف ما تصنعه أداة أو أين تجدها', go: () => { try { localStorage.setItem('masar_guide_seen', '1'); } catch (e) {} location.href = 'guide.html'; } },
   { id: 'news', cat: 'sources', r: 'r', icon: 'news', nu: 1, name: 'المستجدات في موضوعك', desc: 'الجديد في موضوعك من القواعد العلمية المفتوحة والمجلات التي تتابعها، وكتب من خزانة المعارف', when: 'كل أسبوع، وقبل كتابة الدراسات السابقة', go: () => A.nwOpen() },
   { id: 'idn', cat: 'plan', r: 'r', icon: 'finger', nu: 1, name: 'بصمتي البحثية', desc: 'يعرفك مَسار من عملك: نمطك وما يقوّيك والعقبة الظاهرة في سجلك، ومستشار يجيبك عن عقبتك بحسب حالك', when: 'حين تشعر أن شيئًا يعيقك، أو كل أسبوع لترى نفسك', go: () => A.idnOpen() },
-  { id: 'wdoc', cat: 'plan', r: 'r', icon: 'word', nu: 1, need: 'p', name: 'ملف رسالتي في Word', desc: 'اربط ملف رسالتك، فيضيف مَسار إلى يومك ما زاد فيه دون أن تسجّله بيدك، ولا يُعدّل ملفك', when: 'إذا كنت تكتب رسالتك في Word', go: () => A.wdSync() },
+  { id: 'wdoc', cat: 'plan', r: 'r', icon: 'word', nu: 1, need: 'p', name: 'ملف رسالتي في Word', desc: 'اربط ملف رسالتك، فيضيف مَسار إلى يومك ما زاد فيه دون أن تسجّله بيدك، ولا يُعدّل ملفك', when: 'إذا كنت تكتب رسالتك في Word', go: () => (activeProject() && activeProject().wdoc && !wdPeer() ? A.wdSync() : A.wdLinkOpen()) },
   { id: 'ai-log', cat: 'ai', r: 'r', icon: 'notes', nu: 1, name: 'سجل الاستعانة بالذكاء الاصطناعي', desc: 'وثّق كل استعانة: ماذا طلبت وقبلت ورددت ولماذا، ومنه بيان إفصاح جاهز بصيغ الجامعة والمجلة', when: 'بعد كل استعانة بأداة ذكاء، وعند إعداد صفحة الإفصاح', need: 'p', go: () => A.ailOpen() },
   { id: 'prl', cat: 'ai', r: 'rs', icon: 'spark', nu: 1, name: 'مكتبة الأوامر', desc: 'قوالب أوامر مصنفة بمراحل البحث وأنواع الاستعانة، لكل قالب غرضه وما تتحقق منه بعده', when: 'حين تستعين بأداة ذكاء وتريد أمرًا محكمًا يبقي الحكم لك', go: () => A.prlOpen() },
   { id: "ai-eval", cat: "ai", r: 'r', icon: "spark", name: "تقييم المبحث", desc: "تقييم بسبعة معايير لكل معيار درجة وشاهد وتوجيه، مع فحص سريع محلي", when: "بعد إتمام مبحث وقبل عرضه على مشرفك", need: "p", go: () => { A.aiMode({m:'eval'}); closeAllSheets(); A.tab({tab:'ai'}); } },
@@ -9200,17 +9202,21 @@ async function msgSendTo(peer, obj) {
   const I = await msgId(), body = Object.assign({ at: Date.now() }, obj), p = await msgSeal(peer.pk, body, !!obj.hello);
   if (p.length > 45000) throw new Error('big');
   await msgPost({ op: 'send', box: peer.id, from: I.box, tok: I.tok, p });
-  if (obj.t !== 'hello' && obj.t !== 'accept' && obj.t !== 'bye') msgAdd(peer.id, { id: uid('m'), dir: 'out', at: body.at, t: obj.t, b: obj.b, rd: true });
+  if (!['hello', 'accept', 'bye', 'wack', 'wbye'].includes(obj.t)) msgAdd(peer.id, { id: uid('m'), dir: 'out', at: body.at, t: obj.t, b: obj.b, rd: true });
 }
 let MSGBUSY = false;
 async function msgPull() {
-  if (MSGBUSY || !msgOn() || PREVIEW || !HQ.url) return 0;
+  if (MSGBUSY || !(msgOn() || wdLive()) || PREVIEW || !HQ.url) return 0;
   MSGBUSY = true; let n = 0;
   try {
     const I = await msgId(), r = await msgPost({ op: 'pull', box: I.box, tok: I.tok });
     const peers = msgPeers();
     for (const m of r.m || []) {
       let e; try { e = JSON.parse(m.p); } catch (x) { continue; }
+      /* لوحة مَسار في Word: صندوقها منفصل عن المراسلة، ولا يدخل في سجل الرسائل */
+      const WP = wdPeer();
+      if (WP && e.f === WP.id) { let o; try { o = await msgOpen(WP.pk, e); } catch (x) { continue; } await wdOnMsg(WP, o); continue; }
+      if (!WP && e.k && wdInv()) { let o; try { o = await msgOpen(e.k, e); } catch (x) { o = null; } if (o && o.t === 'whello' && o.code === wdInv().code) { await wdOnHello(e, o); continue; } }
       let peer = peers.find(x => x.id === e.f);
       if (!peer && e.k) {   /* طلب ربط جديد: يُقبل فقط إن حمل رمز دعوة قائمة صدرت من هذا الجهاز */
         let o; try { o = await msgOpen(e.k, e); } catch (x) { continue; }
@@ -9236,7 +9242,7 @@ function msgBtnHtml() { if (!msgOn()) return ''; const n = msgUnread(); return `
 let MSGT = null;
 function msgStart() {
   if (MSGT || PREVIEW) return;
-  const tick = () => { if (document.visibilityState === 'visible' && msgOn()) msgPull(); };
+  const tick = () => { if (document.visibilityState === 'visible' && (msgOn() || wdLive())) msgPull(); };
   setTimeout(tick, 2500); MSGT = setInterval(tick, 90000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); });
 }
@@ -9773,7 +9779,7 @@ function bpBody() {
       <div class="xs muted" style="margin-top:8px">${ai.provider && ai.key ? `يُرسل سؤالك وملخص بصمتك من جهازك إلى ${aiProviders[ai.provider]} بمفتاحك، بلا عنوان رسالتك ولا شيء من نصها. <details class="bp-send"><summary>ما الذي يُرسل؟</summary><pre dir="auto">${esc(bpSummary(p, F, hits))}</pre></details>` : `يجيبك مَسار الآن من مكتبة العقبات على جهازك. وإن ربطت مفتاحك في «المشرف المساعد» أجابك مستشار يعرف حالك. <button class="linkbtn" data-act="aiSetup">اربط مفتاحك</button>`}</div>
       <div id="bpOut">${qa.map(x => bpQaHtml(x)).join('')}</div></div>
     <div class="bp-sec"><div class="bp-h">من أين يعرفك مَسار</div>
-      <div class="bp-src-row">${ic('word', 'sm')}<span>${wd ? `ملف رسالتك «${esc(wd.name)}»: ${cw(wd.pages, W.page)}${wd.est ? ' تقديرًا' : ''}، آخر تحديث ${esc(fmtShort(wd.d))}` : 'اربط ملف رسالتك في Word، فيعرف مَسار ما تكتبه دون أن تسجّله بيدك'}</span><button class="btn soft sm" data-act="wdSync">${wd ? 'حدّث' : 'اربط'}</button></div>${wd ? '<button class="linkbtn xs" data-act="wdUnlink">فك ربط الملف</button>' : ''}
+      <div class="bp-src-row">${ic('word', 'sm')}<span>${wd ? `ملف رسالتك «${esc(wd.name)}»: ${cw(wd.pages, W.page)}${wd.est ? ' تقديرًا' : ''}، آخر تحديث ${esc(fmtShort(wd.d))}${wdPeer() ? '، من لوحة Word' : ''}` : wdPeer() ? 'لوحة مَسار في Word متصلة، وتنتظر أول ما تكتب' : 'اربط رسالتك في Word، فيعرف مَسار ما تكتبه دون أن تسجّله بيدك'}</span><button class="btn soft sm" data-act="${wd && !wdPeer() ? 'wdSync' : 'wdLinkOpen'}">${wd && !wdPeer() ? 'حدّث' : wdPeer() ? 'اللوحة' : 'اربط'}</button></div>${wd ? '<button class="linkbtn xs" data-act="wdUnlink">فك ربط الملف</button>' : ''}
       <div class="xs muted">ويقرأ أيضًا ما تسجله من أيام وصفحات وجلسات، وجذاذاتك وفحصها، وملاحظات مشرفك. يُحسب كله على جهازك وحده.</div></div>
     <details class="bp-sec bp-lsn"><summary>دفتر خبرتي${(state.lessons || []).length ? ` (${ar(state.lessons.length)})` : ''}</summary><p class="xs muted">ما تتعلمه في رحلتك، بعبارتك. يبقى على جهازك، وتنسخه لمن بعدك إن شئت.</p>
       ${(state.lessons || []).length ? `<div class="idn-ls">${state.lessons.slice().reverse().map(l => `<button type="button" class="idn-lsn" data-act="lsnEdit" data-id="${l.id}"><span dir="auto">${esc(l.x)}</span><small>${esc(fmtShort(l.d))}</small></button>`).join('')}</div>` : ''}
@@ -9838,7 +9844,7 @@ Object.assign(A, {
 const WD_WPP = 250;
 function wdNorm(w) {
   if (!w || typeof w !== 'object' || !w.name) return null;
-  return { name: String(w.name).slice(0, 160), pages: Math.max(0, num(w.pages)), words: Math.max(0, num(w.words)), est: !!w.est, d: validIso(w.d) ? w.d : today(), at: num(w.at), mod: num(w.mod), wpp: clamp(num(w.wpp) || 0, 0, 900),
+  return { via: w.via === 'addin' ? 'addin' : '', name: String(w.name).slice(0, 160), pages: Math.max(0, num(w.pages)), words: Math.max(0, num(w.words)), est: !!w.est, d: validIso(w.d) ? w.d : today(), at: num(w.at), mod: num(w.mod), wpp: clamp(num(w.wpp) || 0, 0, 900),
     heads: Array.isArray(w.heads) ? w.heads.slice(0, 80).map(h => ({ t: String(h.t || '').slice(0, 140), w: num(h.w) })) : [], hist: Array.isArray(w.hist) ? w.hist.slice(-120).map(h => ({ d: validIso(h.d) ? h.d : today(), p: num(h.p), w: num(h.w) })) : [] };
 }
 async function wdRead(file) {
@@ -9910,7 +9916,7 @@ async function wdAuto() {
   } catch (e) {}
 }
 function wdChip(p) {
-  if (!p || !p.wdoc || PREVIEW) return '';
+  if (!p || !p.wdoc || PREVIEW || wdPeer()) return '';
   const age = dnum(today()) - dnum(p.wdoc.d);
   if (!WDH.need && age < 2) return '';
   return `<button type="button" class="wd-chip" data-act="wdSync">${ic('word', 'sm')}<span>ملف رسالتك: آخر تحديث ${age === 0 ? 'اليوم' : age === 1 ? 'أمس' : 'قبل ' + cw(age, W.day)}</span><b>حدّثه</b></button>`;
@@ -9940,6 +9946,62 @@ Object.assign(A, {
     $('[data-ok]', ov).onclick = () => { const n = Math.round(num(val('wdPg'))); if (n < 1) return toast('اكتب عدد الصفحات'); p.wdoc.wpp = clamp(Math.round(p.wdoc.words / n), 50, 900); p.wdoc.pages = n; p.wdoc.est = true; if (p.wdoc.hist.length) p.wdoc.hist[p.wdoc.hist.length - 1].p = n; save(); closeAllSheets(); toast(`صار التقدير نحو ${ar(p.wdoc.wpp)} كلمة في الصفحة`); bpRefresh(); };
   },
   async wdUnlink() { const p = activeProject(); if (!p || !p.wdoc) return; if (!(await confirmBox('فك ربط الملف', 'يبقى ما سُجّل من ملفك في أيامك، ويتوقف التحديث منه.', 'فك الربط', true))) return; p.wdoc = null; try { await IDB.del('wdh:' + p.id); } catch (e) {} WDH.handle = null; save(); render(); bpRefresh(); }
+});
+
+/* ===================== لوحة مَسار في Word: الربط والاستقبال ===================== */
+/* تربط الباحث بلوحته في Word برمز ينسخه مرة. وتصل منها أعداد الكلمات والصفحات وعناوين الفصول مشفّرة، فتُطبَّق كما يُطبَّق تحديث الملف */
+const WDK = { peer: 'masar_wd_peer', inv: 'masar_wd_inv' };
+const wdPeer = () => msgLS(WDK.peer, null);
+const wdInv = () => { const v = msgLS(WDK.inv, null); return v && Date.now() - v.at < 14 * 864e5 ? v : null; };
+const wdLive = () => !!(wdPeer() || wdInv());
+async function wdOnHello(e, o) {
+  const inv = wdInv(); if (!inv) return;
+  msgSet(WDK.peer, { id: e.f, pk: e.k, pid: inv.pid, at: Date.now(), last: 0 }); try { localStorage.removeItem(WDK.inv); } catch (x) {}
+  toast('اتصلت لوحة مَسار في Word بتطبيقك'); const b = $last('#wdPairBody'); if (b) b.innerHTML = wdPairBody();
+}
+async function wdOnMsg(WP, o) {
+  if (o.t === 'wbye') { try { localStorage.removeItem(WDK.peer); } catch (x) {} bpRefresh(); return; }
+  if (o.t !== 'wstat') return;
+  const p = state.projects.find(x => x.id === WP.pid) || activeProject(); if (!p) return;
+  const H = Array.isArray(o.heads) ? o.heads.slice(0, 80).map(h => ({ t: String(h && h.t || '').slice(0, 140), w: Math.max(0, num(h && h.w)) })).filter(h => h.t) : [];
+  const info = { name: String(o.name || 'رسالتي').slice(0, 160), words: Math.max(0, num(o.words)), pages: Math.max(0, num(o.pg)), heads: H, mod: num(o.at) || Date.now() };
+  if (info.pages && info.words && (info.words / info.pages < 60 || info.words / info.pages > 800)) info.pages = 0;
+  wdApply(p, info, true); if (p.wdoc) { p.wdoc.via = 'addin'; save(); }
+  WP.last = Date.now(); msgSet(WDK.peer, WP);
+  try { const c = calc(p); await msgSendTo({ id: WP.id, pk: WP.pk }, { t: 'wack', tw: c.tw, q: c.quotaW, d: today() }); } catch (x) {}
+}
+function wdPairBody() {
+  const WP = wdPeer();
+  if (WP) return `<div class="bp-ok">${ic('check', 'sm')}<span>لوحة مَسار في Word متصلة${WP.last ? `، وآخر ما وصل منها ${esc(fmtShort(new Date(WP.last).toISOString().slice(0, 10)))}` : '، وتنتظر أول ما تكتب'}.</span></div><p class="small muted">كلما كتبت في ملفك وهو مفتوح في Word، وصل إلى مَسار ما زاد فيه، فأضافه إلى يومك. ويصل لوحتك ورد يومك.</p><button class="btn soft" data-act="wdPaneUnlink">فك ربط لوحة Word</button>`;
+  const inv = wdInv();
+  return `<ol class="wd-steps"><li>أضف «مَسار» إلى Word مرة واحدة، كما في <a href="guide.html#wordaddin">دليل الاستخدام</a>.</li><li>افتح ملف رسالتك، والمس زر «مَسار» في «الصفحة الرئيسية».</li><li>انسخ هذا الرمز، والصقه في لوحة مَسار هناك.</li></ol>
+    ${inv ? `<textarea class="input" readonly rows="3" dir="ltr" id="wdCode" aria-label="رمز الربط">${esc(inv.txt)}</textarea><div class="row" style="margin-top:8px"><button class="btn primary" data-act="wdCopy">${ic('copy', 'sm')} انسخ الرمز</button></div><p class="xs muted">صالح أربعة عشر يومًا، ولمرة واحدة. ومتى لصقته في Word اتصلت اللوحة حين تفتح مَسار.</p>` : `<button class="btn primary" data-act="wdNewCode">أنشئ رمز الربط</button>`}
+    <p class="xs muted" style="margin-top:10px">تعمل اللوحة في Word على الكمبيوتر (ويندوز وماك) وفي Word للويب. وترسل أعداد كلماتك وصفحاتك وعناوين فصولك وحدها، مشفّرة من جهاز إلى جهاز، ولا يُرسل شيء من نص رسالتك، ولا يُعدَّل ملفك.</p>`;
+}
+Object.assign(A, {
+  wdLinkOpen() {
+    const p = activeProject(); if (!p) return toast('أنشئ مشروعك أولًا');
+    openSheet('اربط رسالتك في Word', `<div class="wd-opt"><button type="button" class="wd-o" data-act="wdPaneOpen">${ic('word')}<span><b>لوحة مَسار داخل Word</b><small>يصل ما تكتبه أولًا بأول وأنت تكتب. على الكمبيوتر وفي Word للويب.</small></span>${ic('chev', 'sm')}</button>
+      <button type="button" class="wd-o" data-act="wdFileGo">${ic('upload')}<span><b>اختر ملف رسالتك</b><small>تحدّثه حين تشاء، ويعمل على الجوال أيضًا.</small></span>${ic('chev', 'sm')}</button></div>`, `<button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+  },
+  wdFileGo() { closeAllSheets(); A.wdSync(); },
+  wdPaneOpen() { closeAllSheets(); openSheet('لوحة مَسار في Word', `<div id="wdPairBody">${wdPairBody()}</div>`, `<button class="btn soft" data-act="closeSheet">تم</button>`); },
+  async wdNewCode() {
+    const p = activeProject(); if (!p) return;
+    try {
+      const I = await msgId(), code = rnd64(12);
+      const txt = 'MSRW1.' + u8b64(new TextEncoder().encode(JSON.stringify({ b: I.box, k: I.pub, c: code })));
+      msgSet(WDK.inv, { code, pid: p.id, at: Date.now(), txt }); msgStart();
+      const b = $last('#wdPairBody'); if (b) b.innerHTML = wdPairBody();
+    } catch (e) { toast('تعذّر إنشاء الرمز. تحقق من الاتصال'); }
+  },
+  wdCopy() { const v = wdInv(); if (v) copyText(v.txt, 'نُسخ رمز الربط'); },
+  async wdPaneUnlink() {
+    const WP = wdPeer(); if (!WP) return;
+    if (!(await confirmBox('فك ربط لوحة Word', 'يتوقف وصول ما تكتبه في Word، ويبقى ما سُجّل في أيامك.', 'فك الربط', true))) return;
+    try { await msgSendTo({ id: WP.id, pk: WP.pk }, { t: 'wbye' }); } catch (e) {}
+    try { localStorage.removeItem(WDK.peer); } catch (e) {} closeAllSheets(); bpRefresh(); toast('فُكّ ربط لوحة Word');
+  }
 });
 
 /* ===================== سجل الاستعانة بالذكاء الاصطناعي وبيان الإفصاح ===================== */
@@ -11975,7 +12037,7 @@ window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; })
 render();
 i18nStart();
 try { nwAuto(); } catch (e) {}
-try { if (msgOn()) msgStart(); } catch (e) {} try { wdAuto(); } catch (e) {}
+try { if (msgOn() || wdLive()) msgStart(); } catch (e) {} try { wdAuto(); } catch (e) {}
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (WDH.last || 0) > 60e3) { WDH.last = Date.now(); wdAuto().then(() => { if (WDH.need && state.ui.tab === 'today') render(); }).catch(() => {}); } });
 /* في العربية تشبه النقطة الوسطى «·» الصفرَ العربي «٠» بجوار الأرقام، فتُعرض فاصلًا عموديًا رفيعًا (للعرض فقط) */
 (function sepFix() {

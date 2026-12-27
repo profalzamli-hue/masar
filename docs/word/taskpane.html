@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مَسار في Word</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+@font-face{font-family:'Plex';src:url('../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Plex';src:url('../fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'Amiri';src:url('../fonts/amiri-arabic-700-normal.woff2') format('woff2');font-weight:700}
+:root{--g:#194B3C;--gd:#123A2E;--gold:#B99B60;--gold2:#D4BC85;--ink:#1C2420;--ink2:#4A534D;--line:#E8E2D4;--bg:#FAF8F4;--paper:#fff;--soft:#F2EFE8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 'Plex',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+main{padding:16px 14px 28px;max-width:520px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}.brand img{width:34px;height:34px;border-radius:9px}.brand b{font-family:'Amiri',serif;font-size:24px;color:var(--g);line-height:1}
+.hero{border-radius:18px;padding:16px;background:radial-gradient(120% 90% at 100% 0%,#24604C 0%,#16392E 75%);color:#F3EBD9}
+.hero small{color:rgba(243,235,217,.7);font-size:12.5px}.hero .n{font-family:'Amiri',serif;font-size:40px;line-height:1.2;color:#fff}.hero p{margin:2px 0 0;font-size:13.5px;color:rgba(243,235,217,.86)}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;border-top:1px solid rgba(243,235,217,.15);padding-top:12px}.row3 b{display:block;font-size:18px;color:#fff}.row3 span{font-size:11.5px;color:rgba(243,235,217,.7)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+h2{font-size:15px;margin:0 0 6px;color:var(--g)}
+p{margin:0 0 8px}.mut{color:var(--ink2);font-size:13px}.xs{font-size:12px;color:var(--ink2)}
+textarea{width:100%;min-height:86px;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.6 ui-monospace,monospace;direction:ltr;background:#fff;color:var(--ink);resize:vertical}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;min-height:44px;border:0;border-radius:999px;background:var(--g);color:#fff;font-weight:700;margin-top:10px}.btn[disabled]{opacity:.6}
+.lnk{background:none;border:0;color:var(--g);text-decoration:underline;padding:0;font-size:13px}
+ol{margin:4px 0 8px;padding-inline-start:20px}li{margin-bottom:4px;font-size:13.5px}
+.hd{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.hd:last-child{border-bottom:0}.hd span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hd b{color:var(--g);flex:none}
+.ward{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(170deg,#FCF8EE,#F6EEDC);border:1px solid rgba(185,155,96,.45);font-size:13.5px}
+.bar{height:6px;border-radius:9px;background:rgba(25,75,60,.12);overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--g);border-radius:9px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:10px}.chk input{margin-top:6px;accent-color:var(--g)}
+.err{color:#9B3A22;font-size:13px;margin-top:8px}
+.ok{color:var(--g);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<main id="app"><div class="brand"><img src="icon-64.png" alt=""><b>مَسار</b></div><p class="mut">يُحمّل…</p></main>
+<script>
+/* لوحة مَسار في Word.
+   تقرأ المستند على هذا الجهاز وحده (كلماته، وعدد صفحاته حيث يتيحه Word، وعناوين فصوله)، ولا تقرأ نصه لغير العدّ، ولا تعدّله أبدًا.
+   وترسل الأعداد والعناوين وحدها إلى تطبيق مَسار عند الباحث، مشفّرة من جهاز إلى جهاز (ECDH P-256 + AES-GCM) عبر صندوق بريد خادم مَسار،
+   فلا يقرؤها الخادم، ويحذفها حين تصل. */
+const HQ = 'https://script.google.com/macros/s/AKfycbwycj4ML58KEfw4fqNAdoU1goB58hRMu3SbavR4TceI8Uk_vYf3hZ4VkCZ3lpIcHNgI-Q/exec';
+const K = { id: 'masarw_id', peer: 'masarw_peer', day: 'masarw_day', last: 'masarw_last', ack: 'masarw_ack', n: 'masarw_n' };
+const LS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+const SET = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const AR = n => String(Math.round(n)).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const u8b64 = u => { let s = ''; u.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64u8 = s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const rnd = n => u8b64(crypto.getRandomValues(new Uint8Array(n)));
+const WPP = 250;
+/* العدد والمعدود: ١ صفحة، ٢ صفحتان، ٣–١٠ صفحات، ١١ فأكثر صفحة */
+const pl = (n, one, two, few, many) => { n = Math.round(n); return n === 1 ? one : n === 2 ? two : AR(n) + ' ' + (n % 100 >= 3 && n % 100 <= 10 ? few : many); };
+const S = { stat: null, busy: false, err: '', msg: '', office: false, desktopPages: false };
+
+async function post(o) {
+  const r = await fetch(HQ, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ t: 'msg' }, o)) }).then(x => x.json());
+  if (!r || !r.ok) throw new Error((r && r.err) || 'msg'); return r;
+}
+let ID = null;
+async function me() {
+  if (ID) return ID;
+  let I = LS(K.id, null);
+  if (!I || !I.box) {
+    const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+    I = { box: rnd(16), tok: rnd(32), priv: await crypto.subtle.exportKey('jwk', kp.privateKey), pub: u8b64(new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey))), reg: false };
+    SET(K.id, I);
+  }
+  if (!I.reg) { await post({ op: 'reg', box: I.box, tok: I.tok }); I.reg = true; SET(K.id, I); }
+  I.key = await crypto.subtle.importKey('jwk', I.priv, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveKey']);
+  ID = I; return I;
+}
+let PK = null;
+async function peerKey(pk) {
+  if (PK && PK.pk === pk) return PK.k;
+  const I = await me(), pub = await crypto.subtle.importKey('raw', b64u8(pk), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const k = await crypto.subtle.deriveKey({ name: 'ECDH', public: pub }, I.key, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  PK = { pk, k }; return k;
+}
+async function seal(pk, obj, withPk) {
+  const I = await me(), iv = crypto.getRandomValues(new Uint8Array(12)), k = await peerKey(pk);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(JSON.stringify(obj))));
+  const e = { v: 1, f: I.box, i: u8b64(iv), c: u8b64(ct) }; if (withPk) e.k = I.pub; return JSON.stringify(e);
+}
+async function unseal(pk, e) { const k = await peerKey(pk), pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64u8(e.i) }, k, b64u8(e.c)); return JSON.parse(new TextDecoder().decode(pt)); }
+async function send(obj, withPk) { const P = LS(K.peer, null); if (!P) throw new Error('nopeer'); const I = await me(); await post({ op: 'send', box: P.b, from: I.box, tok: I.tok, p: await seal(P.k, Object.assign({ at: Date.now() }, obj), withPk) }); }
+async function pull() {
+  const P = LS(K.peer, null); if (!P) return;
+  try {
+    const I = await me(), r = await post({ op: 'pull', box: I.box, tok: I.tok });
+    for (const m of r.m || []) { let e; try { e = JSON.parse(m.p); } catch (x) { continue; } if (e.f !== P.b) continue; let o; try { o = await unseal(P.k, e); } catch (x) { continue; }
+      if (o.t === 'wack') SET(K.ack, { tw: +o.tw || 0, q: +o.q || 0, at: +o.at || Date.now(), d: String(o.d || '') });
+      if (o.t === 'wbye') { SET(K.peer, null); S.msg = 'فكّ مَسار ربط هذه اللوحة.'; } }
+    render();
+  } catch (e) {}
+}
+
+/* العدّ: الكلمات من نص المستند، والعناوين من نمط الفقرة أو مستوى المخطط، والصفحات من Word على الكمبيوتر حيث يتيحها */
+const cnt = s => (s.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}'’ـ-]*/gu) || []).length;
+async function scan() {
+  return Word.run(async ctx => {
+    const ps = ctx.document.body.paragraphs; ps.load('items/text,items/styleBuiltIn,items/outlineLevel');
+    let pages = null;
+    if (Office.context.requirements.isSetSupported('WordApiDesktop', '1.2')) { try { pages = ctx.document.activeWindow.activePane.pages; pages.load('items'); } catch (e) { pages = null; } }
+    await ctx.sync();
+    let words = 0; const heads = []; let cur = null;
+    for (const p of ps.items) {
+      const t = (p.text || '').trim(); if (!t) continue;
+      const n = cnt(t); words += n;
+      const sb = String(p.styleBuiltIn || ''), ol = +p.outlineLevel || 0;
+      const isH = /^Heading\d$/.test(sb) || (ol >= 1 && ol <= 9);
+      if (isH && t.length <= 140) { cur = { t, w: 0 }; heads.push(cur); } else if (cur) cur.w += n;
+    }
+    let pg = 0; if (pages) { try { pg = pages.items.length; S.desktopPages = true; } catch (e) {} }
+    return { words, pg, heads: heads.slice(0, 80) };
+  });
+}
+function docName() { try { const u = Office.context.document.url || ''; const n = decodeURIComponent(u.split(/[\\/]/).pop() || '').split('?')[0]; return n || 'رسالتي'; } catch (e) { return 'رسالتي'; } }
+async function refresh(force) {
+  if (S.busy) return; S.busy = true;
+  try {
+    const st = await scan(); st.name = docName(); st.at = Date.now(); S.stat = st;
+    const D = LS(K.day, {}); if (D.d !== today() || D.name !== st.name) SET(K.day, { d: today(), name: st.name, w0: st.words }); else if (st.words < D.w0) SET(K.day, Object.assign(D, { w0: st.words }));
+    const P = LS(K.peer, null), L = LS(K.last, {}), N = LS(K.n, {});
+    const nToday = N.d === today() ? N.n : 0;
+    if (P && (force || L.words !== st.words || L.pg !== st.pg) && (force || Date.now() - (L.at || 0) > 8 * 60e3) && nToday < 60) {
+      await send({ t: 'wstat', name: st.name.slice(0, 160), words: st.words, pg: st.pg, heads: st.heads.map(h => ({ t: h.t.slice(0, 140), w: h.w })) });
+      SET(K.last, { words: st.words, pg: st.pg, at: Date.now() }); SET(K.n, { d: today(), n: nToday + 1 });
+      setTimeout(pull, 25000);
+    }
+    S.err = '';
+  } catch (e) { S.err = e && e.message === 'nobox' ? 'لم يُعثر على تطبيق مَسار. أنشئ رمز ربط جديدًا فيه.' : e && e.message === 'limit' ? 'بلغت حدّ الإرسال اليومي، ويتجدد غدًا.' : 'تعذّر التحديث الآن. تحقق من الاتصال.'; }
+  finally { S.busy = false; render(); }
+}
+async function pair(code) {
+  const m = String(code || '').trim().match(/MSRW1\.([A-Za-z0-9_-]+)/); if (!m) throw new Error('code');
+  let o; try { o = JSON.parse(new TextDecoder().decode(b64u8(m[1]))); } catch (e) { throw new Error('code'); }
+  if (!o.b || !o.k || !o.c) throw new Error('code');
+  SET(K.peer, { b: o.b, k: o.k, at: Date.now() }); PK = null;
+  try { await send({ t: 'whello', code: o.c, n: 'Word' }, true); } catch (e) { SET(K.peer, null); throw e; }
+  SET(K.last, {}); await refresh(true);
+}
+function autoOpen() { try { return !!Office.context.document.settings.get('Office.AutoShowTaskpaneWithDocument'); } catch (e) { return false; } }
+function setAuto(v) { try { const s = Office.context.document.settings; s.set('Office.AutoShowTaskpaneWithDocument', !!v); s.saveAsync(); } catch (e) {} }
+
+function render() {
+  const A = document.getElementById('app'), P = LS(K.peer, null), st = S.stat, D = LS(K.day, {}), ack = LS(K.ack, null);
+  const brand = `<div class="brand"><img src="icon-64.png" alt=""><b>مَسار</b></div>`;
+  if (!S.office) { A.innerHTML = brand + `<div class="card"><h2>افتح هذه اللوحة من Word</h2><p class="mut">هذه لوحة مَسار داخل Word. أضفها إلى Word كما في <a href="../guide.html#wordaddin" target="_blank" rel="noopener">دليل الاستخدام</a>، ثم المس زر «مَسار» في «الصفحة الرئيسية».</p></div>`; return; }
+  const est = st && !st.pg, pages = st ? (st.pg || Math.max(st.words ? 1 : 0, Math.round(st.words / WPP))) : 0;
+  const todayW = st && D.d === today() ? Math.max(0, st.words - D.w0) : 0;
+  const stats = st ? `<div class="hero"><small>كتبت اليوم في هذا الملف</small><div class="n">${todayW ? pl(todayW, 'كلمة واحدة', 'كلمتان', 'كلمات', 'كلمة') : AR(0) + ' كلمة'}</div><p>${todayW ? 'نحو ' + pl(Math.max(1, Math.round(todayW / WPP)), 'صفحة واحدة', 'صفحتين', 'صفحات', 'صفحة') : 'ابدأ، ويُحسب ما تكتبه هنا'}</p>
+    <div class="row3"><div><b>${AR(pages)}</b><span>${pages >= 3 && pages <= 10 ? 'صفحات' : 'صفحة'}${est ? ' تقديرًا' : ''}</span></div><div><b>${AR(st.words)}</b><span>${st.words % 100 >= 3 && st.words % 100 <= 10 ? 'كلمات' : 'كلمة'}</span></div><div><b>${AR(st.heads.length)}</b><span>${st.heads.length === 1 ? 'عنوان' : st.heads.length === 2 ? 'عنوانان' : st.heads.length >= 3 && st.heads.length <= 10 ? 'عناوين' : 'عنوانًا'}</span></div></div></div>` : `<div class="hero"><small>يحسب مَسار ملفك…</small></div>`;
+  const ward = P && ack && ack.q ? `<div class="ward"><span>ورد اليوم في مَسار: ${AR(ack.tw)} من ${AR(ack.q)}</span><div class="bar"><i style="width:${Math.min(100, Math.round(ack.tw / ack.q * 100))}%"></i></div></div>` : '';
+  const heads = st && st.heads.length ? `<div class="card"><h2>فصول ملفك</h2>${st.heads.slice(0, 12).map(h => `<div class="hd"><span dir="auto">${esc(h.t)}</span><b>${AR(Math.max(h.w ? 1 : 0, Math.round(h.w / WPP)))} ص</b></div>`).join('')}<p class="xs" style="margin-top:6px">الصفحات هنا تقدير من الكلمات: نحو ${AR(WPP)} كلمة في الصفحة.</p></div>` : '';
+  const link = P ? `<div class="card"><h2>متصل بتطبيق مَسار</h2><p class="mut">يصل إلى مَسار ما يزيد في ملفك، فيضيفه إلى يومك دون أن تسجّله بيدك. آخر إرسال: ${LS(K.last, {}).at ? new Date(LS(K.last, {}).at).toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' }) : 'لم يُرسل بعد'}.</p>
+      <label class="chk"><input type="checkbox" id="auto" ${autoOpen() ? 'checked' : ''}> افتح لوحة مَسار كلما فتحت هذا الملف</label>
+      <button class="btn" id="now" ${S.busy ? 'disabled' : ''}>${S.busy ? 'يحسب…' : 'حدّث الآن'}</button>
+      <p class="xs" style="margin-top:10px">يُرسل عدد الكلمات والصفحات وعناوين الفصول وحدها، مشفّرة من جهازك إلى تطبيقك، ولا يُرسل شيء من نص رسالتك، ولا يُعدَّل ملفك. <button class="lnk" id="unlink">فك الربط</button></p></div>`
+    : `<div class="card"><h2>اربط هذه اللوحة بتطبيق مَسار</h2><ol><li>في مَسار افتح حقيبة الأدوات ← «ملف رسالتي في Word» ← «إضافة مَسار في Word».</li><li>انسخ رمز الربط، والصقه هنا.</li></ol>
+      <textarea id="code" placeholder="MSRW1.…" aria-label="رمز الربط"></textarea><button class="btn" id="pair" ${S.busy ? 'disabled' : ''}>اربط</button>
+      <p class="xs" style="margin-top:10px">وبلا ربط تعمل اللوحة وحدها: تعدّ كلماتك اليوم وصفحات ملفك وفصوله.</p></div>`;
+  A.innerHTML = brand + stats + ward + (S.err ? `<p class="err">${esc(S.err)}</p>` : '') + (S.msg ? `<p class="ok">${esc(S.msg)}</p>` : '') + link + heads;
+  const $ = id => document.getElementById(id);
+  if ($('pair')) $('pair').onclick = async () => { const v = $('code').value; S.err = ''; S.busy = true; render(); try { S.busy = false; await pair(v); S.msg = 'رُبطت اللوحة بتطبيق مَسار. افتح مَسار ليصله ملفك.'; } catch (e) { S.busy = false; S.err = e.message === 'code' ? 'الرمز غير صحيح. انسخه كاملًا من مَسار.' : 'تعذّر الربط. تحقق من الاتصال، ثم أعد المحاولة.'; } render(); };
+  if ($('now')) $('now').onclick = () => refresh(true);
+  if ($('auto')) $('auto').onchange = e => setAuto(e.target.checked);
+  if ($('unlink')) $('unlink').onclick = async () => { try { await send({ t: 'wbye' }); } catch (e) {} SET(K.peer, null); SET(K.ack, null); S.msg = 'فُكّ الربط.'; render(); };
+}
+let T = null;
+function later() { clearTimeout(T); T = setTimeout(() => refresh(false), 90e3); }
+if (window.Office) {
+  Office.onReady(info => {
+    S.office = info && info.host === Office.HostType.Word;
+    render(); if (!S.office) return;
+    refresh(false);
+    try { Office.context.document.addHandlerAsync(Office.EventType.DocumentSelectionChanged, later); } catch (e) {}
+    setInterval(() => { if (document.visibilityState === 'visible') refresh(false); }, 10 * 60e3);
+    setInterval(() => { if (LS(K.peer, null)) pull(); }, 3 * 60e3); setTimeout(pull, 4000);
+  });
+} else render();
+</script>
+</body>
+</html>
