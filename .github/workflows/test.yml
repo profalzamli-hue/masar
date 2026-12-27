@@ -45,6 +45,18 @@ jobs:
       - name: Run all tests
         run: bash tests/run_all.sh
 
+      - name: Report failures as annotations
+        if: failure()
+        run: |
+          shopt -s nullglob
+          for f in tests/out/*.log; do
+            n=$(basename "$f" .log)
+            grep -hE "FAIL|FAILED|Error|Traceback|Timeout|assert" "$f" | head -n 15 | while IFS= read -r l; do
+              printf '::error title=%s::%s\n' "$n" "${l:0:300}"
+            done
+          done
+          if [ -f tests/out/summary.txt ]; then while IFS= read -r l; do printf '::notice title=summary::%s\n' "$l"; done < tests/out/summary.txt; fi
+
       - name: Job summary
         if: always()
         run: |
