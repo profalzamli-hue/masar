@@ -1719,6 +1719,7 @@ body.dark .mrj-note.warn{background:rgba(217,165,60,.16);color:#F1DCA6}
 .prl-x{white-space:pre-wrap;background:var(--card2,rgba(0,0,0,.03));border:1px solid var(--line);border-radius:14px;padding:12px;line-height:1.9;font-size:14px;margin:8px 0 4px}.prl-x mark{background:rgba(197,164,105,.28);color:inherit;border-radius:4px;padding:0 2px}
 .prl-r{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:13.5px;line-height:1.8}.prl-r b{font-size:12.5px;color:var(--muted)}.prl-r.warn span{color:var(--ink2)}
 .prl-end{display:flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--forest);font-weight:600}
+.xt-back{margin:-4px 0 6px}
 .wk-heavy{margin-top:10px;text-align:start}.wk-heavy>span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}.wk-heavy .chips{display:flex;flex-wrap:wrap;gap:6px}.wk-heavy .chip{min-height:34px;padding:5px 12px}.wk-heavy .chip[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
 .wk-mir{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px}
 .mir-best{padding:12px 14px;border-radius:14px;background:var(--forest-soft);display:grid;gap:3px;margin-bottom:12px}.mir-best b{font-size:15.5px;color:var(--forest)}.mir-best span{font-size:13px;color:var(--ink2)}
@@ -3732,7 +3733,7 @@ function brandLine(role) {
 function renderChrome() {
   const role = state.onboarded ? state.role : null;
   const tabs = role ? TABS[role] : [];
-  if (role && !tabs.some(t => t[0] === state.ui.tab) && !(role === 'supervisor' && state.ui.tab === 'dept')) state.ui.tab = tabs[0][0];
+  if (role && !tabs.some(t => t[0] === state.ui.tab) && !(role === 'supervisor' && state.ui.tab === 'dept') && !(role === 'researcher' && state.ui.tab === 'xtool')) state.ui.tab = tabs[0][0];
   const navHtml = tabs.map(([k, label, icon]) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''}>${ic(icon)}<span>${label}</span></button>`).join('');
   $('#navDesk').innerHTML = tabs.map(([k, label, icon], i) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''} title="${label}">${ic(icon)}<span>${label}</span></button>`).join('');
   $('#navMob').innerHTML = navHtml;
@@ -3765,7 +3766,7 @@ function render() {
   const app = $('#app');
   let html = '';
   if (!state.onboarded) html = viewWelcome();
-  else if (state.role === 'researcher') html = ({ today: viewToday, plan: viewPlan, juth: viewJuth, ai: viewAI, sup: viewSupNotes })[state.ui.tab]();
+  else if (state.role === 'researcher') html = ({ today: viewToday, plan: viewPlan, juth: viewJuth, ai: viewAI, sup: viewSupNotes, xtool: viewXTool })[state.ui.tab]();
   else html = state.ui.studentId ? viewStudent() : ({ students: state.ui.sAll ? viewStudents : viewSupHome, ideas: viewIdeas, meetings: viewMeetings, dept: viewDept, exams: viewExams })[state.ui.tab]();
   html = html.replace(/<div class="page-title">([^<]+)<\/div>/, (m, t) => PAGE_SUB[t] ? `<div class="ph-t"><h1 class="page-title">${t}</h1><div class="page-sub">${PAGE_SUB[t]}</div></div>` : m);
   app.innerHTML = demoBanner() + html;
@@ -7054,9 +7055,27 @@ function aiModeBody(p, ch) {
   const note = m === 'viva' || m === 'after' ? `<div class="xs muted" style="margin:-4px 0 10px">${AID.text ? 'يُبنى على النص الملصوق في الأعلى.' : 'لا نص ملصوقًا، فيُبنى على عنوان الرسالة وفهرسها في الخطة. والصق المقدمة أو الملخص لنتيجة أدق.'}</div>` : '';
   return `<div class="card" style="margin-top:12px">${intro}${note}${aiAskBlock(m, lbl)}${aiOutHtml(p, m)}</div>`;
 }
+const AIX = ['guard', 'after'];
+/* صفحة أداة مستقلة تُفتح من حقيبة الأدوات: «حارس العزو» بخانة نصه، و«ما بعد الرسالة» على الرسالة كاملة */
+function viewXTool() {
+  const p = activeProject(); if (!p) return noProject();
+  const m = state.ui.xtool === 'after' ? 'after' : 'guard', def = AIM.find(x => x[0] === m), ch = p.chapters.find(x => x.id === AID.chId);
+  const o = AID.mode; AID.mode = m; let body = ''; try { body = aiModeBody(p, ch); } finally { AID.mode = o; }
+  body = body.replace('، ثم عد إلى هنا.', '.').replace('يُبنى على النص الملصوق في الأعلى.', 'يُبنى على النص الذي لصقته في «المساعد».').replace('والصق المقدمة أو الملخص لنتيجة أدق.', 'ولنتيجة أدق الصق المقدمة أو الملخص في «المساعد» ثم عد إلى هنا.');
+  body = body.replace(/^<div class="card" style="margin-top:12px"><div class="sec-title">[^<]*<\/div><div class="xs muted" style="margin-bottom:10px">[^<]*<\/div>/, '<div class="card" style="margin-top:12px">');
+  const input = m === 'guard' ? `<div class="card">
+    ${p.chapters.length ? `<div class="field"><label for="aiCh">أي مبحث تفحص؟</label><select class="input" id="aiCh" data-change="aiCh"><option value="">— بلا تحديد —</option>${p.chapters.map(x => `<option value="${x.id}" ${AID.chId === x.id ? 'selected' : ''}>${esc(x.level ? x.level + ': ' : '')}${esc(x.title)}</option>`).join('')}</select></div>` : ''}
+    <div class="field"><label for="aiText">نص المبحث</label><textarea class="input" id="aiText" data-input="aiText" style="min-height:160px" placeholder="الصق نص المبحث هنا، أو اختر ملف Word">${esc(AID.text)}</textarea>${AID.fname ? `<div class="hint">من ملف «${esc(AID.fname)}»</div>` : ''}</div>
+    <div class="row"><button class="btn soft" data-act="aiFile">${ic('word', 'sm')} اختر ملف Word</button><button class="btn primary" data-act="xtoolText">استعمل هذا النص</button></div></div>` : '';
+  return `<div class="xt-back"><button class="btn ghost sm" data-act="xtoolBack">${ic('back', 'sm')} رجوع</button></div>
+  <div class="page-head"><div class="page-title">${def[1]}</div></div>
+  <div class="xs muted" style="margin:-6px 0 12px">${esc(def[2])}</div>
+  ${input}${body}`;
+}
 function aiModeBar() {
   const m = AID.mode || 'eval';
-  return `<div class="aimodes" role="tablist" aria-label="أدوات المساعد">${AIM.map(x => `<button type="button" role="tab" data-act="aiMode" data-m="${x[0]}" aria-selected="${m === x[0]}">${x[1]}</button>`).join('')}</div>`;
+  /* «حارس العزو» و«ما بعد الرسالة» صارتا في حقيبة الأدوات، تُفتح كل منهما في صفحتها */
+  return `<div class="aimodes" role="tablist" aria-label="أدوات المساعد">${AIM.filter(x => !AIX.includes(x[0])).map(x => `<button type="button" role="tab" data-act="aiMode" data-m="${x[0]}" aria-selected="${m === x[0]}">${x[1]}</button>`).join('')}</div>`;
 }
 const AI_URL = { claude: 'https://claude.ai/new', chatgpt: 'https://chatgpt.com/', gemini: 'https://gemini.google.com/app' };
 function copyOpen(prompt, to, msg) {
@@ -7068,6 +7087,7 @@ function aiOutSave(p, m, text, extra) {
 }
 const TUR = { items: [] };
 function viewAI() {
+  if (AIX.includes(AID.mode)) AID.mode = 'eval';
   const p = activeProject(); if (!p) return noProject();
   const c = aiCfg(), ch = p.chapters.find(x => x.id === AID.chId);
   const checks = AID.text ? quickChecks(AID.text, AID.foot, ch) : [];
@@ -8576,6 +8596,13 @@ const A = {
       saveEval(p, r, raw, aiCfg().provider);
     } catch (e) { AID.busy = false; render(); toast('تعذّر التقييم: ' + String(e.message || e).slice(0, 120)); }
   },
+  xtool(d) {
+    closeAllSheets(); haptic();
+    if (state.ui.tab !== 'xtool') state.ui.xback = state.ui.tab;
+    state.ui.xtool = d.m === 'after' ? 'after' : 'guard'; state.ui.tab = 'xtool'; save(); render(); window.scrollTo(0, 0);
+  },
+  xtoolBack() { state.ui.tab = state.ui.xback && state.ui.xback !== 'xtool' ? state.ui.xback : 'today'; save(); render(); window.scrollTo(0, 0); },
+  xtoolText() { AID.text = ($('#aiText')?.value || '').trim(); if (!AID.text) { toast('الصق نص المبحث أو اختر ملف Word'); return; } AID.guard = null; render(); },
   aiMode(d) { AID.text = ($('#aiText')?.value || AID.text).trim(); AID.mode = d.m; haptic(); render(); },
   async aiGo(d) {
     const p = activeProject(), ch = p.chapters.find(x => x.id === AID.chId), m = d.m, t = aiModeText(p, m);
@@ -8978,7 +9005,7 @@ const TK = [
   { id: "kz-hadith", cat: "verify", r: 'rs', icon: "book", name: "الحديث وأحكامه", desc: "ابحث بطرف المتن فتجد تخريجه وأحكام العلماء عليه", when: "حين تستشهد بحديث وتحتاج تخريجه ودرجته", go: () => { A.kzTool({v:'hadith'}); } },
   { id: "kz-creed", cat: "verify", r: 'rs', icon: "globe", name: "مسألة عقدية", desc: "مواضع المسألة العقدية في كتب أهل العلم", when: "حين تحرر مسألة وتريد مصادرها الأصيلة", go: () => { A.kzTool({v:'creed'}); } },
   { id: "kz-term", cat: "verify", r: 'rs', icon: "cap", name: "المصطلحات والدراسات", desc: "تعريف المصطلح في كتب الفن والدراسات المعاصرة عنه", when: "حين تعرّف مصطلحًا في تمهيد أو مبحث", go: () => { A.kzTool({v:'term'}); } },
-  { id: "guard", cat: "verify", r: 'r', icon: "shield", name: "حارس العزو", desc: "يطابق الآيات بالمصحف وينبّه إلى الأحاديث بلا تخريج والنقل بالواسطة", when: "بعد كتابة مبحث وقبل إرساله", need: "p", go: () => { A.aiMode({m:'guard'}); closeAllSheets(); A.tab({tab:'ai'}); } },
+  { id: "guard", cat: "verify", r: 'r', icon: "shield", name: "حارس العزو", desc: "يطابق الآيات بالمصحف وينبّه إلى الأحاديث بلا تخريج والنقل بالواسطة", when: "بعد كتابة مبحث وقبل إرساله", need: "p", go: () => A.xtool({ m: 'guard' }) },
   { id: "focus", cat: "write", r: 'r', icon: "clock", name: "جلسة التركيز", desc: "مؤقت عمل مركّز بملء الشاشة، ومجلس الكتابة يريك من يكتب معك", when: "حين تبدأ الكتابة وتريد إبعاد المشتتات", need: "p", go: () => { A.timerToggle(); } },
   { id: "focus10", cat: "write", r: 'r', icon: "play", name: "عشر دقائق فقط", desc: "ابدأ بجلسة قصيرة من عشر دقائق حين تثقل البداية", when: "في أيام الفتور أو بعد انقطاع", need: "p", go: () => { A.compassGo({a:'focus10'}); } },
   { id: "mic", cat: "write", r: 'rs', icon: "mic", name: "فكرة صوتية", desc: "سجّل فكرتك بصوتك فتُحفظ جذاذةً أو فكرة في الخزانة", when: "حين تخطر فكرة في الطريق أو بعيدًا عن الكتابة", go: () => { A.micSheet(); } },
@@ -8987,7 +9014,7 @@ const TK = [
   { id: "ai-eval", cat: "ai", r: 'r', icon: "spark", name: "تقييم المبحث", desc: "تقييم بسبعة معايير لكل معيار درجة وشاهد وتوجيه، مع فحص سريع محلي", when: "بعد إتمام مبحث وقبل عرضه على مشرفك", need: "p", go: () => { A.aiMode({m:'eval'}); closeAllSheets(); A.tab({tab:'ai'}); } },
   { id: "ai-fair", cat: "ai", r: 'r', icon: "users", name: "الإنصاف في نقل المذاهب", desc: "هل عُرضت أقوال الفرق من كتب أصحابها أم من كتب خصومها؟", when: "في المباحث العقدية ونقد الأقوال", need: "p", go: () => { A.aiMode({m:'fair'}); closeAllSheets(); A.tab({tab:'ai'}); } },
   { id: "ai-viva", cat: "ai", r: 'r', icon: "cap", name: "المناقشة التجريبية", desc: "لجنة من مؤيد ومعترض ومنهجي تسألك أصعب الأسئلة وتقيّم جوابك", when: "في الأسابيع التي تسبق المناقشة", need: "p", go: () => { A.aiMode({m:'viva'}); closeAllSheets(); A.tab({tab:'ai'}); } },
-  { id: "ai-after", cat: "ai", r: 'r', icon: "flag", name: "ما بعد الرسالة", desc: "خطة تحويل رسالتك إلى بحوث محكّمة وكتاب منشور", when: "بعد المناقشة أو في الفصل الأخير", need: "p", go: () => { A.aiMode({m:'after'}); closeAllSheets(); A.tab({tab:'ai'}); } },
+  { id: "ai-after", cat: "plan", r: 'r', icon: "flag", name: "ما بعد الرسالة", desc: "خطة تحويل رسالتك إلى بحوث محكّمة وكتاب منشور", when: "بعد المناقشة أو في الفصل الأخير", need: "p", go: () => A.xtool({ m: 'after' }) },
   { id: "agents", cat: "ai", r: 'rs', icon: "users", name: "تجربة الوكلاء", desc: "باحث ومشرف ومدقق آليون يستعملون مَسار أمامك في مختبر منفصل", when: "لتتعرف على مَسار أو تشرحه لغيرك", go: () => { A.agentsDemo(); } },
   { id: "report", cat: "sup", r: 'r', icon: "send", name: "تقرير لمشرفك", desc: "تقرير مرحلي برابط أو رمز QR أو نص، بإيقاع تختاره", when: "قبل لقاء المشرف أو على موعد تقريرك الدوري", need: "p", go: () => { A.reportSheet(); } },
   { id: "receive-note", cat: "sup", r: 'r', icon: "inbox", name: "استقبل ملاحظة مشرفك", desc: "امسح رمز المشرف أو الصق رابطه فتدخل ملاحظاته ومطلوباته", when: "بعد لقاء المشرف أو حين يرسل لك ملاحظة", go: () => { A.receiveNote(); } },
