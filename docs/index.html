@@ -1957,7 +1957,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.18.2';
+const APP_VERSION = '6.18.3';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -2303,7 +2303,7 @@ function normProject(p) {
     startDate: validIso(p.startDate) ? p.startDate : t, deadline: validIso(p.deadline) ? p.deadline : addDays(t, 60),
     totalPages: Math.max(1, num(p.totalPages) || 100), baselinePages: Math.max(0, num(p.baselinePages)),
     readingTarget: Math.max(0, num(p.readingTarget)), readBaseline: Math.max(0, num(p.readBaseline)),
-    targetFromPlan: !!p.targetFromPlan,
+    targetFromPlan: !!p.targetFromPlan, leftAt: Math.max(0, num(p.leftAt)),
     planDoc: p.planDoc && typeof p.planDoc === 'object' ? Object.assign({ name: String(p.planDoc.name || 'الخطة'), at: num(p.planDoc.at) || Date.now(), title: String(p.planDoc.title || ''), file: String(p.planDoc.file || '') }, Object.fromEntries(PL_ORDER.map(k => [k, PL_LIST.includes(k) ? (Array.isArray(p.planDoc[k]) ? p.planDoc[k].map(String).slice(0, 60) : []) : String(p.planDoc[k] || '')]))) : null,
     workDays: Array.isArray(p.workDays) && p.workDays.length ? p.workDays.filter(d => d >= 0 && d <= 6) : DEFAULT_WORKDAYS.slice(),
     log: Array.isArray(p.log) ? p.log.filter(e => validIso(e.date)).map(e => ({ id: e.id || uid('lg'), date: e.date, written: num(e.written), read: num(e.read), chapterId: e.chapterId || '', at: num(e.at) || 0, via: e.via === 'word' ? 'word' : undefined })) : [],
@@ -2313,7 +2313,7 @@ function normProject(p) {
     stages: (p.stages || []).map(normStage),
     reportAt: validIso(p.reportAt) ? p.reportAt : '',
     obstacles: (p.obstacles || []).map(normObs),
-    chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), subAt: validIso(c.subAt) ? c.subAt : '', q: String(c.q || '').slice(0, 300), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ', voice: normVoice(c.voice) })),
+    chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), subAt: validIso(c.subAt) ? c.subAt : '', fileAt: validIso(c.fileAt) ? c.fileAt : '', q: String(c.q || '').slice(0, 300), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ', voice: normVoice(c.voice) })),
     juthadat: (p.juthadat || []).map(j => ({ id: j.id || uid('j'), category: CATS.includes(j.category) ? j.category : 'نقل حرفي', text: String(j.text || ''), source: String(j.source || ''), sourceId: j.sourceId || '', location: String(j.location || ''), chapterIds: Array.isArray(j.chapterIds) ? j.chapterIds.filter(Boolean) : (j.chapterId ? [j.chapterId] : []), createdAt: j.createdAt || Date.now(), voice: normVoice(j.voice), note: String(j.note || ''), mk: mkNorm(j.mk), kz: kzNorm(j.kz) })),
     evals: Array.isArray(p.evals) ? p.evals.slice(-60) : [], share: p.share && p.share.fileId ? p.share : null,
     ease: p.ease && validIso(p.ease.until) ? { until: p.ease.until, f: clamp(num(p.ease.f) || .6, .3, 1), from: validIso(p.ease.from) ? p.ease.from : '' } : null,
@@ -3094,15 +3094,17 @@ function nextResearchAction(p, c, k, its, supOpen) {
   if (k === 'report') return { a: 'report', lbl: p.cadence ? 'موعد تقريرك' : 'تقرير لمشرفك', t: 'أرسل له تقدمك برابط أو رمز' };
   if (k === 'offday' || k === 'quota') return null;
   const units = p.chapters.filter(x => x.level !== 'باب');
+  if (wdInvite(p)) return { a: 'wdInvite', lbl: 'خطوتك التالية', t: 'تكتب في Word؟ اربط ملفك مرة' };
   const ch = units.find(x => x.status === 'قيد الكتابة') || units.find(x => x.status === 'لم يبدأ');
-  if (ch) return { a: 'log', lbl: 'خطوتك التالية', t: (ch.status === 'لم يبدأ' ? 'ابدأ ' : 'استكمل ') + ch.title };
+  /* من ربط ملفه لا يُدعى إلى التسجيل بيده: الخطوة تحديث الملف */
+  if (ch) return { a: p.wdoc && !wdPeer() ? 'wdSync' : 'log', lbl: 'خطوتك التالية', t: (ch.status === 'لم يبدأ' ? 'ابدأ ' : 'استكمل ') + ch.title };
   return null;
 }
 /* خطوة تالية واحدة في «اليوم» و«الخطة» معًا: أولوية البوصلة، ثم خطوة البحث من مادته */
 function nextUnified(p, c) {
   const x = researchContext(p, c).act;
   if (x) return { attrs: `data-act="compassGo" data-a="${x.a}"`, lbl: x.lbl, t: x.t };
-  const N = typeof nextStep === 'function' ? nextStep(p) : null; if (!N || !N.t) return null;
+  const N = typeof nextStep === 'function' ? nextStep(p) : null; if (!N || !N.t || N.tab === 'today') return null;
   const attrs = N.act === 'tab' ? `data-act="tab" data-tab="${N.tab}"` : N.act ? `data-act="${N.act}"${N.id ? ` data-id="${N.id}"` : ''}` : '';
   return attrs ? { attrs, lbl: 'خطوتك التالية', t: N.t, why: N.why } : null;
 }
@@ -3177,7 +3179,7 @@ function dayHero(p, c) {
   const lvl = Math.round(sum(parts) / parts.length * 100);
   const name = (state.profile.name || '').trim().split(/\s+/)[0], stk = streak(p);
   return `<section class="dayhero">
-    <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span>${!open && peek ? `<span class="md-peek">${esc(peek.text)}</span>` : ''}<span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div>
+    <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span>${!open && peek && p.log.length ? `<span class="md-peek">${esc(peek.text)}</span>` : ''}<span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div>
     <div class="greet"><h1>${cpGreet('res')}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p>${fbFresh(p) ? fbCard(p) : wkDue(p, c) ? wkCard(p) : compassCard(cx.act, p, c)}${fbFresh(p) ? '' : (() => { const tn = toneOf(p, c); return tn.key && tn.key !== 'flow' && (tn.key !== 'heavy' || cx.k === 'heavy') ? `<div class="why-row">${whyBtn(tn)}${tn.key === 'heavy' ? '<button type="button" class="linkbtn why-btn" data-act="heavyNo">ليس الآن</button>' : ''}</div>` : ''; })()}</div>
     ${corePiece(c, lvl)}
     <div class="orb-hint" id="orbHint"></div>
@@ -4043,7 +4045,7 @@ function viewToday() {
   if (!p) return noProject();
   const c = calc(p), t = today();
   const daysTxt = c.daysLeft > 0 ? `بقي ${cw(c.daysLeft, W.day)}` : c.daysLeft === 0 ? 'موعد التسليم اليوم' : `تأخّر ${cw(-c.daysLeft, W.day)}`;
-  const paceBadge = c.pace === 'late' ? '<span class="badge b-danger">تجاوز الموعد</span>' : c.pace === 'slow' ? '<span class="badge b-warn">يحتاج تسريع الوتيرة</span>' : '<span class="badge b-good">وتيرة منضبطة</span>';
+  const paceBadge = c.pace === 'late' ? '<span class="badge b-danger">تجاوز الموعد</span>' : c.pace === 'slow' ? '<span class="badge b-warn">الوقت أضيق من خطتك</span>' : '<span class="badge b-good">وتيرة منضبطة</span>';
   const wk = weekDays(p), mx = Math.max(1, c.quotaW, ...wk.map(d => d.w + d.r));
   const st = streak(p);
   const isThu = weekday(t) === 4;
@@ -4055,7 +4057,7 @@ function viewToday() {
   }).join('');
   const wkW = sum(wk, d => d.w), wkR = sum(wk, d => d.r), wkDays = wk.filter(d => d.w + d.r > 0).length, wkPlanned = wk.filter(d => d.work).length;
   const wkMin = minutesSince(p, addDays(t, -6));
-  const reviewMsg = wkW >= c.quotaW * wkPlanned && wkW > 0 ? 'أسبوع على الخطة. استمر.' : wkW > 0 ? 'دون الورد المطلوب هذا الأسبوع. إن تغيّرت ظروفك فأعد التخطيط، فالخطة تخدمك ولا تُثقلك.' : 'لا إنجاز مسجّل هذا الأسبوع بعد.';
+  const reviewMsg = wkW >= c.quotaW * wkPlanned && wkW > 0 ? 'أسبوع على الخطة. استمر.' : wkW > 0 ? `كتبت هذا الأسبوع ${cw(wkW, W.page)}. وإن تغيّرت ظروفك فأعد التخطيط، فالخطة تخدمك ولا تُثقلك.` : 'لا إنجاز مسجّل هذا الأسبوع بعد.';
   return `${projectChips()}
   ${dayHero(p, c)}
   ${syncPillHtml()}
@@ -4071,8 +4073,8 @@ function viewToday() {
       <div class="between"><div class="card-k">${esc(p.title)}</div>${paceBadge}</div>
       <div class="big ${c.pace === 'late' ? 'danger' : c.pace === 'slow' ? 'warn' : ''}">${daysTxt}</div>
       <div class="small muted">${fmtDual(p.deadline)}</div>
-      <div class="bar" role="img" aria-label="أنجزت ${pct(c.donePct)}، والمتوقع حتى اليوم ${pct(c.expectedPct)}"><div class="fill" style="width:${c.donePct}%"></div><div class="mk" style="right:calc(${c.expectedPct}% - 1px)"></div></div>
-      <div class="legend"><span><i style="background:var(--forest)"></i>أنجزت ${pct(c.donePct)}</span><span><i style="background:var(--ink)"></i>المتوقع حتى اليوم ${pct(c.expectedPct)}</span></div>
+      <div class="bar" role="img" aria-label="أنجزت ${pct(c.donePct)}، ومضى من مدتك ${pct(c.expectedPct)}"><div class="fill" style="width:${c.donePct}%"></div><div class="mk" style="right:calc(${c.expectedPct}% - 1px)"></div></div>
+      <div class="legend"><span><i style="background:var(--forest)"></i>أنجزت ${pct(c.donePct)}</span><span><i style="background:var(--ink)"></i>مضى من مدتك ${pct(c.expectedPct)}</span></div>
       <div class="small muted" style="margin-top:6px">كتبتَ ${cw(c.written, W.page)} من ${cw(c.target, W.page)}${p.targetFromPlan ? ' (هدف الخطة)' : ''}، وبقي ${cw(c.remainW, W.page)} في ${cw(c.wdLeft, W.day)} من أيام العمل.</div>
     </div>
     <div class="card" ${isThu ? 'style="border-color:var(--gold)"' : ''}>
@@ -5628,7 +5630,9 @@ function nextStep(p) {
   if (S && S.open.length) { const j = S.open[0]; return { t: `قابل الجذاذة ${ar(jNum(p, j))} بمصدرها`, why: MIHAK.CODE[MIHAK.primary(j.mk.c)][0], act: 'mkCmp', id: j.id }; }
   if (S && S.noCite.length) { const j = S.noCite[0]; return { t: `أكمل توثيق الجذاذة ${ar(jNum(p, j))}`, why: mkCiteWhy(j), act: 'editJ', id: j.id }; }
   if (S && S.unchecked.length && state.mk.docs.length) return { t: 'افحص نقولك', why: cw(S.unchecked.length, { one: 'نقل لم يُفحص', two: 'نقلان لم يُفحصا', few: 'نقول لم تُفحص', many: 'نقلًا لم يُفحص', sing: 'نقل' }), act: 'mkOpen' };
-  const wch = p.chapters.find(c => c.status === 'قيد الكتابة' && c.level !== 'باب' && p.juthadat.filter(j => jIn(j, c.id)).length < 3);
+  if (wdInvite(p)) return { t: 'تكتب في Word؟ اربط ملفك مرة', why: 'فيعدّ مَسار صفحاتك ويتابع فصولك، ولا تسجّل شيئًا بيدك', act: 'wdInviteGo' };
+  /* من يكتب في Word لا تُطلب منه جذاذات ليست طريقته */
+  const wch = !p.wdoc && p.chapters.find(c => c.status === 'قيد الكتابة' && c.level !== 'باب' && p.juthadat.filter(j => jIn(j, c.id)).length < 3);
   if (wch) return { t: `اجمع مادة «${wch.title}»`, why: 'المبحث الذي تكتبه مادته أقل من ثلاث جذاذات', act: 'chOpen', id: wch.id };
   const c = calc(p);
   if (c.isWorkday && c.quotaW > c.tw) return { t: `وِرد اليوم: ${cw(c.quotaW - c.tw, W.page)}`, why: 'ما بقي من كتابة اليوم', act: 'tab', tab: 'today' };
@@ -5679,7 +5683,7 @@ function intervOf(s) {
   if (r && validIso(r.receivedAt) && (!validIso(s.reportSeen) || dnum(r.receivedAt) > dnum(s.reportSeen))) L.push({ w: 0, k: 'review', where: 'تقريره', why: `وصل تقريره ${dueLabel(r.receivedAt) === 'اليوم' ? 'اليوم' : sinceTxt(daysSince(r.receivedAt))}، وينتظر قراءتك`, when: 'اليوم', how: 'اقرأه ثم قوّم مباحثه', act: 'read', lbl: 'اقرأ التقرير' });
   const mine = sortItems(itemsForStudent(s).filter(x => x.kind === 'sup' && !x.done && dueState(x.due, x.done).k === 'red'))[0];
   if (mine) L.push({ w: 1, k: 'mine', where: 'ما عليك', why: `«${mine.text}» ينتظر منك${validIso(mine.due) ? ' ' + sinceTxt(daysSince(mine.due)) : ''}`, when: 'اليوم', how: 'أنجزه أو حدّد له موعدًا', act: 'open', lbl: 'افتح' });
-  if (A_.wait.length) L.push({ w: 1.5, k: 'appr', where: `المبحث «${A_.wait[0][1]}»`, why: 'أرسله بحالة «قيد المراجعة» وينتظر تقويمك', when: 'خلال أسبوع', how: 'اعتمده أو أعده بملاحظات', act: 'appr', lbl: 'قوّم المباحث' });
+  if (A_.wait.length) L.push({ w: 1.5, k: 'appr', where: `المبحث «${A_.wait[0][1]}»`, why: `أرسله بحالة «قيد المراجعة»${A_.wait[0][6] ? '، ومعه ملفه' : ''}، وينتظر تقويمك`, when: 'خلال أسبوع', how: 'اعتمده أو أعده بملاحظات', act: 'appr', lbl: 'قوّم المباحث' });
   if (d && Array.isArray(d.mk) && d.mk[3] > 0) L.push({ w: 2, k: 'mk', where: 'توثيق النقول', why: `${cw(d.mk[3], { one: 'موضع يحتاج', two: 'موضعان يحتاجان', few: 'مواضع تحتاج', many: 'موضعًا يحتاج', sing: 'موضع' })} مراجعة قبل التسليم بحسب فحص مِحَكّ`, when: 'قبل اللقاء القادم', how: 'اطلب إعادة النظر فيها', act: 'mkreq', lbl: 'اطلب إعادة النظر' });
   if (st.k === 'late') L.push({ w: 2.2, k: 'struggle', where: 'الإنجاز', why: st.label, when: 'هذا الأسبوع', how: 'رسالة تطمئن عليه، ثم لقاء', act: 'nudge', lbl: 'رسالة لطيفة' });
   else if (T && s.progress + 15 < T.exp) L.push({ w: 2.4, k: 'pace', where: 'الإنجاز', why: `أنجز ${ar(Math.round(s.progress))}٪ والمتوقع ${ar(Math.round(T.exp))}٪`, when: 'هذا الأسبوع', how: 'لقاء يعيد توزيع الخطة', act: 'meet', lbl: 'سجّل لقاءً' });
@@ -6364,7 +6368,7 @@ function buildReport(p) {
     ms: p.milestones.filter(m => m.done).map(m => (m.noteId ? '✓ ' : '') + m.title).slice(0, 12),
     nx: p.milestones.filter(m => !m.done).map(m => m.title).slice(0, 5),
     wn: (() => { const R = (p.reviews || []).find(x => x.wk === weekKey(today())); return R && R.note ? R.note.slice(0, 160) : ''; })(),
-    ch: p.chapters.slice(0, 30).map(ch => [ch.level, ch.title, ch.status, ch.target, chapterWritten(p, ch), ch.status === 'قيد المراجعة' ? ch.subAt || '' : '']), cd: p.cadence || 0,
+    ch: p.chapters.slice(0, 30).map(ch => [ch.level, ch.title, ch.status, ch.target, chapterWritten(p, ch), ch.status === 'قيد المراجعة' ? ch.subAt || '' : '', ch.status === 'قيد المراجعة' ? ch.fileAt || '' : '']), cd: p.cadence || 0,
     wk: [sum(wk, d => d.w), sum(wk, d => d.r), wk.filter(d => d.w + d.r > 0).length], at: today(),
     st: p.stages.map(x => [x.name, x.start, x.end, x.done ? 1 : 0]),
     ob: p.obstacles.map(o => [o.text, o.solution, o.owner, o.status === 'حُلّ' ? 1 : 0, (p.stages.find(x => x.id === o.stageId) || {}).name || '']),
@@ -6377,7 +6381,10 @@ function buildReport(p) {
 }
 function reportLink(r) { return location.origin + location.pathname + '#r=' + b64u(JSON.stringify(r)); }
 function reportText(r) {
-  return [`الباحث: ${r.n}`, `البحث: ${r.t} (${r.ty || ''})`, `الموعد النهائي: ${fmtDual(r.d)}`, `الإنجاز: ${pct(r.pr)}${r.tp ? ` (${cw(r.w, W.page)} من ${cw(r.tp, W.page)})` : ''}`, r.tp ? `آخر سبعة أيام: كتابة ${cw(r.wk?.[0] || 0, W.page)}، قراءة ${cw(r.wk?.[1] || 0, W.page)}، في ${cw(r.wk?.[2] || 0, W.day)}` : '', r.h ? `ساعات العمل المركّز: ${hours(r.h)}` : '', r.wn ? `ما نفعني هذا الأسبوع: ${r.wn}` : '', r.cd ? `إيقاع تقاريري: ${{ 7: 'كل أسبوع', 14: 'كل أسبوعين', 30: 'كل شهر' }[r.cd] || ''}` : '', r.ms?.length ? `المنجز: ${r.ms.join('؛ ')}` : '', r.nx?.length ? `التالي: ${r.nx.join('؛ ')}` : '', r.st?.length ? 'المراحل:\n' + r.st.map(x => `• ${x[0]}: ${x[3] ? 'مكتملة' : stageState({ start: x[1], end: x[2], done: false }).label} (حتى ${fmtShort(x[2])})`).join('\n') : '', r.ob?.filter(o => !o[3]).length ? 'المعوقات القائمة:\n' + r.ob.filter(o => !o[3]).map(o => `• ${o[0]}${o[1] ? ' — الحل: ' + o[1] : ''} (على ${o[2]})`).join('\n') : '', r.ch?.length ? 'الخطة:\n' + r.ch.map(x => `• ${x[0]}: ${x[1]} — ${x[2]}${x[3] ? ` (${ar(x[4])}/${ar(x[3])})` : ''}`).join('\n') : '', r.mk && r.mk[0] ? `سلامة النقول (مِحَكّ): فُحص ${ar(r.mk[1])} من ${ar(r.mk[0])} نقلًا، المطابق ${ar(r.mk[2])}، وما يحتاج مراجعة قبل التسليم ${ar(r.mk[3])}${r.mk[4] ? `، وأغلق الباحث ${ar(r.mk[4])} ملاحظة بقراره` : ''}` : '', Array.isArray(r.ai) && r.ai[0] ? `الاستعانة بالذكاء الاصطناعي (من سجل الباحث): ${ar(r.ai[0])}${Array.isArray(r.ai[3]) && r.ai[3].length ? ' — ' + r.ai[3].map(x => `${aiKL(x[0])} ${ar(x[1])}`).join('، ') : ''}${r.ai[2] ? `، ردّ الباحث بعض المقترح في ${ar(r.ai[2])}` : ''}${Array.isArray(r.ai[4]) && r.ai[4].length ? `؛ الأدوات: ${r.ai[4].map(String).join('، ')}` : ''}` : '', r.ev?.length ? 'تقييم المشرف المساعد:\n' + r.ev.map(x => `• ${x[0]}: ${fmt1(x[2])} من ٥ (${fmtShort(x[1])})`).join('\n') : ''].filter(Boolean).join('\n');
+  /* الفصول أولًا: هي ما يتابعه المشرف. ولا تُكتب سطور أصفار */
+  const chL = r.ch?.length ? 'الفصول:\n' + r.ch.map(x => `• ${x[0]}: ${x[1]} — ${x[2]}${x[3] ? ` (${ar(x[4])}/${ar(x[3])})` : x[4] ? ` (${cw(x[4], W.page)})` : ''}${x[6] ? `، وأُرسل ملفه ${fmtShort(x[6])}` : ''}`).join('\n') : '';
+  const wk = r.wk || [0, 0, 0], wkL = r.tp && (wk[0] || wk[1]) ? `آخر سبعة أيام: ${[wk[0] ? 'كتابة ' + cw(wk[0], W.page) : '', wk[1] ? 'قراءة ' + cw(wk[1], W.page) : ''].filter(Boolean).join('، ')}، في ${cw(wk[2] || 0, W.day)}` : '';
+  return [`الباحث: ${r.n}`, `البحث: ${r.t} (${r.ty || ''})`, `الموعد النهائي: ${fmtDual(r.d)}`, chL, r.w || r.pr ? `الإنجاز: ${pct(r.pr)}${r.tp ? ` (${cw(r.w, W.page)} من ${cw(r.tp, W.page)})` : ''}` : '', wkL, r.h ? `ساعات العمل المركّز: ${hours(r.h)}` : '', r.wn ? `ما نفعني هذا الأسبوع: ${r.wn}` : '', r.cd ? `إيقاع تقاريري: ${{ 7: 'كل أسبوع', 14: 'كل أسبوعين', 30: 'كل شهر' }[r.cd] || ''}` : '', r.ms?.length ? `المنجز: ${r.ms.join('؛ ')}` : '', r.nx?.length ? `التالي: ${r.nx.join('؛ ')}` : '', r.st?.length ? 'المراحل:\n' + r.st.map(x => `• ${x[0]}: ${x[3] ? 'مكتملة' : stageState({ start: x[1], end: x[2], done: false }).label} (حتى ${fmtShort(x[2])})`).join('\n') : '', r.ob?.filter(o => !o[3]).length ? 'المعوقات القائمة:\n' + r.ob.filter(o => !o[3]).map(o => `• ${o[0]}${o[1] ? ' — الحل: ' + o[1] : ''} (على ${o[2]})`).join('\n') : '', r.mk && r.mk[0] ? `سلامة النقول (مِحَكّ): فُحص ${ar(r.mk[1])} من ${ar(r.mk[0])} نقلًا، المطابق ${ar(r.mk[2])}، وما يحتاج مراجعة قبل التسليم ${ar(r.mk[3])}${r.mk[4] ? `، وأغلق الباحث ${ar(r.mk[4])} ملاحظة بقراره` : ''}` : '', Array.isArray(r.ai) && r.ai[0] ? `الاستعانة بالذكاء الاصطناعي (من سجل الباحث): ${ar(r.ai[0])}${Array.isArray(r.ai[3]) && r.ai[3].length ? ' — ' + r.ai[3].map(x => `${aiKL(x[0])} ${ar(x[1])}`).join('، ') : ''}${r.ai[2] ? `، ردّ الباحث بعض المقترح في ${ar(r.ai[2])}` : ''}${Array.isArray(r.ai[4]) && r.ai[4].length ? `؛ الأدوات: ${r.ai[4].map(String).join('، ')}` : ''}` : '', r.ev?.length ? 'تقييم المشرف المساعد:\n' + r.ev.map(x => `• ${x[0]}: ${fmt1(x[2])} من ٥ (${fmtShort(x[1])})`).join('\n') : ''].filter(Boolean).join('\n');
 }
 function parseNoteInput(txt) {
   const m = String(txt || '').trim().match(/#m=([A-Za-z0-9_-]+)/);
@@ -6672,7 +6679,7 @@ function readProjectForm(p) {
   const tg = p ? readH('fTarget') : '';
   const o = { title, deadline, target: validIso(tg) && dnum(tg) > dnum(start) ? tg : '', startDate: start, type: val('fType'), totalPages: Math.max(1, num(val('fPages'))), readingTarget: Math.max(0, num(val('fRead'))), workDays };
   if (!p) o.baselinePages = Math.max(0, num(val('fBase')));
-  else { const corr = num(val('fCorr')); o.baselinePages = Math.max(0, p.baselinePages + (corr - writtenTotal(p))); o.targetFromPlan = !!$('#fFromPlan')?.checked; }
+  else { o.leftAt = 0; const corr = num(val('fCorr')); o.baselinePages = Math.max(0, p.baselinePages + (corr - writtenTotal(p))); o.targetFromPlan = !!$('#fFromPlan')?.checked; }
   return o;
 }
 function logForm(p) {
@@ -7558,15 +7565,16 @@ const A = {
     if (!(pages > 0)) { toast('اكتب عدد الصفحات'); return; }
     if (val('qsName')) state.profile.name = val('qsName');
     { const w = segVal('qsWhen') || 'asr'; state.settings.writeWhen = w; const r = remGet(); if (!r.on) { r.mode = w; remPut(r); } }
-    const p = normProject({ title, type: 'رسالة علمية', startDate: today(), deadline: dl, totalPages: pages, workDays: DEFAULT_WORKDAYS.slice() });
+    const p = normProject({ title, type: 'رسالة علمية', startDate: today(), deadline: dl, totalPages: pages, leftAt: pages, workDays: DEFAULT_WORKDAYS.slice() });
     state.projects.push(p); state.activeProjectId = p.id; markStart('project');
     Object.assign(state, { role: 'researcher', onboarded: true }); Object.assign(state.ui, { ob: '', tab: 'today', firstTip: true });
     save(); render(); window.scrollTo(0, 0);
     const c = calc(p); toast(c.quotaW ? `وردك اليوم ${cw(c.quotaW, W.page)}. بالتوفيق.` : 'أُنشئ مشروعك');
+    doLinkPending();
   },
   obDemo() { ping('demo'); if (val('qsName')) state.profile.name = val('qsName'); Object.assign(state, { onboarded: true }); state.ui.ob = ''; state.ui.tab = state.role === 'supervisor' ? 'students' : 'today'; save(); loadDemo(); },
   obSkip() { if (val('qsName')) state.profile.name = val('qsName'); state.onboarded = true; state.ui.ob = ''; state.ui.tab = state.role === 'supervisor' ? 'students' : 'today'; save(); render(); },
-  obSup(d) { if (val('qsName')) state.profile.name = val('qsName'); Object.assign(state, { role: 'supervisor', onboarded: true }); Object.assign(state.ui, { ob: '', tab: 'students' }); save(); render(); if (d.k === 'add') A.newStudent(); else A.receiveSheet(); },
+  obSup(d) { if (val('qsName')) state.profile.name = val('qsName'); Object.assign(state, { role: 'supervisor', onboarded: true }); Object.assign(state.ui, { ob: '', tab: 'students' }); save(); render(); try { localStorage.removeItem(DO_K); } catch (e) {} if (d.k === 'add') A.newStudent(); else A.receiveSheet(); },
   obRestore() {
     if (!driveReady()) return A.restore();
     const ov = openSheet('استعد بياناتك', `<div class="pick"><button data-k="file">${ic('archive')}<span><b>من ملف نسخة احتياطية</b><small>حفظته من مَسار في «الملفات» أو iCloud أو غيرها</small></span></button><button data-k="drive">${ic('cloud')}<span><b>من أجهزتي في Google Drive</b><small>إن كنت ربطت جهازًا آخر من قبل، تصل بياناتك إلى هنا وتبقى متزامنة</small></span></button></div>`, '');
@@ -7652,6 +7660,8 @@ const A = {
     if (d.a === 'tools') { A.tkOpen(); const q = $('#tkQ'); if (q) { q.value = 'مصادر'; const b = $('#tkBody'); if (b) b.innerHTML = tkBody('مصادر'); } return; }
     if (d.a === 'focus10') { if (!state.timer.startedAt && !state.timer.elapsedMs) state.timer.duration = 10; return A.timerToggle(); }
     if (d.a === 'edit' && p) return A.editProject({ id: p.id });
+    if (d.a === 'wdInvite') return A.wdInviteGo();
+    if (d.a === 'wdSync') return A.wdSync();
     A.logOpen();
   },
   brief(d) {
@@ -8482,7 +8492,8 @@ const A = {
     const r = buildReport(p), link = reportLink(r), text = reportText(r);
     const cad = `<div class="field" style="margin-top:12px"><span class="lbl">إيقاع تقاريرك (تقترحه أنت ويراه مشرفك)</span><div class="seg" id="rCad">${[[0, 'بلا موعد'], [7, 'كل أسبوع'], [14, 'كل أسبوعين'], [30, 'كل شهر']].map(([k, l]) => `<button type="button" data-act="cadPick" data-v="${k}" aria-pressed="${(p.cadence || 0) === k}">${l}</button>`).join('')}</div><div class="hint">يذكّرك مَسار بموعد تقريرك القادم بلطف، ولا يُرسل شيئًا من نفسه.</div></div>`;
     const aiN = (p.aiLog || []).length, aiBox = aiN ? `<label class="ail-share"><input type="checkbox" data-change="ailShare" ${p.aiShare ? 'checked' : ''} /> <span>أرفق موجز استعانتي بالذكاء الاصطناعي (${cw(aiN, { one: 'استعانة واحدة', two: 'استعانتان', few: 'استعانات', many: 'استعانة', sing: 'استعانة' })}): الأنواع والعدد والأدوات، دون ما طلبته</span></label>` : '';
-    const ov = openSheet('تقرير لمشرفك', cad + aiBox + `<p class="small" style="color:var(--ink2);margin-bottom:10px">أرسل الرابط لمشرفك في واتساب أو البريد. إذا كان يستخدم مَسار، يضغطه فيدخل تقريرك إلى لوحته مباشرة.</p><div class="box" style="white-space:pre-line;line-height:1.9;max-height:40vh;overflow:auto">${esc(text)}</div>`, `<button class="btn primary" data-share>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-qr>${ic('qr', 'sm')} اعرضه رمزًا</button><button class="btn soft" data-copy>${ic('link', 'sm')} نسخ الرابط</button><button class="btn soft" data-text>${ic('copy', 'sm')} نسخ النص</button>${driveReady() ? `<button class="btn soft" data-act="driveSheet">${ic('cloud', 'sm')} عبر Drive</button>` : ''}`);
+    const rv = p.chapters.filter(c => c.status === 'قيد المراجعة'), fileBox = rv.map(c => `<label class="ail-share"><input type="checkbox" data-change="rptFile" data-id="${c.id}" ${c.fileAt === today() ? 'checked' : ''} /> <span>أرسلتُ ملف «${esc(c.title.slice(0, 50))}» مع هذا التقرير</span></label>`).join('');
+    const ov = openSheet('تقرير لمشرفك', fileBox + cad + aiBox + `<p class="small" style="color:var(--ink2);margin-bottom:10px">أرسل الرابط لمشرفك في واتساب أو البريد. إذا كان يستخدم مَسار، يضغطه فيدخل تقريرك إلى لوحته مباشرة.</p><div class="box" style="white-space:pre-line;line-height:1.9;max-height:40vh;overflow:auto">${esc(text)}</div>`, `<button class="btn primary" data-share>${ic('share', 'sm')} أرسل الرابط</button><button class="btn soft" data-qr>${ic('qr', 'sm')} اعرضه رمزًا</button><button class="btn soft" data-copy>${ic('link', 'sm')} نسخ الرابط</button><button class="btn soft" data-text>${ic('copy', 'sm')} نسخ النص</button>${driveReady() ? `<button class="btn soft" data-act="driveSheet">${ic('cloud', 'sm')} عبر Drive</button>` : ''}`);
     const mp = msgPeers().find(x => x.role === 'sup' && x.ok !== false);
     if (mp) { const f = ov.querySelector('.sheet-foot') || ov.querySelector('.sheet'); const bt = document.createElement('button'); bt.className = 'btn primary'; bt.innerHTML = ic('mail', 'sm') + ' أرسله عبر الرسائل'; bt.onclick = async () => { try { await msgSendTo(mp, { t: 'report', b: r }); closeSheet(); toast('وصل تقريرك إلى صندوق مشرفك'); } catch (e) { toast(msgErr(e)); } }; f.prepend(bt); }
     $('[data-qr]', ov).onclick = async () => showQR(await shortLink('r', r), 'رمز تقريرك', 'يمسحه مشرفك من تطبيق مَسار بزر «امسح رمزًا» في قسم الطلاب، فيدخل تقريرك إلى لوحته.');
@@ -9791,7 +9802,7 @@ function bpSummary(p, F, hits) {
   if (I.spec) L.push('التخصص: ' + I.spec);
   if (I.method) L.push('المنهج: ' + I.method);
   L.push(`النوع: ${p.type || 'رسالة علمية'}. المرحلة الحالية: ${F.cur ? F.cur.name : 'غير محددة'}.`);
-  L.push(`أنجز ${pct(Math.round(F.c.donePct))} من الهدف، والمتوقع حتى اليوم ${pct(Math.round(F.c.expectedPct))}. بقي ${F.c.daysLeft} يومًا على الموعد.`);
+  L.push(`أنجز ${pct(Math.round(F.c.donePct))} من الهدف، ومضى من مدته ${pct(Math.round(F.c.expectedPct))}. بقي ${F.c.daysLeft} يومًا على الموعد.`);
   if (F.ready) {
     L.push(`في آخر ${F.span} يومًا: عمل ${F.act} يومًا من ${F.expD} يوم عمل، وكتب ${F.W} صفحة، وقرأ ${F.R} صفحة، وأنشأ ${F.jN} جذاذة من ${F.jSrc} مصدرًا.`);
     L.push(`آخر يوم عمل قبل ${F.sinceLast} يوم، وأطول انقطاع ${F.gapMax} يومًا. الأسبوعان الأخيران ${F.w14} صفحة، واللذان قبلهما ${F.wP14}.`);
@@ -9907,6 +9918,27 @@ Object.assign(A, {
   lsnCopy() { const L = state.lessons || []; copyText(['دفتر خبرتي في البحث' + (state.profile.name ? ' — ' + state.profile.name : ''), ...L.map((l, i) => `${ar(i + 1)}. ${l.x}`)].join('\n'), 'نُسخ دفترك'); }
 });
 
+/* دعوة ربط ملف Word: لباحث جديد لم يسجّل شيئًا بعد، ومرة واحدة؛ «لا أكتب في Word» تخفيها */
+function wdInvite(p) { return !!p && !p.demo && !p.wdoc && !wdLive() && !PREVIEW && !state.settings.wdNo && !p.log.some(e => e.written > 0) && dnum(today()) - dnum(p.startDate) <= 21; }
+Object.assign(A, {
+  wdInviteGo() { const ov = openSheet('تكتب رسالتك في Word؟', `<p class="small" style="margin-top:0">اربط ملفك مرة، فيعدّ مَسار صفحاته وينسبها إلى فصولك، وتُحدّثه حين تشاء. ولا تسجّل شيئًا بيدك.</p><p class="xs muted">يُقرأ الملف على جهازك، ولا يُحفظ منه إلا أعداده وعناوينه، ولا يُعدَّل أبدًا.</p>`, `<button class="btn primary" data-act="wdFileGo">${ic('upload', 'sm')} اختر ملف رسالتك</button><button class="btn soft" data-act="wdNo">لا أكتب في Word</button>`); },
+  wdNo() { state.settings.wdNo = 1; save(); closeAllSheets(); render(); toast('حسنًا. وتجده في الحقيبة متى احتجته'); }
+});
+/* ===================== روابط المهام (?do=) ===================== */
+const DO_K = 'masar_do';
+function doLinkRun(q) {
+  /* من الدليل: ?do=tk تفتح الحقيبة، و?do=tool:معرّف تفتح الأداة نفسها */
+  if (q === 'tk') { setTimeout(() => A.tkOpen(), 120); return; }
+  if (/^tool:[a-z0-9-]{2,24}$/.test(q)) { const id = q.slice(5); setTimeout(() => { const t = tkMine().find(x => x.id === id); if (t) A.tkRun({ id }); else A.tkOpen(); }, 150); return; }
+  if (state.role === 'supervisor') { if (q === 'report') setTimeout(() => A.receiveSheet(), 80); return; }
+  if (!activeProject()) return;
+  state.ui.tab = q === 'juth' ? 'juth' : 'today'; state.ui.studentId = null; render();
+  setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
+}
+function doLinkPending() {
+  let v = null; try { v = JSON.parse(localStorage.getItem(DO_K) || 'null'); localStorage.removeItem(DO_K); } catch (e) {}
+  if (v && v.q && Date.now() - num(v.at) < 3 * 864e5) setTimeout(() => doLinkRun(v.q), 700);
+}
 /* ===================== ملف رسالتي في Word: يعرف مَسار ما كتبه الباحث دون تسجيل يدوي ===================== */
 /* يُقرأ الملف على الجهاز، ولا يُحفظ منه إلا أعداده وعناوينه. لا يخرج شيء منه، ولا يُعدَّل الملف أبدًا */
 const WD_WPP = 250;
@@ -9941,6 +9973,40 @@ function wdPick() {
     inp.onchange = () => { const f = inp.files && inp.files[0]; inp.remove(); f ? res(f) : rej(new Error('cancel')); }; document.body.appendChild(inp); inp.click();
   });
 }
+/* إلى أي فصل في الخطة تُنسب صفحات الملف؟ تُطابَق عناوين الملف بعناوين الخطة، وما تحت العنوان المطابق من عناوين فرعية يتبعه.
+   فإن لم يطابق شيء: الفصل الذي «قيد الكتابة» إن كان واحدًا، أو الفصل الوحيد المفتوح. ولا يُنسب شيء بالظن إن تعدّدت الاحتمالات */
+const wdKey = s => String(s || '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map(w => w.replace(/^(وال|بال|فال|ال)(?=..)/, '')).join(' ');
+function wdChFor(p, t) {
+  const k = wdKey(t); if (!k) return null; const ex = [], part = [];
+  /* عنوان عام مثل «المبحث الأول» يتكرر في الفصول، فلا يُنسب إلا إن طابق فصلًا واحدًا */
+  p.chapters.filter(c => c.level !== 'باب').forEach(c => { const ck = wdKey(c.title); if (!ck) return; if (k === ck) ex.push(c); else if ((ck.length >= 4 && (' ' + k + ' ').includes(' ' + ck + ' ')) || (k.length >= 6 && (' ' + ck + ' ').includes(' ' + k + ' '))) part.push(c); });
+  return ex.length === 1 ? ex[0] : !ex.length && part.length === 1 ? part[0] : null;
+}
+function wdFallback(p) {
+  const U = p.chapters.filter(c => c.level !== 'باب'), w = U.filter(c => c.status === 'قيد الكتابة'); if (w.length === 1) return w[0];
+  const open = U.filter(c => c.status === 'لم يبدأ' || c.status === 'قيد الكتابة'); return U.length === 1 ? U[0] : !w.length && open.length === 1 ? open[0] : null;
+}
+/* يوزّع عددًا من الصفحات على الفصول بحسب الكلمات تحت كل عنوان (heads: [{t, g}] بترتيب الملف) */
+function wdSplit(p, pages, heads) {
+  if (!(pages > 0)) return [];
+  const fb = wdFallback(p), by = new Map(); let cur = null, un = 0;
+  (heads || []).forEach(h => { const c = wdChFor(p, h.t); if (c) cur = c; const g = Math.max(0, num(h.g)); if (!g) return; const to = c || cur; if (to) by.set(to.id, (by.get(to.id) || 0) + g); else un += g; });
+  if (un && fb) { by.set(fb.id, (by.get(fb.id) || 0) + un); un = 0; }
+  const tot = sum([...by.values()]) + un;
+  if (!tot) return [{ id: fb ? fb.id : '', n: pages }];
+  const parts = [...by.entries()].map(([id, g]) => ({ id, x: pages * g / tot })).concat(un ? [{ id: '', x: pages * un / tot }] : []);
+  parts.forEach(q => { q.n = Math.floor(q.x); q.r = q.x - q.n; }); let left = pages - sum(parts, q => q.n);
+  parts.slice().sort((a, b) => b.r - a.r).forEach(q => { if (left > 0) { q.n++; left--; } });
+  return parts.filter(q => q.n > 0).map(q => ({ id: q.id, n: q.n }));
+}
+/* عند الربط أول مرة: يرفع ما كُتب في كل فصل إلى ما في الملف، ولا يُنقص شيئًا سجّله الباحث */
+function wdChSync(p) {
+  const w = p.wdoc; if (!w || !w.pages) return [];
+  const out = [];
+  wdSplit(p, w.pages, (w.heads || []).map(h => ({ t: h.t, g: h.w }))).forEach(q => { const c = p.chapters.find(x => x.id === q.id); if (!c) return; const have = chapterWritten(p, c); if (q.n > have) { c.baseline = num(c.baseline) + (q.n - have); if (c.status === 'لم يبدأ') c.status = 'قيد الكتابة'; out.push({ c, n: q.n }); } });
+  return out;
+}
+const wdChTxt = L => L.length ? L.map(x => `«${x.c.title.slice(0, 40)}» ${cw(x.n, W.page)}`).join('، ') : '';
 /* يطبّق قراءة الملف: أول مرة يعرض المطابقة، وبعدها يضيف إلى يوم الباحث ما زاد في ملفه ولم يسجّله بيده، فلا تُحسب الصفحة مرتين */
 function wdApply(p, info, quiet) {
   const old = p.wdoc, wpp = (old && old.wpp) || WD_WPP, est = !info.pages, pages = info.pages || Math.max(info.words ? 1 : 0, Math.round(info.words / wpp));
@@ -9948,12 +10014,18 @@ function wdApply(p, info, quiet) {
   if (!old) {
     const inApp = writtenTotal(p);
     p.wdoc = nw; save();
-    const diff = pages - inApp;
-    const ov = openSheet('رُبط ملف رسالتك', `<div class="wd-sum"><b>${cw(pages, W.page)}${est ? ' تقديرًا' : ''}</b><span>في «${esc(info.name)}»، و${cw(info.words, { one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمة', sing: 'كلمة' })}${info.heads.length ? `، و${cw(info.heads.length, { one: 'عنوان واحد', two: 'عنوانان', few: 'عناوين', many: 'عنوانًا', sing: 'عنوان' })}` : ''}.</span></div>
+    const diff = pages - inApp, canMatch = diff !== 0 && pages - sum(p.log, e => e.written) >= 0;
+    const prevCh = wdSplit(p, pages, info.heads.map(h => ({ t: h.t, g: h.w }))).map(q => ({ c: p.chapters.find(x => x.id === q.id), n: q.n })).filter(x => x.c);
+    /* سؤال الإنشاء «كم صفحة بقي؟»: فما في الملف كُتب قبله، والباقي باقٍ كما قال */
+    const left = p.leftAt && !p.targetFromPlan ? p.leftAt : 0, newTot = left ? left + Math.max(0, pages - sum(p.log, e => e.written)) : 0;
+    if (!canMatch && prevCh.length) { wdChSync(p); save(); render(); }
+    openSheet('رُبط ملف رسالتك', `<div class="wd-sum"><b>${cw(pages, W.page)}${est ? ' تقديرًا' : ''}</b><span>في «${esc(info.name)}»، و${cw(info.words, { one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمة', sing: 'كلمة' })}${info.heads.length ? `، و${cw(info.heads.length, { one: 'عنوان واحد', two: 'عنوانان', few: 'عناوين', many: 'عنوانًا', sing: 'عنوان' })}` : ''}.</span></div>
       ${est ? `<p class="small muted">لم يحفظ برنامجك عدد الصفحات في الملف، فقدّرته من الكلمات: نحو ${ar(wpp)} كلمة في الصفحة. <button class="linkbtn" data-act="wdCal">عدّل التقدير</button></p>` : '<p class="small muted">عدد الصفحات كما حفظه Word في الملف آخر مرة.</p>'}
       ${diff !== 0 ? `<p class="small">وفي مَسار ${cw(inApp, W.page)}. ${diff > 0 ? 'ملفك أكثر' : 'ملفك أقل'} بـ${cw(Math.abs(diff), W.page)}.</p>` : '<p class="small">وهذا ما في مَسار تمامًا.</p>'}
+      ${canMatch && (prevCh.length || newTot) ? `<p class="small">إن طابقته: ${prevCh.length ? `يُحسب ${wdChTxt(prevCh)}${newTot ? '، و' : '.'}` : ''}${newTot ? `يبقى عليك ${cw(left, W.page)} كما ذكرت، فيصير مجموع رسالتك ${cw(newTot, W.page)}.` : ''}</p>` : !canMatch && prevCh.length ? `<p class="small">نُسب إلى خطتك: ${wdChTxt(prevCh)}.</p>` : ''}
+      ${p.chapters.length && !prevCh.length ? '<p class="xs muted">لم أعرف فصل هذه الصفحات من عناوين ملفك. اجعل الفصل الذي تكتبه «قيد الكتابة» في «الخطة»، فتُنسب إليه صفحاته من التحديث القادم.</p>' : ''}
       <p class="xs muted">يُقرأ الملف على جهازك، ولا يُحفظ منه إلا عدد صفحاته وكلماته وعناوينه. ولا يُعدَّل ملفك أبدًا. وكلما حدّثته أضاف مَسار إلى يومك ما زاد فيه ولم تسجّله بيدك.</p>`,
-      diff !== 0 && pages - sum(p.log, e => e.written) >= 0 ? `<button class="btn primary" data-act="wdMatch">اجعل مَسار يطابق ملفي</button><button class="btn soft" data-act="closeSheet">أبقِ ما في مَسار</button>` : `<button class="btn primary" data-act="closeSheet">تم</button>`);
+      canMatch ? `<button class="btn primary" data-act="wdMatch">اجعل مَسار يطابق ملفي</button><button class="btn soft" data-act="closeSheet">أبقِ ما في مَسار</button>` : `<button class="btn primary" data-act="closeSheet">تم</button>`);
     return;
   }
   const manual = sum(p.log.filter(e => e.via !== 'word' && (e.at || 0) > (old.at || 0) && e.written > 0), e => e.written);
@@ -9961,7 +10033,8 @@ function wdApply(p, info, quiet) {
   const H = new Map((old.heads || []).map(h => [h.t, h.w])), best = info.heads.map(h => ({ t: h.t, g: h.w - (H.get(h.t) || 0) })).filter(h => h.g > 0).sort((a, b) => b.g - a.g)[0];
   p.wdoc = nw;
   if (add > 0) {
-    withUndo(`أضاف مَسار من ملفك ${cw(add, W.page)} إلى يومك${best ? `، أكثرها في «${best.t.slice(0, 40)}»` : ''}`, () => { p.log.push({ id: uid('lg'), date: today(), written: add, read: 0, chapterId: '', at: Date.now(), via: 'word' }); });
+    const parts = wdSplit(p, add, info.heads.map(h => ({ t: h.t, g: h.w - (H.get(h.t) || 0) }))), named = parts.map(q => ({ c: p.chapters.find(x => x.id === q.id), n: q.n })).filter(x => x.c);
+    withUndo(`أضاف مَسار من ملفك ${cw(add, W.page)} إلى يومك${named.length ? `: ${wdChTxt(named)}` : best ? `، أكثرها في «${best.t.slice(0, 40)}»` : ''}`, () => { const at = Date.now(); parts.forEach(q => { p.log.push({ id: uid('lg'), date: today(), written: q.n, read: 0, chapterId: q.id, at, via: 'word' }); const c = p.chapters.find(x => x.id === q.id); if (c && c.status === 'لم يبدأ') c.status = 'قيد الكتابة'; }); });
   } else {
     save(); render();
     if (!quiet) toast(grow > 0 ? `زاد ملفك ${cw(grow, W.page)}، وقد سجّلتها بيدك` : grow < 0 ? `نقص ملفك ${cw(-grow, W.page)}؛ لا يُنقص مَسار ما سجّلت` : 'لم يتغير عدد صفحات ملفك منذ آخر تحديث');
@@ -10006,7 +10079,8 @@ Object.assign(A, {
   wdMatch() {
     const p = activeProject(); if (!p || !p.wdoc) return;
     const b = p.wdoc.pages - sum(p.log, e => e.written); if (b < 0) return closeSheet();
-    withUndo(`صار ما في مَسار ${cw(p.wdoc.pages, W.page)}، كما في ملفك`, () => { p.baselinePages = b; }); closeAllSheets(); bpRefresh();
+    const left = p.leftAt && !p.targetFromPlan ? p.leftAt : 0;
+    withUndo(`صار ما في مَسار ${cw(p.wdoc.pages, W.page)}، كما في ملفك${left ? `، وبقي عليك ${cw(left, W.page)}` : ''}`, () => { if (left) { p.totalPages = left + b; p.leftAt = 0; } p.baselinePages = b; wdChSync(p); }); closeAllSheets(); bpRefresh();
   },
   wdCal() {
     const p = activeProject(); if (!p || !p.wdoc) return;
@@ -10049,8 +10123,8 @@ function wdPairBody() {
 Object.assign(A, {
   wdLinkOpen() {
     const p = activeProject(); if (!p) return toast('أنشئ مشروعك أولًا');
-    openSheet('اربط رسالتك في Word', `<div class="wd-opt"><button type="button" class="wd-o" data-act="wdPaneOpen">${ic('word')}<span><b>لوحة مَسار داخل Word</b><small>يصل ما تكتبه أولًا بأول وأنت تكتب. على الكمبيوتر وفي Word للويب.</small></span>${ic('chev', 'sm')}</button>
-      <button type="button" class="wd-o" data-act="wdFileGo">${ic('upload')}<span><b>اختر ملف رسالتك</b><small>تحدّثه حين تشاء، ويعمل على الجوال أيضًا.</small></span>${ic('chev', 'sm')}</button></div>`, `<button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+    openSheet('اربط رسالتك في Word', `<div class="wd-opt"><button type="button" class="wd-o" data-act="wdFileGo">${ic('upload')}<span><b>اختر ملف رسالتك</b><small>تحدّثه حين تشاء، ويعمل على الجوال أيضًا. على الجوال تجده في «الملفات» أو OneDrive، فاختر أحدث نسخة منه.</small></span>${ic('chev', 'sm')}</button>
+      <button type="button" class="wd-o" data-act="wdPaneOpen">${ic('word')}<span><b>لوحة مَسار داخل Word</b><small>يصل ما تكتبه أولًا بأول وأنت تكتب. على الكمبيوتر وفي Word للويب، وتثبيتها مرة واحدة.</small></span>${ic('chev', 'sm')}</button></div>`, `<button class="btn soft" data-act="closeSheet">إلغاء</button>`);
   },
   wdFileGo() { closeAllSheets(); A.wdSync(); },
   wdPaneOpen() { closeAllSheets(); openSheet('لوحة مَسار في Word', `<div id="wdPairBody">${wdPairBody()}</div>`, `<button class="btn soft" data-act="closeSheet">تم</button>`); },
@@ -10371,7 +10445,7 @@ Object.assign(A, {
   }
 });
 Object.assign(I, { prlQ(d, el) { if (!PRF) return; PRF.q = el.value; clearTimeout(I._pq); I._pq = setTimeout(prlRefresh, 200); } });
-Object.assign(C, { ailShare(d, el) { const p = activeProject(); if (!p) return; p.aiShare = el.checked; save(); closeSheet(); A.reportSheet(); } });
+Object.assign(C, { rptFile(d, el) { const p = activeProject(), c = p && p.chapters.find(x => x.id === d.id); if (!c) return; c.fileAt = el.checked ? today() : ''; save(); closeSheet(); A.reportSheet(); }, ailShare(d, el) { const p = activeProject(); if (!p) return; p.aiShare = el.checked; save(); closeSheet(); A.reportSheet(); } });
 
 
 /* ===================== اكتشاف المراجع المحظورة ===================== */
@@ -12184,14 +12258,14 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   }
   const q = SP.get('do'); if (!q) return;
   history.replaceState(null, '', location.pathname + location.hash);
-  if (!state.onboarded) return;
-  /* من الدليل: ?do=tk تفتح الحقيبة، و?do=tool:معرّف تفتح الأداة نفسها */
-  if (q === 'tk') { setTimeout(() => A.tkOpen(), 120); return; }
-  if (/^tool:[a-z0-9-]{2,24}$/.test(q)) { const id = q.slice(5); setTimeout(() => { const t = tkMine().find(x => x.id === id); if (t) A.tkRun({ id }); else A.tkOpen(); }, 150); return; }
-  if (state.role === 'supervisor') { if (q === 'report') setTimeout(() => A.receiveSheet(), 80); return; }
-  if (!activeProject()) return;
-  state.ui.tab = q === 'juth' ? 'juth' : 'today'; state.ui.studentId = null; render();
-  setTimeout(() => { if (q === 'log') A.logOpen(); else if (q === 'focus') { if (!state.timer.startedAt) A.timerToggle(); } else if (q === 'juth') A.newJ(); }, 80);
+  /* مستخدم جديد فتح رابط مهمة أرسله مشرفه: يُحفظ الرابط حتى ينشئ بحثه، ثم يُفتح ما أُرسل إليه. وأداة الباحث تبدأ به في صفحة الباحث مباشرة */
+  if (!state.onboarded) {
+    try { localStorage.setItem(DO_K, JSON.stringify({ q, at: Date.now() })); } catch (e) {}
+    const t = /^tool:/.test(q) && TK.find(x => x.id === q.slice(5));
+    if (t && t.r === 'r' && !state.ui.ob) { state.ui.ob = 'researcher'; state.role = 'researcher'; saveQuiet(); render(); }
+    return;
+  }
+  doLinkRun(q);
 })();
 (function () {
   const V = '6.17';
