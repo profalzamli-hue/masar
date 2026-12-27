@@ -1728,7 +1728,16 @@ body.dark .mrj-note.warn{background:rgba(217,165,60,.16);color:#F1DCA6}
 @keyframes tkg{0%,100%{opacity:0}35%{opacity:1}}
 body.dark .tk-btn.pulse::before{border-color:#8FC9AE}body.dark .tk-btn{color:#CFE3D8}
 @media (prefers-reduced-motion:reduce){.tk-btn.pulse::before,.tk-btn.pulse::after{animation:none;opacity:0}.tk-btn.pulse{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}}
-.idn-btn svg{width:21px;height:21px}
+.nw-btn{position:relative}.nw-btn svg,.idn-btn svg{width:21px;height:21px}
+.nw-btn.dot{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}
+.nwov .sheet{max-width:780px}.nw-lead{color:var(--ink2);line-height:1.9;margin:0 0 10px}
+.nw-h{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.nw-list{display:flex;flex-direction:column;gap:8px}.nw-it{border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:var(--paper)}
+.nw-it.fresh{border-color:rgba(185,154,97,.6);background:linear-gradient(160deg,rgba(185,154,97,.09),transparent)}
+.nw-it a,.nw-it>b{display:block;font-size:14.5px;font-weight:600;line-height:1.7;color:var(--ink);text-decoration:none}.nw-it a:hover{color:var(--forest);text-decoration:underline}
+.nw-m{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2);margin-top:3px}
+.nw-a{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}.nw-a small{font-size:11.5px;color:var(--muted);margin-inline-end:auto}
+.nw-jrs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.nw-jr{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12.5px}
 .idnov .sheet{max-width:760px}
 .idn-me{border:1px solid var(--border);border-radius:18px;padding:14px;background:linear-gradient(160deg,rgba(31,78,61,.06),rgba(185,154,97,.08));margin-bottom:14px}
 .idn-h{display:flex;flex-direction:column;gap:2px}.idn-h b{font-size:18px;color:var(--forest)}.idn-h span{font-size:13px;color:var(--ink2)}
@@ -2063,6 +2072,7 @@ document.addEventListener('change', e => {
 
 /* ===================== أيقونات ===================== */
 const IC = {
+  news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
   finger: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
   toolbox: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/><path d="M10 12v3h4v-3"/>',
   bookx: '<path d="M5 5a2 2 0 0 1 2-2h11v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1h11v-3"/><path d="m9.5 7.5 4 4m0-4-4 4"/>',
@@ -2238,6 +2248,7 @@ function migrate(raw) {
   s.tilt = !!raw.tilt;
   s.idn = raw.idn && typeof raw.idn === 'object' ? { spec: String(raw.idn.spec || '').slice(0, 120), method: String(raw.idn.method || '').slice(0, 120), kw: Array.isArray(raw.idn.kw) ? raw.idn.kw.map(x => String(x).slice(0, 60)).slice(0, 12) : [] } : { spec: '', method: '', kw: [] };
   s.lessons = Array.isArray(raw.lessons) ? raw.lessons.slice(-300).map(l => ({ id: String(l.id || uid('l')), d: validIso(l.d) ? l.d : today(), x: String(l.x || '').slice(0, 600) })).filter(l => l.x) : [];
+  s.news = raw.news && typeof raw.news === 'object' ? { on: !!raw.news.on, kw: Array.isArray(raw.news.kw) ? raw.news.kw.map(x => String(x).slice(0, 80)).slice(0, 6) : [], jr: Array.isArray(raw.news.jr) ? raw.news.jr.filter(j => j && /^\d{4}-\d{3}[\dX]$/.test(j.issn)).slice(0, 12).map(j => ({ issn: j.issn, name: String(j.name || '').slice(0, 120) })) : [], seen: num(raw.news.seen) || 0 } : { on: false, kw: [], jr: [], seen: 0 };
   s.prompts = Array.isArray(raw.prompts) ? raw.prompts.slice(0, 200).map(normPr) : [];
   s.seenVer = typeof raw.seenVer === 'string' ? raw.seenVer : '';
   s.deviceId = raw.deviceId || s.deviceId;
@@ -3766,7 +3777,7 @@ function renderChrome() {
   document.documentElement.style.setProperty('--nav-h', role && window.matchMedia('(max-width:760px)').matches ? '64px' : '0px');
   $('#brandSub').textContent = brandLine(role);
   let gSeen = false; try { gSeen = !!localStorage.getItem('masar_guide_seen'); } catch (e) {}
-  $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث" title="أدوات الباحث">${ic('toolbox')}</button>${role === 'researcher' ? `<button class="btn icon ghost idn-btn" data-act="idnOpen" aria-label="هويتي البحثية" title="هويتي البحثية">${ic('finger')}</button>` : ''}<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
+  $('#topActions').innerHTML = `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>` + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث" title="أدوات الباحث">${ic('toolbox')}</button>${role === 'researcher' ? `<button class="btn icon ghost idn-btn" data-act="idnOpen" aria-label="هويتي البحثية" title="هويتي البحثية">${ic('finger')}</button><button class="btn icon ghost nw-btn ${nwNewCount() ? 'dot' : ''}" data-act="nwOpen" aria-label="المستجدات في موضوعك" title="المستجدات في موضوعك">${ic('news')}</button>` : ''}<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
 }
 let tiltBound = false;
 /* نسبة العدّاد: الرقم والعلامة نصّان مستقلان؛ Safari يضع tspan ذا الإزاحة في النص العربي في غير موضعه */
@@ -9033,6 +9044,7 @@ const TK = [
   { id: "focus", cat: "write", r: 'r', icon: "clock", name: "جلسة التركيز", desc: "مؤقت عمل مركّز بملء الشاشة، ومجلس الكتابة يريك من يكتب معك", when: "حين تبدأ الكتابة وتريد إبعاد المشتتات", need: "p", go: () => { A.timerToggle(); } },
   { id: "focus10", cat: "write", r: 'r', icon: "play", name: "عشر دقائق فقط", desc: "ابدأ بجلسة قصيرة من عشر دقائق حين تثقل البداية", when: "في أيام الفتور أو بعد انقطاع", need: "p", go: () => { A.compassGo({a:'focus10'}); } },
   { id: "mic", cat: "write", r: 'rs', icon: "mic", name: "فكرة صوتية", desc: "سجّل فكرتك بصوتك فتُحفظ جذاذةً أو فكرة في الخزانة", when: "حين تخطر فكرة في الطريق أو بعيدًا عن الكتابة", go: () => { A.micSheet(); } },
+  { id: 'news', cat: 'sources', r: 'r', icon: 'news', nu: 1, name: 'المستجدات في موضوعك', desc: 'الجديد في موضوعك من القواعد العلمية المفتوحة والمجلات التي تتابعها، وكتب من خزانة المعارف', when: 'كل أسبوع، وقبل كتابة الدراسات السابقة', go: () => A.nwOpen() },
   { id: 'idn', cat: 'plan', r: 'r', icon: 'finger', nu: 1, name: 'هويتي البحثية', desc: 'من أنت باحثًا، وخلاصة الصنعة من كتب البحث العلمي بحسب مرحلتك، ودفتر خبرتك', when: 'كل يوم: بطاقة اليوم من خلاصة الصنعة', go: () => A.idnOpen() },
   { id: 'ai-log', cat: 'ai', r: 'r', icon: 'notes', nu: 1, name: 'سجل الاستعانة بالذكاء الاصطناعي', desc: 'وثّق كل استعانة: ماذا طلبت وقبلت ورددت ولماذا، ومنه بيان إفصاح جاهز بصيغ الجامعة والمجلة', when: 'بعد كل استعانة بأداة ذكاء، وعند إعداد صفحة الإفصاح', need: 'p', go: () => A.ailOpen() },
   { id: 'prl', cat: 'ai', r: 'rs', icon: 'spark', nu: 1, name: 'مكتبة الأوامر', desc: 'قوالب أوامر مصنفة بمراحل البحث وأنواع الاستعانة، لكل قالب غرضه وما تتحقق منه بعده', when: 'حين تستعين بأداة ذكاء وتريد أمرًا محكمًا يبقي الحكم لك', go: () => A.prlOpen() },
@@ -9075,6 +9087,133 @@ function tkNeed(t) {
   if (t.need === 'stu' && !(state.students || []).length) return 'أضف طالبًا أولًا';
   return '';
 }
+
+/* ===================== المستجدات: الجديد في موضوع الباحث من القواعد العلمية المفتوحة والمجلات وخزانة المعارف ===================== */
+/* لا يعمل إلا بعد أن يفعّله الباحث. يرسل جهازه كلمات موضوعه إلى OpenAlex وCrossref وDOAJ مباشرة، وإلى الخزانة عبر خادم مَسار.
+   والنتائج تُحفظ على جهازه وحده، ولا يُرسل إلى مَسار ما يبحث عنه */
+const NWK = 'masar_news_cache', NW_DAYS = 120;
+function nwCfg() {
+  const N = state.news = state.news && typeof state.news === 'object' ? state.news : {};
+  N.on = !!N.on; N.kw = Array.isArray(N.kw) ? N.kw : []; N.jr = Array.isArray(N.jr) ? N.jr : []; N.seen = num(N.seen) || 0;
+  return N;
+}
+function nwDefaultKw() {
+  const p = activeProject(), I = state.idn || {}, k = (I.kw || []).slice(0, 5);
+  if (!k.length && p && p.title) k.push(String(p.title).replace(/[«»"()]/g, ' ').split(/[:،,\-–—]/)[0].trim().slice(0, 60));
+  return k.filter(Boolean);
+}
+function nwCache() { try { return JSON.parse(localStorage.getItem(NWK) || 'null') || { at: 0, items: [], khz: [], src: {} }; } catch (e) { return { at: 0, items: [], khz: [], src: {} }; } }
+function nwSave(c) { try { localStorage.setItem(NWK, JSON.stringify(c)); } catch (e) {} }
+const nwKey = x => (x.doi ? 'd:' + String(x.doi).toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '') : 't:' + MRJ.base(x.t || '').replace(/\s+/g, ' ').slice(0, 120));
+const nwFrom = () => addDays(today(), -NW_DAYS);
+async function nwJson(url, ms = 12000) {
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, { signal: ctl && ctl.signal, headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error('http' + r.status); return await r.json(); }
+  finally { if (tm) clearTimeout(tm); }
+}
+function nwOA(w, kw) {
+  const pl = w.primary_location || {}, so = pl.source || {};
+  return { t: w.display_name || w.title || '', d: w.publication_date || '', src: so.display_name || '', issn: so.issn_l || '', url: w.doi || pl.landing_page_url || '', doi: w.doi || '', au: ((w.authorships || [])[0] || {}).author?.display_name || '', from: 'OpenAlex', kw };
+}
+function nwCR(m, kw) {
+  const dp = ((m.published || m['published-online'] || m['published-print'] || m.created || {})['date-parts'] || [[]])[0];
+  const d = dp && dp[0] ? [dp[0], String(dp[1] || 1).padStart(2, '0'), String(dp[2] || 1).padStart(2, '0')].join('-') : '';
+  const a = (m.author || [])[0]; return { t: (m.title || [])[0] || '', d, src: (m['container-title'] || [])[0] || '', issn: (m.ISSN || [])[0] || '', url: m.DOI ? 'https://doi.org/' + m.DOI : (m.URL || ''), doi: m.DOI || '', au: a ? [a.given, a.family].filter(Boolean).join(' ') : '', from: 'Crossref', kw };
+}
+function nwDJ(r, kw) {
+  const b = r.bibjson || {}, j = b.journal || {}, l = (b.link || []).find(x => x.url) || {}, id = (b.identifier || []).find(x => x.type === 'doi');
+  const d = b.year ? [b.year, String(b.month || 1).padStart(2, '0'), '01'].join('-') : (r.created_date || '').slice(0, 10);
+  return { t: b.title || '', d, src: j.title || '', issn: (j.issns || [])[0] || '', url: id ? 'https://doi.org/' + id.id : (l.url || ''), doi: id ? id.id : '', au: ((b.author || [])[0] || {}).name || '', from: 'DOAJ', kw };
+}
+async function nwFetch(onProg) {
+  const N = nwCfg(), kws = N.kw.slice(0, 6), from = nwFrom(), got = [], src = {};
+  const jobs = [];
+  kws.forEach(k => {
+    const q = encodeURIComponent(k.includes(' ') ? '"' + k + '"' : k);
+    jobs.push(['OpenAlex', () => nwJson(`https://api.openalex.org/works?search=${q}&filter=from_publication_date:${from}&sort=publication_date:desc&per-page=12&select=display_name,publication_date,primary_location,doi,authorships`).then(j => (j.results || []).map(w => nwOA(w, k)))]);
+    jobs.push(['Crossref', () => nwJson(`https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(k)}&filter=from-pub-date:${from}&sort=published&order=desc&rows=12&select=DOI,title,container-title,published,published-online,published-print,created,author,ISSN,URL`).then(j => ((j.message || {}).items || []).map(m => nwCR(m, k)))]);
+    jobs.push(['DOAJ', () => nwJson(`https://doaj.org/api/search/articles/${encodeURIComponent(k)}?pageSize=12&sort=created_date:desc`).then(j => (j.results || []).map(r => nwDJ(r, k)).filter(x => !x.d || x.d >= from))]);
+  });
+  N.jr.slice(0, 12).forEach(J => {
+    jobs.push(['OpenAlex', () => nwJson(`https://api.openalex.org/works?filter=primary_location.source.issn:${encodeURIComponent(J.issn)},from_publication_date:${from}&sort=publication_date:desc&per-page=12&select=display_name,publication_date,primary_location,doi,authorships`).then(j => (j.results || []).map(w => Object.assign(nwOA(w, ''), { jr: J.issn })))]);
+    jobs.push(['Crossref', () => nwJson(`https://api.crossref.org/journals/${encodeURIComponent(J.issn)}/works?filter=from-pub-date:${from}&sort=published&order=desc&rows=12&select=DOI,title,container-title,published,published-online,published-print,created,author,ISSN,URL`).then(j => ((j.message || {}).items || []).map(m => Object.assign(nwCR(m, ''), { jr: J.issn })))]);
+  });
+  let done = 0;
+  const run = async ([name, f]) => { try { const L = await f(); got.push(...L); src[name] = (src[name] || 0) + L.length; } catch (e) { if (!(name in src)) src[name] = -1; } done++; onProg && onProg(done / jobs.length); };
+  for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(run));
+  /* من خزانة المعارف: كتب في الموضوع عبر خادم مَسار (لا يُرسل معها ما يعرّف بالباحث) */
+  let khz = [];
+  if (HQ.url && kws.length) {
+    for (const k of kws.slice(0, 3)) {
+      try { const r = await kzCall('find', { q: k.slice(0, 120), limit: 6 }); const L = Array.isArray(r) ? r : (r && (r.books || r.results)) || []; L.forEach(b => b && b.book && khz.push({ t: b.book, au: b.author || '', dth: b.death || '', id: b.book_id, kw: k })); src['الخزانة'] = (src['الخزانة'] || 0) + L.length; } catch (e) { src['الخزانة'] = src['الخزانة'] || -1; }
+    }
+  }
+  const old = nwCache(), seen = new Map();
+  got.concat(old.items || []).forEach(x => { if (!x.t || !x.url) return; const k = nwKey(x); if (seen.has(k)) { const y = seen.get(k); y.from = [...new Set(String(y.from).split('، ').concat(String(x.from).split('، ')))].join('، '); if (!y.fa) y.fa = x.fa; return; } seen.set(k, Object.assign({ fa: Date.now() }, x, { fa: (old.items || []).find(o => nwKey(o) === k)?.fa || Date.now() })); });
+  const items = [...seen.values()].filter(x => !x.d || x.d >= addDays(today(), -365)).sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 300);
+  const kz = new Map(); khz.concat(old.khz || []).forEach(b => { if (!kz.has(b.id)) kz.set(b.id, b); });
+  const c = { at: Date.now(), items, khz: [...kz.values()].slice(0, 40), src };
+  nwSave(c); return c;
+}
+function nwNewCount() { const N = nwCfg(); if (!N.on) return 0; const c = nwCache(); return (c.items || []).filter(x => (x.fa || 0) > N.seen).length; }
+/* تحديث هادئ مرة كل اثنتي عشرة ساعة عند فتح التطبيق، والصفحة مغلقة */
+function nwAuto() {
+  const N = nwCfg(); if (!N.on || !N.kw.length || PREVIEW || !navigator.onLine) return;
+  if (Date.now() - nwCache().at < 12 * 36e5) return;
+  setTimeout(() => nwFetch().then(() => { const b = $('.nw-btn'); if (b) b.classList.toggle('dot', nwNewCount() > 0); }).catch(() => {}), 4000);
+}
+let NWV = { tab: 'new', busy: false, p: 0 };
+function nwItem(x, N) {
+  const fresh = (x.fa || 0) > N.seen, fj = x.issn && N.jr.some(j => j.issn === x.issn);
+  return `<div class="nw-it${fresh ? ' fresh' : ''}"><a href="${esc(x.url)}" target="_blank" rel="noopener" dir="auto">${esc(x.t)}</a>
+    <div class="nw-m"><span dir="auto">${esc([x.src, x.au].filter(Boolean).join(' · '))}</span><span>${esc(x.d ? fmtShort(x.d.slice(0, 10)) : '')}</span></div>
+    <div class="nw-a"><small>${esc(x.from)}${x.kw ? ' · «' + esc(x.kw) + '»' : ''}</small>${x.issn && !fj ? `<button class="linkbtn" data-act="nwFollow" data-issn="${esc(x.issn)}" data-name="${esc(x.src)}">تابع المجلة</button>` : ''}<button class="linkbtn" data-act="nwCite" data-k="${esc(nwKey(x))}">انسخ التوثيق</button></div></div>`;
+}
+function nwBody() {
+  const N = nwCfg();
+  if (!N.on) {
+    const kw = (N.kw.length ? N.kw : nwDefaultKw()).join('، ');
+    return `<p class="nw-lead">يجمع لك مَسار الجديد في موضوعك من القواعد العلمية المفتوحة (OpenAlex وCrossref وDOAJ، وفيها آلاف المجلات المحكّمة ومنها المجلات العربية)، ومن المجلات التي تتابعها، ومع ذلك كتبًا في موضوعك من خزانة المعارف. ويتجدد وحده.</p>
+      <div class="field"><label for="nwKw">كلمات موضوعك</label><textarea class="input" id="nwKw" rows="3" dir="auto" placeholder="عبارة في كل سطر، مثل: توحيد الأسماء والصفات">${esc(kw.replace(/، /g, '\n'))}</textarea><div class="hint">العبارة الدقيقة أنفع من الكلمة المفردة.</div></div>
+      <div class="ail-warn">${ic('shield', 'sm')} حين تفعّلها يرسل جهازك هذه الكلمات وحدها إلى تلك القواعد مباشرة، وإلى الخزانة عبر خادم مَسار، ولا يُرسل معها ما يعرّف بك. والنتائج تبقى على جهازك.</div>`;
+  }
+  const c = nwCache(), newN = (c.items || []).filter(x => (x.fa || 0) > N.seen).length;
+  const head = `<div class="nw-h"><span class="xs muted">${c.at ? 'آخر تحديث ' + esc(fmtShort(new Date(c.at).toISOString().slice(0, 10))) : 'لم يُحدَّث بعد'}${Object.keys(c.src || {}).length ? ' · ' + Object.entries(c.src).map(([k, v]) => `${k} ${v < 0 ? '(لم يُجب)' : ar(v)}`).join('، ') : ''}</span><button class="btn soft sm" data-act="nwRefresh" ${NWV.busy ? 'disabled' : ''}>${NWV.busy ? 'يجمع… ' + ar(Math.round(NWV.p * 100)) + '٪' : 'حدّث الآن'}</button></div>
+    <div class="seg" role="group" style="margin:8px 0 10px">${[['new', 'الجديد' + (newN ? ` (${ar(newN)})` : '')], ['jr', 'مجلاتي'], ['khz', 'من الخزانة'], ['set', 'كلماتي']].map(([k, l]) => `<button type="button" data-act="nwTab" data-v="${k}" aria-pressed="${NWV.tab === k}">${l}</button>`).join('')}</div>`;
+  let body = '';
+  if (NWV.tab === 'new') body = (c.items || []).filter(x => !x.jr || x.kw).slice(0, 120).map(x => nwItem(x, N)).join('') || `<div class="empty small">${c.at ? 'لم يظهر جديد بهذه الكلمات في الأشهر الأخيرة. جرّب عبارات أخرى من «كلماتي».' : 'المس «حدّث الآن».'}</div>`;
+  else if (NWV.tab === 'jr') body = (N.jr.length ? `<div class="nw-jrs">${N.jr.map(j => `<span class="nw-jr" dir="auto">${esc(j.name || j.issn)}<button class="linkbtn" data-act="nwUnfollow" data-issn="${esc(j.issn)}" aria-label="ألغِ المتابعة">×</button></span>`).join('')}</div>` : '<p class="xs muted">لا تتابع مجلة بعد. المس «تابع المجلة» تحت أي بحث، أو أضف رقمها الدولي (ISSN).</p>')
+    + `<div class="row" style="margin:6px 0 12px"><input class="input" id="nwIssn" placeholder="ISSN مثل 1658-4813" style="max-width:200px" dir="ltr" /><button class="btn soft sm" data-act="nwAddIssn">أضف</button></div>`
+    + ((c.items || []).filter(x => x.issn && N.jr.some(j => j.issn === x.issn)).slice(0, 80).map(x => nwItem(x, N)).join('') || '');
+  else if (NWV.tab === 'khz') body = (c.khz || []).length ? `<p class="xs muted">كتب في موضوعك من خزانة المعارف، لتراجعها في مصادرك.</p>${c.khz.map(b => `<div class="nw-it"><b dir="auto">${esc(b.t)}</b><div class="nw-m"><span>${esc(b.au)}${b.dth ? ' (ت ' + ar(b.dth) + 'هـ)' : ''}</span></div><div class="nw-a"><small>«${esc(b.kw)}»</small></div></div>`).join('')}` : '<div class="empty small">لم يُجلب من الخزانة شيء بعد.</div>';
+  else body = `<div class="field"><label for="nwKw">كلمات موضوعك</label><textarea class="input" id="nwKw" rows="4" dir="auto">${esc(N.kw.join('\n'))}</textarea><div class="hint">عبارة في كل سطر، حتى ست عبارات.</div></div>
+    <div class="row"><button class="btn primary sm" data-act="nwKwSave">احفظ وحدّث</button><button class="btn ghost sm danger" data-act="nwOff">أوقف المستجدات</button></div>`;
+  return head + `<div class="nw-list">${body}</div>`;
+}
+function nwRefreshUI() { const b = $('#nwBody'); if (b) b.innerHTML = nwBody(); const f = $('#nwFoot'); if (f) f.innerHTML = nwFootHtml(); }
+function nwFootHtml() { return nwCfg().on ? '' : `<button class="btn primary" data-act="nwOn">فعّل المستجدات</button>`; }
+function nwReadKw() { return ($('#nwKw')?.value || '').split(/\n|،|,/).map(x => x.trim()).filter(x => x.length >= 2).slice(0, 6).map(x => x.slice(0, 80)); }
+Object.assign(A, {
+  nwOpen() {
+    const N = nwCfg(); NWV.tab = 'new';
+    const ov = openSheet('المستجدات في موضوعك', `<div id="nwBody">${nwBody()}</div>`, `<div id="nwFoot" class="row">${nwFootHtml()}</div>`); ov.classList.add('nwov');
+    if (N.on && Date.now() - nwCache().at > 12 * 36e5) A.nwRefresh();
+    setTimeout(() => { if (N.on) { N.seen = Date.now(); save(); const b = $('.nw-btn'); if (b) b.classList.remove('dot'); } }, 2500);
+  },
+  nwOn() { const kw = nwReadKw(); if (!kw.length) { toast('اكتب عبارة واحدة على الأقل من موضوعك'); return; } const N = nwCfg(); N.on = true; N.kw = kw; N.seen = 0; save(); nwRefreshUI(); A.nwRefresh(); },
+  nwOff() { const N = nwCfg(); N.on = false; save(); try { localStorage.removeItem(NWK); } catch (e) {} nwRefreshUI(); toast('أُوقفت المستجدات، وحُذف ما جُمع على جهازك'); },
+  nwKwSave() { const kw = nwReadKw(); if (!kw.length) { toast('اكتب عبارة واحدة على الأقل'); return; } nwCfg().kw = kw; save(); NWV.tab = 'new'; nwRefreshUI(); A.nwRefresh(); },
+  nwTab(d) { NWV.tab = d.v; nwRefreshUI(); },
+  async nwRefresh() {
+    if (NWV.busy) return; NWV.busy = true; NWV.p = 0; nwRefreshUI();
+    try { await nwFetch(p => { NWV.p = p; const b = $('[data-act="nwRefresh"]'); if (b) b.textContent = 'يجمع… ' + ar(Math.round(p * 100)) + '٪'; }); } catch (e) { toast('تعذّر الجمع الآن. تحقق من الاتصال'); }
+    NWV.busy = false; nwRefreshUI();
+  },
+  nwFollow(d) { const N = nwCfg(); if (!N.jr.some(j => j.issn === d.issn) && N.jr.length < 12) N.jr.push({ issn: d.issn, name: String(d.name || '').slice(0, 120) }); save(); toast('سيظهر لك جديد هذه المجلة في «مجلاتي»'); nwRefreshUI(); },
+  nwUnfollow(d) { const N = nwCfg(); N.jr = N.jr.filter(j => j.issn !== d.issn); save(); nwRefreshUI(); },
+  nwAddIssn() { const v = (val('nwIssn') || '').toUpperCase().replace(/[^0-9X]/g, ''); if (v.length !== 8) { toast('الرقم الدولي ثمانية أحرف، مثل 1658-4813'); return; } A.nwFollow({ issn: v.slice(0, 4) + '-' + v.slice(4), name: '' }); A.nwRefresh(); },
+  nwCite(d) { const x = (nwCache().items || []).find(y => nwKey(y) === d.k); if (!x) return; copyText([x.au, x.t ? '«' + x.t + '»' : '', x.src, x.d ? x.d.slice(0, 4) : '', x.url].filter(Boolean).join('، '), 'نُسخ التوثيق'); }
+});
 
 /* ===================== نبض الحقيبة ===================== */
 /* ينبض زر الحقيبة حتى يفتحها الباحث ثلاث مرات، ثم لا ينبض إلا لأداة جديدة أو لأداة تناسب مرحلته (مرة في الأسبوع على الأكثر) */
@@ -11226,6 +11365,7 @@ window.addEventListener('resize', () => renderChrome());
 window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
 render();
 i18nStart();
+try { nwAuto(); } catch (e) {}
 /* في العربية تشبه النقطة الوسطى «·» الصفرَ العربي «٠» بجوار الأرقام، فتُعرض فاصلًا عموديًا رفيعًا (للعرض فقط) */
 (function sepFix() {
   if (!UI_AR) return;
@@ -11283,6 +11423,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
       ['book', 'صورة المطبوع', 'في نتيجة التحقق زر «صورة المطبوع»: صورة الصفحة من مصوّرة الطبعة نفسها في أرشيف الإنترنت، حيث رُبطت.'],
       ['notes', 'الحديث والعقيدة والمصطلحات', 'في «أدوات خزانة المعارف»: مواضع الحديث وأحكام المحدثين كما هي منسوبة إليهم، وأبواب المسألة العقدية بحسب المذاهب، وتعريف المصطلح والدراسات السابقة فيه.'],
     ] : [
+      ['news', 'المستجدات في موضوعك', 'أيقونة الصحيفة: الجديد في موضوعك من OpenAlex وCrossref وDOAJ ومن المجلات التي تتابعها، وكتب في موضوعك من خزانة المعارف. تتجدد وحدها، ولا تعمل إلا بعد أن تفعّلها.'],
       ['finger', 'هويتي البحثية', 'أيقونة البصمة بجوار الحقيبة: من أنت باحثًا، وخلاصة الصنعة من كتب البحث العلمي وتجارب الباحثين بحسب مرحلتك، ودفتر خبرتك.'],
       ['notes', 'سجل الاستعانة بالذكاء الاصطناعي', 'وثّق كل استعانة: ماذا طلبت وقبلت ورددت ولماذا، ومنه بيان إفصاح جاهز بصيغ الجامعة والمجلة، بالعربية والإنجليزية، تنسخه أو تصدّره إلى Word وPDF.'],
       ['spark', 'مكتبة الأوامر', 'قوالب مصنفة بمراحل البحث وأنواع الاستعانة، لكل قالب غرضه وما تتحقق منه بعده، وتبدأ بقوالب مرحلتك. في حقيبة الأدوات ← المساعد الذكي.'],
