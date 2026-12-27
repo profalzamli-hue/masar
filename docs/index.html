@@ -1587,7 +1587,7 @@ body.dark .i .mkshf{fill:#E3C276;stroke:#F1DCA6}body.dark .i .mkshc{stroke:#0E2E
 @media (max-width:560px){.pl-row{grid-template-columns:1fr auto auto;grid-template-areas:'t t t' 'l u d';gap:4px 6px;padding-bottom:8px;border-bottom:1px solid var(--border)}.pl-row>input{grid-area:t}.pl-row>select{grid-area:l;max-width:130px}.pl-row>button:nth-of-type(1){grid-area:u}.pl-row>button:nth-of-type(2){grid-area:d}.pl-row.lvl-1{padding-inline-start:10px}.pl-row.lvl-2{padding-inline-start:20px}.pl-row.lvl-3{padding-inline-start:30px}}
 .pl-got{margin:12px 0 6px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--border)}.pl-got b{display:block;font-size:14px}.pl-got span{font-size:13px;color:var(--ink2);line-height:1.8}
 .pl-title{font-family:var(--disp,inherit);font-size:20px;margin:2px 0;line-height:1.5}.pl-sec .pl-li{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:4px;font-size:14px;line-height:1.85}.pl-p{margin:6px 0 0;font-size:14px;line-height:1.9;white-space:pre-line}
-.pl-ols{display:grid;gap:2px;margin-top:6px}.pl-ol{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:start;background:none;border:0;padding:8px 6px;border-radius:10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.pl-ol:hover{background:var(--paper)}.pl-ol.lvl-0{font-weight:700}.pl-ol.lvl-1{padding-inline-start:18px}.pl-ol.lvl-2{padding-inline-start:32px;font-size:13.5px}.pl-ol.lvl-3{padding-inline-start:46px;font-size:13px;color:var(--ink2)}.pl-ol i{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.pl-ols{display:grid;gap:2px;margin-top:6px}.pl-ol{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:start;background:none;border:0;padding:8px 6px;border-radius:10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.pl-ol:hover{background:var(--paper)}.pl-ol.lvl-0{font-weight:700}.pl-ol.lvl-1{padding-inline-start:18px}.pl-ol.lvl-2{padding-inline-start:32px;font-size:13.5px}.pl-ol.lvl-3{padding-inline-start:46px;font-size:13px;color:var(--ink2)}.pl-ol i{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap}.pl-ol i.vd-ok,.dc-tags .vd-ok{color:var(--good)}.pl-ol i.vd-rev,.dc-tags .vd-rev{color:var(--warn)}
 .lg-list{display:grid;gap:6px;margin-top:4px}.lg-it{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--paper);font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:start}.lg-it[aria-checked=true]{border-color:var(--forest);box-shadow:0 0 0 2px rgba(25,75,60,.15)}.lg-it b{flex:1}.lg-it i{font-style:normal;font-size:11.5px;padding:1px 8px;border-radius:99px;background:#FBF3E4;color:#7A5A12;border:1px solid #E8D3A6}
 .w-lang{display:flex;justify-content:flex-end;margin-bottom:4px}.lg-sug{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 auto 12px;padding:10px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--border);max-width:520px;font-size:14px}
 body.dark .lg-it i{background:rgba(200,160,70,.16);color:#E8CD8E;border-color:rgba(220,185,110,.4)}
@@ -1957,7 +1957,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.18.6';
+const APP_VERSION = '6.19.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -2313,7 +2313,7 @@ function normProject(p) {
     stages: (p.stages || []).map(normStage),
     reportAt: validIso(p.reportAt) ? p.reportAt : '',
     obstacles: (p.obstacles || []).map(normObs),
-    chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), subAt: validIso(c.subAt) ? c.subAt : '', fileAt: validIso(c.fileAt) ? c.fileAt : '', q: String(c.q || '').slice(0, 300), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ', voice: normVoice(c.voice) })),
+    chapters: (p.chapters || []).map(c => ({ id: c.id || uid('ch'), level: LEVELS.includes(c.level) ? c.level : 'فصل', title: String(c.title || ''), target: num(c.target), baseline: num(c.baseline), subAt: validIso(c.subAt) ? c.subAt : '', fileAt: validIso(c.fileAt) ? c.fileAt : '', verdict: c.verdict && (c.verdict.v === 'ok' || c.verdict.v === 'rev') ? { v: c.verdict.v, at: validIso(c.verdict.at) ? c.verdict.at : '', by: String(c.verdict.by || '').slice(0, 80) } : null, q: String(c.q || '').slice(0, 300), status: CH_STATUS.includes(c.status) ? c.status : 'لم يبدأ', voice: normVoice(c.voice) })),
     juthadat: (p.juthadat || []).map(j => ({ id: j.id || uid('j'), category: CATS.includes(j.category) ? j.category : 'نقل حرفي', text: String(j.text || ''), source: String(j.source || ''), sourceId: j.sourceId || '', location: String(j.location || ''), chapterIds: Array.isArray(j.chapterIds) ? j.chapterIds.filter(Boolean) : (j.chapterId ? [j.chapterId] : []), createdAt: j.createdAt || Date.now(), voice: normVoice(j.voice), note: String(j.note || ''), mk: mkNorm(j.mk), kz: kzNorm(j.kz) })),
     evals: Array.isArray(p.evals) ? p.evals.slice(-60) : [], share: p.share && p.share.fileId ? p.share : null,
     ease: p.ease && validIso(p.ease.until) ? { until: p.ease.until, f: clamp(num(p.ease.f) || .6, .3, 1), from: validIso(p.ease.from) ? p.ease.from : '' } : null,
@@ -2760,17 +2760,36 @@ function viewSupNotes() {
   <div class="card" style="margin-bottom:14px"><div class="sec-title">المطلوبات</div><div class="xs muted" style="margin-bottom:4px">ما عليك وما على مشرفك، من محاضر اللقاءات.</div>${itemsTable(itemsForProject(p), 'res')}</div>
   <div class="card"><div class="sec-title" style="margin-bottom:8px">محاضر اللقاءات</div>${list}</div>`;
 }
+/* حكم المشرف على مباحث طالبه («معتمد» أو «يحتاج مراجعة») يذهب مع المحضر، فيصل إلى الطالب لا يبقى على جهاز المشرف */
+function noteVerdicts(s) {
+  const r = s && s.lastReport && s.lastReport.data, ch = r && Array.isArray(r.ch) ? r.ch : [];
+  return ch.map(x => { const a = (s.appr || {})[apKey(x)]; return a && (a.v === 'ok' || a.v === 'rev') ? [String(x[1] || '').slice(0, 160), a.v, a.at || ''] : null; }).filter(Boolean);
+}
+const verdictWord = v => v === 'ok' ? 'معتمد' : 'يحتاج مراجعة';
 function buildNote(l) {
-  const s = state.students.find(x => x.id === l.studentId) || {};
-  return { v: 1, type: 'm', id: l.id, sk: s.key || '', sn: state.profile.name || '', st: s.studentName || l.studentName, t: s.thesisTitle || '', d: l.date, sup: l.supervisorDecision, std: l.studentSubmission, nx: l.nextAction, nd: l.nextDue, sx: l.supTask, sd: l.supDue, sdn: l.supDone ? 1 : 0 };
+  const s = state.students.find(x => x.id === l.studentId) || {}, ap = noteVerdicts(s);
+  return Object.assign({ v: 1, type: 'm', id: l.id, sk: s.key || '', sn: state.profile.name || '', st: s.studentName || l.studentName, t: s.thesisTitle || '', d: l.date, sup: l.supervisorDecision, std: l.studentSubmission, nx: l.nextAction, nd: l.nextDue, sx: l.supTask, sd: l.supDue, sdn: l.supDone ? 1 : 0 }, ap.length ? { ap } : {});
 }
 function noteLink(n) { return location.origin + location.pathname + '#m=' + b64u(JSON.stringify(n)); }
-function noteText(n) { return [n.sn ? `المشرف: ${n.sn}` : '', `تاريخ اللقاء: ${fmtDual(n.d)}`, n.sup ? `التوجيه والقرار: ${n.sup}` : '', n.std ? `إفادة الطالب: ${n.std}` : '', n.nx ? `المطلوب من الطالب: ${n.nx}${validIso(n.nd) ? ' — ' + fmtDual(n.nd) : ''}` : '', n.sx ? `المطلوب من المشرف: ${n.sx}${validIso(n.sd) ? ' — ' + fmtDual(n.sd) : ''}${n.sdn ? ' (أُنجز)' : ''}` : ''].filter(Boolean).join('\n'); }
+function noteText(n) { return [n.sn ? `المشرف: ${n.sn}` : '', `تاريخ اللقاء: ${fmtDual(n.d)}`, n.sup ? `التوجيه والقرار: ${n.sup}` : '', Array.isArray(n.ap) && n.ap.length ? 'حكم المشرف على المباحث: ' + n.ap.map(x => `«${x[0]}» ${verdictWord(x[1])}`).join('؛ ') : '', n.std ? `إفادة الطالب: ${n.std}` : '', n.nx ? `المطلوب من الطالب: ${n.nx}${validIso(n.nd) ? ' — ' + fmtDual(n.nd) : ''}` : '', n.sx ? `المطلوب من المشرف: ${n.sx}${validIso(n.sd) ? ' — ' + fmtDual(n.sd) : ''}${n.sdn ? ' (أُنجز)' : ''}` : ''].filter(Boolean).join('\n'); }
 function projectForNote(n) {
   if (n.sk && n.sk.startsWith(state.deviceId + ':')) { const p = state.projects.find(x => x.id === n.sk.slice(state.deviceId.length + 1)); if (p) return p; }
   return null;
 }
-function applyNote(p, n) {
+/* يطبّق حكم المشرف على فصول الخطة: يُحفظ الحكم دائمًا، وتتغير الحالة إن وافق الباحث */
+function noteChapter(p, t) { return p.chapters.find(x => x.title === t) || p.chapters.find(x => wdKey(x.title) === wdKey(t)) || null; }
+function applyVerdicts(p, n, status) {
+  const out = [];
+  (Array.isArray(n.ap) ? n.ap : []).forEach(x => {
+    const [t, v, at] = x || []; if (v !== 'ok' && v !== 'rev') return; const c = noteChapter(p, t); if (!c) return;
+    c.verdict = { v, at: validIso(at) ? at : today(), by: n.sn || '' };
+    if (status) { if (v === 'ok') c.status = 'مكتمل'; else if (c.status === 'قيد المراجعة' || c.status === 'مكتمل') c.status = 'قيد الكتابة'; }
+    out.push(c);
+  });
+  return out;
+}
+function applyNote(p, n, opt = {}) {
+  applyVerdicts(p, n, opt.status !== false);
   let note = p.supNotes.find(x => x.id === n.id), isNew = !note;
   const o = { id: n.id, date: validIso(n.d) ? n.d : today(), supervisor: n.sn || '', sup: n.sup || '', std: n.std || '', nx: n.nx || '', nd: validIso(n.nd) ? n.nd : '', sx: n.sx || '', sd: validIso(n.sd) ? n.sd : '', sdn: !!n.sdn, receivedAt: today() };
   if (note) Object.assign(note, o); else { note = o; p.supNotes.push(note); }
@@ -2784,16 +2803,16 @@ function applyNote(p, n) {
 function importNoteFlow(n) {
   const known = projectForNote(n);
   const choose = !known && state.projects.length > 1;
-  const body = `<div class="box sup" style="white-space:pre-line;line-height:1.9">${esc(noteText(n))}</div>${choose ? `<div class="field" style="margin-top:12px"><label for="nProj">أضفها إلى أي مشروع؟</label>${selectHtml('nProj', state.projects.map(p => [p.id, p.title]), state.activeProjectId)}</div>` : ''}<p class="small" style="margin-top:12px;color:var(--ink2)">${state.projects.length ? 'تُحفظ في «ملاحظات المشرف»، ويصير المطلوب التالي مهمة في خطتك.' : 'أنشئ مشروعك البحثي أولًا، ثم افتح الرابط مرة أخرى.'}</p>`;
+  const body = `<div class="box sup" style="white-space:pre-line;line-height:1.9">${esc(noteText(n))}</div>${choose ? `<div class="field" style="margin-top:12px"><label for="nProj">أضفها إلى أي مشروع؟</label>${selectHtml('nProj', state.projects.map(p => [p.id, p.title]), state.activeProjectId)}</div>` : ''}${(() => { const p0 = known || activeProject(), V = (Array.isArray(n.ap) ? n.ap : []).map(x => ({ x, c: p0 ? noteChapter(p0, x[0]) : null })); return V.length ? `<div class="box" style="margin-top:10px"><b>حكم مشرفك</b>${V.map(({ x, c }) => `<div class="small" style="margin-top:4px">«${esc(x[0])}»: <span class="badge ${x[1] === 'ok' ? 'b-good' : 'b-warn'}">${verdictWord(x[1])}</span>${c ? '' : ' <span class="xs muted">(لم أجد هذا المبحث في خطتك)</span>'}</div>`).join('')}<label class="check" style="margin-top:8px"><input type="checkbox" id="nVst" checked /> <span class="small">اجعل حالة ما اعتُمد «مكتمل»، وأعد ما يحتاج مراجعة إلى «قيد الكتابة»</span></label></div>` : ''; })()}<p class="small" style="margin-top:12px;color:var(--ink2)">${state.projects.length ? 'تُحفظ في «ملاحظات المشرف»، ويصير المطلوب التالي مهمة في خطتك.' : 'أنشئ مشروعك البحثي أولًا، ثم افتح الرابط مرة أخرى.'}</p>`;
   const ov = openSheet('ملاحظة من مشرفك', body, state.projects.length ? `<button class="btn primary" data-ok>أضفها</button><button class="btn soft" data-no>إلغاء</button>` : `<button class="btn primary" data-new>أنشئ مشروعًا</button>`);
   $('[data-new]', ov)?.addEventListener('click', () => { closeSheet(); state.role = 'researcher'; state.onboarded = true; save(); render(); A.newProject(); });
   $('[data-no]', ov)?.addEventListener('click', closeSheet);
   $('[data-ok]', ov)?.addEventListener('click', () => {
-    const p = known || state.projects.find(x => x.id === val('nProj')) || activeProject();
+    const p = known || state.projects.find(x => x.id === val('nProj')) || activeProject(), vst = !$('#nVst') || $('#nVst').checked;
     closeSheet();
     const snap = JSON.stringify(state);
     state.role = 'researcher'; state.onboarded = true; state.activeProjectId = p.id; state.ui.tab = 'sup';
-    const isNew = applyNote(p, n);
+    const isNew = applyNote(p, n, { status: vst });
     if (isNew && adaptOn() && !p.demo) { p.fbAt = Date.now(); p.fbDone = false; p.graceUntil = addDays(today(), 1); hqEvt('fb_card'); }
     save(); render();
     toast(isNew ? 'وصلت ملاحظة مشرفك، وأُضيف المطلوب إلى خطتك' : 'حُدّثت ملاحظة مشرفك', { label: 'تراجع', fn: () => { state = migrate(JSON.parse(snap)); save(); render(); } });
@@ -4179,7 +4198,7 @@ function viewPlan() {
   const chapters = p.chapters.length ? p.chapters.map((ch, i) => {
     const w = chapterWritten(p, ch), pr = ch.target ? clamp(w / ch.target * 100, 0, 100) : 0;
     const scls = ch.status === 'مكتمل' ? 'b-good' : ch.status === 'لم يبدأ' ? 'b-neutral' : ch.status === 'قيد المراجعة' ? 'b-gold' : 'b-warn';
-    return `<div class="item wrapm tap lvl-${LEVEL_DEPTH[ch.level] || 0}" data-act="${ch.level === 'باب' ? 'editCh' : 'chOpen'}" data-id="${ch.id}" role="button" tabindex="0" aria-label="${ch.level === 'باب' ? 'تعديل' : 'لوحة'} «${esc(ch.title)}»"><div class="item-main"><div class="row" style="gap:6px"><span class="badge b-neutral">${ch.level}</span><span class="item-t">${esc(ch.title)}</span></div><div class="row xs muted" style="margin-top:4px"><span class="badge ${scls}">${ch.status}</span>${ch.target ? `<span>${ar(w)} من ${cw(ch.target, W.page)}</span>` : (w ? `<span>${cw(w, W.page)}</span>` : '')}${ch.level === 'باب' ? '' : (() => { const n = jCount(p, ch.id); return `<span class="jcount ${n ? '' : 'none'}">${n ? cw(n, W.juth) : 'لا جذاذات بعد'}</span>`; })()}</div>${ch.target ? `<div class="bar thin"><div class="fill" style="width:${pr}%"></div></div>` : ''}</div></div>`;
+    return `<div class="item wrapm tap lvl-${LEVEL_DEPTH[ch.level] || 0}" data-act="${ch.level === 'باب' ? 'editCh' : 'chOpen'}" data-id="${ch.id}" role="button" tabindex="0" aria-label="${ch.level === 'باب' ? 'تعديل' : 'لوحة'} «${esc(ch.title)}»"><div class="item-main"><div class="row" style="gap:6px"><span class="badge b-neutral">${ch.level}</span><span class="item-t">${esc(ch.title)}</span></div><div class="row xs muted" style="margin-top:4px"><span class="badge ${scls}">${ch.status}</span>${ch.verdict ? `<span class="badge ${ch.verdict.v === 'ok' ? 'b-good' : 'b-warn'}">${ch.verdict.v === 'ok' ? 'اعتمده مشرفك' : 'طلب مشرفك مراجعته'}</span>` : ''}${ch.target ? `<span>${ar(w)} من ${cw(ch.target, W.page)}</span>` : (w ? `<span>${cw(w, W.page)}</span>` : '')}${ch.level === 'باب' ? '' : (() => { const n = jCount(p, ch.id); return `<span class="jcount ${n ? '' : 'none'}">${n ? cw(n, W.juth) : 'لا جذاذات بعد'}</span>`; })()}</div>${ch.target ? `<div class="bar thin"><div class="fill" style="width:${pr}%"></div></div>` : ''}</div></div>`;
   }).join('') : `<div class="empty small">ارفع الخطة المعتمدة أعلاه فتظهر تقسيماتها هنا، أو قسّم رسالتك بنفسك إلى أبواب وفصول ومباحث، وحدّد لكل منها عدد صفحاته.</div>`;
   const ms = p.milestones.length ? p.milestones.map((m, i) => {
     const late = !m.done && validIso(m.due) && dnum(m.due) < dnum(today());
@@ -4514,7 +4533,7 @@ function planDocCard(p) {
 function planDocView(p) {
   const D = p.planDoc;
   if (!D) return `<div class="card">${planDocCard(p)}</div>`;
-  const outline = p.chapters.map(c => `<button class="pl-ol lvl-${LEVEL_DEPTH[c.level] || 0}" data-act="${c.level === 'باب' ? 'editCh' : 'chOpen'}" data-id="${c.id}"><span>${esc(c.title)}</span>${c.status !== 'لم يبدأ' ? `<i>${c.status}</i>` : ''}</button>`).join('');
+  const outline = p.chapters.map(c => `<button class="pl-ol lvl-${LEVEL_DEPTH[c.level] || 0}" data-act="${c.level === 'باب' ? 'editCh' : 'chOpen'}" data-id="${c.id}"><span>${esc(c.title)}</span>${c.verdict ? `<i class="vd-${c.verdict.v}">${c.verdict.v === 'ok' ? 'اعتمده مشرفك' : 'طلب مشرفك مراجعته'}</i>` : c.status !== 'لم يبدأ' ? `<i>${c.status}</i>` : ''}</button>`).join('');
   const sec = k => { const v = D[k], empty = PL_LIST.includes(k) ? !v.length : !v; return `<div class="card pl-sec"><div class="between"><div class="sec-title">${PL_NAME[k]}</div><button class="btn ghost sm" data-act="plEdit" data-k="${k}">${ic('edit', 'sm')} ${empty ? 'اكتب' : 'عدّل'}</button></div>${empty ? '<p class="small muted">لم يُقرأ من الملف.</p>' : PL_LIST.includes(k) ? `<ol class="pl-li">${v.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p class="pl-p">${esc(v)}</p>`}</div>`; };
   return `<div class="card pl-head"><div class="between"><div><div class="xs muted">الخطة المعتمدة من القسم</div><h3 class="pl-title">${esc(D.title || p.title)}</h3><div class="xs muted">${esc(D.name)} · ${fmtShort(isoOf(new Date(D.at)))}</div></div></div>
     <div class="row" style="gap:6px;margin-top:8px">${D.file ? `<button class="btn soft sm" data-act="plOrig">${ic('download', 'sm')} الملف الأصلي</button>` : ''}<label class="btn soft sm" style="cursor:pointer">${ic('upload', 'sm')} عدّلها القسم؟ ارفع الجديدة<input type="file" accept=".docx,.pdf,application/pdf" data-change="plFile" hidden /></label></div></div>
@@ -4970,7 +4989,7 @@ function chDash(id) {
   const vAll = J.flatMap(j => j.voice || []).concat(c.voice || []), cats = CATS.map(k => [k, J.filter(j => j.category === k).length]).filter(x => x[1]);
   const lastLog = p.log.filter(e => e.chapterId === c.id).sort((a, b) => a.date < b.date ? 1 : -1)[0];
   const idc = `<div class="dc dc-idc"><div class="dc-id"><div class="dc-av">${ic('plan')}</div><div style="min-width:0"><div class="dc-nm">${esc(c.title)}</div><div class="dc-sub">${esc(c.level)}</div></div></div>
-    <div class="dc-tags"><span>${esc(c.status)}</span><span>${c.target ? 'المستهدف ' + cw(c.target, W.page) : 'بلا مستهدف'}</span></div>
+    <div class="dc-tags"><span>${esc(c.status)}</span>${c.verdict ? `<span class="vd-${c.verdict.v}">${c.verdict.v === 'ok' ? 'اعتمده مشرفك' : 'طلب مشرفك مراجعته'}${c.verdict.at ? ' · ' + fmtShort(c.verdict.at) : ''}</span>` : ''}<span>${c.target ? 'المستهدف ' + cw(c.target, W.page) : 'بلا مستهدف'}</span></div>
     <div class="dc-meta"><div><small>آخر صفحات له</small><b>${lastLog ? fmtShort(lastLog.date) : '—'}</b></div><div><small>حاله</small><b style="color:${pc === 100 ? 'var(--forest)' : 'var(--gold-ink)'}">${verdict}</b></div></div></div>`;
   const rows = J.slice(0, 6).map(j => `<button class="vo-row" style="border:0;width:100%;text-align:right;cursor:pointer;font:inherit;color:inherit" data-act="dashSub" data-id="${j.id}"><span class="vo-pl" style="background:var(--paper)">${(j.voice || []).length ? ic('mic', 'sm') : ar(jNum(p, j))}</span><span class="vo-m"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(plainInline(j.text).slice(0, 60)) || 'تأمل صوتي'}</b><span class="vo-off">${esc(j.category)}</span></span></button>`).join('');
   const mat = `<div class="dc dc-cite"><div class="dc-h"><div><b>جذاذاته</b><small>${cats.length ? cats.map(([k, n]) => k + ' ' + ar(n)).join(' · ') : 'لم تقيّد له جذاذة بعد'}</small></div><button class="dc-rnd" data-act="exportChJ" data-id="${c.id}" ${J.length ? '' : 'disabled'} aria-label="صدّر مادته إلى Word">${ic('word', 'sm')}</button></div>
@@ -6804,7 +6823,7 @@ function meetingForm(l, sid) {
   <div class="field"><label for="gNext">المطلوب من الطالب</label><input class="input" id="gNext" value="${esc(l.nextAction)}" placeholder="مثال: تسليم الفصل الثاني" /></div>
   <div class="field"><label>موعده</label>${hField('gDue', l.nextDue, { optional: true })}</div>
   <div class="field"><label for="gSupT">المطلوب من المشرف</label><input class="input" id="gSupT" value="${esc(l.supTask || '')}" placeholder="مثال: قراءة الفصل الثاني وإعادة الملحوظات" /><div class="hint">ما التزمتَ به أنت. يظهر للطالب، وتنبّهك المنصة إن تأخّر.</div></div>
-  <div class="field"><label>موعده</label>${hField('gSupD', l.supDue || '', { optional: true })}</div>`;
+  <div class="field"><label>موعده</label>${hField('gSupD', l.supDue || '', { optional: true })}</div>${(() => { const st = state.students.find(x => x.id === l.studentId), V = noteVerdicts(st); return V.length ? `<div class="box" style="margin-top:4px"><b>يُرسل مع المحضر حكمك على المباحث</b>${V.map(x => `<div class="small" style="margin-top:4px">«${esc(x[0])}»: ${verdictWord(x[1])}</div>`).join('')}<div class="xs muted" style="margin-top:6px">تغيّره من بطاقة الطالب في «التقويم».</div></div>` : ''; })()}`;
 }
 /* استوديو اللغات: أربع طبقات مستقلة */
 function langPickHtml() {
@@ -6869,19 +6888,45 @@ function backupJson() { return JSON.stringify(Object.assign({}, state, { exporte
 async function refreshStorage() {
   try { if (navigator.storage?.persisted) STOR.persisted = await navigator.storage.persisted(); } catch (e) {}
   try { if (navigator.storage?.estimate) STOR.usage = (await navigator.storage.estimate()).usage || 0; } catch (e) {}
-  try { STOR.snaps = (await IDB.get('snaps')) || []; } catch (e) { STOR.snaps = []; }
+  try { STOR.snaps = await snapList(); } catch (e) { STOR.snaps = []; }
   if (LAB) return;
   try { STOR.folder = (await IDB.get('dir')) || null; STOR.folderOk = STOR.folder ? (await STOR.folder.queryPermission({ mode: 'readwrite' })) === 'granted' : false; } catch (e) { STOR.folderOk = false; }
 }
-async function snapshotDaily() {
-  if (PREVIEW || !hasUserData()) return;
-  try {
-    let snaps = (await IDB.get('snaps')) || [];
-    if (snaps.length && snaps[0].day === today()) snaps[0] = { day: today(), at: Date.now(), data: JSON.stringify(state) };
-    else snaps.unshift({ day: today(), at: Date.now(), data: JSON.stringify(state) });
-    snaps = snaps.slice(0, 3); await IDB.set('snaps', snaps); STOR.snaps = snaps;
-  } catch (e) {}
+/* ===================== النسخ الداخلية: سجل إصدارات على الجهاز =====================
+   نسخة لكل يوم عمل (آخر ١٤ يومًا)، ونسخة قبل كل عملية قد تمحو شيئًا: استعادة، أو دمج من جهاز آخر
+   فيه تعديلان على الشيء نفسه، أو حذف مشروع. كل نسخة في مفتاح مستقل، وفهرسها خفيف. */
+const SNAP_IX = 'snapx', SNAP_DAYS = 14, SNAP_EV = 8;
+const SNAP_WHY = { day: 'نسخة اليوم', restore: 'قبل استعادة نسخة', conflict: 'قبل دمج تعديلين من جهازين', del: 'قبل حذف مشروع', sync: 'قبل تحديث من أجهزتك الأخرى' };
+async function snapList() {
+  let ix = await IDB.get(SNAP_IX);
+  if (!Array.isArray(ix)) {   /* ترحيل الصيغة القديمة: مصفوفة واحدة فيها البيانات */
+    ix = []; const old = (await IDB.get('snaps')) || [];
+    for (const o of old) { if (!o || !o.data) continue; const id = 'sd' + (o.at || Date.now()) + Math.random().toString(36).slice(2, 6); await IDB.set('snapd:' + id, o.data); ix.push({ id, day: o.day || today(), at: o.at || Date.now(), why: 'day', n: snapCount(o.data) }); }
+    await IDB.set(SNAP_IX, ix); if (old.length) await IDB.del('snaps');
+  }
+  return ix;
 }
+function snapCount(data) { try { const c = counts(migrate(JSON.parse(data))); return { p: c.p, j: c.j, st: c.st }; } catch (e) { return null; } }
+async function snapTake(why = 'day') {
+  if (PREVIEW || !hasUserData()) return null;
+  const data = JSON.stringify(state), d = today();   /* تُلتقط الحالة فورًا، قبل أي انتظار */
+  try {
+    let ix = await snapList();
+    if (why === 'sync' && ix.some(x => x.why === 'sync' && Date.now() - x.at < 6 * 3600e3)) return null;
+    if (why === 'day' && ix.some(x => x.why === 'day' && x.day === d)) {   /* نسخة اليوم تُحدَّث ولا تتكرر */
+      const x = ix.find(x => x.why === 'day' && x.day === d); await IDB.set('snapd:' + x.id, data); x.at = Date.now(); x.n = snapCount(data);
+    } else {
+      const id = 'sd' + Date.now() + Math.random().toString(36).slice(2, 6);
+      await IDB.set('snapd:' + id, data); ix.unshift({ id, day: d, at: Date.now(), why, n: snapCount(data) });
+    }
+    ix.sort((a, b) => b.at - a.at);
+    const days = ix.filter(x => x.why === 'day'), ev = ix.filter(x => x.why !== 'day');
+    const drop = days.slice(SNAP_DAYS).concat(ev.slice(SNAP_EV));
+    for (const x of drop) await IDB.del('snapd:' + x.id);
+    ix = ix.filter(x => !drop.includes(x)); await IDB.set(SNAP_IX, ix); STOR.snaps = ix; return ix[0];
+  } catch (e) { return null; }
+}
+const snapshotDaily = () => snapTake('day');
 const folderSupported = () => typeof window.showDirectoryPicker === 'function';
 async function writeFolderBackup(interactive) {
   const h = STOR.folder; if (!h) return false;
@@ -6916,7 +6961,7 @@ function trustRows() {
     fs ? row(STOR.folder ? STOR.folderOk : null, 'archive', 'نسخ تلقائي إلى مجلد تملكه', STOR.folder ? (STOR.folderOk ? `يُنسخ تلقائيًا إلى مجلد «${esc(STOR.folder.name)}»${st.folderBackupAt ? '، آخرها ' + fmtShort(isoOf(new Date(st.folderBackupAt))) : ''}. اختر مجلدًا في OneDrive أو Google Drive أو iCloud ليُحفظ خارج جهازك أيضًا.` : `اختير مجلد «${esc(STOR.folder.name)}»، ويحتاج إذنك من جديد.`) : 'اختر مجلدًا مرة واحدة، فيحفظ مَسار فيه نسخة تلقائيًا كلما عملت.', STOR.folder && STOR.folderOk ? `<button class="btn ghost sm" data-act="unsetFolder">إلغاء</button>` : `<button class="btn soft sm" data-act="${STOR.folder ? 'regrantFolder' : 'chooseFolder'}">${STOR.folder ? 'اسمح' : 'اختر مجلدًا'}</button>`)
        : row(last && Date.now() - last < 8 * 864e5, 'archive', 'نسخة أسبوعية بضغطة', `${last ? 'آخر نسخة ' + fmtShort(isoOf(new Date(last))) + '.' : 'لم تحفظ نسخة بعد.'} يذكّرك مَسار كل أسبوع، فتحفظها بضغطة في «الملفات» أو iCloud أو Google Drive.`, ''),
     driveReady() ? row(st.drive?.sync ? true : null, 'cloud', 'أجهزتي وGoogle Drive', st.drive?.sync ? `${cw(Object.keys(st.drive.devs || {}).length, { one: 'جهاز واحد', two: 'جهازان', few: 'أجهزة', many: 'جهازًا', sing: 'جهاز' })} متزامنة، آخرها ${fmtShort(isoOf(new Date(st.drive.at)))}. في مجلد «مَسار» في حسابك، ولا يرى مَسار غير ملفاته.` : 'اربط جوالك وآيبادك وحاسبك فيصل ما تكتبه في أحدها إلى الباقي، مع نسخة في حسابك أنت على Google Drive.', `<button class="btn soft sm" data-act="driveSheet">${st.drive?.sync ? 'أجهزتي' : 'اربط'}</button>`) : '',
-    row(STOR.snaps.length ? true : null, 'clock', 'نسخ داخلية للاستعادة', STOR.snaps.length ? `يحتفظ مَسار بنسخة يومية لآخر ${cw(STOR.snaps.length, W.day)}، لتتراجع عن خطأ وقع.` : 'تُحفظ نسخة يومية داخلية بعد أن تبدأ العمل.', STOR.snaps.length ? `<button class="btn ghost sm" data-act="snapSheet">استعد</button>` : '')
+    row(STOR.snaps.length ? true : null, 'clock', 'نسخ داخلية للاستعادة', STOR.snaps.length ? `يحتفظ مَسار بـ${cw(STOR.snaps.length, { one: 'نسخة واحدة', two: 'نسختين', few: 'نسخ', many: 'نسخة', sing: 'نسخة' })} داخلية: يومية لآخر أسبوعين، وقبل كل استعادة أو دمج، لتتراجع عن خطأ وقع.` : 'تُحفظ نسخة يومية داخلية بعد أن تبدأ العمل.', STOR.snaps.length ? `<button class="btn ghost sm" data-act="snapSheet">استعد</button>` : '')
   ].join('');
   return rows;
 }
@@ -7526,7 +7571,11 @@ async function syncRun(interactive, opts = {}) {
       try { const j = await (await gapiFetch(`https://www.googleapis.com/drive/v3/files/${d.syncId}?alt=media`)).json(); if (j && j.kind === 'masar-sync') remote = j; }
       catch (e) { if (String(e.message).includes('404')) d.syncId = ''; else throw e; }
     }
-    const flat = syncFlat(state); let took = 0;
+    const flat = syncFlat(state); let took = 0, clash = 0;
+    const lastOk = d.at || 0;
+    /* تعديلان على السجل نفسه من جهازين منذ آخر مزامنة: يُؤخذ الأحدث، ويُحفظ ما قبله في النسخ الداخلية */
+    Object.keys(remote.recs || {}).forEach(k => { const r = remote.recs[k], lt = m.t[k] || 0; if (r.t > lt && lt > lastOk && lastOk && k in flat && JSON.stringify(flat[k]) !== JSON.stringify(r.d)) clash++; });
+    if (Object.keys(remote.recs || {}).some(k => remote.recs[k].t > (m.t[k] || 0))) await snapTake(clash ? 'conflict' : 'sync');
     Object.keys(remote.recs || {}).forEach(k => {
       const r = remote.recs[k], lt = m.t[k] || 0;
       if (r.t > lt) { if (r.d == null) { if (k in flat) { delete flat[k]; took++; } m.h[k] = '-'; } else { flat[k] = r.d; m.h[k] = fnv(JSON.stringify(r.d)); took++; } m.t[k] = r.t; }
@@ -7556,7 +7605,7 @@ async function syncRun(interactive, opts = {}) {
     if (now - (d.bakAt || 0) > 6 * 3600e3) { if (!d.fileId) { const f = await driveFind(DRIVE_BACKUP); d.fileId = f ? f.id : ''; } d.fileId = await driveWrite(DRIVE_BACKUP, backupJson(), d.fileId); d.bakAt = now; }
     for (const p of state.projects) { if (!p.share?.fileId) continue; await driveWrite('', JSON.stringify(Object.assign(buildReport(p), { src: 'drive' })), p.share.fileId).catch(() => {}); }
     saveQuiet(); SYNC.last = now; SYNC.err = ''; SYNC.busy = false;
-    if (took) { render(); if (opts.toast !== false) toast(opts.join ? 'وصلت بياناتك من أجهزتك الأخرى' : `وصل من أجهزتك الأخرى ${cw(took, { one: 'تحديث واحد', two: 'تحديثان', few: 'تحديثات', many: 'تحديثًا', sing: 'تحديث' })}`); }
+    if (took) { render(); if (opts.toast !== false) toast(opts.join ? 'وصلت بياناتك من أجهزتك الأخرى' : clash ? `عُدّل الشيء نفسه في جهازين، فأُخذ الأحدث، وحُفظ ما قبله في «النسخ الداخلية»` : `وصل من أجهزتك الأخرى ${cw(took, { one: 'تحديث واحد', two: 'تحديثان', few: 'تحديثات', many: 'تحديثًا', sing: 'تحديث' })}`); }
     syncPill(); const sh = $('#devList'); if (sh) sh.outerHTML = devListHtml();
     return true;
   } catch (e) {
@@ -7608,6 +7657,7 @@ function restoreFromObject(j, from) {
   const tbl = `<table style="width:100%;font-size:14px;border-collapse:collapse"><tr><th></th><th style="text-align:right">الآن على جهازك</th><th style="text-align:right">في النسخة</th></tr>${[['المشاريع', 'p'], ['الجذاذات', 'j'], ['المصادر', 'src'], ['الطلاب', 'st'], ['المحاضر', 'l']].map(([l, k]) => `<tr><td style="padding:6px 0">${l}</td><td>${ar(a[k])}</td><td>${ar(b[k])}</td></tr>`).join('')}</table>`;
   confirmBox('استعادة نسخة ' + from, `ستحلّ بيانات النسخة محل بياناتك الحالية كلها.<br><br>${tbl}`, 'استبدل بياناتي', true).then(ok => {
     if (!ok) return;
+    snapTake('restore');
     withUndo('استُعيدت النسخة', () => { const keepDev = state.deviceId; state = incoming; state.onboarded = true; if (!state.role) state.role = 'researcher'; state.deviceId = j.deviceId || keepDev; closeAllSheets(); });
   });
 }
@@ -8442,6 +8492,7 @@ const A = {
   async delProject(d) {
     const p = state.projects.find(x => x.id === d.id);
     if (!await confirmBox('حذف المشروع', `سيُحذف «${esc(p.title)}» بمراحله وجذاذاته (${cw(p.juthadat.length, W.juth)}) وسجله. يمكنك التراجع خلال ثوانٍ بعد الحذف.`, 'احذف المشروع', true)) return;
+    snapTake('del');
     withUndo('حُذف المشروع', () => { state.projects = state.projects.filter(x => x.id !== p.id); state.activeProjectId = state.projects[0]?.id || null; });
   },
   adoptPlan() { const p = activeProject(); p.targetFromPlan = true; save(); render(); toast('صار مجموع الخطة هدف المشروع'); },
@@ -8632,10 +8683,11 @@ const A = {
   async regrantFolder() { const ok = await writeFolderBackup(true); toast(ok ? 'استؤنف النسخ التلقائي' : 'لم يُمنح الإذن'); const w = $('#trustWrap'); if (w) w.innerHTML = trustCard(); },
   async unsetFolder() { await IDB.del('dir'); STOR.folder = null; STOR.folderOk = false; const w = $('#trustWrap'); if (w) w.innerHTML = trustCard(); toast('أُلغي النسخ التلقائي إلى المجلد'); },
   snapSheet() {
-    const L = STOR.snaps.map((x, i) => { let n = null; try { n = counts(migrate(JSON.parse(x.data))); } catch (e) {} return `<div class="item"><div class="item-main"><div class="item-t">${fmtDual(x.day)}</div><div class="xs muted">${n ? `${cw(n.p, { one: 'مشروع', two: 'مشروعان', few: 'مشاريع', many: 'مشروعًا', sing: 'مشروع' })}، ${cw(n.j, W.juth)}، ${cw(n.st, W.student)}` : ''}</div></div><button class="btn soft" data-act="restoreSnap" data-i="${i}">استعدها</button></div>`; }).join('');
-    openSheet('النسخ الداخلية', `<p class="small" style="color:var(--ink2);margin-bottom:8px">نسخة لكل يوم عملت فيه، آخر ثلاثة أيام. تنفعك إن حذفت شيئًا خطأً. ولا تغني عن نسخة خارج الجهاز.</p><div class="list">${L}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    const hm = t => { const d = new Date(t); return ar(String(d.getHours()).padStart(2, '0')) + ':' + ar(String(d.getMinutes()).padStart(2, '0')); };
+    const L = STOR.snaps.map((x, i) => { const n = x.n; return `<div class="item"><div class="item-main"><div class="item-t">${fmtDual(x.day)} <span class="xs muted">${hm(x.at)}</span></div><div class="xs" style="color:var(--ink2)">${SNAP_WHY[x.why] || SNAP_WHY.day}</div><div class="xs muted">${n ? `${cw(n.p, { one: 'مشروع', two: 'مشروعان', few: 'مشاريع', many: 'مشروعًا', sing: 'مشروع' })}، ${cw(n.j, W.juth)}، ${cw(n.st, W.student)}` : ''}</div></div><button class="btn soft" data-act="restoreSnap" data-i="${i}">استعدها</button></div>`; }).join('');
+    openSheet('النسخ الداخلية', `<p class="small" style="color:var(--ink2);margin-bottom:8px">نسخة لكل يوم عملت فيه، آخر أسبوعين، ونسخة قبل كل استعادة أو حذف مشروع أو دمج تعديلين من جهازين. تنفعك إن ضاع شيء خطأً، والاستعادة نفسها يُحفظ قبلها ما على جهازك الآن. ولا تغني عن نسخة خارج الجهاز.</p><div class="list">${L}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
   },
-  restoreSnap(d) { const x = STOR.snaps[num(d.i)]; if (!x) return; closeSheet(); restoreFromObject(JSON.parse(x.data), 'داخلية'); },
+  async restoreSnap(d) { const x = STOR.snaps[num(d.i)]; if (!x) return; let data = null; try { data = await IDB.get('snapd:' + x.id); } catch (e) {} if (!data) { toast('تعذّرت قراءة هذه النسخة'); return; } closeSheet(); restoreFromObject(JSON.parse(data), 'داخلية'); },
   driveSheet() { if (!driveReady()) return; openSheet('أجهزتي وGoogle Drive', driveSheetBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
   async driveNow() { const was = syncLinked(), ok = await syncRun(true); if (ok) { toast(was ? 'زُومنت أجهزتك' : 'رُبط هذا الجهاز. افتح مَسار على جهازك الآخر واربطه بحساب Google نفسه.'); const b = $('#devList'); if (b) b.outerHTML = devListHtml(); render(); } },
   async syncNow() { const ok = await syncRun(true); if (ok) { syncPill(); toast('زُومنت أجهزتك'); } },

@@ -1,0 +1,130 @@
+name: rollback
+
+# رجوع الموقع إلى إصدار سابق: يأخذ docs/ من الوسم، ويرفع رقم ذاكرة الخدمة فوق الحالي في main
+# حتى تتحدث أجهزة المستخدمين، ثم يدفع إلى main ويطلب بناء GitHub Pages.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'الوسم المراد الرجوع إليه (مثل v6.18.5)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: rollback-main
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check the tag exists
+        run: |
+          if ! [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
+            echo "::error::اسم الوسم غير صالح: '$TAG'"
+            exit 1
+          fi
+          git fetch --force --no-tags origin "refs/tags/$TAG:refs/tags/$TAG" 2>/dev/null || true
+          if ! git rev-parse -q --verify "refs/tags/$TAG^{commit}" >/dev/null; then
+            echo "::error::الوسم $TAG غير موجود في المستودع. الوسوم المتاحة:"
+            git tag --list --sort=-v:refname | sed -n '1,30p'
+            exit 1
+          fi
+          for f in docs/index.html docs/sw.js; do
+            if ! git cat-file -e "refs/tags/$TAG:$f" 2>/dev/null; then
+              echo "::error::الوسم $TAG لا يحوي $f"
+              exit 1
+            fi
+          done
+          echo "الوسم $TAG → $(git rev-parse --short "refs/tags/$TAG^{commit}")"
+
+      - name: Read current service-worker cache number on main
+        id: cache
+        run: |
+          rx="^const CACHE = 'masar-v[0-9]+';"
+          git show "refs/tags/$TAG:docs/sw.js" > "$RUNNER_TEMP/sw-tag.js"
+          cur="$(grep -m1 -E "$rx" docs/sw.js | grep -oE '[0-9]+' | tail -n1 || true)"
+          old="$(grep -m1 -E "$rx" "$RUNNER_TEMP/sw-tag.js" | grep -oE '[0-9]+' | tail -n1 || true)"
+          if [ -z "$cur" ]; then echo "::error file=docs/sw.js::لم يوجد السطر const CACHE = 'masar-vN'; في main"; exit 1; fi
+          if [ -z "$old" ]; then echo "::error::لم يوجد السطر const CACHE = 'masar-vN'; في docs/sw.js من $TAG"; exit 1; fi
+          base=$(( cur > old ? cur : old ))
+          new=$(( base + 1 ))
+          echo "current=$cur" >> "$GITHUB_OUTPUT"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+          echo "main: masar-v$cur · $TAG: masar-v$old → masar-v$new"
+
+      - name: Restore docs/ from the tag and bump the cache
+        env:
+          NEW: ${{ steps.cache.outputs.new }}
+        run: |
+          git checkout "refs/tags/$TAG" -- docs
+          sed -E -i "s/^const CACHE = 'masar-v[0-9]+';/const CACHE = 'masar-v$NEW';/" docs/sw.js
+          if [ "$(grep -cE "^const CACHE = 'masar-v$NEW';" docs/sw.js)" != 1 ]; then
+            echo "::error file=docs/sw.js::تعذّر تعديل رقم ذاكرة الخدمة"
+            exit 1
+          fi
+          echo "APP_VERSION after rollback: $(grep -m1 -oE "const APP_VERSION = '[^']+'" docs/index.html || true)"
+          git status --short -- docs | sed -n '1,50p'
+
+      - name: Commit and push to main
+        id: push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs
+          if git diff --cached --quiet; then
+            echo "::error::لا تغيير لإيداعه"
+            exit 1
+          fi
+          git commit -m "الرجوع إلى $TAG" -m "docs/ من $TAG، وذاكرة الخدمة masar-v${{ steps.cache.outputs.new }}. أُنشئ بسير العمل rollback (التشغيل ${{ github.run_id }})."
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Request a GitHub Pages build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ steps.push.outputs.sha }}
+          API: https://api.github.com/repos/${{ github.repository }}/pages/builds
+        run: |
+          code="$(curl -sS -o resp.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$API")"
+          cat resp.json; echo
+          if [ "${code:0:1}" != 2 ]; then
+            echo "::error::طلب بناء Pages أعاد $code. الدفع إلى main تم؛ إن لم يُبنَ الموقع تلقائيًا فأعد البناء من Settings → Pages."
+            exit 1
+          fi
+          # انتظار البناء (حتى ثلاث دقائق) لإظهار نتيجته
+          for i in $(seq 1 18); do
+            sleep 10
+            st="$(curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" "$API/latest" | python3 -c 'import sys,json; d=json.load(sys.stdin); print(d.get("status",""), (d.get("commit") or "")[:7], ((d.get("error") or {}).get("message") or ""))')"
+            echo "Pages build: $st"
+            case "$st" in
+              "built ${SHA:0:7}"*) echo "بُني الموقع من ${SHA:0:7}"; break ;;
+              "errored ${SHA:0:7}"*) echo "::error::فشل بناء Pages: $st"; exit 1 ;;
+            esac
+            [ "$i" = 18 ] && echo "::warning::لم يكتمل بناء Pages لـ ${SHA:0:7} خلال ثلاث دقائق؛ راجع تبويب Actions/Pages."
+          done
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### الرجوع إلى \`$TAG\`"
+            echo "- commit: \`${{ steps.push.outputs.sha }}\`"
+            echo "- service worker cache: masar-v${{ steps.cache.outputs.current }} → masar-v${{ steps.cache.outputs.new }}"
+          } >> "$GITHUB_STEP_SUMMARY"
