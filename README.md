@@ -5,7 +5,7 @@
 - التطبيق: https://profalzamli-hue.github.io/masar/
 - دليل الاستخدام: https://profalzamli-hue.github.io/masar/guide.html
 - عدّة التجربة لفصل دراسي: https://profalzamli-hue.github.io/masar/pilot.html
-- الرخصة: MIT، وقفًا معرفيًا مفتوحًا لمن ينتفع به أو يبني عليه.
+- الحقوق: جميع الحقوق محفوظة لأحمد بن علي الزاملي. استعمال التطبيق مجاني، ونسخه أو تعديله أو إعادة نشره بإذن مكتوب. التفصيل في [LICENSE](LICENSE).
 
 ## المبادئ الحاكمة
 
@@ -84,13 +84,13 @@ cd docs && python3 -m http.server 8765
 
 ## المساهمة
 
-مرحّب بالمساهمات التي تحفظ المبادئ أعلاه. قبل اقتراح ميزة اسأل: هل تخدم المتابعة والانضباط؟ وهل تبقي البيانات عند صاحبها؟
+مرحّب بالاقتراحات والملاحظات. ولا تُقبل مساهمة في الشيفرة إلا باتفاق مكتوب يسبقها على حقوقها. وقبل اقتراح ميزة اسأل: هل تخدم المتابعة والانضباط؟ وهل تبقي البيانات عند صاحبها؟
 
 ---
 
 ## English summary
 
-Masar is a privacy-first, offline-capable PWA that helps graduate researchers and their supervisors in Arabic and Islamic studies keep a daily writing pace, structured research notes, dated supervision minutes with obligations on both sides, research-proposal approval tracking, and an AI "assistant supervisor" that scores chapter drafts. There is no server: data lives in the user's browser, backups go to a folder or Google Drive the user owns, and everything exchanged between devices travels in URL fragments. Single-file app in `docs/index.html`, no build step, MIT licensed.
+Masar is a privacy-first, offline-capable PWA that helps graduate researchers and their supervisors in Arabic and Islamic studies keep a daily writing pace, structured research notes, dated supervision minutes with obligations on both sides, research-proposal approval tracking, and an AI "assistant supervisor" that scores chapter drafts. There is no server: data lives in the user's browser, backups go to a folder or Google Drive the user owns, and everything exchanged between devices travels in URL fragments. Single-file app in `docs/index.html`, no build step. All rights reserved; free to use, see LICENSE.
 
 ## ميثاق البساطة
 

@@ -1,31 +1,32 @@
-MIT License
+مَسار: جميع الحقوق محفوظة
+© 2026 أحمد بن علي الزاملي
 
-Copyright (c) 2026 Ahmed Al-Zamli and the Masar contributors
+- استعمال التطبيق المنشور مجاني للباحثين والمشرفين والأقسام العلمية.
+- لا يجوز نسخ الشيفرة أو التصميم أو النصوص، أو تعديلها، أو إعادة نشرها، أو توزيعها، أو بيعها، أو بناء عمل
+  مشتق منها إلا بإذن مكتوب من صاحب الحقوق.
+- اسم «مَسار» وشعاره وهويته البصرية محفوظة كذلك.
+- ما يكتبه المستخدم في التطبيق ملكه وحده.
+- يُقدَّم التطبيق كما هو، دون ضمان، في الحدود التي يسمح بها النظام.
+- تسري هذه الصيغة على كل ما نُشر من 27 ديسمبر 2026 بعد إضافتها. أما الإصدارات التي نُشرت قبلها برخصة MIT
+  فتبقى على رخصتها لمن حصل عليها بها.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Masar: All rights reserved
+Copyright (c) 2026 Ahmed bin Ali Al-Zamli
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The published app is free to use for researchers, supervisors and academic departments. The source code, design and
+texts may not be copied, modified, republished, distributed, sold or used in derivative works without prior written
+permission from the copyright holder. The name "Masar", its logo and its visual identity are also reserved. Whatever a
+user writes in the app belongs to that user. The app is provided "as is", without warranty, to the extent permitted by
+law. This notice applies to everything published after it was added on 27 December 2026. Versions published earlier
+under the MIT License remain under that licence for those who received them under it.
 
 ---------------------------------------------------------------------------
 Third-party components bundled in docs/:
 - qrcode-generator (docs/vendor/qrcode.min.js), Copyright (c) 2009 Kazuhiko Arase, MIT License.
 - jsQR (docs/vendor/jsQR.min.js), Apache License 2.0, see docs/vendor/jsQR-LICENSE.txt.
+- PDF.js (docs/vendor/pdfjs/), Copyright Mozilla Foundation, Apache License 2.0, see docs/vendor/pdfjs/LICENSE.txt.
 - IBM Plex Sans Arabic and Amiri fonts (docs/fonts/), SIL Open Font License 1.1.
 - KFGQPC HAFS Uthmanic Script v2.2 (docs/fonts/UthmanicHafs_V22.ttf), (c) King Fahd Glorious Quran
   Printing Complex, Madinah. Free to use, copy and distribute; may not be sold, modified or altered.
-  Included unmodified; its licence is embedded in the font. Not covered by the MIT licence above.
+  Included unmodified; its licence is embedded in the font. Not covered by the notice above.
   خط الآيات: خط الرسم العثماني – حفص، من إصدار مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة.
