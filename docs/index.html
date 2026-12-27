@@ -9106,9 +9106,11 @@ function nwCache() { try { return JSON.parse(localStorage.getItem(NWK) || 'null'
 function nwSave(c) { try { localStorage.setItem(NWK, JSON.stringify(c)); } catch (e) {} }
 const nwKey = x => (x.doi ? 'd:' + String(x.doi).toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '') : 't:' + MRJ.base(x.t || '').replace(/\s+/g, ' ').slice(0, 120));
 const nwFrom = () => addDays(today(), -NW_DAYS);
-async function nwJson(url, ms = 12000) {
+const NW_MAIL = 'mailto=profalzamli%40gmail.com';   /* عنوان مشغّل مَسار، يطلبه OpenAlex وCrossref لتمييز التطبيقات المهذّبة، لا عنوان الباحث */
+async function nwJson(url, ms = 25000, again = true) {
+  url += (url.includes('?') ? '&' : '?') + NW_MAIL;
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), ms);
-  try { const r = await fetch(url, { signal: ctl && ctl.signal, headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error('http' + r.status); return await r.json(); }
+  try { const r = await fetch(url, { signal: ctl && ctl.signal, headers: { Accept: 'application/json' } }); if (r.status === 429 && again) { await new Promise(z => setTimeout(z, 2000)); return nwJson(url.replace('&' + NW_MAIL, '').replace('?' + NW_MAIL, ''), ms, false); } if (!r.ok) throw new Error('http' + r.status); return await r.json(); }
   finally { if (tm) clearTimeout(tm); }
 }
 function nwOA(w, kw) {
@@ -9131,7 +9133,7 @@ async function nwFetch(onProg) {
   kws.forEach(k => {
     const q = encodeURIComponent(k.includes(' ') ? '"' + k + '"' : k);
     jobs.push(['OpenAlex', () => nwJson(`https://api.openalex.org/works?search=${q}&filter=from_publication_date:${from}&sort=publication_date:desc&per-page=12&select=display_name,publication_date,primary_location,doi,authorships`).then(j => (j.results || []).map(w => nwOA(w, k)))]);
-    jobs.push(['Crossref', () => nwJson(`https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(k)}&filter=from-pub-date:${from}&sort=published&order=desc&rows=12&select=DOI,title,container-title,published,published-online,published-print,created,author,ISSN,URL`).then(j => ((j.message || {}).items || []).map(m => nwCR(m, k)))]);
+    jobs.push(['Crossref', () => nwJson(`https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(k)}&filter=from-pub-date:${from}&rows=12&select=DOI,title,container-title,published,published-online,published-print,created,author,ISSN,URL`).then(j => ((j.message || {}).items || []).map(m => nwCR(m, k)))]);
     jobs.push(['DOAJ', () => nwJson(`https://doaj.org/api/search/articles/${encodeURIComponent(k)}?pageSize=12&sort=created_date:desc`).then(j => (j.results || []).map(r => nwDJ(r, k)).filter(x => !x.d || x.d >= from))]);
   });
   N.jr.slice(0, 12).forEach(J => {
@@ -9140,7 +9142,7 @@ async function nwFetch(onProg) {
   });
   let done = 0;
   const run = async ([name, f]) => { try { const L = await f(); got.push(...L); src[name] = (src[name] || 0) + L.length; } catch (e) { if (!(name in src)) src[name] = -1; } done++; onProg && onProg(done / jobs.length); };
-  for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(run));
+  for (let i = 0; i < jobs.length; i += 2) await Promise.all(jobs.slice(i, i + 2).map(run));   /* طلبان معًا على الأكثر، رفقًا بالقواعد المفتوحة */
   /* من خزانة المعارف: كتب في الموضوع عبر خادم مَسار (لا يُرسل معها ما يعرّف بالباحث) */
   let khz = [];
   if (HQ.url && kws.length) {
