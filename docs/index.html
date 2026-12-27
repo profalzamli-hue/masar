@@ -1838,7 +1838,7 @@ body.dark .tk-btn.pulse::before{border-color:#8FC9AE}body.dark .tk-btn{color:#CF
 <input type="file" id="fileAgg" accept=".json,application/json" class="hidden" data-change="aggFile" />
 <div id="printArea" class="pr"></div>
 
-<script src="mihak.js"></script>
+<script src="mihak.js?v=6.17"></script>
 <script src="mrj.js?v=2.0"></script>
 <script>
 'use strict';
@@ -3034,7 +3034,7 @@ function wkCard(p) {
   const units = p.chapters.filter(x => x.level !== 'باب' && x.status !== 'مكتمل');
   return `<div class="wkrev"><div class="wk-h"><b>${ic('check', 'sm')} مراجعة أسبوعك</b><button class="linkbtn" data-act="wkSkip">لاحقًا</button></div>
     <div class="wk-n"><div><b>${ar(w)}</b><small>صفحة كتابة</small></div><div><b>${ar(r)}</b><small>صفحة قراءة</small></div><div><b>${ar(k.a)}<i> من ${ar(k.n)}</i></b><small>أيام عمل</small></div></div>
-    <input class="input" id="wkNote" maxlength="160" placeholder="ما الذي نفعك هذا الأسبوع؟ سطر واحد، اختياري" />
+    <input class="input" id="wkNote" aria-label="ما الذي نفعك هذا الأسبوع؟" maxlength="160" placeholder="ما الذي نفعك هذا الأسبوع؟ سطر واحد، اختياري" />
     <div class="wk-heavy"><span>ما الذي أثقلك هذا الأسبوع؟ اختياري، ويبقى على جهازك</span><div class="chips">${HEAVY.map(([k, l]) => `<button type="button" class="chip" data-act="wkHeavy" data-v="${k}" aria-pressed="false">${l}</button>`).join('')}</div></div>
     ${(() => { const m = adaptOn() ? mirrorOf(p) : null; return m && m.mismatch ? `<button type="button" class="linkbtn wk-mir" data-act="mirrorOpen">${ic('chart', 'sm')} مرآة أيامك: أكثر صفحاتك تُكتب ${esc(m.best.l)}</button>` : ''; })()}
     ${units.length ? `<div class="field" style="margin:8px 0 0"><label for="wkCh">مبحث الأسبوع القادم</label>${selectHtml('wkCh', [['', '— اختر —'], ...units.map(x => [x.id, x.level + ': ' + x.title])], '')}</div>` : ''}
@@ -4510,19 +4510,19 @@ const SA_TABS = [['paste', 'الصق'], ['khz', 'من الخزانة'], ['file',
 function saTabBody() {
   const t = SA.tab;
   if (t === 'khz') return kzOn() ? `<p class="sa-how">اكتب عنوان الكتاب، فتظهر طبعاته في خزانة المعارف. المس «أضف» عند طبعتك، فيُضاف المصدر مربوطًا بالخزانة، ويُتحقق من نقولك منه.</p>
-      <div class="row" style="gap:8px"><input class="input" id="saKq" placeholder="مثل: الداء والدواء" style="flex:1;min-width:150px" data-enter="saKzGo" /><button class="btn primary" data-act="saKzGo">ابحث</button></div><div id="saKr"></div>`
+      <div class="row" style="gap:8px"><input class="input" id="saKq" aria-label="عنوان الكتاب" placeholder="عنوان الكتاب، مثل: الداء والدواء" style="flex:1;min-width:150px" data-enter="saKzGo" /><button class="btn primary" data-act="saKzGo">ابحث</button></div><div id="saKr"></div>`
     : `<p class="sa-how">ابحث عن كتابك في خزانة المعارف، ثم أضفه بطبعته مربوطًا بها. يحتاج هذا موافقتك مرة واحدة على التحقق من الخزانة.</p><button class="btn primary" data-act="kzAsk">فعّل خزانة المعارف</button>`;
   if (t === 'file') return `<p class="sa-how"><b>ملف Word</b> لفصل أو للرسالة كلها: يستخرج مَسار قائمة «المصادر والمراجع»، ثم ما في الحواشي من مصادر لم تُذكر فيها.<br><b>ملف RIS أو BibTeX</b> من مَسْنَد أو Zotero أو EndNote.</p>
       <label class="btn primary" style="display:inline-flex;gap:6px;cursor:pointer">${ic('upload', 'sm')} اختر الملف<input type="file" accept=".docx,.ris,.bib,.txt,.nbib,.enw" data-change="saFile" style="display:none" /></label>
       <details class="kz-det"><summary>كيف أصدّر مراجعي من مَسْنَد أو Zotero؟</summary><p class="small">في <b>مَسْنَد</b>: حدّد المراجع، ثم «تصدير»، واختر RIS.<br>في <b>Zotero</b>: حدّد المراجع، ثم بزر الفأرة الأيمن «تصدير المراجع»، واختر RIS. أو اضغط Ctrl+Shift+C ثم الصق في خانة «الصق».<br>في <b>EndNote</b>: File ثم Export، واختر RefMan (RIS).</p></details>
       <p class="xs muted">يُقرأ الملف على جهازك، ولا يُرسل منه شيء.</p>`;
   if (t === 'num') return `<p class="sa-how"><b>ردمك (ISBN)</b> رقم من ١٣ خانة على ظهر الكتاب فوق الباركود. صوّره بالكاميرا أو اكتبه.<br><b>DOI</b> رقم البحث المحكّم، يبدأ بـ 10. وتجده في رأس البحث.</p>
-      <div class="row" style="gap:8px"><input class="input" id="saNum" dir="ltr" placeholder="978… أو 10.…" style="flex:1;min-width:150px" data-enter="saNumGo" autocomplete="off" /><button class="btn primary" data-act="saNumGo">ابحث</button></div>
+      <div class="row" style="gap:8px"><input class="input" id="saNum" dir="ltr" aria-label="ردمك الكتاب أو رقم DOI" placeholder="978… أو 10.…" style="flex:1;min-width:150px" data-enter="saNumGo" autocomplete="off" /><button class="btn primary" data-act="saNumGo">ابحث</button></div>
       <button class="btn soft" style="margin-top:8px" data-act="saScan">${ic('camera', 'sm')} صوّر الباركود</button>
       <p class="xs muted">تُجلب بيانات الكتاب من فهارس Google Books وOpen Library، وبيانات البحث من Crossref. وكثير من الكتب التراثية ليست فيها، فابحث عنها في «من الخزانة».</p>`;
   return `<p class="sa-how">الصق ما عندك كما هو، وكل سطر مصدر: سطر توثيق من حاشية، أو قائمة المصادر كاملة من Word، أو مراجع منسوخة من Zotero ومَسْنَد، أو رقم ردمك أو DOI.</p>
     <details class="kz-det"><summary>أمثلة لما يفهمه مَسار</summary><p class="small" style="line-height:2">ابن القيم، الداء والدواء، دار المعرفة، ط1، 1418هـ، ص57<br>درء تعارض العقل والنقل، لابن تيمية، تحقيق: محمد رشاد سالم، الرياض: جامعة الإمام، ط2، 1411هـ<br>ابن تيمية. مجموع الفتاوى، مجمع الملك فهد، 1416هـ، 3/150<br>978-9953-81-123-4</p></details>
-    <textarea class="input" id="saTxt" rows="6" placeholder="الصق هنا…" style="margin-top:8px"></textarea>
+    <textarea class="input" id="saTxt" aria-label="النص الملصوق" rows="6" placeholder="الصق هنا…" style="margin-top:8px"></textarea>
     <div class="row" style="gap:8px;margin-top:8px"><button class="btn primary" data-act="saRead">اقرأ المصادر</button>${navigator.clipboard && navigator.clipboard.readText ? `<button class="btn soft" data-act="saClip">${ic('copy', 'sm')} الصق من الحافظة</button>` : ''}</div>
     <p class="xs muted">يُقرأ النص على جهازك، ولا يُرسل منه شيء إلا رقم ردمك أو DOI إن وُجد.</p>`;
 }
@@ -4626,7 +4626,7 @@ function voiceCard(o, it, title, hint) {
     ${wave}
     <div class="dc-big">${recNow ? `<b id="voTime">${mmss((Date.now() - VO.t0) / 1000)}</b><span>دقيقة</span>` : `<b>${mmss(tot)}</b><span>${L.length ? 'من صوتك' : 'لم تسجّل بعد'}</span>${L.length ? `<em class="ok">${cw(L.length, W_REC)}</em>` : ''}`}</div>
     ${rows ? `<div class="vo-list">${rows}</div>` : ''}
-    ${o.k === 'j' && (DASH.note || (it.note || '').trim()) ? `<textarea class="input dc-note" data-change="dashNote" placeholder="أو اكتب تأملك: لماذا نقلتها؟ وأين تضعها؟ وبماذا تعلّق عليها؟">${esc(it.note || '')}</textarea>` : ''}
+    ${o.k === 'j' && (DASH.note || (it.note || '').trim()) ? `<textarea class="input dc-note" data-change="dashNote" aria-label="تأملك في هذه الجذاذة" placeholder="أو اكتب تأملك: لماذا نقلتها؟ وأين تضعها؟ وبماذا تعلّق عليها؟">${esc(it.note || '')}</textarea>` : ''}
     <div class="dc-act">${recNow ? `<button class="btn primary rec" data-act="voRec"><span class="rec-dot"></span> أوقف واحفظ</button>` : `<button class="btn primary" data-act="voRec">${ic('mic', 'sm')} سجّل بصوتك</button>`}${o.k === 'j' ? `<button class="btn icon" data-act="dashNoteTog" aria-label="اكتب تأملك">${ic('edit', 'sm')}</button>` : ''}</div>
   </div>`;
 }
@@ -5443,7 +5443,7 @@ function mkLibBody() {
   <div class="card stack" style="margin-top:14px"><div class="sec-title" style="margin:0">أضف نص مصدر</div>
   <div class="field"><label for="mkSrc">الكتاب</label><select class="input" id="mkSrc" data-change="mkSrcSel">${srcOpts}</select><div class="hint">لا يلزمك الاختيار: إن كان في أول النص «الكتاب: …» كما في نسخ الشاملة، أو كان اسم الملف عنوان الكتاب، ربطه مَسار بمصدره.</div></div>
   <div class="field hidden" id="mkTitleF"><label for="mkTitle">عنوان الكتاب</label><input class="input" id="mkTitle" /></div>
-  <div class="field"><label for="mkEd">الطبعة (اختياري)</label><input class="input" id="mkEd" placeholder="مثال: دار المعرفة، أو عطاءات العلم" /></div>
+  <div class="field"><label for="mkEd">الطبعة (اختياري)</label><input class="input" id="mkEd" placeholder="مثال: ط٢، دار عطاءات العلم" /></div>
   <div class="field"><label for="mkText">نص الصفحات</label><textarea class="input" id="mkText" data-change="mkPaste" rows="7" placeholder="الصق الصفحات هنا. يتعرف مَسار على أرقام الصفحات بصيغ الشاملة مثل [ص: ٥٧] أو (ج٢، ص٤٥) أو «الجزء: ٢ - الصفحة: ٤٥»، ويفصل الحاشية عن المتن بالخط ‎_____"></textarea></div>
   <div class="row" style="gap:8px;flex-wrap:wrap"><label class="btn soft" style="cursor:pointer">${ic('upload', 'sm')} أو اختر ملفًا أو عدة ملفات (TXT أو Word)<input type="file" id="mkFile" accept=".txt,.docx,text/plain" data-change="mkFile" multiple hidden /></label><span class="xs muted" id="mkFileN"></span></div>
   <p class="xs muted" id="mkPrev" style="margin:0"></p>
@@ -5707,7 +5707,7 @@ function viewExam(e) {
   if (sec === 'read') body = P ? `<div class="card"><div class="ds"><div><small>قرأت</small><b>${ar(P.read)}</b><span>من ${ar(e.pages)}</span></div><div><small>كل يوم</small><b>${ar(P.per)}</b><span>صفحة</span></div><div><small>أيام القراءة</small><b>${ar(Math.max(0, P.readDays))}</b></div><div><small>تُتم القراءة</small><b style="font-size:16px">${fmtShort(P.reportBy)}</b></div></div>
     <div class="mk-bar" style="margin:12px 0"><i style="width:${P.pct}%"></i></div>
     <p class="small muted">يحسب مَسار الأيام حتى المناقشة، ويحجز منها ${ar(num(e.reserve.report))} لإعداد التقرير و${ar(num(e.reserve.qs))} للأسئلة و${ar(num(e.reserve.buffer))} احتياطًا، ويوزّع الباقي على صفحات الأطروحة. وإن تأخرت أعاد التوزيع تلقائيًا.</p>
-    <div class="row" style="gap:8px"><input class="input" id="exRp" type="number" min="1" inputmode="numeric" placeholder="صفحات قرأتها اليوم" style="max-width:200px" /><button class="btn primary" data-act="exRead" data-id="${e.id}">سجّل</button>${P.todayRead ? `<span class="small muted">اليوم: ${ar(P.todayRead)} من ${ar(P.per)}</span>` : ''}</div>
+    <div class="row" style="gap:8px"><input class="input" id="exRp" aria-label="صفحات قرأتها اليوم" type="number" min="1" inputmode="numeric" placeholder="صفحات قرأتها اليوم" style="max-width:200px" /><button class="btn primary" data-act="exRead" data-id="${e.id}">سجّل</button>${P.todayRead ? `<span class="small muted">اليوم: ${ar(P.todayRead)} من ${ar(P.per)}</span>` : ''}</div>
     <div class="grid g3" style="gap:8px;margin-top:12px">${[['report', 'أيام التقرير'], ['qs', 'أيام الأسئلة'], ['buffer', 'احتياطي']].map(([k, l]) => `<div class="field"><label>${l}</label><input class="input" type="number" min="0" max="14" value="${num(e.reserve[k])}" data-change="exRes" data-id="${e.id}" data-k="${k}" /></div>`).join('')}</div></div>`
     : `<div class="empty">أدخل عدد صفحات الأطروحة وموعد المناقشة في «الملف»، فتظهر خطة القراءة.</div>`;
   if (sec === 'notes') body = `<div class="between" style="margin-bottom:10px"><span class="small muted">لكل ملاحظة وجهة: لك وحدك، أو سؤال، أو للتقرير، أو تعديل مطلوب، أو للمداولة، أو إشادة.</span><button class="btn primary" data-act="exNote" data-id="${e.id}">${ic('plus', 'sm')} ملاحظة</button></div>
@@ -5781,7 +5781,7 @@ function exLiveRender() {
   const n = q ? e.notes.find(n => n.q && n.q === q.text) : null;
   XL.ov.innerHTML = `<div class="xl"><div class="xl-top"><span class="xl-t ${left < 5 ? 'low' : ''}">${mmss(left * 60)}</span><span>${ar(XL.i + 1)} من ${ar(Q.length)}</span><button class="btn ghost sm" data-act="exLiveHide">${XL.hide ? 'أظهر التفاصيل' : 'أخفِ التفاصيل'}</button><button class="btn ghost sm" data-act="exLiveEnd">إنهاء</button></div>
     ${q ? `<div class="xl-q">${esc(q.text)}</div>${!XL.hide ? `<div class="xl-m">${esc([q.page ? 'ص' + q.page : '', q.cat, (EX_SES.find(x => x[0] === q.sec) || [, ''])[1]].filter(Boolean).join(' · '))}</div>${n && n.quote ? `<div class="xl-x">«${esc(n.quote)}»</div>` : ''}${q.follow ? `<div class="xl-m">تعقيب: ${esc(q.follow)}</div>` : ''}` : ''}
-    <textarea class="input xl-a" id="xlA" rows="2" placeholder="جواب الباحث باختصار">${esc(q.ans)}</textarea>
+    <textarea class="input xl-a" id="xlA" aria-label="جواب الباحث" rows="2" placeholder="جواب الباحث باختصار">${esc(q.ans)}</textarea>
     <div class="xl-b"><button class="btn soft" data-act="exLiveMark" data-v="resolved">زال الإشكال</button><button class="btn soft" data-act="exLiveMark" data-v="torev">حوّله إلى تعديل</button><button class="btn soft" data-act="exLiveMark" data-v="skipped">تجاوز</button><button class="btn primary" data-act="exLiveMark" data-v="done">التالي</button></div>
     ${nx && !XL.hide ? `<div class="xl-n">التالي: ${esc(nx.text)}</div>` : ''}` : '<div class="xl-q">انتهت أسئلتك. جزاك الله خيرًا.</div>'}</div>`;
 }
@@ -6567,7 +6567,7 @@ function logForm(p) {
 function chForm(c) {
   c = c || { level: 'فصل', title: '', target: '', baseline: 0, status: 'لم يبدأ' };
   return `<div class="grid g2" style="gap:10px"><div class="field"><label for="cLvl">المستوى</label>${selectHtml('cLvl', LEVELS, c.level)}</div><div class="field"><label for="cSt">الحالة</label>${selectHtml('cSt', CH_STATUS, c.status)}</div></div>
-  <div class="field"><label for="cTitle">العنوان</label><input class="input" id="cTitle" value="${esc(c.title)}" placeholder="مثال: المبحث الأول: حجية الوحي" /></div>
+  <div class="field"><label for="cTitle">العنوان</label><input class="input" id="cTitle" value="${esc(c.title)}" placeholder="مثال: حجية الوحي" /></div>
   <div class="field"><label for="cQ">سؤال المبحث (اختياري)</label><input class="input" id="cQ" maxlength="300" value="${esc(c.q || '')}" placeholder="ما السؤال الذي يجيب عنه هذا المبحث؟" /></div>
   <div class="grid g2" style="gap:10px"><div class="field"><label for="cT">الصفحات المستهدفة</label><input class="input" id="cT" type="number" inputmode="numeric" min="0" value="${c.target || ''}" placeholder="اختياري" /></div><div class="field"><label for="cB">صفحات مكتوبة قبل التسجيل</label><input class="input" id="cB" type="number" inputmode="numeric" min="0" value="${c.baseline || ''}" placeholder="٠" /></div></div>`;
 }
@@ -6580,7 +6580,7 @@ function juthForm(p, j) {
     <div class="jtools" role="toolbar" aria-label="تنسيق النص"><button type="button" data-fmt="==" class="t-hl">تظليل</button><button type="button" data-fmt="__" class="t-ul">خط تحت</button><button type="button" data-fmt="**" class="t-b">غامق</button><button type="button" data-fmt="clear" class="t-x">بلا تنسيق</button><button type="button" data-act="ayahOpen" class="t-q">آية</button><button type="button" data-act="turathOpen" class="t-tr">كتب التراث</button><span class="xs muted">حدّد كلمات ثم اختر</span></div>
     <textarea class="input" id="jText" placeholder="اكتب النقل بحروفه، أو خلاصتك، أو تعليقك المنهجي">${esc(j.text)}</textarea>
     <div class="jprev" id="jPrev" aria-live="polite">${fmtInline(j.text)}</div></div>
-  <div class="field"><label for="jSrc">المصدر</label>${selectHtml('jSrc', srcOpts, j.sourceId)}<input class="input ${j.sourceId ? 'hidden' : ''}" style="margin-top:8px" id="jSrcTxt" value="${esc(j.source)}" placeholder="اسم الكتاب ومؤلفه" /><div id="jNew" class="hidden" style="margin-top:8px"><div class="row" style="flex-wrap:nowrap;gap:8px;margin-bottom:8px"><input class="input" id="jnDoi" dir="ltr" placeholder="رقم DOI إن كان مرجعًا حديثًا" autocomplete="off" /><button type="button" class="btn soft" data-act="doiFill" data-p="jn">املأ</button></div><div class="grid g2" style="gap:8px"><input class="input" id="jnTitle" placeholder="عنوان الكتاب" /><input class="input" id="jnAuthor" placeholder="المؤلف" /><input class="input" id="jnEditor" placeholder="المحقق (اختياري)" /><input class="input" id="jnPub" placeholder="الناشر" /><input class="input" id="jnEd" placeholder="الطبعة" /><input class="input" id="jnYear" placeholder="سنة النشر" /></div></div><div class="hint">تكتب بيانات الكتاب مرة واحدة، ثم تختاره في كل جذاذة. لا تعرف بيانات الطبعة؟ <button type="button" class="linkbtn" data-act="masnad">ابحث عنها في مسند</button></div></div>
+  <div class="field"><label for="jSrc">المصدر</label>${selectHtml('jSrc', srcOpts, j.sourceId)}<input class="input ${j.sourceId ? 'hidden' : ''}" style="margin-top:8px" id="jSrcTxt" aria-label="المصدر" value="${esc(j.source)}" placeholder="اسم الكتاب ومؤلفه" /><div id="jNew" class="hidden" style="margin-top:8px"><div class="row" style="flex-wrap:nowrap;gap:8px;margin-bottom:8px"><input class="input" id="jnDoi" aria-label="رقم DOI" dir="ltr" placeholder="رقم DOI إن كان مرجعًا حديثًا" autocomplete="off" /><button type="button" class="btn soft" data-act="doiFill" data-p="jn">املأ</button></div><div class="grid g2" style="gap:8px"><input class="input" id="jnTitle" aria-label="عنوان الكتاب" placeholder="عنوان الكتاب" /><input class="input" id="jnAuthor" aria-label="المؤلف" placeholder="المؤلف" /><input class="input" id="jnEditor" aria-label="المحقق" placeholder="المحقق (اختياري)" /><input class="input" id="jnPub" aria-label="الناشر" placeholder="الناشر" /><input class="input" id="jnEd" aria-label="الطبعة" placeholder="الطبعة" /><input class="input" id="jnYear" aria-label="سنة النشر" placeholder="سنة النشر" /></div></div><div class="hint">تكتب بيانات الكتاب مرة واحدة، ثم تختاره في كل جذاذة. لا تعرف بيانات الطبعة؟ <button type="button" class="linkbtn" data-act="masnad">ابحث عنها في مسند</button></div></div>
   <div class="field"><label for="jLoc">الجزء والصفحة</label><input class="input" id="jLoc" value="${esc(j.location)}" placeholder="مثال: ج2، ص145" /></div>
   ${p.chapters.length ? `<div class="field"><span class="lbl">أين ستستعملها في رسالتك؟</span><div class="xs muted" style="margin:-2px 0 6px">المس موضعًا أو أكثر. فالجذاذة الواحدة قد تنفعك في أكثر من مبحث.</div><div class="jch-pick">${p.chapters.map(c => `<button type="button" class="chip jch-o lvl-${LEVEL_DEPTH[c.level] || 0}" data-act="jChTog" data-cid="${c.id}" aria-pressed="${(j.chapterIds || []).includes(c.id)}"><small>${esc(c.level)}</small> ${esc(c.title)}</button>`).join('')}</div></div>` : ''}`;
 }
@@ -6887,7 +6887,7 @@ function viewDept() {
 function importAggFlow(raw) {
   const a = normAgg(raw); if (!a) { toast('هذا ليس ملف مؤشرات من مَسار'); return; }
   if (a.id === state.deviceId.slice(-6)) { toast('هذه مؤشراتك أنت، وهي محسوبة في اللوحة.'); return; }
-  const ov = openSheet('مؤشرات مشرف', `<p class="small" style="color:var(--ink2)">${cw(num(a.n.sup) + num(a.n.adv), W.student)}، بتاريخ ${fmtShort(a.at)}. أعداد فقط بلا أسماء.</p><div class="field" style="margin-top:10px"><label for="agLbl">سمّه لتعرفه (اختياري)</label><input class="input" id="agLbl" placeholder="مثال: المشرف ٣" /></div>`, `<button class="btn primary" data-ok>أضفه إلى مؤشرات القسم</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
+  const ov = openSheet('مؤشرات مشرف', `<p class="small" style="color:var(--ink2)">${cw(num(a.n.sup) + num(a.n.adv), W.student)}، بتاريخ ${fmtShort(a.at)}. أعداد فقط بلا أسماء.</p><div class="field" style="margin-top:10px"><label for="agLbl">سمّه لتعرفه (اختياري)</label><input class="input" id="agLbl" placeholder="مثال: قسم العقيدة، أو د. خالد" /></div>`, `<button class="btn primary" data-ok>أضفه إلى مؤشرات القسم</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
   $('[data-ok]', ov).onclick = () => {
     const label = val('agLbl') || 'مشرف ' + ar((state.dept || []).length + 1);
     state.dept = (state.dept || []).filter(x => x.data.id !== a.id).concat([{ label, data: a }]);
@@ -7054,7 +7054,7 @@ function aiAskBlock(m, label) {
   return c.provider && c.key
     ? `<button class="btn primary" data-act="aiGo" data-m="${m}" ${AID.busy ? 'disabled' : ''}>${ic('spark', 'sm')} ${busy ? 'يعمل الآن…' : label + ' بـ ' + aiProviders[c.provider]}</button><div class="xs muted" style="margin-top:8px">يُرسل النص من جهازك إلى ${aiProviders[c.provider]} بمفتاحك، ولا يمر بخادم مَسار.</div>`
     : `<div class="small" style="color:var(--ink2);margin-bottom:8px">انسخ الطلب والصقه في مساعدك بحسابك أنت، ثم الصق رده هنا:</div><div class="row"><button class="btn soft" data-act="aiCopyM" data-m="${m}" data-to="claude">Claude</button><button class="btn soft" data-act="aiCopyM" data-m="${m}" data-to="chatgpt">ChatGPT</button><button class="btn soft" data-act="aiCopyM" data-m="${m}" data-to="gemini">Gemini</button></div>
-      <div class="field" style="margin-top:12px"><textarea class="input" id="aiPasteM" style="min-height:80px" placeholder="الصق رد المساعد هنا"></textarea></div><div class="row"><button class="btn primary sm" data-act="aiPasteM" data-m="${m}">اعرض الرد</button><button class="linkbtn" data-act="aiSetup">أو اربط مفتاحك مرة واحدة</button></div>`;
+      <div class="field" style="margin-top:12px"><textarea class="input" id="aiPasteM" aria-label="رد المساعد" style="min-height:80px" placeholder="الصق رد المساعد هنا"></textarea></div><div class="row"><button class="btn primary sm" data-act="aiPasteM" data-m="${m}">اعرض الرد</button><button class="linkbtn" data-act="aiSetup">أو اربط مفتاحك مرة واحدة</button></div>`;
 }
 function aiOutHtml(p, m) {
   const o = (p.aiOut || {})[m]; if (!o || !o.text) return '';
@@ -8206,7 +8206,7 @@ const A = {
   verTap() {
     const now = Date.now(); VT = VT.filter(t => now - t < 3000); VT.push(now);
     if (VT.length < 5 || hqKey()) return; VT = [];
-    openSheet('مفتاح المنظِّم', `<p class="muted">الصق المفتاح أو رابط الإدارة كاملًا لتفعيل لوحة المنظِّم على هذا الجهاز.</p><input id="hqKeyIn" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="المفتاح أو الرابط">`, `<button class="btn primary" data-act="hqSetKey">فعّل</button><button class="btn ghost" data-act="closeSheet">إلغاء</button>`);
+    openSheet('مفتاح المنظِّم', `<p class="muted">الصق المفتاح أو رابط الإدارة كاملًا لتفعيل لوحة المنظِّم على هذا الجهاز.</p><input id="hqKeyIn" aria-label="مفتاح المنظِّم أو رابط الإدارة" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="المفتاح أو الرابط">`, `<button class="btn primary" data-act="hqSetKey">فعّل</button><button class="btn ghost" data-act="closeSheet">إلغاء</button>`);
   },
   async hqSetKey() {
     const m = val('hqKeyIn').trim().match(/([A-Za-z0-9]{12,64})\s*$/);
@@ -9187,7 +9187,7 @@ function nwBody() {
   let body = '';
   if (NWV.tab === 'new') body = (c.items || []).filter(x => !x.jr || x.kw).slice(0, 120).map(x => nwItem(x, N)).join('') || `<div class="empty small">${c.at ? 'لم يظهر جديد بهذه الكلمات في الأشهر الأخيرة. جرّب عبارات أخرى من «كلماتي».' : 'المس «حدّث الآن».'}</div>`;
   else if (NWV.tab === 'jr') body = (N.jr.length ? `<div class="nw-jrs">${N.jr.map(j => `<span class="nw-jr" dir="auto">${esc(j.name || j.issn)}<button class="linkbtn" data-act="nwUnfollow" data-issn="${esc(j.issn)}" aria-label="ألغِ المتابعة">×</button></span>`).join('')}</div>` : '<p class="xs muted">لا تتابع مجلة بعد. المس «تابع المجلة» تحت أي بحث، أو أضف رقمها الدولي (ISSN).</p>')
-    + `<div class="row" style="margin:6px 0 12px"><input class="input" id="nwIssn" placeholder="ISSN مثل 1658-4813" style="max-width:200px" dir="ltr" /><button class="btn soft sm" data-act="nwAddIssn">أضف</button></div>`
+    + `<div class="row" style="margin:6px 0 12px"><input class="input" id="nwIssn" aria-label="الرقم الدولي للمجلة (ISSN)" placeholder="ISSN مثل 1658-4813" style="max-width:200px" dir="ltr" /><button class="btn soft sm" data-act="nwAddIssn">أضف</button></div>`
     + ((c.items || []).filter(x => x.issn && N.jr.some(j => j.issn === x.issn)).slice(0, 80).map(x => nwItem(x, N)).join('') || '');
   else if (NWV.tab === 'khz') body = (c.khz || []).length ? `<p class="xs muted">كتب في موضوعك من خزانة المعارف، لتراجعها في مصادرك.</p>${c.khz.map(b => `<div class="nw-it"><b dir="auto">${esc(b.t)}</b><div class="nw-m"><span>${esc(b.au)}${b.dth ? ' (ت ' + ar(b.dth) + 'هـ)' : ''}</span></div><div class="nw-a"><small>«${esc(b.kw)}»</small></div></div>`).join('')}` : '<div class="empty small">لم يُجلب من الخزانة شيء بعد.</div>';
   else body = `<div class="field"><label for="nwKw">كلمات موضوعك</label><textarea class="input" id="nwKw" rows="4" dir="auto">${esc(N.kw.join('\n'))}</textarea><div class="hint">عبارة في كل سطر، حتى ست عبارات.</div></div>
@@ -9330,7 +9330,7 @@ Object.assign(A, {
   },
   lsnEdit(d) {
     idnState(); const old = d && d.id ? state.lessons.find(l => l.id === d.id) : null;
-    const ov = openSheet(old ? 'درس من دفترك' : 'درس تعلمته', `<div class="field"><label for="lsnX">ماذا تعلمت؟</label><textarea class="input" id="lsnX" rows="4" dir="auto" placeholder="مثل: أرسل للمشرف المبحث قبل اللقاء بثلاثة أيام">${esc(old ? old.x : '')}</textarea></div>`,
+    const ov = openSheet(old ? 'درس من دفترك' : 'درس تعلمته', `<div class="field"><label for="lsnX">ماذا تعلمت؟</label><textarea class="input" id="lsnX" rows="4" dir="auto" placeholder="مثل: أن إرسال المبحث إلى المشرف قبل اللقاء بأيام يجعل ملاحظاته أدق">${esc(old ? old.x : '')}</textarea></div>`,
       `<button class="btn primary" data-ok>احفظ</button>${old ? `<button class="btn soft danger" data-del>${ic('trash', 'sm')} احذف</button>` : ''}`);
     $('[data-ok]', ov).onclick = () => { const x = $('#lsnX', ov).value.trim().slice(0, 600); if (!x) { toast('اكتب الدرس أولًا'); return; } if (old) old.x = x; else state.lessons.push({ id: uid('l'), d: today(), x }); save(); closeSheet(); const b = $('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُفظ في دفترك'); };
     const del = $('[data-del]', ov); if (del) del.onclick = async () => { closeSheet(); if (!(await confirmBox('حذف الدرس', 'يُحذف هذا الدرس من دفترك.', 'احذف', true))) return; state.lessons = state.lessons.filter(l => l.id !== old.id); save(); const b = $('#idnBody'); if (b) b.innerHTML = idnBody(); toast('حُذف الدرس'); };
@@ -9504,11 +9504,12 @@ Object.assign(A, {
       <div class="field"><label>التاريخ</label>${hField('alD', e.d)}</div>
       <div class="field"><label for="alTool">الأداة أو النموذج</label><input class="input" id="alTool" list="alTools" value="${esc(e.tool)}" placeholder="اسم الأداة التي استعملتها" /><datalist id="alTools">${tools.map(t => `<option value="${esc(t)}">`).join('')}</datalist></div>
       <div class="field"><label for="alSt">مرحلة البحث</label>${selectHtml('alSt', AIS.map(s => [s[0], s[1]]), e.st)}${g.stn ? `<div class="hint">مرحلتك في خطتك الآن: ${esc(g.stn)}</div>` : ''}</div>
-      <div class="field"><span class="lbl">نوع الاستعانة</span><div class="chips ail-k">${AIK.slice(0, 6).map(k => `<button type="button" class="chip" data-act="ailK" data-v="${k[0]}" aria-pressed="${e.k.includes(k[0])}">${k[1]}</button>`).join('')}</div><input class="input" id="alKo" value="${esc(e.ko)}" placeholder="غير ذلك: اكتب نوع الاستعانة إن لم يكن فيما سبق" style="margin-top:8px" /></div>
+      <div class="field"><span class="lbl">نوع الاستعانة</span><div class="chips ail-k">${AIK.slice(0, 6).map(k => `<button type="button" class="chip" data-act="ailK" data-v="${k[0]}" aria-pressed="${e.k.includes(k[0])}">${k[1]}</button>`).join('')}</div><input class="input" id="alKo" aria-label="نوع آخر من الاستعانة" value="${esc(e.ko)}" placeholder="غير ذلك: اكتب نوع الاستعانة إن لم يكن فيما سبق" style="margin-top:8px" /></div>
       <div class="field"><label for="alAsk">ما طلبته</label><textarea class="input" id="alAsk" rows="2" placeholder="بعبارتك، باختصار">${esc(e.ask)}</textarea></div>
       <div class="field"><label for="alTook">ما قبلته منه</label><textarea class="input" id="alTook" rows="2">${esc(e.took)}</textarea></div>
-      <div class="field"><label for="alRej">ما رددته</label><textarea class="input" id="alRej" rows="2">${esc(e.rej)}</textarea><input class="input" id="alWhy" value="${esc(e.why)}" placeholder="ولماذا رددته؟" style="margin-top:8px" /></div>
-      <div class="field"><label for="alCh">موضع أثره في الرسالة (اختياري)</label>${selectHtml('alCh', chs, e.chId)}<input class="input" id="alWhere" value="${esc(e.where)}" placeholder="مثل: الفقرة الثانية من المقدمة" style="margin-top:8px" /></div>
+      <div class="field"><label for="alRej">ما رددته</label><textarea class="input" id="alRej" rows="2">${esc(e.rej)}</textarea></div>
+      <div class="field"><label for="alWhy">لماذا رددته؟</label><input class="input" id="alWhy" value="${esc(e.why)}" placeholder="مثل: المرجع الذي اقترحه لم أجده في الفهارس" /></div>
+      <div class="field"><label for="alCh">موضع أثره في الرسالة (اختياري)</label>${selectHtml('alCh', chs, e.chId)}<input class="input" id="alWhere" aria-label="موضع الأثر بالتفصيل" value="${esc(e.where)}" placeholder="مثل: الفقرة الثانية من المقدمة" style="margin-top:8px" /></div>
     </div>`, `<button class="btn primary" data-ok>${old ? 'احفظ التعديل' : 'احفظ في السجل'}</button>${old ? `<button class="btn soft danger" data-del>${ic('trash', 'sm')} احذف</button>` : ''}`);
     $('[data-ok]', ov).onclick = () => {
       const k = $$('.ail-k [aria-pressed="true"]', ov).map(b => b.dataset.v), ko = val('alKo');
@@ -9750,7 +9751,7 @@ function mrjTableBlob() {
 Object.assign(A, {
   tkOpen() {
     tkOpened();
-    const ov = openSheet('أدوات الباحث', `<p class="small tk-lead">كل أدوات مَسار في حقيبة واحدة: اختر الأداة فتعمل مباشرة.</p><div class="tk-search">${ic('search', 'sm')}<input class="input" type="search" id="tkQ" data-input="tkQ" placeholder="ابحث عن أداة: فحص، Word، تقرير…" autocomplete="off"></div><div id="tkBody">${tkBody('')}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    const ov = openSheet('أدوات الباحث', `<p class="small tk-lead">كل أدوات مَسار في حقيبة واحدة: اختر الأداة فتعمل مباشرة.</p><div class="tk-search">${ic('search', 'sm')}<input class="input" type="search" id="tkQ" aria-label="ابحث عن أداة" data-input="tkQ" placeholder="ابحث عن أداة: فحص، Word، تقرير…" autocomplete="off"></div><div id="tkBody">${tkBody('')}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
     ov.classList.add('tkov');
   },
   tkRun(d) {
@@ -10380,8 +10381,8 @@ function feedbackForm() {
   return `<div class="stack" style="gap:12px">
   <p class="small" style="margin:0">رسالتك تصل إلى منظِّم مَسار مباشرة، ويقرؤها بنفسه. لا يُرسَل معها شيء من بحثك.</p>
   <div class="field"><span class="lbl">نوع الرسالة</span><div class="seg" id="fbType">${FB_T.map(([k, l], i) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
-  <label class="field"><span class="lbl">رسالتك</span><textarea id="fbText" rows="5" maxlength="4000" placeholder="اكتب فكرتك أو صف ما حدث: ماذا فعلت، وماذا توقعت، وماذا ظهر لك"></textarea></label>
-  <label class="field"><span class="lbl">وسيلة للرد عليك (اختياري)</span><input id="fbContact" maxlength="120" inputmode="email" placeholder="بريد أو رقم جوال، إن أحببت أن نرد عليك"></label>
+  <label class="field"><span class="lbl">رسالتك</span><textarea id="fbText" aria-label="رسالتك" rows="5" maxlength="4000" placeholder="اكتب فكرتك أو صف ما حدث: ماذا فعلت، وماذا توقعت، وماذا ظهر لك"></textarea></label>
+  <label class="field"><span class="lbl">وسيلة للرد عليك (اختياري)</span><input id="fbContact" aria-label="وسيلة للرد عليك" maxlength="120" inputmode="email" placeholder="بريد أو رقم جوال، إن أحببت أن نرد عليك"></label>
   <label class="chk"><input type="checkbox" id="fbInfo" checked> أرفق الإصدار ونوع الجهاز، ليسهل تتبع العطل</label>
   </div>`;
 }
