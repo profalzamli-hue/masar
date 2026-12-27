@@ -95,6 +95,9 @@
     splitAuthors(entry.author).forEach(raw => {
     const a = words(raw).filter(w => w.length > 1 && !HON.has(w) && !/^\d/.test(w));
     if (a.length >= 2) {
+      /* اللقب وحده («القرضاوي في فقه الزكاة») لا يُعلَّم إلا مقترنًا بعنوان من كتبه في الفقرة نفسها */
+      const last = a[a.length - 1];
+      if (last.length >= 5 && !GEN.has(last) && !/^عبد/.test(last) && !/^(ابراهيم|اسماعيل|مصطفي|عثمان|سليمان|محمود|يوسف|عبدالله)$/.test(last)) add(last, 'q', 'a', false, 1);
       add(a.join(' '), 'c', 'a'); if (a.join('').length >= 8) add(a.map(skel1).join(' '), 'p', 'a', true);
       /* الاسم المشتهر: من آخر «ابن» بالألف في وسط الاسم إلى آخره، مثل «ابن قيم الجوزية» */
       const br = base(raw), mm = [...br.matchAll(/(?:^|\s)ابن\s/g)].filter(x => x.index > 0).pop();
@@ -104,6 +107,17 @@
     const seen = new Set(); return K.filter(x => { if (seen.has(x.key)) return false; seen.add(x.key); return true; });
   }
 
+  /* ألفاظ يكثر دورانها في البحوث الشرعية والإنسانية. العنوان أو الجزء الذي لا يخرج عنها («عقيدة أهل السنة»، «الإيمان باليوم الآخر»، «لا إله إلا الله»)
+     عبارةٌ لا عنوان، فلا يُعلَّم إلا إن اقترن باسم مؤلفه في الفقرة نفسها */
+  const GEN = new Set(('الله اله الا لا رب رسول رسل نبي انبيا نبيه نبوي نبويه نبوه رساله رسالات وحي محمد صلي عليه وسلم سلام اسلام اسلامي اسلاميه مسلم مسلمه مسلمين مسلمون '
+    + 'ايمان مومن مومنين مومنون كفر كفريه كافر كفار شرك توحيد ربوبيه الوهيه عبوديه عقيده عقايد عقدي عقديه سنه سنن جماعه اهل قران قرانيه كريم مجيد حديث احاديث شريف '
+    + 'شريعه شرع شرعي شرعيه فقه فقهي فقهيه احكام حكم اصول قواعد مقاصد تفسير علوم علم علما دين ديني دينيه يوم اخر اخره قيامه بعث جنه نار غيب ملايكه كتب قدر قضا '
+    + 'خير شر دعوه داعيه دعاه جهاد صلاه زكاه صوم صيام حج عباده عبادات معاملات اخلاق سلوك تربيه تربويه تزكيه نفس قلب روح انسان مجتمع امه دوله تاريخ سيره صحابه '
+    + 'تابعين سلف صالح منهج منهاج طريق صراط مستقيم حق باطل هدي هدايه ضلال بدعه بدع حلال حرام واجب فرض نصوص نص دليل ادله كتاب دراسه دراسات بحث بحوث مقدمه '
+    + 'مدخل شرح مختصر وجيز معاصر معاصره واقع فكر فكري ثقافه حضاره عربي عربيه لغه اسما صفات ولا برا نفاق منافقين اركان ركن اوليا كرامات معجزات ايات ايه '
+    + 'سوره سور اعجاز قصص اصلاح تجديد اجتهاد فتوي فتاوي مذاهب مذهب اربعه خلاف اختلاف نظريه تطبيق ضو ميزان مفهوم مفاهيم اثر اثره اسس مبادي قضايا قضيه '
+    + 'عالم عصر حياه موت دنيا رحمه عدل ظلم علاقه وسطيه اعتدال غلو تطرف ارهاب امن وطن مواطنه حقوق مراه اسره طفل شباب').split(' '));
+  const isGeneric = txt => { const w = words(txt); return w.length > 0 && w.every(x => STOP.has(x) || GEN.has(x)); };
   /* ---------- بصمة قصيرة: 48 بتًا، نص Base64 من ثمانية أحرف ---------- */
   function h48(str) {
     let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -120,18 +134,22 @@
   function serverRows(entries, rnd) {
     const rows = [], lens = new Set(), used = new Set();
     const rid = () => { let x; do { x = rnd ? rnd() : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0); } while (!x || used.has(x)); used.add(x); return x; };
-    entries.forEach(e => { const id = rid(); entryKeys(e).forEach(k => { rows.push(hashKey(k) + id.toString(36).padStart(7, '0') + (k.sk ? k.role.toUpperCase() : k.role) + k.tier); lens.add(k.key.split(' ').length); }); });
+    /* كتب المؤلف الواحد تشترك في رقم واحد: فيقترن عنوانٌ باسم مؤلفه أيًّا كان كتابه، ولا يستنفد مؤلفٌ كثير الكتب حدّ الفحص */
+    const gid = new Map(), seenR = new Set();
+    entries.forEach((e, n) => { const g = words(e.author || '').join(' ') || '#' + n; if (!gid.has(g)) gid.set(g, rid()); const id = gid.get(g); entryKeys(e).forEach(k => { const row = hashKey(k) + id.toString(36).padStart(7, '0') + (k.sk ? k.role.toUpperCase() : k.role) + k.tier; if (seenR.has(row)) return; seenR.add(row); rows.push(row); lens.add(k.key.split(' ').length); }); });
     for (let i = rows.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rows[i], rows[j]] = [rows[j], rows[i]]; }
     return { packed: rows.join(''), keys: rows.length, ns: [...lens].sort((a, b) => a - b), n: entries.length };
   }
   /* قائمة المستخدم تبقى على جهازه وتُطابق محليًا */
   function localIndex(entries) {
     const M = new Map(), lens = new Set();
-    entries.forEach((e, i) => entryKeys(e).forEach(k => {
+    const gid = new Map();
+    entries.forEach((e, i) => { const g = words(e.author || '').join(' ') || '#' + i; if (!gid.has(g)) gid.set(g, 'u' + (gid.size + 1)); e = Object.assign({ _g: gid.get(g) }, e); return entryKeys(e).forEach(k => {
       if (!M.has(k.key)) M.set(k.key, []);
-      M.get(k.key).push({ eid: 'u' + (i + 1), role: k.role, tier: k.tier, sk: k.sk, label: k.role === 'a' ? e.author : e.title });
+      if (M.get(k.key).some(x => x.eid === e._g && x.role === k.role && x.tier === k.tier)) return;
+      M.get(k.key).push({ eid: e._g, role: k.role, tier: k.tier, sk: k.sk, label: k.role === 'a' ? e.author : e.title });
       lens.add(k.key.split(' ').length);
-    }));
+    }); });
     return { M, lens };
   }
 
@@ -419,6 +437,7 @@
     bySeg.forEach((H, si) => {
       const eidsT = new Set(H.filter(h => h.role === 't').map(h => h.eid)), eidsA = new Set(H.filter(h => h.role === 'a').map(h => h.eid));
       const sgt = segs[si].text;
+      H.forEach(h => { if (h.role === 't' && h.tier !== 'q' && isGeneric(sgt.slice(h.a, h.b))) h.tier = 'q'; });
       H.forEach(h => { if ((h.tier === 'p' || h.tier === 'q') && !h.sk && (h.role === 't' ? eidsA.has(h.eid) : eidsT.has(h.eid))) { h.tier = 'c'; h.pair = true; } });
       for (let q = H.length - 1; q >= 0; q--) if (H[q].tier === 'q') H.splice(q, 1);   /* عنوان قصير لم يقترن بمؤلفه */
       /* اسم في وسط سلسلة نسب («أحمد بن محمد بن ناصر») لا يُعدّ مؤكدًا */
@@ -518,6 +537,6 @@
     throw new Error('format');
   }
 
-  const API = { VERSION, base, tok, tokenize, skel1, words, entryKeys, h48, hashKey, serverRows, localIndex, readList, parseManual, splitEntry, dedupeEntries, Zip, crc32, parseXml, serialize, paraText, markRange, docxSegments, textSegments, grams, resolve, matchLocal, matchRemote, annotateDocx, tableDocx, readTarget, W };
+  const API = { VERSION, base, tok, tokenize, skel1, words, isGeneric, splitAuthors, entryKeys, h48, hashKey, serverRows, localIndex, readList, parseManual, splitEntry, dedupeEntries, Zip, crc32, parseXml, serialize, paraText, markRange, docxSegments, textSegments, grams, resolve, matchLocal, matchRemote, annotateDocx, tableDocx, readTarget, W };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.MRJ = API;
 })(typeof self !== 'undefined' ? self : this);
