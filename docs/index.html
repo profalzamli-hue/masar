@@ -1957,7 +1957,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.18.3';
+const APP_VERSION = '6.18.4';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -2288,7 +2288,7 @@ function freshState() {
   return {
     version: 3, theme: 'auto', font: 'n', role: null, onboarded: false, mk: { docs: [], hist: [], log: [], kz: { ok: '', auto: true, asked: '', books: {}, pend: {}, none: {} } }, exams: [],
     deviceId: uid('dev'),
-    profile: { name: '', role: '' },
+    profile: { name: '', role: '', g: '' },
     settings: { alertDays: 14, alertPct: 75, warnDays: 7, durations: { master: null, phd: null }, lastBackupAt: null, backupNudgeAt: null, folderBackupAt: null, tpl: null, drive: {} },
     activeProjectId: null, dept: [],
     projects: [], sources: [], students: [], supervisionLogs: [], ideas: [],
@@ -2307,7 +2307,7 @@ function normProject(p) {
     planDoc: p.planDoc && typeof p.planDoc === 'object' ? Object.assign({ name: String(p.planDoc.name || 'الخطة'), at: num(p.planDoc.at) || Date.now(), title: String(p.planDoc.title || ''), file: String(p.planDoc.file || '') }, Object.fromEntries(PL_ORDER.map(k => [k, PL_LIST.includes(k) ? (Array.isArray(p.planDoc[k]) ? p.planDoc[k].map(String).slice(0, 60) : []) : String(p.planDoc[k] || '')]))) : null,
     workDays: Array.isArray(p.workDays) && p.workDays.length ? p.workDays.filter(d => d >= 0 && d <= 6) : DEFAULT_WORKDAYS.slice(),
     log: Array.isArray(p.log) ? p.log.filter(e => validIso(e.date)).map(e => ({ id: e.id || uid('lg'), date: e.date, written: num(e.written), read: num(e.read), chapterId: e.chapterId || '', at: num(e.at) || 0, via: e.via === 'word' ? 'word' : undefined })) : [],
-    sessions: Array.isArray(p.sessions) ? p.sessions.map(s => ({ id: s.id || uid('ss'), date: validIso(s.date) ? s.date : t, minutes: num(s.minutes), manual: !!s.manual })) : [],
+    sessions: Array.isArray(p.sessions) ? p.sessions.map(s => ({ id: s.id || uid('ss'), date: validIso(s.date) ? s.date : t, minutes: clamp(num(s.minutes), 0, 600), manual: !!s.manual })).filter(s => s.minutes > 0) : [],
     milestones: (p.milestones || []).map(m => ({ id: m.id || uid('ms'), title: String(m.title || ''), done: !!m.done, due: validIso(m.due) ? m.due : '', noteId: m.noteId || '' })),
     supNotes: (p.supNotes || []).map(n => ({ id: n.id || uid('sn'), date: validIso(n.date) ? n.date : today(), supervisor: String(n.supervisor || ''), sup: String(n.sup || ''), std: String(n.std || ''), nx: String(n.nx || ''), nd: validIso(n.nd) ? n.nd : '', sx: String(n.sx || ''), sd: validIso(n.sd) ? n.sd : '', sdn: !!n.sdn, receivedAt: validIso(n.receivedAt) ? n.receivedAt : today() })),
     stages: (p.stages || []).map(normStage),
@@ -2366,7 +2366,7 @@ function migrate(raw) {
   s.prompts = Array.isArray(raw.prompts) ? raw.prompts.slice(0, 200).map(normPr) : [];
   s.seenVer = typeof raw.seenVer === 'string' ? raw.seenVer : '';
   s.deviceId = raw.deviceId || s.deviceId;
-  s.profile = { name: raw.profile?.name && raw.profile.name !== 'باحث / عضو هيئة تدريس' ? raw.profile.name : '', role: raw.profile?.role && !/حفظ محلي|صلاحية محلية/.test(raw.profile.role) ? raw.profile.role : '' };
+  s.profile = { name: raw.profile?.name && raw.profile.name !== 'باحث / عضو هيئة تدريس' ? raw.profile.name : '', role: raw.profile?.role && !/حفظ محلي|صلاحية محلية/.test(raw.profile.role) ? raw.profile.role : '', g: raw.profile?.g === 'f' ? 'f' : raw.profile?.g === 'm' ? 'm' : '' };
   Object.assign(s.settings, raw.settings || {});
   s.settings.durations = Object.assign({ master: null, phd: null }, raw.settings?.durations || {});
   s.role = raw.role || (legacy ? (raw.activeMode === 'supervisor' ? 'supervisor' : 'researcher') : null);
@@ -2427,7 +2427,15 @@ save();
 
 /* ===================== التراجع والإشعارات ===================== */
 let toastTimer = null, undoSnap = null;
+/* المخاطبة: باحث أو باحثة. تُخاطَب الباحثة بصيغتها في رسائل مَسار إليها، ويبقى نص الأزرار بالصيغة العامة */
+const FEM = () => !!(typeof state !== 'undefined' && state && state.profile && state.profile.g === 'f' && state.role !== 'supervisor');
+const G = (m, f) => FEM() ? f : m;
+const FEM_M = new Map([['ابدأ', 'ابدئي'], ['فابدأ', 'فابدئي'], ['وابدأ', 'وابدئي'], ['استرح', 'استريحي'], ['وعُد', 'وعودي'], ['عُد', 'عودي'], ['سجّل', 'سجّلي'], ['فسجّلها', 'فسجّليها'], ['سجّلها', 'سجّليها'], ['اكتب', 'اكتبي'], ['اختر', 'اختاري'], ['اربط', 'اربطي'], ['راجع', 'راجعي'], ['فراجع', 'فراجعي'], ['حدّد', 'حدّدي'], ['أرح', 'أريحي'], ['فاغتنمه', 'فاغتنميه'], ['فاغتنمها', 'فاغتنميها'], ['فاجعل', 'فاجعلي'], ['أتمم', 'أتمّي'], ['استكمل', 'استكملي'], ['اقرأ', 'اقرئي'], ['أطلع', 'أطلعي'], ['نَم', 'نامي'], ['أعد', 'أعيدي'], ['المس', 'المسي'], ['أضف', 'أضيفي'], ['استمر', 'استمرّي'], ['تكتب', 'تكتبين'], ['تكتبه', 'تكتبينه'], ['تستطيع', 'تستطيعين'], ['تبدأ', 'تبدئين'], ['ستضيف', 'ستضيفين'], ['ستبدأ', 'ستبدئين'], ['تسجّل', 'تسجّلي'], ['تسجّله', 'تسجّليه'], ['تسجّلها', 'تسجّليها'], ['تُحدّثه', 'تُحدّثينه'], ['تحدّثه', 'تحدّثينه'], ['تشاء', 'تشائين'], ['مطمئنًا', 'مطمئنةً'], ['تجده', 'تجدينه'], ['تريد', 'تريدين'], ['تحتاجه', 'تحتاجينه'], ['شئت', 'شئتِ'], ['أنت', 'أنتِ'], ['اسحب', 'اسحبي'], ['جرّب', 'جرّبي'], ['حدّثه', 'حدّثيه'], ['كتبتَ', 'كتبتِ'], ['وعملتَ', 'وعملتِ'], ['شاركتَ', 'شاركتِ'], ['التزمتَ', 'التزمتِ'], ['قرّرتَ', 'قرّرتِ'], ['أغلقتَ', 'أغلقتِ'], ['قلتَ', 'قلتِ'], ['أجبتَ', 'أجبتِ'], ['طلبتَ', 'طلبتِ'], ['أفدتَ', 'أفدتِ']]);
+const FEM_RE = new RegExp('(?<![\\p{L}\\p{M}])(' + [...FEM_M.keys()].sort((a, b) => b.length - a.length).join('|') + ')(?![\\p{L}\\p{M}])', 'gu');
+/* يُطبَّق على نصوص مَسار وحدها، ولا يمس ما بين «» من عناوين الباحث ونصوصه */
+function femAr(x) { if (!FEM() || x == null || I18N.on) return x; return String(x).split(/(«[^»]*»)/).map((seg, i) => i % 2 ? seg : seg.replace(FEM_RE, w => FEM_M.get(w) || w)).join(''); }
 function toast(msg, action) {
+  msg = femAr(msg);
   const t = $('#toast'), b = $('#toastAct');
   $('#toastMsg').textContent = msg;
   if (action) { b.textContent = action.label; b.classList.remove('hidden'); b.onclick = () => { action.fn(); hideToast(); }; }
@@ -2500,6 +2508,7 @@ function sheetSwipe(ov) {
   sh.addEventListener('touchend', end); sh.addEventListener('touchcancel', end);
 }
 function celebrate(msg) {
+  msg = femAr(msg);
   if (state.timer && state.timer.startedAt) { CHEERQ = msg; return; }   /* لا يُقطع التركيز باحتفال */
   haptic('success');
   const orb = $('#orb'); if (orb && !reduceMotion()) { orb.classList.remove('cheer'); void orb.offsetWidth; orb.classList.add('cheer'); setTimeout(() => orb.classList.remove('cheer'), 1500); }
@@ -2640,7 +2649,13 @@ function consistency(p, N = 12) {
   }
   return { a, n };
 }
-function minutesTotal(p) { return sum(p.sessions, s => s.minutes); }
+function minutesTotal(p) { const t = dnum(today()); return sum(p.sessions.filter(s => dnum(s.date) <= t), s => s.minutes); }
+/* لا يصل المشرف رقم لا يُصدَّق: إن زاد المجموع على ١٤ ساعة لكل يوم منذ أول جلسة، لم يُرسل */
+function minutesForReport(p) {
+  const m = minutesTotal(p); if (!m) return 0;
+  const first = p.sessions.reduce((a, s) => s.date < a ? s.date : a, today()), span = Math.max(1, dnum(today()) - dnum(first) + 1);
+  return m <= span * 14 * 60 ? Math.round(m) : 0;
+}
 function minutesSince(p, iso) { return sum(p.sessions.filter(s => dnum(s.date) >= dnum(iso)), s => s.minutes); }
 const DAY_LETTER = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'];
 const DAY_NAME = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -3028,7 +3043,7 @@ const cpHash = t => { let h = 7; for (const ch of String(t)) h = (h * 31 + ch.ch
 function phrase(role, kind, key, n) {
   const row = PHRASE_BANK.find(r => r[0] === role && r[1] === kind && r[2] === key); if (!row) return '';
   const L = row[3], i = role === 'res' && (kind === 'st' || kind === 'ask') && adaptOn() && state.onboarded && !PREVIEW && L.length > 1 ? phrChoose(role + kind + key, L.length) : (dnum(today()) + cpHash(role + kind + key)) % L.length; // تتعلم ما ينفع هذا الباحث، وتثبت طوال اليوم
-  return L[i].replace('{n}', n == null ? '' : n);
+  return femAr(L[i].replace('{n}', n == null ? '' : n));
 }
 let cpPeriod = null;
 function periodNow() {
@@ -3097,7 +3112,7 @@ function nextResearchAction(p, c, k, its, supOpen) {
   if (wdInvite(p)) return { a: 'wdInvite', lbl: 'خطوتك التالية', t: 'تكتب في Word؟ اربط ملفك مرة' };
   const ch = units.find(x => x.status === 'قيد الكتابة') || units.find(x => x.status === 'لم يبدأ');
   /* من ربط ملفه لا يُدعى إلى التسجيل بيده: الخطوة تحديث الملف */
-  if (ch) return { a: p.wdoc && !wdPeer() ? 'wdSync' : 'log', lbl: 'خطوتك التالية', t: (ch.status === 'لم يبدأ' ? 'ابدأ ' : 'استكمل ') + ch.title };
+  if (ch) return { a: p.wdoc && !wdPeer() ? 'wdSync' : 'log', lbl: 'خطوتك التالية', t: (ch.status === 'لم يبدأ' ? 'ابدأ ' : 'استكمل ') + '«' + ch.title + '»' };
   return null;
 }
 /* خطوة تالية واحدة في «اليوم» و«الخطة» معًا: أولوية البوصلة، ثم خطوة البحث من مادته */
@@ -3109,9 +3124,9 @@ function nextUnified(p, c) {
   return attrs ? { attrs, lbl: 'خطوتك التالية', t: N.t, why: N.why } : null;
 }
 function compassCard(x, p, c) {
-  if (!x && p) { const u = nextUnified(p, c); if (u) return `<button class="compass" ${u.attrs}>${ic('compass')}<span class="cp-t"><small>${esc(u.lbl)}</small><b>${esc(u.t)}</b></span>${ic('chev', 'sm')}</button>`; }
+  if (!x && p) { const u = nextUnified(p, c); if (u) return `<button class="compass" ${u.attrs}>${ic('compass')}<span class="cp-t"><small>${esc(femAr(u.lbl))}</small><b>${esc(femAr(u.t))}</b></span>${ic('chev', 'sm')}</button>`; }
   if (!x) return '';
-  return `<button class="compass" data-act="compassGo" data-a="${x.a}">${ic('compass')}<span class="cp-t"><small>${esc(x.lbl)}</small><b>${esc(x.t)}</b></span>${ic('chev', 'sm')}</button>`;
+  return `<button class="compass" data-act="compassGo" data-a="${x.a}">${ic('compass')}<span class="cp-t"><small>${esc(femAr(x.lbl))}</small><b>${esc(femAr(x.t))}</b></span>${ic('chev', 'sm')}</button>`;
 }
 function greeting() {
   const h = new Date().getHours();
@@ -3122,8 +3137,10 @@ function greeting() {
 }
 function dayItems(p, c) {
   const L = [];
-  if (c.isWorkday || c.tw) L.push({ text: c.quotaW ? `ورد الكتابة: ${cw(c.quotaW, W.page)}` : 'ورد الكتابة', meta: c.quotaW ? `${ar(c.tw)} من ${ar(c.quotaW)}` : 'أتممته', a: 'log', done: c.quotaW > 0 ? c.tw >= c.quotaW : true });
-  if (p.readingTarget > 0 && (c.isWorkday || c.tr)) L.push({ text: c.quotaR ? `ورد القراءة: ${cw(c.quotaR, W.page)}` : 'ورد القراءة', meta: c.quotaR ? `${ar(c.tr)} من ${ar(c.quotaR)}` : 'أتممته', a: 'log', done: c.quotaR > 0 ? c.tr >= c.quotaR : true });
+  /* وِرد لا يتسع له الوقت لا يُعرض رقمًا: ينتظر خطة جديدة */
+  if (c.impossible) L.push({ text: 'وِردك ينتظر خطة جديدة', meta: '', a: 'replan', k: 'none' });
+  else if (c.isWorkday || c.tw) L.push({ text: c.quotaW ? `ورد الكتابة: ${cw(c.quotaW, W.page)}` : 'ورد الكتابة', meta: c.quotaW ? `${ar(c.tw)} من ${ar(c.quotaW)}` : 'أتممته', a: 'log', done: c.quotaW > 0 ? c.tw >= c.quotaW : true });
+  if (p.readingTarget > 0 && !c.impossible && (c.isWorkday || c.tr)) L.push({ text: c.quotaR ? `ورد القراءة: ${cw(c.quotaR, W.page)}` : 'ورد القراءة', meta: c.quotaR ? `${ar(c.tr)} من ${ar(c.quotaR)}` : 'أتممته', a: 'log', done: c.quotaR > 0 ? c.tr >= c.quotaR : true });
   const back = workGap(p) >= 3, mine = sortItems(itemsForProject(p)).filter(x => !x.done && x.kind === 'std');
   if (back && mine.length) L.push({ text: `وبعدها ${cw(mine.length, { one: 'بند واحد ينتظرك', two: 'بندان ينتظرانك', few: 'بنود تنتظرك', many: 'بندًا ينتظرك', sing: 'بند' })}`, meta: '', a: 'plan', k: 'none' });
   if (!back) mine.slice(0, 5).forEach(x => L.push({ text: x.kind === 'sup' ? 'ينتظر من مشرفك: ' + x.text : x.text, meta: x.st.label, k: x.st.k, a: x.kind === 'std' && x.msId ? 'ms' : 'sup', id: x.msId || '', due: x.due, who: x.kind === 'sup' ? 'المشرف' : 'الباحث' }));
@@ -3174,12 +3191,12 @@ function dayHero(p, c) {
   const open = state.ui.dayOpen === true, peek = items.find(x => !x.done);
   const ordered = items.filter(x => !x.done).concat(items.filter(x => x.done)), all = state.ui.dayAll, shown = all ? ordered : ordered.slice(0, 3);
   const li = shown.map(x => `<li class="${x.done ? 'done' : ''}"><button class="md-main" data-act="dayAct" data-a="${x.a}" data-id="${x.id || ''}">${dotHtml(x.done ? 'done' : (x.k || 'none'))}<span class="t">${esc(x.text)}</span></button><span class="md-meta ${x.k === 'red' ? 'red' : x.k === 'orange' ? 'orange' : ''}">${esc(x.meta)}</span>${x.k === 'red' ? `<button class="btn icon ghost" data-act="remindCal" data-text="${esc(x.text)}" data-due="${x.due || ''}" data-who="${esc(x.who || '')}" aria-label="تذكير يومي في التقويم">${ic('bell', 'sm')}</button>` : ''}</li>`).join('');
-  const cx = researchContext(p, c), sub = cx.msg;
+  const cx = researchContext(p, c), sub = femAr(cx.msg);
   const parts = [c.quotaW ? clamp(c.tw / c.quotaW, 0, 1) : 1]; const over = c.quotaW && c.tw > c.quotaW ? c.tw - c.quotaW : 0;
   const lvl = Math.round(sum(parts) / parts.length * 100);
   const name = (state.profile.name || '').trim().split(/\s+/)[0], stk = streak(p);
   return `<section class="dayhero">
-    <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span>${!open && peek && p.log.length ? `<span class="md-peek">${esc(peek.text)}</span>` : ''}<span class="cnt">${ar(doneN)} من ${ar(items.length)}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div>
+    <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span>${!open && peek && p.log.length ? `<span class="md-peek">${esc(peek.text)}</span>` : ''}<span class="cnt">${ar(doneN)} من ${cw(items.length, { one: 'مهمة واحدة', two: 'مهمتين', few: 'مهام', many: 'مهمة', sing: 'مهمة' })}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div>
     <div class="greet"><h1>${cpGreet('res')}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p>${fbFresh(p) ? fbCard(p) : wkDue(p, c) ? wkCard(p) : compassCard(cx.act, p, c)}${fbFresh(p) ? '' : (() => { const tn = toneOf(p, c); return tn.key && tn.key !== 'flow' && (tn.key !== 'heavy' || cx.k === 'heavy') ? `<div class="why-row">${whyBtn(tn)}${tn.key === 'heavy' ? '<button type="button" class="linkbtn why-btn" data-act="heavyNo">ليس الآن</button>' : ''}</div>` : ''; })()}</div>
     ${corePiece(c, lvl)}
     <div class="orb-hint" id="orbHint"></div>
@@ -3999,6 +4016,7 @@ function obResearcher() {
       <div class="field"><label for="qsPages">كم صفحة بقي أن تكتب؟</label><input class="input" id="qsPages" type="number" inputmode="numeric" min="1" value="150" /></div>
       <div class="field"><span class="lbl">متى تكتب غالبًا؟</span><div class="seg" id="qsWhen">${[['fajr', 'بعد الفجر'], ['asr', 'بعد العصر'], ['isha', 'بعد العشاء'], ['clock', 'وقت آخر']].map(([k, l], i) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${i === 1}">${l}</button>`).join('')}</div><div class="hint">من يحدد وقت عمله سلفًا أقرب إلى الوفاء به. ويُقترح عليك التذكير في هذا الوقت.</div></div>
       <div class="field"><label for="qsName">اسمك (اختياري)</label><input class="input" id="qsName" value="${esc(state.profile.name)}" placeholder="يظهر في التحية وفي تقاريرك لمشرفك" /></div>
+      <div class="field"><span class="lbl">نخاطبك بصيغة (اختياري)</span><div class="seg" id="qsG">${[['m', 'باحث'], ['f', 'باحثة']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.profile.g === k}">${l}</button>`).join('')}</div></div>
     </div>
     <div class="ob-preview" id="obPrev" aria-live="polite">${obPreviewHtml()}</div>
     <p class="ob-why">قليلٌ دائم خيرٌ من كثيرٍ منقطع، وفي الحديث: «أحبّ الأعمال إلى الله أدومها وإن قلّ» (البخاري ٦٤٦٤، ومسلم ٧٨٣).</p>
@@ -4044,8 +4062,8 @@ function viewToday() {
   const p = activeProject();
   if (!p) return noProject();
   const c = calc(p), t = today();
-  const daysTxt = c.daysLeft > 0 ? `بقي ${cw(c.daysLeft, W.day)}` : c.daysLeft === 0 ? 'موعد التسليم اليوم' : `تأخّر ${cw(-c.daysLeft, W.day)}`;
-  const paceBadge = c.pace === 'late' ? '<span class="badge b-danger">تجاوز الموعد</span>' : c.pace === 'slow' ? '<span class="badge b-warn">الوقت أضيق من خطتك</span>' : '<span class="badge b-good">وتيرة منضبطة</span>';
+  const daysTxt = c.daysLeft > 0 ? `بقي ${cw(c.daysLeft, W.day)}` : c.daysLeft === 0 ? (c.personal ? 'موعدك اليوم' : 'موعد التسليم اليوم') : `مضى الموعد منذ ${cw(-c.daysLeft, W.day)}`;
+  const paceBadge = c.pace === 'late' ? '<span class="badge b-warn">مضى الموعد</span>' : c.pace === 'slow' ? '<span class="badge b-warn">الوقت أضيق من خطتك</span>' : '<span class="badge b-good">وتيرة منضبطة</span>';
   const wk = weekDays(p), mx = Math.max(1, c.quotaW, ...wk.map(d => d.w + d.r));
   const st = streak(p);
   const isThu = weekday(t) === 4;
@@ -4071,11 +4089,11 @@ function viewToday() {
     <div class="grid g2" style="margin-top:12px">
     <div class="card">
       <div class="between"><div class="card-k">${esc(p.title)}</div>${paceBadge}</div>
-      <div class="big ${c.pace === 'late' ? 'danger' : c.pace === 'slow' ? 'warn' : ''}">${daysTxt}</div>
-      <div class="small muted">${fmtDual(p.deadline)}</div>
+      <div class="big">${daysTxt}</div>
+      <div class="small muted">${c.personal ? `موعدك الشخصي ${fmtDual(c.end)}، وموعد الجامعة ${fmtShort(p.deadline)}` : fmtDual(p.deadline)}</div>
       <div class="bar" role="img" aria-label="أنجزت ${pct(c.donePct)}، ومضى من مدتك ${pct(c.expectedPct)}"><div class="fill" style="width:${c.donePct}%"></div><div class="mk" style="right:calc(${c.expectedPct}% - 1px)"></div></div>
       <div class="legend"><span><i style="background:var(--forest)"></i>أنجزت ${pct(c.donePct)}</span><span><i style="background:var(--ink)"></i>مضى من مدتك ${pct(c.expectedPct)}</span></div>
-      <div class="small muted" style="margin-top:6px">كتبتَ ${cw(c.written, W.page)} من ${cw(c.target, W.page)}${p.targetFromPlan ? ' (هدف الخطة)' : ''}، وبقي ${cw(c.remainW, W.page)} في ${cw(c.wdLeft, W.day)} من أيام العمل.</div>
+      <div class="small muted" style="margin-top:6px">${femAr(`كتبتَ ${cw(c.written, W.page)} من ${cw(c.target, W.page)}${p.targetFromPlan ? ' (هدف الخطة)' : ''}، وبقي ${cw(c.remainW, W.page)} في ${cw(c.wdLeft, W.day)} من أيام العمل.`)}</div>
     </div>
     <div class="card" ${isThu ? 'style="border-color:var(--gold)"' : ''}>
       <div class="between"><div class="card-k">أسبوعك</div>${isThu ? '<span class="badge b-gold">الخميس: وقت المراجعة</span>' : ''}</div>
@@ -4085,7 +4103,7 @@ function viewToday() {
         <div><div class="card-t">${ar(wkR)}</div><div class="xs muted">صفحة قراءة</div></div>
         <div><div class="card-t">${ar(wkDays)} من ${ar(wkPlanned)}</div><div class="xs muted">أيام عمل</div></div>
       </div>
-      <div class="small" style="margin-top:10px;color:var(--ink2)"><span>${reviewMsg}</span> ${wkMin ? `<span>وعملتَ ${hours(wkMin)} في جلسات مركّزة.</span>` : ''}</div>
+      <div class="small" style="margin-top:10px;color:var(--ink2)"><span>${femAr(reviewMsg)}</span> ${wkMin ? `<span>${femAr('وعملتَ')} ${hours(wkMin)} في جلسات مركّزة.</span>` : ''}</div>
       <div class="row" style="margin-top:12px"><button class="btn soft" data-act="editProject" data-id="${p.id}">${ic('edit', 'sm')} عدّل الخطة</button><button class="btn ghost" data-act="manualSession">سجّل جلسة يدويًا</button></div>
     </div>
     </div>
@@ -5658,7 +5676,8 @@ function stuApproved(s) {
 function followOf(s) {
   const st = studentStatus(s), T = stuTime(s), r = s.lastReport;
   let v = 'منتظم', cls = 'ok';
-  if (st.k === 'late') { v = 'متأخر'; cls = 'bad'; }
+  if (!r && !(s.reportHistory || []).length && !num(s.progress)) { v = 'لا تقرير بعد'; cls = ''; }
+  else if (st.k === 'late') { v = 'متأخر'; cls = 'bad'; }
   else if (T && s.progress + 10 < T.exp) { v = 'متأخر عن المتوقع'; cls = 'warn'; }
   else if (T && s.progress > T.exp + 10) { v = 'متقدم'; cls = 'ok'; }
   else if (st.k === 'follow') { v = 'يحتاج متابعة'; cls = 'warn'; }
@@ -6340,7 +6359,7 @@ function finishTimer() {
   if (CHEERQ) { const m = CHEERQ; CHEERQ = null; setTimeout(() => celebrate(m), 1800); }
   clearInterval(timerTick);
   const T = state.timer, p = state.projects.find(x => x.id === T.projectId) || activeProject();
-  if (p) { p.sessions.push({ id: uid('ss'), date: today(), minutes: T.duration, manual: false }); phCredit(); }
+  if (p) { p.sessions.push({ id: uid('ss'), date: today(), minutes: clamp(num(T.duration) || 25, 1, 180), manual: false }); phCredit(); }
   state.timer = Object.assign(T, { startedAt: null, elapsedMs: 0 });
   save(); render();
   try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
@@ -6364,7 +6383,7 @@ function buildReport(p) {
   const c = calc(p), wk = weekDays(p);
   return {
     v: 1, k: state.deviceId + ':' + p.id, n: state.profile.name || 'باحث', t: p.title, ty: p.type, s: p.startDate, d: p.deadline,
-    pr: Math.round(c.donePct), w: c.written, tp: c.target, h: Math.round(minutesTotal(p)),
+    pr: Math.round(c.donePct), w: c.written, tp: c.target, h: minutesForReport(p), g: state.profile.g === 'f' ? 'f' : '',
     ms: p.milestones.filter(m => m.done).map(m => (m.noteId ? '✓ ' : '') + m.title).slice(0, 12),
     nx: p.milestones.filter(m => !m.done).map(m => m.title).slice(0, 5),
     wn: (() => { const R = (p.reviews || []).find(x => x.wk === weekKey(today())); return R && R.note ? R.note.slice(0, 160) : ''; })(),
@@ -6384,7 +6403,7 @@ function reportText(r) {
   /* الفصول أولًا: هي ما يتابعه المشرف. ولا تُكتب سطور أصفار */
   const chL = r.ch?.length ? 'الفصول:\n' + r.ch.map(x => `• ${x[0]}: ${x[1]} — ${x[2]}${x[3] ? ` (${ar(x[4])}/${ar(x[3])})` : x[4] ? ` (${cw(x[4], W.page)})` : ''}${x[6] ? `، وأُرسل ملفه ${fmtShort(x[6])}` : ''}`).join('\n') : '';
   const wk = r.wk || [0, 0, 0], wkL = r.tp && (wk[0] || wk[1]) ? `آخر سبعة أيام: ${[wk[0] ? 'كتابة ' + cw(wk[0], W.page) : '', wk[1] ? 'قراءة ' + cw(wk[1], W.page) : ''].filter(Boolean).join('، ')}، في ${cw(wk[2] || 0, W.day)}` : '';
-  return [`الباحث: ${r.n}`, `البحث: ${r.t} (${r.ty || ''})`, `الموعد النهائي: ${fmtDual(r.d)}`, chL, r.w || r.pr ? `الإنجاز: ${pct(r.pr)}${r.tp ? ` (${cw(r.w, W.page)} من ${cw(r.tp, W.page)})` : ''}` : '', wkL, r.h ? `ساعات العمل المركّز: ${hours(r.h)}` : '', r.wn ? `ما نفعني هذا الأسبوع: ${r.wn}` : '', r.cd ? `إيقاع تقاريري: ${{ 7: 'كل أسبوع', 14: 'كل أسبوعين', 30: 'كل شهر' }[r.cd] || ''}` : '', r.ms?.length ? `المنجز: ${r.ms.join('؛ ')}` : '', r.nx?.length ? `التالي: ${r.nx.join('؛ ')}` : '', r.st?.length ? 'المراحل:\n' + r.st.map(x => `• ${x[0]}: ${x[3] ? 'مكتملة' : stageState({ start: x[1], end: x[2], done: false }).label} (حتى ${fmtShort(x[2])})`).join('\n') : '', r.ob?.filter(o => !o[3]).length ? 'المعوقات القائمة:\n' + r.ob.filter(o => !o[3]).map(o => `• ${o[0]}${o[1] ? ' — الحل: ' + o[1] : ''} (على ${o[2]})`).join('\n') : '', r.mk && r.mk[0] ? `سلامة النقول (مِحَكّ): فُحص ${ar(r.mk[1])} من ${ar(r.mk[0])} نقلًا، المطابق ${ar(r.mk[2])}، وما يحتاج مراجعة قبل التسليم ${ar(r.mk[3])}${r.mk[4] ? `، وأغلق الباحث ${ar(r.mk[4])} ملاحظة بقراره` : ''}` : '', Array.isArray(r.ai) && r.ai[0] ? `الاستعانة بالذكاء الاصطناعي (من سجل الباحث): ${ar(r.ai[0])}${Array.isArray(r.ai[3]) && r.ai[3].length ? ' — ' + r.ai[3].map(x => `${aiKL(x[0])} ${ar(x[1])}`).join('، ') : ''}${r.ai[2] ? `، ردّ الباحث بعض المقترح في ${ar(r.ai[2])}` : ''}${Array.isArray(r.ai[4]) && r.ai[4].length ? `؛ الأدوات: ${r.ai[4].map(String).join('، ')}` : ''}` : '', r.ev?.length ? 'تقييم المشرف المساعد:\n' + r.ev.map(x => `• ${x[0]}: ${fmt1(x[2])} من ٥ (${fmtShort(x[1])})`).join('\n') : ''].filter(Boolean).join('\n');
+  return [`${r.g === 'f' ? 'الباحثة' : 'الباحث'}: ${r.n}`, `البحث: ${r.t} (${r.ty || ''})`, `الموعد النهائي: ${fmtDual(r.d)}`, chL, r.w || r.pr ? `الإنجاز: ${pct(r.pr)}${r.tp ? ` (${cw(r.w, W.page)} من ${cw(r.tp, W.page)})` : ''}` : '', wkL, r.h ? `ساعات العمل المركّز: ${hours(r.h)}` : '', r.wn ? `ما نفعني هذا الأسبوع: ${r.wn}` : '', r.cd ? `إيقاع تقاريري: ${{ 7: 'كل أسبوع', 14: 'كل أسبوعين', 30: 'كل شهر' }[r.cd] || ''}` : '', r.ms?.length ? `المنجز: ${r.ms.join('؛ ')}` : '', r.nx?.length ? `التالي: ${r.nx.join('؛ ')}` : '', r.st?.length ? 'المراحل:\n' + r.st.map(x => `• ${x[0]}: ${x[3] ? 'مكتملة' : stageState({ start: x[1], end: x[2], done: false }).label} (حتى ${fmtShort(x[2])})`).join('\n') : '', r.ob?.filter(o => !o[3]).length ? 'المعوقات القائمة:\n' + r.ob.filter(o => !o[3]).map(o => `• ${o[0]}${o[1] ? ' — الحل: ' + o[1] : ''} (على ${o[2]})`).join('\n') : '', r.mk && r.mk[0] ? `سلامة النقول (مِحَكّ): فُحص ${ar(r.mk[1])} من ${ar(r.mk[0])} نقلًا، المطابق ${ar(r.mk[2])}، وما يحتاج مراجعة قبل التسليم ${ar(r.mk[3])}${r.mk[4] ? `، وأغلق الباحث ${ar(r.mk[4])} ملاحظة بقراره` : ''}` : '', Array.isArray(r.ai) && r.ai[0] ? `الاستعانة بالذكاء الاصطناعي (من سجل الباحث): ${ar(r.ai[0])}${Array.isArray(r.ai[3]) && r.ai[3].length ? ' — ' + r.ai[3].map(x => `${aiKL(x[0])} ${ar(x[1])}`).join('، ') : ''}${r.ai[2] ? `، ردّ الباحث بعض المقترح في ${ar(r.ai[2])}` : ''}${Array.isArray(r.ai[4]) && r.ai[4].length ? `؛ الأدوات: ${r.ai[4].map(String).join('، ')}` : ''}` : '', r.ev?.length ? 'تقييم المشرف المساعد:\n' + r.ev.map(x => `• ${x[0]}: ${fmt1(x[2])} من ٥ (${fmtShort(x[1])})`).join('\n') : ''].filter(Boolean).join('\n');
 }
 function parseNoteInput(txt) {
   const m = String(txt || '').trim().match(/#m=([A-Za-z0-9_-]+)/);
@@ -6763,7 +6782,7 @@ function settingsBody() {
   <div id="hqWrap">${hqBox()}</div>
   <button class="fb-cta" data-act="feedback">${ic('send')}<span><b>اقترح أو بلّغ عن عطل</b><small>رسالتك تصل إلى المنظِّم مباشرة</small></span></button>
   <div class="accs">
-  ${acc(`${ic('users', 'sm')} حسابك ووضعك`, 'اسمك وصفتك، وباحث أو مشرف', `<div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div><div style="margin-top:12px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div></div>`)}
+  ${acc(`${ic('users', 'sm')} حسابك ووضعك`, 'اسمك وصفتك، وباحث أو مشرف', `<div class="grid g2" style="gap:10px"><div class="field" style="margin:0"><label for="pName">اسمك</label><input class="input" id="pName" value="${esc(state.profile.name)}" placeholder="يظهر في التقارير" /></div><div class="field" style="margin:0"><span class="lbl">نخاطبك بصيغة</span><div class="seg" id="pG">${[['m', 'باحث'], ['f', 'باحثة']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.profile.g || 'm') === k}">${l}</button>`).join('')}</div></div><div class="field" style="margin:0"><label for="pRole">صفتك</label><input class="input" id="pRole" value="${esc(state.profile.role)}" placeholder="مثال: باحث دكتوراه" /></div></div><div style="margin-top:12px"><div><span class="lbl">الوضع</span><div class="seg" id="setRole"><button type="button" data-act="segPick" data-v="researcher" aria-pressed="${state.role === 'researcher'}">باحث</button><button type="button" data-act="segPick" data-v="supervisor" aria-pressed="${sup}">مشرف</button></div></div></div>`)}
   ${acc(`${ic('globe', 'sm')} اللغة`, 'لغة الواجهة، ولغة البحث، ولغة المصادر، ولغة المساعد', langStudioHtml())}
   ${acc(`${ic('sun', 'sm')} المظهر والقراءة`, 'نهاري أو ليلي، وقلب صفحة اليوم، وحجم الخط', `<div class="stack" style="gap:12px"><div><span class="lbl">المظهر</span><div class="seg" id="setTheme">${[['auto', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.theme === k}">${l}</button>`).join('')}</div></div><div><button type="button" class="btn soft" data-act="wallpapers" style="width:100%;justify-content:center">${ic('image', 'sm')} خلفيات مَسار لشاشتك</button></div><div><span class="lbl">قلب صفحة «اليوم»</span><div class="seg" id="setCore">${[['glass', 'الزجاجة'], ['gauge', 'العدّاد'], ['panel', 'اللوحة']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${state.core === k}">${l}</button>`).join('')}</div><div class="xs muted" style="margin-top:4px">وتتنقل بينهما أيضًا بسحب الشكل يمينًا أو يسارًا.</div></div>
   <div><span class="lbl">الميل مع الجوال: السائل في الزجاجة ولمعان العدّاد</span><div class="seg" id="setTilt" style="max-width:300px">${[['on', 'يميل مع الجوال'], ['off', 'ثابت']].map(([k, l]) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${(state.tilt ? 'on' : 'off') === k}">${l}</button>`).join('')}</div></div>
@@ -7386,7 +7405,7 @@ const isRecArr = v => Array.isArray(v) && v.length > 0 && v.every(x => x && type
 /* الحالة ← سجلات مسطّحة */
 function syncFlat(st) {
   const out = {};
-  out.profile = { name: st.profile?.name || '', role: st.profile?.role || '' };
+  out.profile = { name: st.profile?.name || '', role: st.profile?.role || '', g: st.profile?.g || '' };
   if (st.role) out.role = { role: st.role };
   const se = {}; SYNC_SET.forEach(k => { if (st.settings[k] != null) se[k] = st.settings[k]; }); out.settings = se;
   SYNC_COLS.forEach(col => (st[col] || []).forEach((it, i) => {
@@ -7564,6 +7583,7 @@ const A = {
     if (!validIso(dl) || dnum(dl) <= dnum(today())) { toast('اختر موعد تسليم بعد اليوم'); return; }
     if (!(pages > 0)) { toast('اكتب عدد الصفحات'); return; }
     if (val('qsName')) state.profile.name = val('qsName');
+    { const g = segVal('qsG'); if (g === 'f' || g === 'm') state.profile.g = g; }
     { const w = segVal('qsWhen') || 'asr'; state.settings.writeWhen = w; const r = remGet(); if (!r.on) { r.mode = w; remPut(r); } }
     const p = normProject({ title, type: 'رسالة علمية', startDate: today(), deadline: dl, totalPages: pages, leftAt: pages, workDays: DEFAULT_WORKDAYS.slice() });
     state.projects.push(p); state.activeProjectId = p.id; markStart('project');
@@ -7925,7 +7945,7 @@ const A = {
     if (hqKey()) hqLoad(true);
   },
   saveSettings() {
-    state.profile.name = val('pName'); state.profile.role = val('pRole');
+    state.profile.name = val('pName'); state.profile.role = val('pRole'); { const g = $('#pG') ? segVal('pG') : ''; if (g === 'f' || g === 'm') state.profile.g = g; }
     if ($('#lgR')) state.langs = { research: val('lgR') || 'ar', source: val('lgS'), ai: val('lgA') };
     state.settings.warnDays = clamp(Math.round(num(val('wDays'))) || 7, 1, 60);
     const role = segVal('setRole'), theme = segVal('setTheme'), font = segVal('setFont'), core = segVal('setCore');
@@ -9022,6 +9042,7 @@ const A = {
     if (d.a === 'timer') return A.timerToggle();
     if (d.a === 'sup') return A.tab({ tab: 'sup' });
     if (d.a === 'plan') return A.tab({ tab: 'plan' });
+    if (d.a === 'replan') return A.replanOpen();
     if (d.a === 'juth') return A.newJ();
     if (d.a === 'ms') { const p = activeProject(), m = p.milestones.find(x => x.id === d.id); if (m) withUndo('أحسنت. أُنجزت المهمة.', () => { m.done = true; }); }
   },
@@ -9921,7 +9942,7 @@ Object.assign(A, {
 /* دعوة ربط ملف Word: لباحث جديد لم يسجّل شيئًا بعد، ومرة واحدة؛ «لا أكتب في Word» تخفيها */
 function wdInvite(p) { return !!p && !p.demo && !p.wdoc && !wdLive() && !PREVIEW && !state.settings.wdNo && !p.log.some(e => e.written > 0) && dnum(today()) - dnum(p.startDate) <= 21; }
 Object.assign(A, {
-  wdInviteGo() { const ov = openSheet('تكتب رسالتك في Word؟', `<p class="small" style="margin-top:0">اربط ملفك مرة، فيعدّ مَسار صفحاته وينسبها إلى فصولك، وتُحدّثه حين تشاء. ولا تسجّل شيئًا بيدك.</p><p class="xs muted">يُقرأ الملف على جهازك، ولا يُحفظ منه إلا أعداده وعناوينه، ولا يُعدَّل أبدًا.</p>`, `<button class="btn primary" data-act="wdFileGo">${ic('upload', 'sm')} اختر ملف رسالتك</button><button class="btn soft" data-act="wdNo">لا أكتب في Word</button>`); },
+  wdInviteGo() { const ov = openSheet(femAr('تكتب رسالتك في Word؟'), femAr(`<p class="small" style="margin-top:0">اربط ملفك مرة، فيعدّ مَسار صفحاته وينسبها إلى فصولك، وتُحدّثه حين تشاء. ولا تسجّل شيئًا بيدك.</p><p class="xs muted">يُقرأ الملف على جهازك، ولا يُحفظ منه إلا أعداده وعناوينه، ولا يُعدَّل أبدًا.</p>`), `<button class="btn primary" data-act="wdFileGo">${ic('upload', 'sm')} اختر ملف رسالتك</button><button class="btn soft" data-act="wdNo">لا أكتب في Word</button>`); },
   wdNo() { state.settings.wdNo = 1; save(); closeAllSheets(); render(); toast('حسنًا. وتجده في الحقيبة متى احتجته'); }
 });
 /* ===================== روابط المهام (?do=) ===================== */
@@ -10019,12 +10040,12 @@ function wdApply(p, info, quiet) {
     /* سؤال الإنشاء «كم صفحة بقي؟»: فما في الملف كُتب قبله، والباقي باقٍ كما قال */
     const left = p.leftAt && !p.targetFromPlan ? p.leftAt : 0, newTot = left ? left + Math.max(0, pages - sum(p.log, e => e.written)) : 0;
     if (!canMatch && prevCh.length) { wdChSync(p); save(); render(); }
-    openSheet('رُبط ملف رسالتك', `<div class="wd-sum"><b>${cw(pages, W.page)}${est ? ' تقديرًا' : ''}</b><span>في «${esc(info.name)}»، و${cw(info.words, { one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمة', sing: 'كلمة' })}${info.heads.length ? `، و${cw(info.heads.length, { one: 'عنوان واحد', two: 'عنوانان', few: 'عناوين', many: 'عنوانًا', sing: 'عنوان' })}` : ''}.</span></div>
+    openSheet('رُبط ملف رسالتك', femAr(`<div class="wd-sum"><b>${cw(pages, W.page)}${est ? ' تقديرًا' : ''}</b><span>في «${esc(info.name)}»، و${cw(info.words, { one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمة', sing: 'كلمة' })}${info.heads.length ? `، و${cw(info.heads.length, { one: 'عنوان واحد', two: 'عنوانان', few: 'عناوين', many: 'عنوانًا', sing: 'عنوان' })}` : ''}.</span></div>
       ${est ? `<p class="small muted">لم يحفظ برنامجك عدد الصفحات في الملف، فقدّرته من الكلمات: نحو ${ar(wpp)} كلمة في الصفحة. <button class="linkbtn" data-act="wdCal">عدّل التقدير</button></p>` : '<p class="small muted">عدد الصفحات كما حفظه Word في الملف آخر مرة.</p>'}
       ${diff !== 0 ? `<p class="small">وفي مَسار ${cw(inApp, W.page)}. ${diff > 0 ? 'ملفك أكثر' : 'ملفك أقل'} بـ${cw(Math.abs(diff), W.page)}.</p>` : '<p class="small">وهذا ما في مَسار تمامًا.</p>'}
       ${canMatch && (prevCh.length || newTot) ? `<p class="small">إن طابقته: ${prevCh.length ? `يُحسب ${wdChTxt(prevCh)}${newTot ? '، و' : '.'}` : ''}${newTot ? `يبقى عليك ${cw(left, W.page)} كما ذكرت، فيصير مجموع رسالتك ${cw(newTot, W.page)}.` : ''}</p>` : !canMatch && prevCh.length ? `<p class="small">نُسب إلى خطتك: ${wdChTxt(prevCh)}.</p>` : ''}
       ${p.chapters.length && !prevCh.length ? '<p class="xs muted">لم أعرف فصل هذه الصفحات من عناوين ملفك. اجعل الفصل الذي تكتبه «قيد الكتابة» في «الخطة»، فتُنسب إليه صفحاته من التحديث القادم.</p>' : ''}
-      <p class="xs muted">يُقرأ الملف على جهازك، ولا يُحفظ منه إلا عدد صفحاته وكلماته وعناوينه. ولا يُعدَّل ملفك أبدًا. وكلما حدّثته أضاف مَسار إلى يومك ما زاد فيه ولم تسجّله بيدك.</p>`,
+      <p class="xs muted">يُقرأ الملف على جهازك، ولا يُحفظ منه إلا عدد صفحاته وكلماته وعناوينه. ولا يُعدَّل ملفك أبدًا. وكلما حدّثته أضاف مَسار إلى يومك ما زاد فيه ولم تسجّله بيدك.</p>`),
       canMatch ? `<button class="btn primary" data-act="wdMatch">اجعل مَسار يطابق ملفي</button><button class="btn soft" data-act="closeSheet">أبقِ ما في مَسار</button>` : `<button class="btn primary" data-act="closeSheet">تم</button>`);
     return;
   }
@@ -10229,31 +10250,36 @@ function aiDisclosure(p, fmt, lang) {
   const verified = S.byK.src || S.byK.text;
   const tA = S.tools.length ? arJoin(S.tools) : 'أدوات الذكاء الاصطناعي', tE = S.tools.length ? enJoin(S.tools) : 'AI tools';
   const out = { title: '', paras: [], rows: [] };
+  /* لا يدّعي البيان إلا ما في السجل: عدد الاستعانات ومدتها وأنواعها. وصيغة الباحثة إن اختارتها */
+  const f = state.profile.g === 'f', g = (m, w) => f ? w : m, d0 = L.length ? L[0].d : '', d1 = L.length ? L[L.length - 1].d : '';
+  const nA = cw(S.n, { one: 'استعانة واحدة', two: 'استعانتين', few: 'استعانات', many: 'استعانة', sing: 'استعانة' }) + ' ' + (S.n === 2 ? 'مسجّلتين' : 'مسجّلة');
+  const rA = d0 && d1 && d0 !== d1 ? ` بين ${fmtShort(d0)} و${fmtShort(d1)}` : d0 ? ` بتاريخ ${fmtShort(d0)}` : '';
+  const nE = `${S.n} recorded ${S.n === 1 ? 'use' : 'uses'}`, rE = d0 && d1 && d0 !== d1 ? ` between ${d0} and ${d1}` : d0 ? ` on ${d0}` : '';
   if (!en) {
     const k = arJoin(kAr) || 'أعمال مساندة', st = arJoin(stA.map(s => s[1]));
-    if (fmt === 'short') { out.paras.push(`استعان الباحث بأدوات الذكاء الاصطناعي (${tA}) في ${k}، مع حضوره في جميع مراحل البحث ومراجعته كل مخرجاتها، ولم تحلّ هذه الأدوات محله.`); return out; }
+    if (fmt === 'short') { out.paras.push(`${g('استعان الباحث', 'استعانت الباحثة')} بأدوات الذكاء الاصطناعي (${tA}) في ${k}، في ${nA}${rA}، ${g('وراجع', 'وراجعت')} مخرجاتها، ${g('ويتحمل', 'وتتحمل')} المسؤولية كاملة عن البحث.`); return out; }
     if (fmt === 'journal') {
       out.title = 'الإفصاح عن استعمال الذكاء الاصطناعي';
-      out.paras.push(`استعان المؤلف في إعداد هذا البحث بـ${tA} في ${k}. وكان حاضرًا في جميع مراحل البحث، من نشأة الفكرة إلى كتابة آخر كلمة، وأعانته هذه الأدوات على تجويد عمله ولم تحلّ محله؛ فقد راجع مخرجاتها وحرّرها${verified ? '، وتحقق من كل مصدر أو نص دلّت عليه من أصوله' : ''}، ويتحمل المسؤولية كاملة عن محتوى البحث.`);
+      out.paras.push(`${g('استعان المؤلف', 'استعانت المؤلفة')} في إعداد هذا البحث بـ${tA} في ${k}، في ${nA}${rA}. ${g('وقد راجع', 'وقد راجعت')} مخرجاتها ${g('وحرّرها', 'وحرّرتها')}${verified ? `، ${g('وتحقق', 'وتحققت')} من كل مصدر أو نص دلّت عليه من أصوله` : ''}، ${g('ويتحمل', 'وتتحمل')} المسؤولية كاملة عن محتوى البحث.`);
       return out;
     }
     out.title = 'إفصاح عن الاستعانة بأدوات الذكاء الاصطناعي';
-    out.paras.push(`أُقرّ أنا الباحث${name ? ' ' + name : ''} بأنني استعنت بأدوات الذكاء الاصطناعي في إعداد ${title ? '«' + title + '»' : 'هذا البحث'} استعانةً مساندة. وكنت حاضرًا في جميع مراحل البحث، من نشأة الفكرة في ذهني إلى الفراغ من كتابة آخر كلمة، وأعانتني هذه الأدوات على تجويد عملي ولم تحلّ محلي في التفكير ولا في الحكم ولا في الكتابة.`);
-    out.paras.push(`وقد استعملت ${tA} في: ${k}${st ? `، وكان ذلك في ${stA.length > 1 ? 'مراحل' : 'مرحلة'}: ${st}` : ''}. وراجعت كل ما اقترحته هذه الأدوات، فقبلت منه ما ثبت لي صوابه، ورددت ما لم يثبت${S.rej ? `، وقد رددت بعض ما اقترحته في ${cw(S.rej, { one: 'استعانة واحدة', two: 'استعانتين', few: 'استعانات', many: 'استعانة', sing: 'استعانة' })} من أصل ${ar(S.n)}` : ''}.${verified ? ' وتحققت من كل مصدر أو نص دلّت عليه من أصوله، ولم أعتمد شيئًا منه قبل الرجوع إليه.' : ''}`);
-    out.paras.push('وأتحمل المسؤولية العلمية كاملة عن محتوى هذا العمل، ولديّ سجلٌّ مؤرّخ بهذه الاستعانات يُطلع عليه عند الطلب.');
+    out.paras.push(`${g('أُقرّ أنا الباحث', 'أُقرّ أنا الباحثة')}${name ? ' ' + name : ''} بأنني استعنت بأدوات الذكاء الاصطناعي في إعداد ${title ? '«' + title + '»' : 'هذا البحث'} استعانةً مساندة، في ${nA}${rA}. وهذا البيان مبنيّ على ما سجّلته منها.`);
+    out.paras.push(`وقد استعملت ${tA} في: ${k}${st ? `، وكان ذلك في ${stA.length > 1 ? 'مراحل' : 'مرحلة'}: ${st}` : ''}. وراجعت ما اقترحته هذه الأدوات، فقبلت منه ما ثبت لي صوابه${S.rej ? `، ورددت بعض ما اقترحته في ${cw(S.rej, { one: 'استعانة واحدة', two: 'استعانتين', few: 'استعانات', many: 'استعانة', sing: 'استعانة' })} من أصل ${ar(S.n)}` : ''}.${verified ? ' وتحققت من كل مصدر أو نص دلّت عليه من أصوله قبل أن أعتمده.' : ''}`);
+    out.paras.push('وأتحمل المسؤولية العلمية كاملة عن محتوى هذا العمل، وسجلّ هذه الاستعانات مؤرّخ يُطلع عليه عند الطلب.');
     if (fmt === 'detailed') L.forEach(e => out.rows.push([fmtShort(e.d), e.tool || '—', aiSL(e.st), e.k.map(x => x === 'other' && e.ko ? e.ko : aiKL(x)).join('، ') || '—', e.ask || '—', e.took || '—', [e.rej, e.why ? 'لأن: ' + e.why : ''].filter(Boolean).join('\n') || '—', aiWhere(p, e) || '—']));
     return out;
   }
   const k = enJoin(kEn) || 'supporting tasks', st = enJoin(stA.map(s => s[2]));
-  if (fmt === 'short') { out.paras.push(`AI tools (${tE}) were used for ${k}; the author was present at every stage of the research, reviewed all outputs, and remains fully responsible for the work.`); return out; }
+  if (fmt === 'short') { out.paras.push(`AI tools (${tE}) were used for ${k} in ${nE}${rE}; the author reviewed the outputs and remains fully responsible for the work.`); return out; }
   if (fmt === 'journal') {
     out.title = 'Declaration of AI use';
-    out.paras.push(`During the preparation of this work the author used ${tE} for ${k}. The author was present at every stage, from the conception of the idea to the final word; these tools helped improve the work and did not replace the author. The author reviewed and edited all outputs${verified ? ', verified every source or passage they pointed to against the original,' : ''} and takes full responsibility for the content of this publication.`);
+    out.paras.push(`During the preparation of this work the author used ${tE} for ${k}, in ${nE}${rE}. The author reviewed and edited the outputs${verified ? ', verified every source or passage they pointed to against the original,' : ''} and takes full responsibility for the content of this publication.`);
     return out;
   }
   out.title = 'Disclosure of the use of artificial intelligence tools';
-  out.paras.push(`I${name ? ', ' + name + ',' : ''} declare that I used artificial intelligence tools in a supporting role in preparing ${title ? '“' + title + '”' : 'this work'}. I was present at every stage of the research, from the first conception of the idea to the writing of the final word; these tools helped me improve my work and did not take my place in thinking, judging or writing.`);
-  out.paras.push(`I used ${tE} for ${k}${st ? `, during the following ${stA.length > 1 ? 'stages' : 'stage'}: ${st}` : ''}. I reviewed everything these tools suggested, accepting only what I found sound and rejecting the rest${S.rej ? ` (I rejected some suggestions in ${S.rej} of ${S.n} recorded uses)` : ''}.${verified ? ' I verified every source or passage they pointed to against the original before relying on it.' : ''}`);
+  out.paras.push(`I${name ? ', ' + name + ',' : ''} declare that I used artificial intelligence tools in a supporting role in preparing ${title ? '“' + title + '”' : 'this work'}, in ${nE}${rE}. This statement is based on what I recorded.`);
+  out.paras.push(`I used ${tE} for ${k}${st ? `, during the following ${stA.length > 1 ? 'stages' : 'stage'}: ${st}` : ''}. I reviewed what these tools suggested and accepted only what I found sound${S.rej ? ` (I rejected some suggestions in ${S.rej} of ${S.n} recorded uses)` : ''}.${verified ? ' I verified every source or passage they pointed to against the original before relying on it.' : ''}`);
   out.paras.push('I bear full academic responsibility for the content of this work. A dated log of this assistance is available on request.');
   if (fmt === 'detailed') L.forEach(e => out.rows.push([e.d, e.tool || '—', (AIS.find(s => s[0] === e.st) || AIS[6])[2], e.k.map(x => (AIK.find(a => a[0] === x) || AIK[6])[2]).join(', ') || '—', e.ask || '—', e.took || '—', [e.rej, e.why ? 'Reason: ' + e.why : ''].filter(Boolean).join('\n') || '—', aiWhere(p, e) || '—']));
   return out;
