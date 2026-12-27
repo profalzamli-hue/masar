@@ -62,30 +62,37 @@
     return String(s || '').replace(/\([^)]*\)|\[[^\]]*\]|«|»|"|“|”/g, ' ').replace(/^[\s\d٠-٩\-–—.)•·*]+/, '').replace(/[وبل]?شيخ\s+ال[إا]سلام/g, ' ').replace(/(رحمه|رحمهم|رحمها|حفظه)\s*الله(\s*تعالى)?/g, ' ').replace(/\s+/g, ' ').trim();
   }
   const words = s => tokenize(s).map(t => t.n);
+  /* خانة المؤلف قد تجمع عدة أسماء أو أدوارًا: «تقديم وترجمة فلان»، «فلان ، فلان»، «فلان تحقيق فلان» */
+  function splitAuthors(s) {
+    s = cleanListText(s); if (!s) return [];
+    return s.replace(/(^|\s)و?(?:تقديم|ترجمة|تعريب|تحقيق|إعداد|اعداد|جمع|تحرير|مراجعة|إشراف|اشراف)\s*[:：]?(?=\s|$)/g, ' | ')
+      .split(/\s*[|،,؛;]\s*|\s+و\s+/).map(x => x.trim()).filter(x => x.length > 1);
+  }
   const MAXN = 6;
 
   /* ---------- مفاتيح القائمة ----------
      الدرجة c: مؤكدة (العنوان كاملًا أو الاسم كاملًا)، p: محتملة (تهجئة مقاربة، أو جزء من عنوان، أو الاسم المشتهر) */
   function entryKeys(entry) {
-    const K = [], add = (key, tier, role, sk) => {
+    const K = [], add = (key, tier, role, sk, minW = 2) => {
       if (!key) return; let w = key.split(' ');
       const edge = x => STOP.has(x) || (role === 't' && (x === 'بن' || x === 'ابو' || x === 'بنت'));
       while (w.length && edge(w[0])) w.shift(); while (w.length && edge(w[w.length - 1])) w.pop();
-      if (!w.length || (w.length === 1 && w[0].length < 4)) return;
+      if (w.length < minW) return;   /* كلمة واحدة لا تميّز كتابًا ولا مؤلفًا: «مع الله» لا تصير «الله» */
       if (w.length > MAXN) w = w.slice(0, MAXN); /* ستّ كلمات من أول العنوان تكفي لتمييزه */
       K.push({ key: w.join(' '), tier: w.length === 1 && tier === 'c' ? 'p' : tier, role, sk: !!sk });
     };
     const t = words(cleanListText(entry.title)).filter(w => w && w.length > 1);
     if (t.length) {
       const full = t.join(' ');
-      if (t.length >= 2) add(full, 'c', 't'); else { add('كتاب ' + full, 'p', 't'); add('كتابه ' + full, 'p', 't'); }
-      if (t.length >= 2 && full.replace(/ /g, '').length >= 8) add(t.map(skel1).join(' '), 'p', 't', true);
-      if (t[0] === 'كتاب' && t.length >= 3) add(t.slice(1).join(' '), 'p', 't');
-      if (t.length >= 5) { add(t.slice(0, 3).join(' '), 'p', 't'); add(t.slice(0, 4).join(' '), 'p', 't'); }
+      /* العنوان ذو الكلمتين كثيرًا ما يكون عبارة شائعة («أركان الإيمان»)، فلا يُعلَّم إلا مقترنًا باسم مؤلفه في الفقرة نفسها (الدرجة q) */
+      if (t.length >= 2) add(full, t.length === 2 ? (splitAuthors(entry.author).length ? 'q' : 'p') : 'c', 't'); else if (!splitAuthors(entry.author).length) { add('كتاب ' + full, 'p', 't'); add('كتابه ' + full, 'p', 't'); }   /* العنوان ذو الكلمة الواحدة مع مؤلفه يُكتشف بالمؤلف، فلا يُعلَّم كل «كتاب التوحيد» */
+      if (t.length >= 3 && full.replace(/ /g, '').length >= 8) add(t.map(skel1).join(' '), 'p', 't', true, 3);
+      if (t[0] === 'كتاب' && t.length >= 3) add(t.slice(1).join(' '), 'p', 't', false, 2);
+      if (t.length >= 5) { add(t.slice(0, 3).join(' '), 'p', 't', false, 3); add(t.slice(0, 4).join(' '), 'p', 't', false, 3); }
       const pi = t.findIndex((w, i) => i >= 2 && /^(في|علي|عن|الي|من)$/.test(w));
-      if (pi >= 2 && pi < t.length - 1 && t.slice(0, pi).join('').length >= 9) add(t.slice(0, pi).join(' '), 'p', 't');
+      if (pi >= 2 && pi < t.length - 1 && t.slice(0, pi).join('').length >= 9) add(t.slice(0, pi).join(' '), 'p', 't', false, 3);
     }
-    const raw = cleanListText(entry.author);
+    splitAuthors(entry.author).forEach(raw => {
     const a = words(raw).filter(w => w.length > 1 && !HON.has(w) && !/^\d/.test(w));
     if (a.length >= 2) {
       add(a.join(' '), 'c', 'a'); if (a.join('').length >= 8) add(a.map(skel1).join(' '), 'p', 'a', true);
@@ -93,6 +100,7 @@
       const br = base(raw), mm = [...br.matchAll(/(?:^|\s)ابن\s/g)].filter(x => x.index > 0).pop();
       if (mm) { const f = words(br.slice(mm.index)).filter(w => !HON.has(w) && !/^\d/.test(w)); if (f.length >= 2 && f.length < a.length) { add(f.join(' '), 'p', 'a'); if (f.length >= 3) add(f.slice(0, 2).join(' '), 'p', 'a'); } }
     }
+    });
     const seen = new Set(); return K.filter(x => { if (seen.has(x.key)) return false; seen.add(x.key); return true; });
   }
 
@@ -167,7 +175,8 @@
         const rows = [...tb.getElementsByTagNameNS(W, 'tr')].map(tr => [...tr.getElementsByTagNameNS(W, 'tc')].map(tc => [...tc.getElementsByTagNameNS(W, 'p')].map(p => paraText(p).text).join(' ').trim()));
         entries.push(...entriesFromRows(rows.filter(r => r.some(Boolean))));
       });
-      [...doc.getElementsByTagNameNS(W, 'p')].forEach(p => { if (closest(p, 'tbl')) return; const e = splitEntry(paraText(p).text); if (e) entries.push(e); });
+      const inTables = entries.length >= 10;   /* إن كانت القائمة في جداول فما خارجها عنوان أو ملحوظة */
+      if (!inTables) [...doc.getElementsByTagNameNS(W, 'p')].forEach(p => { if (closest(p, 'tbl')) return; const e = splitEntry(paraText(p).text); if (e) entries.push(e); });
     } else {
       const txt = new TextDecoder().decode(buf);
       const lines = txt.split(/\r?\n/).filter(l => l.trim());
@@ -403,13 +412,15 @@
   function preLen(t, s) { let k = 1; while (/[\u064B-\u065F\u0670\u0640]/.test(t[s + k] || '')) k++; return k; }
   /* hits: [{si,a,b,tier,role,eid,src,sk}] ← يرشّح المتداخل، ويرفع المحتمل إذا اجتمع العنوان ومؤلفه في موضع واحد */
   function resolve(hits, segs) {
+    hits = hits.filter(h => h.tier !== 'q' || !h.sk);
     const bySeg = new Map();
     hits.forEach(h => { (bySeg.get(h.si) || bySeg.set(h.si, []).get(h.si)).push(h); });
     const out = [];
     bySeg.forEach((H, si) => {
       const eidsT = new Set(H.filter(h => h.role === 't').map(h => h.eid)), eidsA = new Set(H.filter(h => h.role === 'a').map(h => h.eid));
       const sgt = segs[si].text;
-      H.forEach(h => { if (h.tier === 'p' && !h.sk && (h.role === 't' ? eidsA.has(h.eid) : eidsT.has(h.eid))) { h.tier = 'c'; h.pair = true; } });
+      H.forEach(h => { if ((h.tier === 'p' || h.tier === 'q') && !h.sk && (h.role === 't' ? eidsA.has(h.eid) : eidsT.has(h.eid))) { h.tier = 'c'; h.pair = true; } });
+      for (let q = H.length - 1; q >= 0; q--) if (H[q].tier === 'q') H.splice(q, 1);   /* عنوان قصير لم يقترن بمؤلفه */
       /* اسم في وسط سلسلة نسب («أحمد بن محمد بن ناصر») لا يُعدّ مؤكدًا */
       H.forEach(h => { if (h.role === 'a' && h.tier === 'c' && !h.pair && /(^|\s)(ا?بن|بنت)\s*$/.test(base(sgt.slice(Math.max(0, h.a - 8), h.a)))) h.tier = 'p'; });
       H.sort((x, y) => (y.b - y.a) - (x.b - x.a) || (x.tier === 'c' ? -1 : 1));
