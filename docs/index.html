@@ -1747,6 +1747,74 @@ body.dark .tk-btn.pulse::before{border-color:#8FC9AE}body.dark .tk-btn{color:#CF
 .msg-b{max-width:82%;border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.8}.msg-b small{display:block;font-size:11px;opacity:.7;margin-top:2px}
 .msg-b.out{align-self:flex-start;background:var(--forest);color:#fff;border-end-start-radius:4px}.msg-b.in{align-self:flex-end;background:var(--paper);border:1px solid var(--border);border-end-end-radius:4px}
 html[dir=ltr] .msg-b.out{align-self:flex-end}html[dir=ltr] .msg-b.in{align-self:flex-start}
+/* أيقونات مَسار المتحركة: لونان، وخط واحد، وجزء واحد يتحرك؛ تتوقف خارج الشاشة، وتثبت مكتملة لمن أوقف الحركة */
+.ai{--aiF:var(--forest,#194B3C);--aiG:#B99B60;display:inline-block;width:40px;height:40px;flex:none;overflow:visible;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ai .f{stroke:var(--aiF)}.ai .g{stroke:var(--aiG)}.ai .gf{fill:var(--aiG);stroke:none}.ai .ff{fill:var(--aiF);stroke:none}
+.ai .m{transform-box:view-box;animation-duration:3.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-delay:var(--d,0s);animation-fill-mode:both}
+.ai-bell.on .m{animation-name:aiRing}.ai-bell .m{transform-origin:32px 15px}
+.ai-lock.on .m{animation-name:aiLock}.ai-lock .m{transform-origin:32px 29px}
+.ai-coin.on .m{animation-name:aiCoin}.ai-coin .m{transform-origin:32px 24px}
+.ai-cal.on .m{animation-name:aiPulse}.ai-cal .m{transform-origin:36px 43px}
+.ai-bars.on .m{animation-name:aiGrow}.ai-bars .m{transform-origin:32px 49px}
+.ai-print.on .m{animation-name:aiPrint}.ai-print .m{transform-origin:32px 36px}
+.ai-scale.on .m{animation-name:aiSway}.ai-scale .m{transform-origin:32px 22px}
+.ai-watch.on .m{animation-name:aiTick}.ai-watch .m{transform-origin:32px 36px}
+.ai-bottle.on .m{animation-name:aiFill}.ai-bottle .m{transform-origin:32px 49.5px}
+.ai-cards.on .m{animation-name:aiDrop}.ai-cards .m{transform-origin:32px 20px}
+.ai-link.on .m{animation-name:aiLink}.ai-link .m{transform-origin:41px 32px}
+.ai-spark.on .m{animation-name:aiTwinkle}.ai-spark .m{transform-origin:49px 17.6px}
+.ai-steps.on .m{animation-name:aiHop}.ai-steps .m{transform-origin:15px 47px}
+.ai-pen.on .m{animation-name:aiWrite}.ai-pen .m{transform-origin:30px 40px}
+.ai-cap.on .m{animation-name:aiSwing}.ai-cap .m{transform-origin:50px 29px}
+.ai-sun.on .m{animation-name:aiRise}.ai-sun .m{transform-origin:32px 38px}
+.ai-bulb.on .m{animation-name:aiGlow}.ai-bulb .m{transform-origin:32px 28px}
+.ai-star.on .m{animation-name:aiPop}.ai-star .m{transform-origin:32px 29px}
+.ai-chat.on .m{animation-name:aiReply}.ai-chat .m{transform-origin:49px 53px}
+.ai-refresh.on .m{animation-name:aiSpin}.ai-refresh .m{transform-origin:49px 48px}
+.ai-finger.on .m{animation-name:aiScan}.ai-finger .m{transform-origin:32px 22px}
+.ai-type.on .m{animation-name:aiType}.ai-type .m{transform-origin:40px 40px}
+.ai-panel.on .m{animation-name:aiSlide}.ai-panel .m{transform-origin:50px 32px}
+.ai-toolbox.on .m{animation-name:aiLift}.ai-toolbox .m{transform-origin:32px 24px}
+.ai-lens.on .m{animation-name:aiSweep}.ai-lens .m{transform-origin:42px 32px}
+.ai-stamp.on .m{animation-name:aiPress}.ai-stamp .m{transform-origin:32px 30px}
+.ai-compass.on .m{animation-name:aiNeedle}.ai-compass .m{transform-origin:32px 32px}
+@keyframes aiRing{0%,64%,100%{transform:rotate(0)}12%{transform:rotate(14deg)}26%{transform:rotate(-11deg)}39%{transform:rotate(7deg)}52%{transform:rotate(-3deg)}}
+@keyframes aiLock{0%,38%{transform:translateY(-6px)}58%,90%{transform:translateY(0)}100%{transform:translateY(-6px)}}
+@keyframes aiCoin{0%{transform:translateY(-12px);opacity:0}22%,55%{transform:translateY(0);opacity:1}80%,100%{transform:translateY(17px);opacity:0}}
+@keyframes aiPulse{0%,62%,100%{transform:scale(1)}36%{transform:scale(1.4)}}
+@keyframes aiGrow{0%,100%{transform:scaleY(.3)}46%,80%{transform:scaleY(1)}}
+@keyframes aiPrint{0%{transform:translateY(-18px);opacity:1}56%,86%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes aiSway{0%,100%{transform:rotate(0)}25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+@keyframes aiTick{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes aiFill{0%,100%{transform:scaleY(.15)}56%,84%{transform:scaleY(1)}}
+@keyframes aiDrop{0%{transform:translateY(-8px);opacity:0}24%,58%{transform:translateY(0);opacity:1}84%,100%{transform:translateY(15px);opacity:0}}
+@keyframes aiLink{0%,100%{transform:translateX(9px)}42%,78%{transform:translateX(0)}}
+@keyframes aiTwinkle{0%,100%{transform:scale(.55) rotate(0);opacity:.55}50%{transform:scale(1.08) rotate(45deg);opacity:1}}
+@keyframes aiHop{0%{transform:translate(0,0);opacity:0}8%,18%{transform:translate(0,0);opacity:1}30%,40%{transform:translate(10px,-10px)}52%,62%{transform:translate(20px,-20px)}74%,84%{transform:translate(30px,-30px);opacity:1}94%,100%{transform:translate(30px,-30px);opacity:0}}
+@keyframes aiWrite{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}50%{transform:translate(-8px,0)}75%{transform:translate(-4px,-1px)}}
+@keyframes aiSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-16deg)}}
+@keyframes aiRise{0%{transform:translateY(16px);opacity:0}32%,82%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes aiGlow{0%,100%{transform:scale(.88);opacity:.2}50%{transform:scale(1);opacity:1}}
+@keyframes aiPop{0%{transform:scale(.35);opacity:0}28%{transform:scale(1.15);opacity:1}40%,88%{transform:scale(1);opacity:1}100%{transform:scale(.35);opacity:0}}
+@keyframes aiReply{0%{transform:scale(.4);opacity:0}24%{transform:scale(1.06);opacity:1}34%,86%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes aiSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes aiScan{0%{transform:translateY(-4px);opacity:0}12%{opacity:1}50%{transform:translateY(30px)}88%{opacity:1}100%{transform:translateY(-4px);opacity:0}}
+@keyframes aiType{0%{transform:scaleX(0);opacity:1}56%,86%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes aiSlide{0%{transform:translateX(11px);opacity:0}30%,86%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+@keyframes aiLift{0%,24%,100%{transform:translateY(0)}46%,62%{transform:translateY(-4px)}}
+@keyframes aiSweep{0%,100%{transform:translateX(0)}50%{transform:translateX(-19px)}}
+@keyframes aiPress{0%,30%,84%,100%{transform:translateY(0)}48%,62%{transform:translateY(9px)}}
+@keyframes aiNeedle{0%,100%{transform:rotate(-26deg)}28%{transform:rotate(16deg)}52%{transform:rotate(-7deg)}72%,90%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.ai .m{animation:none!important}}
+
+body.dark .ai{--aiF:#E8E2D4;--aiG:#D8C38E}
+.gd{margin:0 0 14px}.gd-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.gd-h b{font-size:15px;color:var(--forest)}.gd-h span{font-size:12.5px;color:var(--muted)}.gd-h .linkbtn{margin-inline-start:auto;font-size:13px}
+.gd-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}.gd-row::-webkit-scrollbar{display:none}
+.gd-c{flex:0 0 min(78%,250px);scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:linear-gradient(170deg,#FCF8EE,#F4EAD3);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);transition:opacity .25s,transform .25s}
+body.dark .gd-c{background:rgba(216,195,142,.08)}
+.gd-c .ai{width:42px;height:42px;margin-bottom:2px}.gd-c b{font-size:15px;color:var(--ink);line-height:1.5}.gd-c span{font-size:13px;color:var(--ink2,var(--muted));line-height:1.7;flex:1}
+.gd-a{display:flex;gap:6px;margin-top:6px}.gd-c.gd-out{opacity:0;transform:scale(.94)}
+.gd-done{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--soft)}.gd-done .ai{width:32px;height:32px}.gd-done span{flex:1}.gd-done b{display:block;font-size:14px}.gd-done small{font-size:12.5px;color:var(--muted)}
 .tk-fresh{display:flex;align-items:center;gap:10px;width:100%;text-align:start;margin:0 0 12px;padding:11px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:linear-gradient(135deg,#FBF5E6,#F3E6C6);color:var(--ink);font:inherit;cursor:pointer}.tk-fresh .i{color:#7D6431;flex:none}.tk-fresh span{flex:1;min-width:0}.tk-fresh b{display:block}.tk-fresh small{color:var(--muted);font-size:12px}body.dark .tk-fresh{background:rgba(216,195,142,.1);border-color:rgba(216,195,142,.35)}
 .nw-btn{position:relative}.nw-btn svg,.idn-btn svg{width:21px;height:21px}
 .nw-btn.dot{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}
@@ -1889,7 +1957,7 @@ html[dir=ltr] .msg-b.out{align-self:flex-end}html[dir=ltr] .msg-b.in{align-self:
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.18.1';
+const APP_VERSION = '6.18.2';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -10004,6 +10072,51 @@ Object.assign(A, {
   }
 });
 
+/* ===================== دليلك في رأس الحقيبة =====================
+   بطاقات قليلة بحسب ما لم يجرّبه المستخدم بعد: سؤال واضح، وسطر يجيبه، وزر يفتح الأداة نفسها. تختفي البطاقة حين يستعمل الميزة أو يقول «فهمت».
+   لا يُرسل منها شيء؛ ما تعلّمه يُحفظ على جهازه. */
+const AIC = {"bell": ["<path class=\"f\" d=\"M32 9v6\"/>", "<path class=\"f\" d=\"M32 15c-7.2 0-11.5 5.3-11.5 12.5v9L16 43h32l-4.5-6.5v-9C43.5 20.3 39.2 15 32 15z\"/><circle class=\"gf\" cx=\"32\" cy=\"48.5\" r=\"3.4\"/>", ""], "lock": ["<rect class=\"f\" x=\"17\" y=\"29\" width=\"30\" height=\"23\" rx=\"5\"/><circle class=\"ff\" cx=\"32\" cy=\"39\" r=\"2.8\"/><path class=\"f\" d=\"M32 41.5v4.5\"/>", "<path class=\"g\" d=\"M23 29v-6.5a9 9 0 0 1 18 0V29\"/>", ""], "coin": ["<path class=\"f\" d=\"M26 37H13v13a3 3 0 0 0 3 3h32a3 3 0 0 0 3-3V37H38\"/>", "<circle class=\"gf\" cx=\"32\" cy=\"24\" r=\"6.5\"/>", ""], "cal": ["<rect class=\"f\" x=\"13\" y=\"16\" width=\"38\" height=\"35\" rx=\"5\"/><path class=\"f\" d=\"M13 26h38M23 11v9M41 11v9M20 34h.01M28 34h.01M36 34h.01M44 34h.01M20 43h.01M28 43h.01M44 43h.01\"/>", "<rect class=\"gf\" x=\"32\" y=\"39\" width=\"8\" height=\"8\" rx=\"2\"/>", ""], "bars": ["<path class=\"f\" d=\"M11 53h42\"/>", "<rect class=\"f\" x=\"15\" y=\"36\" width=\"8\" height=\"13\" rx=\"2\"/><rect class=\"f\" x=\"28\" y=\"27\" width=\"8\" height=\"22\" rx=\"2\"/><rect class=\"gf\" x=\"41\" y=\"15\" width=\"8\" height=\"34\" rx=\"2\"/>", ""], "print": ["<path class=\"f\" d=\"M22 20v-8h20v8\"/><rect class=\"f\" x=\"12\" y=\"20\" width=\"40\" height=\"16\" rx=\"4\"/><path class=\"f\" d=\"M44 27h.01\"/>", "<path class=\"g\" d=\"M22 36v18l3.3-2 3.3 2 3.4-2 3.3 2 3.4-2 3.3 2V36\"/><path class=\"g\" d=\"M27 42h10M27 47h6\"/>", "<rect x=\"0\" y=\"36\" width=\"64\" height=\"28\"/>"], "scale": ["<path class=\"f\" d=\"M32 16v34M23 50h18\"/>", "<path class=\"f\" d=\"M14 22h36M18 22l-6 12M18 22l6 12M46 22l-6 12M46 22l6 12\"/><path class=\"g\" d=\"M11 34a7 4 0 0 0 14 0z\"/><path class=\"gf\" d=\"M39 34a7 4 0 0 0 14 0z\"/>", ""], "watch": ["<circle class=\"f\" cx=\"32\" cy=\"36\" r=\"16\"/><path class=\"f\" d=\"M28 13h8M32 13v7M45 22l3-3\"/>", "<path class=\"g\" d=\"M32 36V26\"/><circle class=\"gf\" cx=\"32\" cy=\"36\" r=\"2.4\"/>", ""], "bottle": ["<path class=\"f\" d=\"M27 10h10M28.5 10v8.5c0 2-7.5 4.5-7.5 10.5v19a4 4 0 0 0 4 4h14a4 4 0 0 0 4-4V29c0-6-7.5-8.5-7.5-10.5V10\"/>", "<rect class=\"gf\" x=\"24.5\" y=\"33\" width=\"15\" height=\"16.5\" rx=\"2\"/>", ""], "cards": ["<rect class=\"f\" x=\"14\" y=\"36\" width=\"36\" height=\"16\" rx=\"3\"/><path class=\"f\" d=\"M17 31.5h30\"/>", "<rect class=\"g\" x=\"14\" y=\"12\" width=\"36\" height=\"16\" rx=\"3\"/><path class=\"g\" d=\"M20 18h16M20 23h10\"/>", ""], "link": ["<rect class=\"f\" x=\"9\" y=\"25\" width=\"27\" height=\"14\" rx=\"7\"/>", "<rect class=\"g\" x=\"28\" y=\"25\" width=\"27\" height=\"14\" rx=\"7\"/>", ""], "spark": ["<rect class=\"f\" x=\"12\" y=\"14\" width=\"30\" height=\"38\" rx=\"4\"/><path class=\"f\" d=\"M19 24h16M19 31h16M19 38h10\"/>", "<path class=\"gf\" d=\"M49 10c1 5 2.6 6.6 7.6 7.6-5 1-6.6 2.6-7.6 7.6-1-5-2.6-6.6-7.6-7.6 5-1 6.6-2.6 7.6-7.6z\"/>", ""], "steps": ["<path class=\"f\" d=\"M10 52h10V42h10V32h10V22h10v-12l-7 3 7 3\"/>", "<circle class=\"gf\" cx=\"15\" cy=\"47\" r=\"3.4\"/>", ""], "pen": ["<path class=\"f\" d=\"M10 51h26M10 43c3-3.5 5 3.5 8 0s5 3.5 8 0\"/>", "<path class=\"g\" d=\"M44 11l9 9-19 19-11 2 2-11z\"/><path class=\"g\" d=\"M40 15l9 9\"/>", ""], "cap": ["<path class=\"f\" d=\"M6 26l26-10 26 10-26 10z\"/><path class=\"f\" d=\"M17 30.5V40c0 3.6 6.7 6 15 6s15-2.4 15-6v-9.5\"/>", "<path class=\"g\" d=\"M50 29v11\"/><circle class=\"gf\" cx=\"50\" cy=\"42.6\" r=\"2.6\"/>", ""], "sun": ["<path class=\"f\" d=\"M8 46h48M18 53h28\"/>", "<circle class=\"gf\" cx=\"32\" cy=\"38\" r=\"8\"/><path class=\"g\" d=\"M32 19v-6M18.5 25l-4-4M45.5 25l4-4\"/>", "<rect x=\"0\" y=\"0\" width=\"64\" height=\"46\"/>"], "bulb": ["<path class=\"f\" d=\"M25.5 44c0-5-6.5-8-6.5-16a13 13 0 0 1 26 0c0 8-6.5 11-6.5 16z\"/><path class=\"f\" d=\"M26 50h12M28.5 55.5h7\"/>", "<path class=\"g\" d=\"M32 5v4M13.5 12.5l3 3M50.5 12.5l-3 3M7 28h4M53 28h4\"/>", ""], "star": ["<circle class=\"f\" cx=\"32\" cy=\"29\" r=\"17\"/><path class=\"f\" d=\"M25 45L21 56l6-2.5L30 58M39 45l4 11-6-2.5L34 58\"/>", "<path class=\"gf\" d=\"M32 19.5l3 6.2 6.8 1-4.9 4.8 1.2 6.8L32 35.1l-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z\"/>", ""], "chat": ["<path class=\"f\" d=\"M10 17a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H20l-6 5v-5.5A5 5 0 0 1 10 27z\"/>", "<path class=\"g\" d=\"M54 34a5 5 0 0 0-5-5H31a5 5 0 0 0-5 5v9a5 5 0 0 0 5 5h12l6 5v-5.3A5 5 0 0 0 54 43z\"/><path class=\"g\" d=\"M34 38.5h.01M40 38.5h.01M46 38.5h.01\"/>", ""], "refresh": ["<path class=\"f\" d=\"M14 10h18l8 8v26a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z\"/><path class=\"f\" d=\"M32 10v8h8M17 25h14M17 32h9\"/>", "<path class=\"g\" d=\"M57 48a8 8 0 1 1-2.6-5.9\"/><path class=\"g\" d=\"M55.2 37.4v4.9h-4.9\"/>", ""], "finger": ["<path class=\"f\" d=\"M13 38v-7a19 19 0 0 1 38 0v7M19 46V31a13 13 0 0 1 26 0v12M25 51V31a7 7 0 0 1 14 0v17M32 30v25\"/>", "<path class=\"g\" d=\"M8 22h48\"/>", ""], "type": ["<path class=\"f\" d=\"M19 9h19l8 8v34a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z\"/><path class=\"f\" d=\"M38 9v8h8M21 26h19M21 33h19\"/>", "<path class=\"g\" d=\"M21 40h19\"/>", ""], "panel": ["<rect class=\"f\" x=\"7\" y=\"12\" width=\"34\" height=\"40\" rx=\"4\"/><path class=\"f\" d=\"M13 22h22M13 29h22M13 36h15\"/>", "<rect class=\"g\" x=\"44\" y=\"12\" width=\"13\" height=\"40\" rx=\"3\"/><rect class=\"gf\" x=\"47.5\" y=\"17\" width=\"6\" height=\"6\" rx=\"1.5\"/>", ""], "toolbox": ["<rect class=\"f\" x=\"9\" y=\"24\" width=\"46\" height=\"28\" rx=\"5\"/><path class=\"f\" d=\"M9 35h46M28.5 35v4h7v-4\"/>", "<path class=\"g\" d=\"M23 24v-5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v5\"/>", ""], "lens": ["<path class=\"f\" d=\"M32 19c-5-4-12-5-21-4v31c9-1 16 0 21 4 5-4 12-5 21-4V15c-9-1-16 0-21 4zM32 19v31\"/>", "<circle class=\"g\" cx=\"42\" cy=\"32\" r=\"7\"/><path class=\"g\" d=\"M47 37l6.5 6.5\"/>", ""], "stamp": ["<path class=\"f\" d=\"M9 47h46M17 54h30\"/>", "<circle class=\"g\" cx=\"32\" cy=\"13\" r=\"5\"/><path class=\"g\" d=\"M29 18v8M35 18v8\"/><rect class=\"gf\" x=\"20\" y=\"26\" width=\"24\" height=\"9\" rx=\"2\"/>", ""], "compass": ["<circle class=\"f\" cx=\"32\" cy=\"32\" r=\"21\"/><path class=\"f\" d=\"M32 7v4M32 53v4M7 32h4M53 32h4\"/>", "<path class=\"gf\" d=\"M32 17l5.5 15L32 47l-5.5-15z\"/>", ""]};
+let AIN = 0;
+function aiSvg(k, d) { const v = AIC[k]; if (!v) return ''; AIN++; const cid = 'aic' + AIN; const body = v[2] ? `<clipPath id="${cid}">${v[2]}</clipPath>${v[0]}<g clip-path="url(#${cid})"><g class="m">${v[1]}</g></g>` : `${v[0]}<g class="m">${v[1]}</g>`; return `<svg class="ai ai-${k}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"${d != null ? ` style="--d:${d}s"` : ''}>${body}</svg>`; }
+/* تتحرك الأيقونات ما دامت ظاهرة، وتثبت خارج الشاشة ولمن أوقف الحركة */
+const AIIO = (() => { try { if (!('IntersectionObserver' in window)) return null; return new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting && !reduceMotion())), { rootMargin: '30px' }); } catch (e) { return null; } })();
+function aiWake(root) { if (!AIIO) return; (root || document).querySelectorAll('svg.ai:not([data-io])').forEach(x => { x.setAttribute('data-io', '1'); AIIO.observe(x); }); }
+try { new MutationObserver(() => { if (!aiWake.t) aiWake.t = requestAnimationFrame(() => { aiWake.t = 0; aiWake(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+const GDK = 'masar_gd';
+const gdDone = () => { try { return JSON.parse(localStorage.getItem(GDK) || '{}'); } catch (e) { return {}; } };
+const GD = [
+  { id: 'log', r: 'r', ic: 'bottle', t: 'سجّل ما كتبت اليوم', s: 'المس الزجاجة أو اسحب عليها، فيتجدد وِردك وتقدمك.', tool: 'log-pages', ok: p => p && p.log.length > 0 },
+  { id: 'focus', r: 'r', ic: 'watch', t: 'جرّب جلسة تركيز', s: 'مؤقت بملء الشاشة يغلق المشتتات، ويُحسب وقته في يومك.', tool: 'focus10', ok: p => p && (p.sessions || []).length > 0 },
+  { id: 'juth', r: 'r', ic: 'cards', t: 'قيّد أول جذاذة', s: 'نقل أو فكرة بمصدرها وموضعها، فتصير حاشية جاهزة.', tool: 'new-juth', ok: p => p && (p.juthadat || []).length > 0 },
+  { id: 'plan', r: 'r', ic: 'bars', t: 'اجعل خطتك فصولًا', s: 'ارفع خطتك المعتمدة من Word، فتصير فصولًا ومباحث بمواعيدها.', tool: 'plan-doc', ok: p => p && (p.chapters || []).length > 0 },
+  { id: 'msg', r: 'r', ic: 'chat', t: 'اربط حسابك بمشرفك', s: 'رمز واحد، ثم تراسلا مشفّرًا ويصله تقريرك.', tool: 'msg', ok: () => msgPeers().length > 0 },
+  { id: 'wdoc', r: 'r', ic: 'type', t: 'تكتب في Word؟', s: 'اربط ملفك، فيضيف مَسار ما كتبت إلى يومك وحده.', tool: 'wdoc', ok: p => !!(p && p.wdoc) || !!wdPeer() },
+  { id: 'mk', r: 'r', ic: 'lens', t: 'افحص نقولك', s: 'يقابل كل نقل حرفي في جذاذاتك بنص مصدره دفعة واحدة.', tool: 'mk-all', show: p => p && (p.juthadat || []).length >= 3, ok: p => (p.juthadat || []).some(j => j.mk && j.mk.at) },
+  { id: 'news', r: 'r', ic: 'refresh', t: 'الجديد في موضوعك', s: 'اكتب عبارات بحثك، فيأتيك ما نُشر وحده.', tool: 'news', ok: () => !!(state.news && state.news.on) },
+  { id: 'idn', r: 'r', ic: 'finger', t: 'بصمتك البحثية', s: 'نمطك والعقبة الظاهرة في سجلك، ومستشار يجيبك عنها.', tool: 'idn', show: p => p && p.log.length >= 3 },
+  { id: 'rem', r: 'rs', ic: 'bell', t: 'موعد مع رسالتك', s: 'تذكير بسطر واحد في الوقت الذي تختاره، ثم يصمت.', go: () => A.remOpen(), ok: () => { try { return remGet().on; } catch (e) { return false; } } },
+  { id: 'stu', r: 's', ic: 'cap', t: 'أضف طالبك الأول', s: 'امسح رمز تقريره أو الصق رابطه، أو أضفه بيدك.', tool: 'receive-report', ok: () => (state.students || []).length > 0 },
+  { id: 'msgs', r: 's', ic: 'chat', t: 'راسل طلابك', s: 'ادعُ طلابك برمز، وتصلك تقاريرهم مشفّرة.', tool: 'msg-s', ok: () => msgPeers().length > 0 },
+  { id: 'meet', r: 's', ic: 'stamp', t: 'اكتب محضر لقاء', s: 'توجيهك والمطلوب بموعده، يصل إلى طالبك مهمة.', tool: 'new-meeting', show: () => (state.students || []).length > 0, ok: () => (state.supervisionLogs || []).length > 0 },
+  { id: 'idea', r: 's', ic: 'bulb', t: 'افحص فكرة بحثية', s: 'ثمانية أسئلة تقيس قوة الفكرة، وتدل على ما يحسّنها.', tool: 'idea-check', ok: () => (state.ideas || []).length > 0 },
+  { id: 'bak', r: 'rs', ic: 'lock', t: 'احفظ نسختك', s: 'بياناتك على جهازك وحده؛ النسخة الاحتياطية تحميها.', tool: 'backup', ok: () => { try { return lastAnyBackup() > 0; } catch (e) { return false; } } }
+];
+function gdList() {
+  const p = activeProject(), D = gdDone(), r = state.role === 'supervisor' ? 's' : 'r';
+  return GD.filter(g => g.r.includes(r) && (!g.show || g.show(p)) && !D[g.id] && !(g.ok && (() => { try { return g.ok(p); } catch (e) { return false; } })()));
+}
+function gdStrip() {
+  const L = gdList(), r = state.role === 'supervisor' ? 's' : 'r', all = GD.filter(g => g.r.includes(r)).length;
+  if (!L.length) return `<div class="gd-done">${aiSvg('star')}<span><b>جرّبت ما في دليلك</b><small>والشرح كله في الدليل متى احتجته.</small></span><a class="linkbtn" href="guide.html">الدليل</a></div>`;
+  return `<div class="gd"><div class="gd-h"><b>دليلك</b><span>${ar(all - L.length)} من ${ar(all)}</span><a class="linkbtn" href="guide.html">الدليل كاملًا</a></div>
+    <div class="gd-row" role="list">${L.slice(0, 6).map((g, i) => `<div class="gd-c" role="listitem">${aiSvg(g.ic, -(i % 4) * .6)}<b>${esc(g.t)}</b><span>${esc(g.s)}</span><div class="gd-a"><button class="btn primary sm" data-act="gdGo" data-id="${g.id}">جرّبها</button><button class="btn ghost sm" data-act="gdOk" data-id="${g.id}">فهمت</button></div></div>`).join('')}</div></div>`;
+}
+function gdMark(id) { const D = gdDone(); D[id] = 1; try { localStorage.setItem(GDK, JSON.stringify(D)); } catch (e) {} }
+Object.assign(A, {
+  gdGo(d) { const g = GD.find(x => x.id === d.id); if (!g) return; gdMark(g.id); if (g.go) { closeAllSheets(); g.go(); } else A.tkRun({ id: g.tool }); },
+  gdOk(d, el) { gdMark(d.id); const c = el && el.closest('.gd-c'); const box = $last('#gdBox'); if (c && !reduceMotion()) { c.classList.add('gd-out'); setTimeout(() => { if (box) box.innerHTML = gdStrip(); }, 260); } else if (box) box.innerHTML = gdStrip(); }
+});
+
 /* ===================== سجل الاستعانة بالذكاء الاصطناعي وبيان الإفصاح ===================== */
 /* السجل في مشروع الباحث على جهازه، ولا يخرج منه إلا بفعل صريح: نسخ البيان أو تصديره، أو إرفاق موجزه بتقرير المشرف */
 /* المرحلة من خطة الباحث: اسم مرحلته الجارية، وإلا تقدّمه في الكتابة */
@@ -10417,7 +10530,7 @@ function mrjTableBlob() {
 Object.assign(A, {
   tkOpen() {
     tkOpened();
-    const ov = openSheet('أدوات الباحث', `<p class="small tk-lead">كل أدوات مَسار في حقيبة واحدة: اختر الأداة فتعمل مباشرة.</p><div class="tk-search">${ic('search', 'sm')}<input class="input" type="search" id="tkQ" aria-label="ابحث عن أداة" data-input="tkQ" placeholder="ابحث عن أداة: فحص، Word، تقرير…" autocomplete="off"></div><div id="tkBody">${tkBody('')}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+    const ov = openSheet('أدوات الباحث', `<div id="gdBox">${gdStrip()}</div><p class="small tk-lead">كل أدوات مَسار في حقيبة واحدة: اختر الأداة فتعمل مباشرة.</p><div class="tk-search">${ic('search', 'sm')}<input class="input" type="search" id="tkQ" aria-label="ابحث عن أداة" data-input="tkQ" placeholder="ابحث عن أداة: فحص، Word، تقرير…" autocomplete="off"></div><div id="tkBody">${tkBody('')}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
     ov.classList.add('tkov');
   },
   tkRun(d) {
@@ -12072,6 +12185,9 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   const q = SP.get('do'); if (!q) return;
   history.replaceState(null, '', location.pathname + location.hash);
   if (!state.onboarded) return;
+  /* من الدليل: ?do=tk تفتح الحقيبة، و?do=tool:معرّف تفتح الأداة نفسها */
+  if (q === 'tk') { setTimeout(() => A.tkOpen(), 120); return; }
+  if (/^tool:[a-z0-9-]{2,24}$/.test(q)) { const id = q.slice(5); setTimeout(() => { const t = tkMine().find(x => x.id === id); if (t) A.tkRun({ id }); else A.tkOpen(); }, 150); return; }
   if (state.role === 'supervisor') { if (q === 'report') setTimeout(() => A.receiveSheet(), 80); return; }
   if (!activeProject()) return;
   state.ui.tab = q === 'juth' ? 'juth' : 'today'; state.ui.studentId = null; render();
