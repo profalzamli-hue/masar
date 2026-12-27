@@ -5,7 +5,7 @@
    نص المستند بيانات تُقرأ، ولا يُنفَّذ منه شيء. */
 (function (root) {
   'use strict';
-  const VERSION = 'mrj-1.0';
+  const VERSION = 'mrj-2.0';
   const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
   const XMLNS = 'http://www.w3.org/XML/1998/namespace';
   const LIMIT = { file: 60 * 1024 * 1024, part: 40 * 1024 * 1024, entries: 4000, ratio: 120 };
@@ -87,17 +87,20 @@
       /* العنوان ذو الكلمتين كثيرًا ما يكون عبارة شائعة («أركان الإيمان»)، فلا يُعلَّم إلا مقترنًا باسم مؤلفه في الفقرة نفسها (الدرجة q) */
       if (t.length >= 2) add(full, t.length === 2 ? (splitAuthors(entry.author).length ? 'q' : 'p') : 'c', 't'); else if (!splitAuthors(entry.author).length) { add('كتاب ' + full, 'p', 't'); add('كتابه ' + full, 'p', 't'); }   /* العنوان ذو الكلمة الواحدة مع مؤلفه يُكتشف بالمؤلف، فلا يُعلَّم كل «كتاب التوحيد» */
       if (t.length >= 3 && full.replace(/ /g, '').length >= 8) add(t.map(skel1).join(' '), 'p', 't', true, 3);
-      if (t[0] === 'كتاب' && t.length >= 3) add(t.slice(1).join(' '), 'p', 't', false, 2);
-      if (t.length >= 5) { add(t.slice(0, 3).join(' '), 'p', 't', false, 3); add(t.slice(0, 4).join(' '), 'p', 't', false, 3); }
+      /* أجزاء العنوان لا تُعلَّم وحدها: تقترن بمؤلفها فقط (q) */
+      if (t[0] === 'كتاب' && t.length >= 3) add(t.slice(1).join(' '), 'q', 't', false, 2);
+      if (t.length >= 5) { add(t.slice(0, 3).join(' '), 'q', 't', false, 3); add(t.slice(0, 4).join(' '), 'q', 't', false, 3); }
       const pi = t.findIndex((w, i) => i >= 2 && /^(في|علي|عن|الي|من)$/.test(w));
-      if (pi >= 2 && pi < t.length - 1 && t.slice(0, pi).join('').length >= 9) add(t.slice(0, pi).join(' '), 'p', 't', false, 3);
+      if (pi >= 2 && pi < t.length - 1 && t.slice(0, pi).join('').length >= 9) add(t.slice(0, pi).join(' '), 'q', 't', false, 3);
     }
     splitAuthors(entry.author).forEach(raw => {
     const a = words(raw).filter(w => w.length > 1 && !HON.has(w) && !/^\d/.test(w));
     if (a.length >= 2) {
       /* اللقب وحده («القرضاوي في فقه الزكاة») لا يُعلَّم إلا مقترنًا بعنوان من كتبه في الفقرة نفسها */
       const last = a[a.length - 1];
-      if (last.length >= 5 && !GEN.has(last) && !/^عبد/.test(last) && !/^(ابراهيم|اسماعيل|مصطفي|عثمان|سليمان|محمود|يوسف|عبدالله)$/.test(last)) add(last, 'q', 'a', false, 1);
+      /* الاسم الأول مع اللقب («عمر الأشقر» من «عمر بن سليمان الأشقر») محتمل وحده، ومؤكد مع عنوان من كتبه */
+      if (a.length >= 3) { const fl = a.filter(x => x !== 'بن' && x !== 'ابن' && x !== 'بنت'); if (fl.length >= 2 && fl.length < a.length || a.length >= 3) add(a[0] + ' ' + last, 'q', 'a'); }
+      if (last.length >= 4 && !GEN.has(last) && !/^عبد/.test(last) && !/^(ابراهيم|اسماعيل|مصطفي|عثمان|سليمان|محمود|يوسف|عبدالله)$/.test(last)) add(last, 'q', 'a', false, 1);
       add(a.join(' '), 'c', 'a'); if (a.join('').length >= 8) add(a.map(skel1).join(' '), 'p', 'a', true);
       /* الاسم المشتهر: من آخر «ابن» بالألف في وسط الاسم إلى آخره، مثل «ابن قيم الجوزية» */
       const br = base(raw), mm = [...br.matchAll(/(?:^|\s)ابن\s/g)].filter(x => x.index > 0).pop();
@@ -117,6 +120,9 @@
     + 'مدخل شرح مختصر وجيز معاصر معاصره واقع فكر فكري ثقافه حضاره عربي عربيه لغه اسما صفات ولا برا نفاق منافقين اركان ركن اوليا كرامات معجزات ايات ايه '
     + 'سوره سور اعجاز قصص اصلاح تجديد اجتهاد فتوي فتاوي مذاهب مذهب اربعه خلاف اختلاف نظريه تطبيق ضو ميزان مفهوم مفاهيم اثر اثره اسس مبادي قضايا قضيه '
     + 'عالم عصر حياه موت دنيا رحمه عدل ظلم علاقه وسطيه اعتدال غلو تطرف ارهاب امن وطن مواطنه حقوق مراه اسره طفل شباب').split(' '));
+  const CITE_W = new Set(['footnote', 'endnote', 'refs']);
+  const CUE_B = /(?:^|[\s(«"“:])(?:[وف]?(?:انظر|ينظر|راجع|يراجع|طالع)|[وف]?(?:كتاب|كتابه|كتابها|كتابهم|كتابي|كتب|مؤلفه|مؤلفات|رسالته|بحثه|مقاله|مقالته|صاحب|مصنف|المصدر|المرجع|مصدر|مرجع|ديوان|سلسلة))\s*[:：]?\s*[«"“(]?\s*$/;
+  const CUE_A = /^\s*[»"”)]?\s*[،,:؛]?\s*(?:\(\s*[\d٠-٩]|ص\s*[:.]?\s*[\d٠-٩]|ج\s*[:.]?\s*[\d٠-٩]|[\d٠-٩]+\s*\/\s*[\d٠-٩]+|ط\s*[\d٠-٩]|ط\.|طبعة|دار\s|مكتبة\s|مؤسسة\s|نشر\s|بيروت|القاهرة|الرياض|دمشق|عمان|الكويت|جدة)/;
   const isGeneric = txt => { const w = words(txt); return w.length > 0 && w.every(x => STOP.has(x) || GEN.has(x)); };
   /* ---------- بصمة قصيرة: 48 بتًا، نص Base64 من ثمانية أحرف ---------- */
   function h48(str) {
@@ -437,8 +443,29 @@
     bySeg.forEach((H, si) => {
       const eidsT = new Set(H.filter(h => h.role === 't').map(h => h.eid)), eidsA = new Set(H.filter(h => h.role === 'a').map(h => h.eid));
       const sgt = segs[si].text;
-      H.forEach(h => { if (h.role === 't' && h.tier !== 'q' && isGeneric(sgt.slice(h.a, h.b))) h.tier = 'q'; });
-      H.forEach(h => { if ((h.tier === 'p' || h.tier === 'q') && !h.sk && (h.role === 't' ? eidsA.has(h.eid) : eidsT.has(h.eid))) { h.tier = 'c'; h.pair = true; } });
+      const sg0 = segs[si], citeSeg = CITE_W.has(sg0.where);
+      /* قرائن الإحالة حول العنوان: قبله («انظر»، «كتابه»)، وبعده («ص ٢٠»، «٣/١٢»، الطبعة، الناشر)، وحدّاه: هل يقوم العنوان بنفسه بين علامات الترقيم أم هو عبارة في درج الجملة */
+      const cueOf = h => {
+        const pre = sgt.slice(Math.max(0, h.a - 30), h.a).replace(DIAC, '').replace(/(^|\s)(?:في|من|على|علي|عن|إلى|الى)\s*$/, '$1'), post = sgt.slice(h.b, h.b + 30).replace(DIAC, '');
+        /* «كتاب الجهاد، باب …» في تخريج الحديث كتابٌ من أبواب المصنَّف، لا عنوان مستقل */
+        const hd = /(?:رواه|أخرجه|اخرجه|خرجه|صحيح|سنن|مسند|موطأ|الموطأ|مصنف|البخاري|مسلم|الترمذي|النسائي|داود|ماجه|أحمد|احمد|الحاكم|البيهقي)[^.؛]{0,25}$/.test(pre) || /^\s*[،,]?\s*(?:باب|ح\s*[(\d٠-٩]|حديث\s*رقم|رقم)/.test(post);
+        if (hd) return { b: false, a: false, q: false, L: false, R: false };
+        return { b: CUE_B.test(pre), a: CUE_A.test(post), q: /[«"“(]\s*$/.test(pre) && /^\s*[»"”)]/.test(post),
+          L: /(?:^|[،,.:؛\-–—(«"“*•]|\n)\s*$/.test(pre) || CUE_B.test(pre), R: /^\s*(?:$|[،,.:؛)»"”\-–—(\[]|ل\S|لل|تأليف|تصنيف|بقلم)/.test(post) || CUE_A.test(post) };
+      };
+      /* الدقة أولًا: العنوان يُعلَّم إذا اقترن باسم مؤلفه في الفقرة نفسها، أو قام بنفسه في موضع إحالة.
+         أما العبارة الشائعة («رسول الله»، «لا إله إلا الله»، «أسماء الله وصفاته») فلا تُعلَّم وحدها في أي موضع */
+      H.forEach(h => {
+        if (h.role !== 't') return;
+        if (!h.sk && eidsA.has(h.eid)) { h.pair = true; h.tier = 'c'; return; }
+        if (h.tier === 'q') return;
+        const txt = sgt.slice(h.a, h.b), nW = words(txt).length, c = cueOf(h);
+        if (isGeneric(txt)) { h.tier = h.tier === 'c' && !h.sk && nW >= 3 && c.b && c.a ? 'p' : 'q'; return; }
+        const strong = c.q || (c.b && (c.R || nW >= 3)) || (c.L && c.a) || (sg0.where === 'refs' && c.L && c.R) || (citeSeg && c.L && c.R && nW >= 4);
+        if (strong) { if (h.sk) h.tier = 'p'; return; }
+        h.tier = c.L && c.R && nW >= 4 && !h.sk ? 'p' : 'q';
+      });
+      H.forEach(h => { if (h.role === 'a' && (h.tier === 'p' || h.tier === 'q') && !h.sk && eidsT.has(h.eid) && H.some(t => t.role === 't' && t.eid === h.eid && t.tier !== 'q')) { h.tier = 'c'; h.pair = true; } });
       for (let q = H.length - 1; q >= 0; q--) if (H[q].tier === 'q') H.splice(q, 1);   /* عنوان قصير لم يقترن بمؤلفه */
       /* اسم في وسط سلسلة نسب («أحمد بن محمد بن ناصر») لا يُعدّ مؤكدًا */
       H.forEach(h => { if (h.role === 'a' && h.tier === 'c' && !h.pair && /(^|\s)(ا?بن|بنت)\s*$/.test(base(sgt.slice(Math.max(0, h.a - 8), h.a)))) h.tier = 'p'; });
@@ -459,7 +486,7 @@
   }
   function matchLocal(G, idx) {
     const hits = [];
-    G.forEach((occ, key) => { const E = idx.M.get(key); if (!E) return; occ.forEach(o => E.forEach(e => hits.push({ si: o.si, a: o.a, b: o.b, tier: o.sk ? 'p' : e.tier, role: e.role, eid: e.eid, src: 'user', sk: !!(o.sk || e.sk), label: e.label }))); });
+    G.forEach((occ, key) => { const E = idx.M.get(key); if (!E) return; occ.forEach(o => E.forEach(e => hits.push({ si: o.si, a: o.a, b: o.b, tier: o.sk && e.tier !== 'q' ? 'p' : e.tier, role: e.role, eid: e.eid, src: 'user', sk: !!(o.sk || e.sk), label: e.label }))); });
     return hits;
   }
   /* الخادم: query(hashesString, chunkIndex) → { m: [[index, [[id, role, tier]...]]...], over }
@@ -475,7 +502,7 @@
       if (res && res.over) over = true;
       ((res && res.m) || []).forEach(([ix, E]) => {
         const key = keys[i + ix]; if (!key) return;
-        E.forEach(([eid, role, tier]) => { const ksk = role === 'T' || role === 'A', r = String(role).toLowerCase(); G.get(key).forEach(o => hits.push({ si: o.si, a: o.a, b: o.b, tier: o.sk ? 'p' : tier, role: r, eid: 'd' + eid, src: 'default', sk: !!(o.sk || ksk) })); });
+        E.forEach(([eid, role, tier]) => { const ksk = role === 'T' || role === 'A', r = String(role).toLowerCase(); G.get(key).forEach(o => hits.push({ si: o.si, a: o.a, b: o.b, tier: o.sk && tier !== 'q' ? 'p' : tier, role: r, eid: 'd' + eid, src: 'default', sk: !!(o.sk || ksk) })); });
       });
       onProgress && onProgress(Math.min(1, (i + MAX_CHUNK) / hs.length));
     }
