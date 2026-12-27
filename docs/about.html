@@ -429,15 +429,16 @@ body{background:#0C2A21}
 .fr-list li{position:relative;padding-inline-start:18px;color:var(--ink2);font-size:clamp(15.5px,4vw,17px);line-height:1.8}
 .fr-list li::before{content:'';position:absolute;inset-inline-start:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .fr-list b{color:var(--g);margin-inline-end:6px}
-.fr-vis{flex:1 1 min(340px,100%);min-width:0;position:relative;display:flex;justify-content:center;padding:28px 0}
-.fr-vis .ph{width:min(62vw,270px)}
+.fr-vis{flex:1 1 min(420px,100%);min-width:0;position:relative;padding:30px 0 70px}
+.fr-pair{display:flex;justify-content:center;gap:clamp(12px,3vw,22px)}
+.fr-pair .ph{width:min(41vw,232px);flex:none}
+.fr-pair .ph:last-child{margin-top:clamp(36px,9vw,64px)}
 .fr-tag{position:absolute;z-index:2;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:clamp(12px,3.2vw,14px);font-weight:600;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;box-shadow:0 10px 24px -12px rgba(25,75,60,.45);white-space:nowrap}
-.fr-tag.t1{top:12%;inset-inline-end:calc(50% + min(31vw,135px) - 34px);transform:rotate(-4deg)}
-.fr-tag.t2{top:30%;inset-inline-start:calc(50% + min(31vw,135px) - 30px);transform:rotate(3deg)}
-.fr-tag.t3{top:58%;inset-inline-end:calc(50% + min(31vw,135px) - 26px);transform:rotate(2deg)}
-.fr-tag.t4{top:76%;inset-inline-start:calc(50% + min(31vw,135px) - 40px);transform:rotate(-3deg);background:var(--g);color:#F3EBD9;border-color:var(--g)}
-.fr-new{position:absolute;z-index:2;top:4%;inset-inline-start:calc(50% + min(31vw,135px) - 18px);background:var(--gold);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px}
-@media (max-width:520px){.fr-tag.t1,.fr-tag.t3{inset-inline-end:auto;inset-inline-start:4px}.fr-tag.t2,.fr-tag.t4{inset-inline-start:auto;inset-inline-end:4px}.fr-new{inset-inline-start:auto;inset-inline-end:14%}}
+.fr-tag.t1{top:9%;right:max(0px,calc(50% - min(41vw,232px) - 30px));transform:rotate(3deg)}
+.fr-tag.t2{top:38%;right:max(0px,calc(50% - min(41vw,232px) - 24px));transform:rotate(-3deg)}
+.fr-tag.t3{top:66%;right:max(0px,calc(50% - min(41vw,232px) - 16px));transform:rotate(2deg)}
+.fr-tag.t4{bottom:9%;left:max(0px,calc(50% - min(41vw,232px) - 28px));transform:rotate(-3deg);background:var(--g);color:#F3EBD9;border-color:var(--g)}
+.fr-new{position:absolute;z-index:2;top:3%;right:calc(50% - 30px);background:var(--gold);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px}
 @media (prefers-reduced-motion:reduce){.l2-env{animation:none;opacity:0}}
 </style>
 </head>
@@ -565,7 +566,7 @@ body{background:#0C2A21}
 <li><b>انسخ التوثيق</b> بلمسة من تحت كل بحث.</li>
 <li><b>بإذنك</b> لا تعمل حتى تفعّلها، ولا يخرج من جهازك إلا عباراتك.</li>
 </ul></div>
-<div class="fr-vis"><span class="ph"><img src="about/news.jpg" alt="صفحة المستجدات: أبحاث حديثة في الأسماء والصفات والتكفير من مجلات محكّمة" width="780" height="1688" loading="lazy"></span>
+<div class="fr-vis"><div class="fr-pair"><span class="ph"><img src="about/news.jpg" alt="صفحة المستجدات: أبحاث حديثة في الأسماء والصفات من مجلات محكّمة" width="780" height="1688" loading="lazy"></span><span class="ph"><img src="about/news-khz.jpg" alt="تبويب «من الخزانة»: كتب في الموضوع من خزانة المعارف" width="780" height="1688" loading="lazy"></span></div>
 <span class="fr-tag t1">OpenAlex</span><span class="fr-tag t2">Crossref</span><span class="fr-tag t3">DOAJ</span><span class="fr-tag t4">خزانة المعارف</span><span class="fr-new">جديد</span></div>
 </div>
 </section>

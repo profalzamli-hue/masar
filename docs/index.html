@@ -9372,13 +9372,16 @@ async function nwFetch(onProg) {
   let done = 0;
   const run = async ([name, f]) => { try { const L = await f(); got.push(...L); src[name] = (src[name] || 0) + L.length; } catch (e) { if (!(name in src)) src[name] = -1; } done++; onProg && onProg(done / jobs.length); };
   for (let i = 0; i < jobs.length; i += 2) await Promise.all(jobs.slice(i, i + 2).map(run));   /* طلبان معًا على الأكثر، رفقًا بالقواعد المفتوحة */
+  /* العدد بعد حذف المكرر: البحث الواحد قد يرد من كلمتين أو من الكلمة والمجلة معًا */
+  Object.keys(src).forEach(n => { if (src[n] > 0) src[n] = new Set(got.filter(x => x.from === n).map(nwKey)).size; });
   /* من خزانة المعارف: كتب في الموضوع عبر خادم مَسار (لا يُرسل معها ما يعرّف بالباحث) */
   let khz = [];
   if (HQ.url && kws.length) {
     for (const k of kws.slice(0, 3)) {
-      try { const r = await kzCall('find', { q: k.slice(0, 120), limit: 6 }); const L = Array.isArray(r) ? r : (r && (r.books || r.results)) || []; L.forEach(b => b && b.book && khz.push({ t: b.book, au: b.author || '', dth: b.death || '', id: b.book_id, kw: k })); src['الخزانة'] = (src['الخزانة'] || 0) + L.length; } catch (e) { src['الخزانة'] = src['الخزانة'] || -1; }
+      try { const r = await kzCall('find', { q: k.slice(0, 120), limit: 6 }); const L = Array.isArray(r) ? r : (r && (r.books || r.results)) || []; L.forEach(b => b && b.book && khz.push({ t: b.book, au: b.author || '', dth: b.death || '', id: b.book_id, kw: k })); src['الخزانة'] = Math.max(src['الخزانة'] || 0, 0) + L.length; } catch (e) { src['الخزانة'] = src['الخزانة'] || -1; }
     }
   }
+  if (src['الخزانة'] > 0) src['الخزانة'] = new Set(khz.map(b => b.id)).size;
   const old = nwCache(), seen = new Map();
   got.concat(old.items || []).forEach(x => { if (!x.t || !x.url) return; const k = nwKey(x); if (seen.has(k)) { const y = seen.get(k); y.from = [...new Set(String(y.from).split('، ').concat(String(x.from).split('، ')))].join('، '); if (!y.fa) y.fa = x.fa; return; } seen.set(k, Object.assign({ fa: Date.now() }, x, { fa: (old.items || []).find(o => nwKey(o) === k)?.fa || Date.now() })); });
   const items = [...seen.values()].filter(x => !x.d || x.d >= addDays(today(), -365)).sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 300);
