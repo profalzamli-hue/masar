@@ -402,6 +402,43 @@ body{background:#0C2A21}
 }
 @media (max-width:359px){.chips li:nth-child(n+3){display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick{transition:none}}
+.link2{background:radial-gradient(120% 80% at 50% 0%,#1E5646 0%,var(--gd) 55%,#0E2E24 100%);color:#F3EBD9;padding:clamp(64px,12vw,110px) 0;overflow:hidden}
+.link2 .pill{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:14px;padding:4px 16px;border-radius:999px}
+.link2 h2{color:#fff;font-size:clamp(32px,8.5vw,62px);line-height:1.25;margin-top:14px;max-width:14em}
+.link2 .sub{color:#D8DED9;max-width:36em}
+.l2-vis{display:grid;grid-template-columns:minmax(0,1fr) clamp(54px,14vw,150px) minmax(0,1fr);align-items:center;margin:clamp(34px,7vw,60px) auto 0;max-width:760px}
+.l2-ph{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.l2-ph .ph{width:min(38vw,250px);border-color:#05140F;box-shadow:0 34px 70px -26px rgba(0,0,0,.75)}
+.l2-ph:last-child .ph{transform:translateY(clamp(18px,5vw,44px))}
+.l2-ph figcaption{font-size:13px;color:#BFCBC3;letter-spacing:0}
+.l2-ph:last-child figcaption{transform:translateY(clamp(18px,5vw,44px))}
+.l2-wire{position:relative;height:40px}
+.l2-wire>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.l2-wire>svg path{fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-dasharray:3 5;vector-effect:non-scaling-stroke;opacity:.85}
+.l2-lock{position:absolute;left:50%;top:50%;width:clamp(36px,8vw,48px);height:clamp(36px,8vw,48px);transform:translate(-50%,-50%);border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(185,155,96,.18),0 8px 22px -6px rgba(0,0,0,.5)}
+.l2-lock svg{width:52%;height:52%;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.l2-env{position:absolute;top:50%;right:0;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#F3EBD9;box-shadow:0 0 10px 2px rgba(243,235,217,.55);animation:l2go 5.5s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes l2go{0%{right:0;opacity:0}10%{opacity:1}42%{right:calc(50% - 4.5px);opacity:0}58%{right:calc(50% - 4.5px);opacity:0}62%{opacity:1}90%{opacity:1}100%{right:calc(100% - 9px);opacity:0}}
+.l2-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(18px,3vw,28px) clamp(22px,4vw,40px);margin-top:clamp(56px,10vw,92px);border-top:1px solid rgba(212,188,133,.28);padding-top:clamp(26px,5vw,40px)}
+.l2-facts b{display:block;color:var(--gold2);font-size:clamp(17px,4.3vw,19px);margin-bottom:4px}
+.l2-facts p{margin:0;color:#D8DED9;font-size:clamp(15px,3.9vw,16.5px);line-height:1.85}
+.fresh{background:var(--sand);padding:clamp(64px,12vw,110px) 0;overflow:hidden}
+.fr-grid{display:flex;flex-wrap:wrap-reverse;gap:40px 72px;align-items:center}
+.fr-txt{flex:1 1 min(380px,100%);min-width:0}
+.fr-list{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.fr-list li{position:relative;padding-inline-start:18px;color:var(--ink2);font-size:clamp(15.5px,4vw,17px);line-height:1.8}
+.fr-list li::before{content:'';position:absolute;inset-inline-start:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.fr-list b{color:var(--g);margin-inline-end:6px}
+.fr-vis{flex:1 1 min(340px,100%);min-width:0;position:relative;display:flex;justify-content:center;padding:28px 0}
+.fr-vis .ph{width:min(62vw,270px)}
+.fr-tag{position:absolute;z-index:2;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:clamp(12px,3.2vw,14px);font-weight:600;color:var(--g);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;box-shadow:0 10px 24px -12px rgba(25,75,60,.45);white-space:nowrap}
+.fr-tag.t1{top:12%;inset-inline-end:calc(50% + min(31vw,135px) - 34px);transform:rotate(-4deg)}
+.fr-tag.t2{top:30%;inset-inline-start:calc(50% + min(31vw,135px) - 30px);transform:rotate(3deg)}
+.fr-tag.t3{top:58%;inset-inline-end:calc(50% + min(31vw,135px) - 26px);transform:rotate(2deg)}
+.fr-tag.t4{top:76%;inset-inline-start:calc(50% + min(31vw,135px) - 40px);transform:rotate(-3deg);background:var(--g);color:#F3EBD9;border-color:var(--g)}
+.fr-new{position:absolute;z-index:2;top:4%;inset-inline-start:calc(50% + min(31vw,135px) - 18px);background:var(--gold);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px}
+@media (max-width:520px){.fr-tag.t1,.fr-tag.t3{inset-inline-end:auto;inset-inline-start:4px}.fr-tag.t2,.fr-tag.t4{inset-inline-start:auto;inset-inline-end:4px}.fr-new{inset-inline-start:auto;inset-inline-end:14%}}
+@media (prefers-reduced-motion:reduce){.l2-env{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -499,6 +536,37 @@ body{background:#0C2A21}
 <div class="feat">
 <div class="txt"><p class="kick">نهاري وليلي</p><h2 class="h2">لسهر الليل وبكور الصباح.</h2><p class="sub">مظهر هادئ في النهار، وآخر يريح عينيك في الليل.</p></div>
 <div class="vis"><span class="ph split"><img src="about/glass.jpg" alt="المظهر النهاري" width="780" height="1688" loading="lazy"><img src="about/glass-dark.jpg" alt="المظهر الليلي" width="780" height="1688" loading="lazy"></span></div>
+</div>
+</section>
+
+<section class="link2" id="msgs" aria-labelledby="msgh">
+<div class="wrap">
+<div class="l2-head"><span class="pill">جديد في مَسار</span><h2 id="msgh">رسالة لا يقرؤها إلا من كُتبت له.</h2><p class="sub">بين المشرف وطالبه طريق قصير داخل مَسار: يمسح الطالب رمز مشرفه مرة واحدة، ثم يتراسلان، ويصل التقرير والمحضر دون روابط تُنسخ ولا ملفات تضيع.</p></div>
+<div class="l2-vis" aria-hidden="false">
+<figure class="l2-ph"><span class="ph"><img src="about/msg-stu.jpg" alt="محادثة الطالب مع مشرفه: رسالة وتقرير مرحلي ومحضر لقاء" width="780" height="1688" loading="lazy"></span><figcaption>جهاز الطالب</figcaption></figure>
+<div class="l2-wire" aria-hidden="true"><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M2 20 H118"/></svg><i class="l2-env"></i><span class="l2-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+<figure class="l2-ph"><span class="ph"><img src="about/msg-sup.jpg" alt="المحادثة نفسها على جهاز المشرف" width="780" height="1688" loading="lazy"></span><figcaption>جهاز المشرف</figcaption></figure>
+</div>
+<div class="l2-facts">
+<div><b>رمز واحد</b><p>بلا بريد ولا كلمة مرور. يمسح الطالب رمز مشرفه، ويقبله المشرف، فيكتمل الربط.</p></div>
+<div><b>من جهاز إلى جهاز</b><p>تُشفَّر الرسالة قبل أن تخرج، ولا يقرؤها خادم مَسار، ويحذفها حين تصل.</p></div>
+<div><b>التقرير والمحضر بلمسة</b><p>يدخل تقرير الطالب في «طلابي»، ويصير مطلوب المحضر مهمة في خطة الطالب.</p></div>
+<div><b>بلا ضغط</b><p>لا علامة «قُرئ»، ولا إشعار يقطع عليك خلوتك؛ العدد على الأيقونة حين تفتح التطبيق.</p></div>
+</div>
+</div>
+</section>
+
+<section class="fresh" id="news" aria-labelledby="newsh">
+<div class="wrap fr-grid">
+<div class="fr-txt"><p class="kick">المستجدات في موضوعك</p><h2 class="h2" id="newsh">ما نُشر في موضوعك يأتيك وحده.</h2><p class="sub">اكتب عبارات بحثك مرة، فيجمع مَسار ما نُشر في الأشهر الأخيرة من قواعد علمية مفتوحة فيها آلاف المجلات المحكّمة، ومنها مجلات عربية كثيرة، ويعلّم لك الجديد منذ زيارتك الأخيرة.</p>
+<ul class="fr-list">
+<li><b>مجلاتي</b> تابع المجلة التي تعنيك، فيأتيك كل جديدها.</li>
+<li><b>من خزانة المعارف</b> كتب في موضوعك لتراجعها في مصادرك.</li>
+<li><b>انسخ التوثيق</b> بلمسة من تحت كل بحث.</li>
+<li><b>بإذنك</b> لا تعمل حتى تفعّلها، ولا يخرج من جهازك إلا عباراتك.</li>
+</ul></div>
+<div class="fr-vis"><span class="ph"><img src="about/news.jpg" alt="صفحة المستجدات: أبحاث حديثة في الأسماء والصفات والتكفير من مجلات محكّمة" width="780" height="1688" loading="lazy"></span>
+<span class="fr-tag t1">OpenAlex</span><span class="fr-tag t2">Crossref</span><span class="fr-tag t3">DOAJ</span><span class="fr-tag t4">خزانة المعارف</span><span class="fr-new">جديد</span></div>
 </div>
 </section>
 
