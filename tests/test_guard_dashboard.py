@@ -1,6 +1,7 @@
 """حارس مَسار في لوحة المنظِّم: يُقرأ ملخص حقيقي أخرجه كود الخادم نفسه (tests/fixtures/hq_summary.json)،
 فتظهر المحاولات المريبة مرتبة ومعها أزرارها، وتُرسل أوامر الإيقاف والنسخ وتغيير المفتاح، ومع الخادم القديم تظهر رسالة التحديث."""
 import json
+import time
 import pathlib
 from urllib.parse import urlparse, parse_qs
 
@@ -15,6 +16,7 @@ KEY = 'abcdefghijklmnopqrstuvwx'
 NEWKEY = 'n' * 40
 CALLS = []
 MODE = {'old': False, 'today': ''}
+APPV = ['']
 
 
 def summary():
@@ -27,7 +29,14 @@ def summary():
     g['days'] = {day: list(g['days'].values())[0]}
     s['a']['tool'] = {'guard': [5, 1, 0], 'kz-alam': [2, 0, 0], 'mihak': [9, 0, 0]}
     s['a']['toolP'] = {'guard': 4, 'mihak': 12}
-    import time
+    s['a']['e30'].update({'install': 20, 'role_researcher': 14, 'role_supervisor': 2, 'start': 10})
+    s['a']['wk1'] = {'0': 3, '1': 2, '2-3': 4, '4+': 1}
+    s['a']['err'] = {'idb': {APPV[0]: 4}, 'js': {APPV[0]: 3, '6.20.0': 1}}
+    s['a']['vFirst'] = {APPV[0]: MODE['today'], '6.22.0': '2026-12-01'}
+    s['a']['vDay'] = {MODE['today']: {APPV[0]: 9, '6.22.0': 1}}
+    s['a']['resp'] = {'first': 5, 'done': 30, 'nFirst': 3, 'oldest': int(time.time() * 1000) - 2 * 86400000}
+    s['a']['arch'] = {'rows': 0, 'upto': '', 'at': 0, 'url': ''}
+    s['guard']['health']['khz']['hist'] = {'2026-12-20': [100, 20], '2026-12-21': [2500, 300]}
     g['seen'] = [{'id': MODE.get('me', 'xxxx'), 'n': 'iPhone · Safari', 'f': int(time.time() * 1000) - 86400000 * 3, 'l': int(time.time() * 1000) - 60000, 'c': 4}, {'id': 'zzzz', 'n': 'Windows · Chrome', 'f': int(time.time() * 1000) - 86400000 * 9, 'l': int(time.time() * 1000) - 86400000 * 2, 'c': 2}]
     return s
 
@@ -63,6 +72,7 @@ async def main():
         await pg.fill('#qsTitle', 'بحث'); await pg.click('[data-act="obStart"]'); await pg.wait_for_timeout(800)
         await pg.evaluate(f"closeAllSheets(); localStorage.setItem(HQK, '{KEY}'); A.hqOpen && A.hqOpen();"); await pg.wait_for_timeout(1200)
         MODE['me'] = (await pg.evaluate("hqDv()"))[:4]
+        APPV[0] = await pg.evaluate("APP_VERSION")
         await pg.evaluate("hqLoad()"); await pg.wait_for_timeout(800)
         tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
         ok('dashboard opens on «الآن» with tabs and a guard banner', 'الأمان' in tb and 'الحارس:' in tb and 'المحلل' in tb, tb[:200])
@@ -72,9 +82,19 @@ async def main():
         await pg.locator('.hq-tabs [data-act=hqTab][data-v=use]').click(); await pg.wait_for_timeout(300)
         tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
         ok('usage tab ranks tools by name with change', 'أكثر الأدوات استعمالًا' in tb and tb.index('لوحة مِحَكّ') < tb.index('حارس العزو') and '▼' in tb and 'جديدة' in tb, tb[:300])
+        ok('Khizana 30-day chart with near-cap note', 'خدمة الخزانة يومًا بيوم' in tb and 'اقتربت من الحد' in tb, tb[-300:])
         await pg.screenshot(path=out('g2-tools.png'))
+        await pg.locator('.hq-tabs [data-act=hqTab][data-v=aud]').click(); await pg.wait_for_timeout(300)
+        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        ok('funnel and week-1 return', 'من التثبيت إلى العودة' in tb and 'اختاروا دورًا' in tb and 'عاد ٧٠٪' in tb, tb[:400])
+        ok('version adoption line', 'الانتقال إلى الإصدار الأحدث' in tb and 'بعد ٠' not in tb and ('بلغ ٨٠٪' in tb), tb[-500:])
+        await pg.screenshot(path=out('g3-aud.png'), full_page=True)
+        await pg.locator('.hq-tabs [data-act=hqTab][data-v=inbox]').click(); await pg.wait_for_timeout(300)
+        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        ok('inbox shows response times and oldest new message', 'أول ردّ منك' in tb and 'ساعات' in tb and 'يومين' in tb and 'أقدم رسالة جديدة' in tb, tb[:300])
         await pg.locator('.hq-tabs [data-act=hqTab][data-v=sec]').click(); await pg.wait_for_timeout(300)
         tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        ok('errors card with codes and versions; guard warns for current version', 'الأعطال' in tb and 'التخزين الداخلي' in tb and 'إشارة عطل في الإصدار' in tb, tb[:600])
         ok('security tab lists organizer devices, marks this one', 'من يرى اللوحة' in tb and 'هذا الجهاز' in tb and 'Windows' in tb and 'Chrome' in tb, tb[-400:])
         t = (await pg.locator('.hq-gd').first.inner_text()).replace('\n', ' ')
         ok('guard card at the top of the dashboard', 'حارس مَسار' in t, t[:120])

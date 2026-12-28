@@ -1963,7 +1963,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.23.0';
+const APP_VERSION = '6.24.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -2425,7 +2425,7 @@ let state = PREVIEW ? migrate(null) : loadState();
 function save() {
   if (PREVIEW) return;
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  catch (e) { toast('تعذّر الحفظ: مساحة المتصفح ممتلئة. احفظ نسخة احتياطية الآن.'); }
+  catch (e) { toast('تعذّر الحفظ: مساحة المتصفح ممتلئة. احفظ نسخة احتياطية الآن.'); errMark('quota'); }
   if (window.__v4) scheduleAutoBackup();
   if (window.__v4 && !SYNC.applying && syncLinked()) syncSoon(8000);
 }
@@ -5166,7 +5166,7 @@ const kzDev = () => { let v = ''; try { v = localStorage.getItem('masar_kzdev') 
 async function kzCall(op, body) {
   if (!HQ.url) throw new Error('nourl');
   const r = await fetch(HQ.url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ t: 'khz', op, dev: kzDev() }, body)) }).then(x => x.json());
-  if (!r || !r.ok) { const e = new Error((r && r.err) || 'khz'); e.why = r && r.why; throw e; }
+  if (!r || !r.ok) { const e = new Error((r && r.err) || 'khz'); e.why = r && r.why; if (/^(net|tool|khz)$/.test(e.message)) errMark('khz'); throw e; }
   return r.data;
 }
 function kzErrMsg(e) {
@@ -7829,7 +7829,7 @@ async function syncRun(interactive, opts = {}) {
     syncPill(); const sh = $('#devList'); if (sh) sh.outerHTML = devListHtml();
     return true;
   } catch (e) {
-    SYNC.busy = false; SYNC.applying = false; SYNC.err = String(e.message || e);
+    SYNC.busy = false; SYNC.applying = false; SYNC.err = String(e.message || e); if (SYNC.err !== 'auth' && navigator.onLine !== false) errMark('drive');
     if (SYNC.err === 'auth') { DRV.token = ''; try { localStorage.removeItem(SYNC_TOK); } catch (x) {} }
     syncPill(); if (interactive) toast('تعذّرت المزامنة الآن. أعد المحاولة بعد قليل.');
     return false;
@@ -8721,6 +8721,13 @@ const A = {
   async hqBackup() {
     toast('تُنسخ اللوحة…');
     try { const r = await hqAdmin('backup'), B = r.backup || {}; toast(B.err ? 'تعذّر النسخ: ' + String(B.err).slice(0, 80) : 'نُسخت الأحداث والرسائل إلى جدول النسخ الاحتياطية'); hqLoad(); } catch (e) { toast('يحتاج تحديث الخادم إلى ٦٫٢١'); }
+  },
+  async hqArchive(d) {
+    const days = num(d.h) || 180;
+    if (!(await confirmBox('نقل الأحداث القديمة إلى الأرشيف', `تُنسخ أحداث ما قبل ${cw(Math.round(days / 30), { one: 'شهر', two: 'شهرين', few: 'أشهر', many: 'شهرًا', sing: 'شهر' })} إلى جدول «أرشيف» مستقل في حسابك، ويُتحقق من عددها، ثم تُرفع من جدول اللوحة. المجاميع تبقى كما هي، ولا يُحذف شيء لم يُنسخ.`, 'انقل إلى الأرشيف'))) return;
+    toast('يُنقل…');
+    try { const r = await hqAdmin('archive', '&days=' + days); if (r.err) throw new Error(r.err); toast(r.moved ? `نُقل ${ar(r.moved)} حدثًا إلى الأرشيف، وبقيت المجاميع كما هي` : 'لا أحداث أقدم من ذلك'); hqLoad(); }
+    catch (e) { toast(e.message === 'old' ? 'يحتاج تحديث الخادم إلى ٦٫٢٤' : 'تعذّر النقل، ولم يُرفع شيء: ' + String(e.message).slice(0, 60)); }
   },
   async hqExport() {
     toast('تُجهَّز النسخة…');
@@ -11651,15 +11658,28 @@ function easeCard(p) {
   return `<div class="ease">${ic('leaf', 'sm')}<div><b>الطريق طويل، وخطوة أخف خير من توقف</b><span>${s.msg} هل نخفّف وِرد الكتابة أسبوعًا إلى ${cw(nw, W.page)} في اليوم؟</span></div><div class="row" style="gap:6px"><button class="btn soft sm" data-act="easeOn">خفّفه أسبوعًا</button><button class="btn ghost sm" data-act="pauseOpen">توقّف مؤقتًا</button><button class="btn ghost sm" data-act="easeNo">لا، شكرًا</button></div></div>`;
 }
 
+/* إشارة عطل: رمز ثابت من قائمة قصيرة، مرة في اليوم لكل رمز، بلا نص الخطأ ولا مكانه ولا شيء مما كتبه المستخدم */
+const ERR_CODES = ['js', 'idb', 'quota', 'khz', 'drive', 'sw', 'msg'];
+function errMark(code) { if (ERR_CODES.includes(code)) hqEvt('err', code); }
+function errCode(msg) { const m = String(msg || ''); return /quota/i.test(m) ? 'quota' : /indexeddb|idb|transaction|objectstore/i.test(m) ? 'idb' : /serviceworker|service worker/i.test(m) ? 'sw' : 'js'; }
+if (!PREVIEW) {
+  window.addEventListener('error', e => { if (e && e.filename && !/masar|localhost|github\.io|127\.0\.0\.1/.test(e.filename)) return; errMark(errCode(e && e.message)); });
+  window.addEventListener('unhandledrejection', e => { const r = e && e.reason; if (r && /^(net|limit|bad|tool|busy|old|AbortError)$/.test(String(r.message || r))) return; errMark(errCode(r && (r.message || r))); });
+}
 function pingDaily() {
   if (!statsOn() || hqKey() || PREVIEW || !HQ.url) return;
   let m = {}; try { m = JSON.parse(localStorage.getItem(HQD) || '{}'); } catch (e) {}
   const t = today();
-  if (!m.first) { m.first = t; ping('install'); }
+  if (!m.first) { m.first = t; m.w1 = []; ping('install'); }
   if (!m.st && (state.projects.some(p => !p.demo) || state.students.some(x => !x.demo))) m.st = 'pre';   // بدأ قبل هذا الإصدار: لا يُعدّ بدءًا جديدًا
   /* عمر الاستعمال بفئات واسعة فقط (الأسبوع الأول، الشهر الأول، بعده)، ليُعرف من يعود دون أي معرّف */
   const age = validIso(m.first) ? dnum(t) - dnum(m.first) : 0;
   if (m.open !== t) { m.open = t; ping('open', age <= 0 ? '' : age <= 7 ? 'a1' : age <= 30 ? 'a8' : 'a31'); }
+  /* العودة في الأسبوع الأول: يعدّ الجهاز نفسه كم يومًا عاد فيه بعد يوم التثبيت، ويرسل فئة واحدة مرة واحدة في يومه الثامن */
+  if (Array.isArray(m.w1)) {
+    if (age >= 1 && age <= 6 && !m.w1.includes(t)) m.w1.push(t);
+    if (age >= 7) { const n = m.w1.length; ping('wk1', n === 0 ? '0' : n === 1 ? '1' : n <= 3 ? '2-3' : '4+'); delete m.w1; }
+  }
   try { localStorage.setItem(HQD, JSON.stringify(m)); } catch (e) {}
 }
 /* أول عمل حقيقي على هذا الجهاز (مشروع أو طالب أو تقرير طالب)، مرة واحدة فقط: ليُعرف هل تجاوز الجديد شاشة البداية */
@@ -12303,7 +12323,9 @@ function hqGuardFind(s) {
   const junk = grdDay(D, 'badjson') + grdDay(D, 'unknown') + grdDay(D, 'big'); if (junk) add(junk >= 20 ? 'warn' : 'info', ar(junk), 'طلب لا يرسله مَسار رُفض اليوم', junk >= 20 ? 'كثرتها تدل على أداة آلية تجرّب الخادم. لم يُكتب منها شيء.' : 'قليلها معتاد على أي رابط عام، ولم يُكتب منها شيء.');
   if (grdDay(D, 'khz_day') || grdDay(D, 'khz_pages')) add('warn', ic('alert', 'sm'), 'بلغت خدمة الخزانة حدها اليومي', 'تعود غدًا. إن تكرر هذا كل يوم فارفع الحد في الخادم أو راجع الاستعمال.');
   if (grdDay(D, 'khz_dev') >= 10) add('info', ar(grdDay(D, 'khz_dev')), 'مرة بلغ فيها جهاز حده اليومي في الخزانة', 'استعمال كثيف، أو أداة آلية. الحد يحمي رصيد الخدمة.');
-  if (num(h.cellCap) && h.cells / h.cellCap >= .7) add('warn', `٪${ar(Math.round(h.cells / h.cellCap * 100))}`, 'جدول اللوحة يقترب من حد Google للخلايا', 'النسخ الاحتياطية محفوظة في جدول مستقل. أخبرني لأنقل الأحداث القديمة إلى أرشيف دون حذف.');
+  if (num(h.cellCap) && h.cells / h.cellCap >= .5) add(h.cells / h.cellCap >= .7 ? 'warn' : 'info', `٪${ar(Math.round(h.cells / h.cellCap * 100))}`, 'جدول اللوحة يقترب من حد Google للخلايا', 'انقل أحداث ما قبل ستة أشهر إلى جدول «أرشيف» مستقل: تُنسخ أولًا ويُتحقق من عددها ثم تُرفع، وتبقى المجاميع كما هي.', ['hqArchive', 180, 'انقل القديم إلى الأرشيف']);
+  const ER = (s.a && s.a.err) || {}, erNow = Object.keys(ER).reduce((n, k) => n + num((ER[k] || {})[APP_VERSION]), 0);
+  if (erNow >= 5) add('warn', ar(erNow), `إشارة عطل في الإصدار ${verAr(APP_VERSION)} خلال ٣٠ يومًا`, `أكثرها: ${esc(Object.keys(ER).sort((x, y) => num(ER[y][APP_VERSION]) - num(ER[x][APP_VERSION])).slice(0, 2).map(k => ERR_L[k] || k).join('، '))}. انظر «الأعطال» في هذا القسم، وأرسل لي رمزها.`);
   if (num(h.propCap) && h.props / h.propCap >= .7) add('warn', `٪${ar(Math.round(h.props / h.propCap * 100))}`, 'إعدادات الخادم تقترب من حدها', 'أخبرني لأنقل القوائم الكبيرة إلى الجدول.');
   if (h.keyLen != null && !h.keyOk) add('warn', ic('alert', 'sm'), 'مفتاح المنظِّم أقصر مما ينبغي', 'المفتاح القوي ٢٤ حرفًا فأكثر. غيّره بلمسة.', ['hqRotate', 0, 'غيّر مفتاح المنظِّم']);
   if (h.khzKey === false) add('info', ic('alert', 'sm'), 'مفتاح الخزانة غير مضبوط في الخادم', 'أدوات الخزانة لا تعمل حتى يُضبط في إعدادات المشروع.');
@@ -12332,6 +12354,7 @@ function hqGuard(s) {
       ${row('الخزانة اليوم', `${ar(num((h.khz || {}).r))} من ${ar(num((h.khz || {}).rCap))} طلب، و${ar(num((h.khz || {}).p))} من ${ar(num((h.khz || {}).pCap))} صفحة`)}
       ${row('النسخة الاحتياطية', B.at ? `${fmtShort(isoOf(new Date(B.at)))}${B.url ? ` · <a href="${esc(B.url)}" target="_blank" rel="noopener">افتحها</a>` : ''}` : 'لم تُنسخ بعد')}
       ${row('مفتاح المنظِّم', h.keyOk ? 'قوي' : 'قصير')}
+      ${s.a && s.a.arch && s.a.arch.rows ? row('الأرشيف', `${ar(num(s.a.arch.rows))} حدثًا حتى ${fmtShort(s.a.arch.upto)}${s.a.arch.url ? ` · <a href="${esc(s.a.arch.url)}" target="_blank" rel="noopener">افتحه</a>` : ''}`) : ''}
       ${h.export ? row('نسخة على جهازك', h.export.at ? `${fmtShort(isoOf(new Date(h.export.at)))}، ${ar(num(h.export.ev))} حدثًا و${ar(num(h.export.fb))} رسالة` : 'لم تُنزَّل بعد') : ''}
       ${Object.keys(GRD_L).map(k => { const n = days.reduce((a, d) => a + grdDay(g.days[d], k), 0); return n ? row(GRD_L[k], `${ar(n)} في ${ar(days.length)} يومًا${num((g.hour || {})[k]) ? `، منها ${ar(g.hour[k])} في آخر ساعة` : ''}`) : ''; }).join('')}
     </div><p class="xs muted" style="margin:6px 0 0">لا يرى الخادم عناوين الأجهزة، ولا يحفظ معرّفًا لأحد. الحارس يعدّ أنواع المرفوض فقط.</p></details>
@@ -12339,13 +12362,57 @@ function hqGuard(s) {
 }
 async function hqAdmin(action, extra) {
   const r = await fetch(HQ.url + '?key=' + encodeURIComponent(hqKey()) + '&action=' + action + (extra || '') + '&_=' + Date.now(), { cache: 'no-store' }).then(x => x.json());
-  if (!r || !r.ok || (r.totals && !r.backup && action !== 'status')) throw new Error('old');
+  if (!r || (r.totals && action !== 'status')) throw new Error('old');
+  if (!r.ok) throw new Error(r.err || 'fail');
   return r;
 }
 /* جهاز المنظِّم: رقم عشوائي على هذا الجهاز وحده واسم نوعه، ليرى المنظِّم أي أجهزته فتحت اللوحة */
 function hqDv() { let v = ''; try { v = localStorage.getItem('masar_hq_dv') || ''; if (!/^[A-Za-z0-9]{12}$/.test(v)) { v = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join(''); localStorage.setItem('masar_hq_dv', v); } } catch (e) {} return v; }
 function hqDn() { const u = navigator.userAgent; const os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'جهاز'; const br = /Edg\//.test(u) ? 'Edge' : /CriOS|Chrome\//.test(u) ? 'Chrome' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Safari/.test(u) ? 'Safari' : ''; return (os + (br ? ' · ' + br : '')).slice(0, 40); }
 /* من يرى اللوحة */
+const ERR_L = { js: 'عطل عام في الواجهة', idb: 'التخزين الداخلي', quota: 'امتلاء مساحة المتصفح', khz: 'خدمة الخزانة', drive: 'مزامنة Drive', sw: 'العمل دون اتصال', msg: 'الرسائل المشفرة' };
+/* الأعطال بأنواعها وإصداراتها: أيام-أجهزة في ٣٠ يومًا */
+function hqErrors(s) {
+  const E = s.a && s.a.err; if (!E) return '';
+  const ks = Object.keys(E); const tot = k => Object.values(E[k]).reduce((a, b) => a + num(b), 0);
+  return `<div class="card" style="margin-top:12px"><div class="sec-title">الأعطال</div><p class="xs muted" style="margin:2px 0 8px">رمز نوع العطل وحده، مرة في اليوم لكل جهاز، في ٣٠ يومًا. لا نص ولا مكان.</p>
+    ${ks.length ? `<div class="brief">${ks.sort((x, y) => tot(y) - tot(x)).map(k => `<div class="bf-row"><span class="bf-k">${esc(ERR_L[k] || k)}</span><span>${ar(tot(k))}: ${Object.entries(E[k]).sort((x, y) => verCmp(y[0], x[0])).slice(0, 3).map(([v, n]) => `${/^\d/.test(v) ? verAr(v) : esc(v)} (${ar(n)})`).join('، ')}</span></div>`).join('')}</div>` : '<p class="small">لا إشارة عطل في ٣٠ يومًا.</p>'}</div>`;
+}
+/* المسار: من التثبيت إلى العودة في الأسبوع الأول */
+function hqFunnel(s) {
+  const a = s.a; if (!a) return '';
+  const e = a.e30 || {}, inst = num(e.install), role = num(e.role_researcher) + num(e.role_supervisor), st = num(e.start), W = a.wk1 || {}, wT = Object.values(W).reduce((x, y) => x + num(y), 0);
+  const step = (l, n, of) => `<div class="hl-r"><span>${l}</span><i style="--w:${of ? Math.round(Math.min(1, n / of) * 100) : 0}%"></i><b>${ar(n)}${of && n <= of ? ` <span class="xs muted">${pct(n / of * 100)}</span>` : ''}</b></div>`;
+  const ret = wT ? num(W['1']) + num(W['2-3']) + num(W['4+']) : 0;
+  return `<div class="card hq-learn" style="margin-top:12px"><b class="small">من التثبيت إلى العودة، آخر ٣٠ يومًا</b>
+    <div style="margin-top:8px">${step('ثبّتوا أو فتحوه أول مرة', inst, inst)}${step('اختاروا دورًا', role, inst)}${step('بدأوا عملًا حقيقيًا', st, inst)}</div>
+    ${'wk1' in a ? `<div class="xs muted" style="margin:12px 0 4px">العودة في الأسبوع الأول (٩٠ يومًا، ${cw(wT, { one: 'جهاز', two: 'جهازان', few: 'أجهزة', many: 'جهازًا', sing: 'جهاز' })})</div>${wT ? ['0', '1', '2-3', '4+'].map(k => step({ '0': 'لم يعد', '1': 'عاد يومًا', '2-3': 'عاد يومين أو ثلاثة', '4+': 'عاد أربعة فأكثر' }[k], num(W[k]), wT)).join('') + `<p class="small" style="margin:8px 0 0">عاد ${pct(ret / wT * 100)} من الجدد مرة على الأقل في أسبوعهم الأول.</p>` : '<p class="xs muted">تبدأ الأرقام بعد أسبوع من أول تثبيت جديد.</p>'}` : ''}</div>`;
+}
+/* سرعة انتقال المستخدمين إلى الإصدار الأحدث */
+function hqAdopt(s) {
+  const a = s.a; if (!a || !a.vFirst) return '';
+  const vs = Object.keys(a.vFirst).filter(v => /^\d/.test(v)).sort((x, y) => verCmp(y, x)); if (!vs.length) return '';
+  const nv = vs[0], d0 = a.vFirst[nv], days = Object.keys(a.vDay || {}).sort(), sh = d => { const o = a.vDay[d] || {}, t = Object.values(o).reduce((x, y) => x + num(y), 0); return t ? num(o[nv]) / t : 0; };
+  const hit = days.find(d => d >= d0 && sh(d) >= .8), last = days[days.length - 1], lag = hit ? dnum(hit) - dnum(d0) : null;
+  return `<div class="card" style="margin-top:12px"><b class="small">الانتقال إلى الإصدار الأحدث</b><p class="small" style="margin:6px 0 0">ظهر ${verAr(nv)} أول مرة ${fmtShort(d0)}. ${hit ? `بلغ ٨٠٪ من الفتحات ${lag ? 'بعد ' + cw(lag, { one: 'يوم', two: 'يومين', few: 'أيام', many: 'يومًا', sing: 'يوم' }) : 'في يومه الأول'}.` : `حصته الآن ${pct(sh(last) * 100)} من فتحات آخر يوم، ولم يبلغ ٨٠٪ بعد.`}</p><p class="xs muted" style="margin:4px 0 0">إن طال الانتقال فالأجهزة لا تحدّث نفسها، وقد يلزم تذكير بالتحديث داخل التطبيق.</p></div>`;
+}
+/* الخزانة في ٣٠ يومًا */
+function hqKhz(s) {
+  const K = s.guard && s.guard.health && s.guard.health.khz; if (!K || !K.hist) return '';
+  const H = Object.assign({}, K.hist); if (K.d) H[K.d] = [num(K.r), num(K.p)];
+  const ds = Object.keys(H).sort().slice(-30), cap = Math.max(1, num(K.rCap)), mx = Math.max(1, ...ds.map(d => num(H[d][0])));
+  if (!ds.length) return '';
+  const avg = Math.round(ds.reduce((n, d) => n + num(H[d][0]), 0) / ds.length), top = Math.max(...ds.map(d => num(H[d][0])));
+  return `<div class="card" style="margin-top:12px"><b class="small">خدمة الخزانة يومًا بيوم</b><div class="gd-bars" style="color:var(--forest)">${ds.map(d => `<i style="--h:${Math.round(num(H[d][0]) / mx * 100)}%" title="${ar(num(H[d][0]))}"></i>`).join('')}</div>
+    <p class="xs muted" style="margin:4px 0 0">المعدل ${ar(avg)} طلب في اليوم، وأعلاه ${ar(top)}، والحد اليومي ${ar(cap)}${top / cap >= .7 ? ' (اقتربت من الحد، فارفعه أو راجع الاستعمال)' : ''}.</p></div>`;
+}
+/* زمن الرد على الرسائل */
+function hqResp(s) {
+  const r = s.a && s.a.resp; if (!r) return '';
+  const h = n => n == null ? '—' : n < 48 ? cw(n, { one: 'ساعة', two: 'ساعتين', few: 'ساعات', many: 'ساعة', sing: 'ساعة' }) : cw(Math.round(n / 24), { one: 'يوم', two: 'يومين', few: 'أيام', many: 'يومًا', sing: 'يوم' });
+  const old = r.oldest ? Math.floor((Date.now() - r.oldest) / 864e5) : null;
+  return `<div class="brief" style="margin-bottom:10px">${r.nFirst ? `<div class="bf-row"><span class="bf-k">أول ردّ منك</span><span>بعد ${h(r.first)} في الوسط</span></div><div class="bf-row"><span class="bf-k">إنهاء الرسالة</span><span>بعد ${h(r.done)} في الوسط</span></div>` : '<div class="bf-row"><span class="bf-k">زمن الرد</span><span>يُحسب من اليوم كلما غيّرت حال رسالة</span></div>'}${old != null ? `<div class="bf-row"><span class="bf-k">أقدم رسالة جديدة</span><span>${old ? 'منذ ' + cw(old, { one: 'يوم', two: 'يومين', few: 'أيام', many: 'يومًا', sing: 'يوم' }) : 'اليوم'}</span></div>` : ''}</div>`;
+}
 function hqAccess(s) {
   const g = s.guard; if (!g || !g.seen) return '';
   const me = hqDv().slice(0, 4), ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `قبل ${cw(Math.max(1, m), { one: 'دقيقة', two: 'دقيقتين', few: 'دقائق', many: 'دقيقة', sing: 'دقيقة' })}` : m < 1440 ? `قبل ${cw(Math.round(m / 60), { one: 'ساعة', two: 'ساعتين', few: 'ساعات', many: 'ساعة', sing: 'ساعة' })}` : fmtShort(isoOf(new Date(t))); };
@@ -12426,10 +12493,10 @@ function hqBody() {
     <div class="row hq-act">${['new', 'doing', 'done', 'archived'].filter(k => k !== f.status).map(k => `<button class="btn ghost sm" data-act="hqStatus" data-id="${esc(f.id)}" data-s="${k}">${k === 'archived' ? 'أرشف' : 'اجعلها: ' + ST_L[k]}</button>`).join('')}</div></article>`).join('') : `<div class="empty">لا رسائل هنا.</div>`}
   </div>`;
   const sec = HQT === 'now' ? `${hqAnalystCard(s)}<div class="hq-grid" style="margin-top:12px">${hqTile(t.install || 0, 'التثبيتات', 'أجهزة فتحته أول مرة')}${hqTile(s.todayOpen || 0, 'نشطون اليوم', 'جهاز فتحه اليوم')}${hqTile(s.weekOpen || 0, 'نشاط الأسبوع', 'فتحات يومية في ٧ أيام')}${hqTile(nNew, 'رسائل جديدة')}</div>${s.a ? hqRoles(s) : `<div class="card" style="margin-top:12px"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>`}`
-    : HQT === 'use' ? `${hqTools(s)}${hqLearn(s)}<details class="hq-more" style="margin-top:12px"><summary>كل العدّادات</summary>${grid}</details>`
-    : HQT === 'aud' ? `${s.a ? hqRoles(s) + hqGeo(s) + hqVer(s) : `<div class="card"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>`}`
-    : HQT === 'inbox' ? inbox
-    : `${G}${hqAccess(s)}`;
+    : HQT === 'use' ? `${hqTools(s)}${hqKhz(s)}${hqLearn(s)}<details class="hq-more" style="margin-top:12px"><summary>كل العدّادات</summary>${grid}</details>`
+    : HQT === 'aud' ? `${s.a ? hqFunnel(s) + hqRoles(s) + hqGeo(s) + hqVer(s) + hqAdopt(s) : `<div class="card"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>`}`
+    : HQT === 'inbox' ? hqResp(s) + inbox
+    : `${G}${hqErrors(s)}${hqAccess(s)}`;
   return `${tabs}${alarm}${sec}
   <div class="row" style="margin-top:12px"><a class="btn soft" href="${esc(s.sheet || '#')}" target="_blank" rel="noopener">افتح الجدول في Drive</a><button class="btn ghost" data-act="hqLoad">حدّث</button><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div>`;
 }

@@ -16,6 +16,7 @@ async def main():
         await pg.goto(URL, wait_until='domcontentloaded'); await pg.wait_for_timeout(600)
         await pg.click('[data-act="obRole"][data-role="researcher"]'); await pg.wait_for_timeout(200)
         await pg.fill('#qsTitle', 'بحث النسخ'); await pg.click('[data-act="obStart"]'); await pg.wait_for_timeout(900)
+        await pg.evaluate("HQ.url = HQ.url || 'https://script.google.com/x'")
         await pg.evaluate("""(()=>{ closeAllSheets(); const p=activeProject(); for(let i=0;i<30;i++) p.juthadat.push({id:'j'+i,category:'تعليق الباحث',text:'فكرة '+i,chapterIds:[],createdAt:i}); p.log.push({id:'l1',date:today(),written:2,read:0,at:1}); save(); })()""")
         # yesterday's snapshot with 30 notes
         r = await pg.evaluate("""(async()=>{ await IDB.del('snapx'); const x = await snapTake('day'); x.day = addDays(today(), -1); const ix = await snapList(); ix[0].day = x.day; await IDB.set('snapx', ix); STOR.snaps = ix; return [!!x.h, x.h.length, x.n.j, x.n.lg]; })()""")
@@ -42,6 +43,15 @@ async def main():
         await pg.evaluate("A.settingsOpen ? A.settingsOpen() : null"); await pg.wait_for_timeout(200)
         html = await pg.evaluate("trustRows()")
         ok('trust card reports the restore test', 'فحص الاستعادة' in html and 'تطابقت بصمتها' in html, html[:80])
+        # week-1 return bucket and error codes (anonymous counters)
+        r = await pg.evaluate("""(()=>{ const sent=[]; const o=hqSend; hqSend = d => sent.push(d.ev+':'+d.x); const t=today();
+          localStorage.setItem(HQD, JSON.stringify({ first: addDays(t,-3), w1: [addDays(t,-2)] })); pingDaily();
+          const mid = JSON.parse(localStorage.getItem(HQD)).w1.length;
+          localStorage.setItem(HQD, JSON.stringify({ first: addDays(t,-8), w1: [addDays(t,-6), addDays(t,-5), addDays(t,-2)] })); pingDaily();
+          const after = 'w1' in JSON.parse(localStorage.getItem(HQD));
+          localStorage.setItem(HQD, JSON.stringify({ first: addDays(t,-40) })); pingDaily();
+          errMark('idb'); errMark('idb'); errMark('nonsense'); hqSend = o; return [mid, after, sent.filter(x=>/^(wk1|err)/.test(x))]; })()""")
+        ok('week-1: days tracked, one bucket sent on day 8, old devices skipped', r[0] == 2 and r[1] is False and r[2] == ['wk1:2-3', 'err:idb'], r)
         ok('no page errors', not errs, errs[:3])
         await ctx.close(); await b.close()
     return C.finish()
