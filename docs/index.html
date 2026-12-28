@@ -2054,7 +2054,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.26.0';
+const APP_VERSION = '6.27.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -9090,11 +9090,31 @@ const A = {
   },
   hqTab(d) { HQT = HQ_TABS.some(([k]) => k === d.v) ? d.v : 'now'; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); },
   hqShare() {
-    const link = location.origin + location.pathname + '#hq=' + hqKey();
-    openSheet('امنح صلاحية اللوحة', `<div class="stack" style="gap:10px"><p class="small" style="margin:0">أرسل هذا الرابط لمن تريد أن يرى لوحة المنظِّم. يفتحه مرة واحدة على جهازه، فتظهر له اللوحة في الإعدادات. ولسحب الصلاحية من الجميع، غيّر المفتاح في الخادم (الدالة rotateKey).</p><div class="hq-link" dir="ltr">${esc(link)}</div></div>`,
-      `<a class="btn primary" href="https://wa.me/?text=${encodeURIComponent('رابط لوحة منظِّم مَسار (لا تشاركه): ' + link)}" target="_blank" rel="noopener">${ic('send', 'sm')} واتساب</a><button class="btn soft" data-act="hqCopy">انسخ الرابط</button><button class="btn ghost" data-act="closeSheet">إغلاق</button>`);
+    openSheet('امنح صلاحية الاطلاع', `<div class="stack" style="gap:10px"><p class="small" style="margin:0">يأخذ رابطًا باسمه، يعمل مرة واحدة على جهاز واحد خلال ٧ أيام، ويرى به اللوحة للقراءة فقط. ولا يرى قائمة المطّلعين ولا يمنح غيره، وتسحب صلاحيته وحده متى شئت.</p>
+      <label class="small" for="hqGn"><b>اسم من تمنحه</b></label><input class="input" id="hqGn" maxlength="60" autocomplete="off" placeholder="مثال: د. فلان الفلاني" /></div>`,
+      `<button class="btn primary" data-act="hqGrant">${ic('send', 'sm')} أنشئ رابطه الخاص</button><button class="btn ghost" data-act="closeSheet">إلغاء</button>`);
+    setTimeout(() => $('#hqGn')?.focus(), 120);
   },
-  async hqCopy() { try { await navigator.clipboard.writeText(location.origin + location.pathname + '#hq=' + hqKey()); toast('نُسخ الرابط'); } catch (e) { toast('انسخ الرابط من المربع'); } },
+  async hqGrant() {
+    const n = val('hqGn').trim(); if (n.length < 2) { toast('اكتب اسم من تمنحه'); $('#hqGn')?.focus(); return; }
+    let r; try { r = await hqAdmin('grant', '&n=' + encodeURIComponent(n)); } catch (e) { toast(e.message === 'old' ? 'يحتاج تحديث الخادم إلى ٦٫٢٧' : 'تعذّر إنشاء الرابط، تأكد من الاتصال'); return; }
+    if (!r.token) { toast('يحتاج تحديث الخادم إلى ٦٫٢٧'); return; }
+    const link = location.origin + location.pathname + '#hqg=' + r.token;
+    const msg = `${r.n}، السلام عليكم ورحمة الله.\nهذا رابط خاص بك للاطلاع على لوحة منظِّم مَسار.\nيعمل مرة واحدة فقط على جهاز واحد، خلال سبعة أيام، فافتحه على الجهاز الذي ستستعمله، ولا تشاركه.\nاللوحة للقراءة فقط، ويُسجَّل وقت دخولك ومدته.\n${link}`;
+    closeAllSheets();
+    openSheet('رابط ' + r.n, `<div class="stack" style="gap:10px"><p class="small" style="margin:0">أُنشئ رابط خاص بـ<b>${esc(r.n)}</b>، يعمل مرة واحدة. أرسله إليه وحده:</p><textarea class="input" rows="6" readonly dir="auto" id="hqGmsg">${esc(msg)}</textarea><p class="xs muted" style="margin:0">يظهر في «الأمان ← المطّلعون على اللوحة»: متى فتح، وكم مرة دخل، ومدة اطلاعه.</p></div>`,
+      `<a class="btn primary" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('send', 'sm')} أرسله في واتساب</a><button class="btn soft" data-act="hqGCopy">انسخ الرسالة</button><button class="btn ghost" data-act="closeSheet">إغلاق</button>`);
+    if (HQS && HQS.guests) hqLoad();
+  },
+  async hqGCopy() { try { await navigator.clipboard.writeText(val('hqGmsg')); toast('نُسخت الرسالة'); } catch (e) { toast('انسخ الرسالة من المربع'); } },
+  async hqRevoke(d) {
+    const g = ((HQS && HQS.guests) || []).find(x => x.id === d.id); if (!g) return;
+    if (!(await confirmBox('سحب الصلاحية', `تتوقف لوحة مَسار على جهاز ${g.n} فورًا، ولا يتأثر غيره. وتبقى أرقام اطلاعه محفوظة هنا.`, 'اسحب الصلاحية', true))) return;
+    try { await hqAdmin('revoke', '&id=' + encodeURIComponent(d.id)); toast('سُحبت الصلاحية'); hqLoad(); } catch (e) { toast('تعذّر السحب، تأكد من الاتصال'); }
+  },
+  async hqAdopt(d) {
+    try { await hqAdmin('adopt', '&id=' + encodeURIComponent(d.id) + '&dv4=' + encodeURIComponent(d.dv)); toast('رُبط الجهاز. ينتقل إلى مفتاحه الخاص حين يفتح اللوحة'); hqLoad(); } catch (e) { toast('تعذّر الربط، حدّث اللوحة ثم أعد المحاولة'); }
+  },
   verTap() {
     const now = Date.now(); VT = VT.filter(t => now - t < 3000); VT.push(now);
     if (VT.length < 5 || hqKey()) return; VT = [];
@@ -9104,7 +9124,7 @@ const A = {
     const m = val('hqKeyIn').trim().match(/([A-Za-z0-9]{12,64})\s*$/);
     if (!m || !(await hqTryKey(m[1]))) toast('لم يُقبل المفتاح، تأكد منه ومن الاتصال');
   },
-  hqForget() { try { localStorage.removeItem(HQK); } catch (e) {} HQS = null; closeAllSheets(); toast('أُزيلت اللوحة من هذا الجهاز'); },
+  hqForget() { try { localStorage.removeItem(HQK); localStorage.removeItem(HQR); } catch (e) {} HQS = null; closeAllSheets(); toast('أُزيلت اللوحة من هذا الجهاز'); },
   segPick(d, el) { $$('button', el.parentElement).forEach(b => b.setAttribute('aria-pressed', String(b === el)));
     const pid = el.parentElement.id;
     if (pid === 'setTheme' && d.v) { state.theme = d.v; applyTheme(); saveQuiet(); }   /* يظهر المظهر فور اختياره */
@@ -12700,7 +12720,7 @@ const grdDay = (o, k) => num((o || {})[k]);
 function hqGuardFind(s) {
   const g = s.guard, H = g.hour || {}, days = Object.keys(g.days || {}).sort(), T = (g.days || {})[days[days.length - 1]] || {}, h = g.health || {}, F = [];
   const isToday = days.length && days[days.length - 1] === today().replace(/-/g, '');
-  const D = isToday ? T : {}, add = (tone, num0, title, act, btn) => F.push({ tone, num: num0, title, act, btn });
+  const D = isToday ? T : {}, add = (tone, num0, title, act, btn) => F.push(hqGuest() ? { tone, num: num0, title } : { tone, num: num0, title, act, btn });   /* أزرار القرار للمالك وحده */
   if (g.lock > Date.now()) add('info', ic('clock', 'sm'), `الاستقبال موقوف حتى ${new Date(g.lock).toLocaleTimeString('ar-SA-u-nu-arab', { hour: 'numeric', minute: '2-digit' })}`, 'لا تُكتب إحصاءات ولا رسائل جديدة حتى ذلك الوقت، وكل ما في اللوحة محفوظ.', ['hqGuardLock', 0, 'استأنف الاستقبال']);
   if (num(H.badkey) >= 3) add('warn', ar(H.badkey), 'محاولات دخول إلى اللوحة بمفتاح خاطئ في آخر ساعة', 'إن لم تكن أنت فقد يكون تخمينًا. الخادم يبطئ كل محاولة ولا يكشف شيئًا، وتغيير المفتاح يقطعها كلها.', ['hqRotate', 0, 'غيّر مفتاح المنظِّم']);
   else if (grdDay(D, 'badkey')) add('info', ar(grdDay(D, 'badkey')), 'محاولة دخول بمفتاح خاطئ اليوم', 'غالبًا رابط قديم على جهاز آخر. راقبها، فإن تكررت فغيّر المفتاح.');
@@ -12744,7 +12764,7 @@ function hqGuard(s) {
       ${h.export ? row('نسخة على جهازك', h.export.at ? `${fmtShort(isoOf(new Date(h.export.at)))}، ${ar(num(h.export.ev))} حدثًا و${ar(num(h.export.fb))} رسالة` : 'لم تُنزَّل بعد') : ''}
       ${Object.keys(GRD_L).map(k => { const n = days.reduce((a, d) => a + grdDay(g.days[d], k), 0); return n ? row(GRD_L[k], `${ar(n)} في ${ar(days.length)} يومًا${num((g.hour || {})[k]) ? `، منها ${ar(g.hour[k])} في آخر ساعة` : ''}`) : ''; }).join('')}
     </div><p class="xs muted" style="margin:6px 0 0">لا يرى الخادم عناوين الأجهزة، ولا يحفظ معرّفًا لأحد. الحارس يعدّ أنواع المرفوض فقط.</p></details>
-    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn soft sm" data-act="hqLoad">${ic('search', 'sm')} افحص الآن</button><button class="btn soft sm" data-act="hqBackup">${ic('archive', 'sm')} نسخة احتياطية الآن</button><button class="btn soft sm" data-act="hqExport">${ic('download', 'sm')} نزّل نسخة إلى جهازك</button>${g.lock > Date.now() ? `<button class="btn soft sm" data-act="hqGuardLock" data-h="0">استأنف الاستقبال</button>` : `<button class="btn ghost sm" data-act="hqGuardLock" data-h="6">أوقف الاستقبال مؤقتًا</button>`}<button class="btn ghost sm" data-act="hqRotate">غيّر مفتاح المنظِّم</button></div></div>`;
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn soft sm" data-act="hqLoad">${ic('search', 'sm')} افحص الآن</button>${hqGuest() ? '' : `<button class="btn soft sm" data-act="hqBackup">${ic('archive', 'sm')} نسخة احتياطية الآن</button>`}${hqGuest() ? '' : `<button class="btn soft sm" data-act="hqExport">${ic('download', 'sm')} نزّل نسخة إلى جهازك</button>${g.lock > Date.now() ? `<button class="btn soft sm" data-act="hqGuardLock" data-h="0">استأنف الاستقبال</button>` : `<button class="btn ghost sm" data-act="hqGuardLock" data-h="6">أوقف الاستقبال مؤقتًا</button>`}<button class="btn ghost sm" data-act="hqRotate">غيّر مفتاح المنظِّم</button>`}</div></div>`;
 }
 async function hqAdmin(action, extra) {
   const r = await fetch(HQ.url + '?key=' + encodeURIComponent(hqKey()) + '&action=' + action + (extra || '') + '&_=' + Date.now(), { cache: 'no-store' }).then(x => x.json());
@@ -12799,11 +12819,29 @@ function hqResp(s) {
   const old = r.oldest ? Math.floor((Date.now() - r.oldest) / 864e5) : null;
   return `<div class="brief" style="margin-bottom:10px">${r.nFirst ? `<div class="bf-row"><span class="bf-k">أول ردّ منك</span><span>بعد ${h(r.first)} في الوسط</span></div><div class="bf-row"><span class="bf-k">إنهاء الرسالة</span><span>بعد ${h(r.done)} في الوسط</span></div>` : '<div class="bf-row"><span class="bf-k">زمن الرد</span><span>يُحسب من اليوم كلما غيّرت حال رسالة</span></div>'}${old != null ? `<div class="bf-row"><span class="bf-k">أقدم رسالة جديدة</span><span>${old ? 'منذ ' + cw(old, { one: 'يوم', two: 'يومين', few: 'أيام', many: 'يومًا', sing: 'يوم' }) : 'اليوم'}</span></div>` : ''}</div>`;
 }
+/* المطّلعون على اللوحة: للمالك وحده */
+function hqGuests(s) {
+  if (!s.guests) return `<div class="card" style="margin-top:12px"><div class="sec-title">المطّلعون على اللوحة</div><p class="small muted">يظهر بعد تحديث الخادم إلى ٦٫٢٧.</p></div>`;
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `قبل ${cw(Math.max(1, m), { one: 'دقيقة', two: 'دقيقتين', few: 'دقائق', many: 'دقيقة', sing: 'دقيقة' })}` : m < 2880 ? `قبل ${cw(Math.round(m / 60), { one: 'ساعة', two: 'ساعتين', few: 'ساعات', many: 'ساعة', sing: 'ساعة' })}` : fmtShort(isoOf(new Date(t))); };
+  const mins = m => m < 1 ? 'أقل من دقيقة' : m < 90 ? cw(Math.round(m), { one: 'دقيقة', two: 'دقيقتين', few: 'دقائق', many: 'دقيقة', sing: 'دقيقة' }) : `${ar(Math.round(m / 6) / 10)} ساعة`;
+  const me = hqDv().slice(0, 4), others = ((s.guard && s.guard.seen) || []).filter(x => x.id !== me);
+  const anyMig = s.guests.some(g => g.legacy && g.mig && !g.rv);
+  const st = g => g.rv ? '<span class="badge">سُحبت</span>' : g.pend === 'wait' ? '<span class="badge b-warn">لم يفتح رابطه بعد</span>' : g.pend === 'exp' ? '<span class="badge">انتهى الرابط دون فتح</span>' : g.legacy && !g.mig ? '<span class="badge b-warn">بالمفتاح العام القديم</span>' : '<span class="badge b-good">مفتاح خاص</span>';
+  const row = g => `<div class="item"><div class="item-main"><div class="item-t">${esc(g.n)} ${st(g)}</div>
+    <div class="xs muted">${[g.v ? `دخل ${cw(g.v, { one: 'مرة', two: 'مرتين', few: 'مرات', many: 'مرة', sing: 'مرة' })}، ومدة اطلاعه ${mins(num(g.m))}، وآخر دخول ${ago(g.l)}` : g.u || g.legacy ? 'لم يفتح اللوحة منذ هذا الإصدار' : '', g.dn ? esc(g.dn) : '', 'مُنح ' + fmtShort(isoOf(new Date(g.c)))].filter(Boolean).join(' · ')}</div>
+    ${g.legacy && !g.mig && !g.rv ? (g.adv ? `<div class="xs" style="margin-top:4px;color:var(--forest)">رُبط بجهاز ${esc(g.dn || '')}؛ ينتقل إلى مفتاحه الخاص حين يفتح اللوحة.</div>` : others.length ? `<div class="xs" style="margin-top:6px">أي هذه الأجهزة جهازه؟ ${others.map(x => `<button class="btn ghost sm" data-act="hqAdopt" data-id="${esc(g.id)}" data-dv="${esc(x.id)}">${esc(x.n || 'جهاز')} · أول فتح ${fmtShort(isoOf(new Date(x.f)))}</button>`).join('')}</div>` : '<div class="xs muted" style="margin-top:4px">لم يفتح اللوحة من جهازه بعد؛ يظهر جهازه هنا حين يفتحها.</div>') : ''}
+    </div>${g.rv ? '' : `<button class="btn ghost sm" data-act="hqRevoke" data-id="${esc(g.id)}">${g.pend ? 'ألغِ الرابط' : 'اسحب'}</button>`}</div>`;
+  return `<div class="card" style="margin-top:12px"><div class="sec-title">المطّلعون على اللوحة</div>
+    <p class="small" style="margin:4px 0 8px">من منحته الاطلاع، ومتى دخل، وكم مرة، ومدة اطلاعه. تراها أنت وحدك؛ فهم يرون اللوحة للقراءة فقط بلا هذه القائمة.</p>
+    <div class="list">${s.guests.map(row).join('')}</div>
+    ${anyMig ? `<p class="xs" style="margin:8px 0 0;color:var(--forest)">انتقل المنح القديم إلى مفتاح خاص. غيّر المفتاح العام الآن ليتوقف الرابط القديم، فيبقى كل مطّلع بمفتاحه.</p>` : ''}
+    <button class="btn soft sm" style="margin-top:10px" data-act="hqShare">${ic('plus', 'sm')} امنح شخصًا الاطلاع</button></div>`;
+}
 function hqAccess(s) {
   const g = s.guard; if (!g || !g.seen) return '';
   const me = hqDv().slice(0, 4), ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `قبل ${cw(Math.max(1, m), { one: 'دقيقة', two: 'دقيقتين', few: 'دقائق', many: 'دقيقة', sing: 'دقيقة' })}` : m < 1440 ? `قبل ${cw(Math.round(m / 60), { one: 'ساعة', two: 'ساعتين', few: 'ساعات', many: 'ساعة', sing: 'ساعة' })}` : fmtShort(isoOf(new Date(t))); };
   return `<div class="card" style="margin-top:12px"><div class="sec-title">من يرى اللوحة</div>
-    <p class="small" style="margin:4px 0 8px">يراها كل جهاز فيه مفتاح المنظِّم: جهازك، ومن أرسلت إليه رابط «امنح الصلاحية». وهذه الأجهزة التي فتحتها فعلًا:</p>
+    <p class="small" style="margin:4px 0 8px">الأجهزة التي فتحت اللوحة بالمفتاح العام: أجهزتك، وأي جهاز ما زال يحمل الرابط القديم. أما المطّلعون بمفاتيحهم الخاصة ففي القائمة السابقة.</p>
     <div class="list">${g.seen.length ? g.seen.map(x => `<div class="item"><div class="item-main"><div class="item-t">${esc(x.n || 'جهاز')}${x.id === me ? ' <span class="badge b-good">هذا الجهاز</span>' : ''}</div><div class="xs muted">آخر فتح ${ago(x.l)} · ${cw(num(x.c), { one: 'مرة', two: 'مرتان', few: 'مرات', many: 'مرة', sing: 'مرة' })} منذ ${fmtShort(isoOf(new Date(x.f)))}</div></div></div>`).join('') : '<div class="empty" style="padding:10px">لم يُسجَّل جهاز بعد.</div>'}</div>
     <p class="xs muted" style="margin:8px 0 0">لا يُعرف حامل المفتاح إلا حين يفتح اللوحة. فإن رأيت جهازًا لا تعرفه، أو أردت سحب الصلاحية ممن أعطيتهم، فغيّر المفتاح فيبقى هذا الجهاز وحده.</p>
     <button class="btn soft sm" style="margin-top:8px" data-act="hqRotate">غيّر مفتاح المنظِّم</button></div>`;
@@ -12826,6 +12864,9 @@ function hqBox() {
   if (!hqKey()) return '';
   const s = HQS, t = (s && s.totals) || {};
   const fresh = s ? (s.feedback || []).filter(f => f.status === 'new').length : null;
+  if (hqGuest()) return `<div class="hq-box"><div class="hq-h">${ic('chart')}<div><b>لوحة مَسار</b><span>${s && s.me ? 'اطلاع خاص بـ' + esc(s.me) + '، للقراءة فقط' : 'اطلاع خاص بك، للقراءة فقط'}. يُسجَّل وقت الدخول ومدته</span></div></div>
+  ${s && s.totals ? `<div class="hq-mini">${hqTile(t.install || 0, 'التثبيتات')}${hqTile(s.todayOpen || 0, 'نشطون اليوم')}${hqTile(fresh, 'رسائل جديدة')}</div>` : ''}
+  <div class="row" style="margin-top:10px"><button class="btn primary" data-act="hqOpen">${ic('chart', 'sm')} افتح اللوحة</button><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div></div>`;
   return `<div class="hq-box"><div class="hq-h">${ic('chart')}<div><b>لوحة المنظِّم</b><span>${HQ.url ? (s ? 'آخر تحديث ' + new Date(s.at).toLocaleTimeString('ar-SA-u-nu-arab', { hour: 'numeric', minute: '2-digit' }) : 'تظهر لك وحدك، ولمن منحته المفتاح') : 'لم يُربط الخادم بعد: أضف رابطه في الإعداد'}</span></div></div>
   ${s ? `<div class="hq-mini">${hqTile(t.install || 0, 'التثبيتات')}${hqTile(s.todayOpen || 0, 'نشطون اليوم')}${hqTile(fresh, 'رسائل جديدة')}</div>` : ''}
   <div class="row" style="margin-top:10px"><button class="btn primary" data-act="hqOpen">${ic('chart', 'sm')} افتح اللوحة</button><button class="btn soft" data-act="hqShare">امنح الصلاحية</button><button class="btn soft" data-act="mrjAdmin">${ic('bookx', 'sm')} القائمة الافتراضية للمراجع</button><button class="btn soft" data-act="labOpen">${ic('book', 'sm')} مختبر الدراسات</button><button class="btn soft" data-act="qaOpen">${ic('shield', 'sm')} مركز ضمان الجودة</button></div></div>`;
@@ -12876,15 +12917,15 @@ function hqBody() {
   ${list.length ? list.map(f => `<article class="hq-msg ${f.type}"><div class="hq-mh"><span class="hq-tag">${FB_L[f.type] || f.type}</span><span class="small">${fmtShort(isoOf(new Date(f.at)))}${f.v ? ' · إصدار ' + verAr(f.v) : ''}${f.dev ? ' · ' + esc(f.dev) : ''}${f.tz ? ' · ' + (TZC[f.tz] || esc(f.tz)) : ''}</span></div>
     <p>${esc(f.text)}</p>
     ${f.contact ? `<div class="small">للرد: ${/@/.test(f.contact) ? `<a href="mailto:${esc(f.contact)}">${esc(f.contact)}</a>` : /^[+\d\s-]{8,}$/.test(f.contact) ? `<a href="https://wa.me/${esc(f.contact.replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(f.contact)}</a>` : esc(f.contact)}</div>` : ''}
-    <div class="row hq-act">${['new', 'doing', 'done', 'archived'].filter(k => k !== f.status).map(k => `<button class="btn ghost sm" data-act="hqStatus" data-id="${esc(f.id)}" data-s="${k}">${k === 'archived' ? 'أرشف' : 'اجعلها: ' + ST_L[k]}</button>`).join('')}</div></article>`).join('') : `<div class="empty">لا رسائل هنا.</div>`}
+    ${hqGuest() ? '' : `<div class="row hq-act">${['new', 'doing', 'done', 'archived'].filter(k => k !== f.status).map(k => `<button class="btn ghost sm" data-act="hqStatus" data-id="${esc(f.id)}" data-s="${k}">${k === 'archived' ? 'أرشف' : 'اجعلها: ' + ST_L[k]}</button>`).join('')}</div>`}</article>`).join('') : `<div class="empty">لا رسائل هنا.</div>`}
   </div>`;
   const sec = HQT === 'now' ? `${hqAnalystCard(s)}<div class="hq-grid" style="margin-top:12px">${hqTile(t.install || 0, 'التثبيتات', 'أجهزة فتحته أول مرة')}${hqTile(s.todayOpen || 0, 'نشطون اليوم', 'جهاز فتحه اليوم')}${hqTile(s.weekOpen || 0, 'نشاط الأسبوع', 'فتحات يومية في ٧ أيام')}${hqTile(nNew, 'رسائل جديدة')}</div>${s.a ? hqRoles(s) : `<div class="card" style="margin-top:12px"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>`}`
     : HQT === 'use' ? `${hqTools(s)}${hqKhz(s)}${hqLearn(s)}<details class="hq-more" style="margin-top:12px"><summary>كل العدّادات</summary>${grid}</details>`
     : HQT === 'aud' ? `${s.a ? hqFunnel(s) + hqRoles(s) + hqGeo(s) + hqVer(s) + hqAdopt(s) : `<div class="card"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>`}`
     : HQT === 'inbox' ? hqResp(s) + inbox
-    : `${G}${hqErrors(s)}${hqAccess(s)}`;
+    : `${G}${hqErrors(s)}${hqGuest() ? '' : hqGuests(s) + hqAccess(s)}`;
   return `${tabs}${alarm}${sec}
-  <div class="row" style="margin-top:12px"><a class="btn soft" href="${esc(s.sheet || '#')}" target="_blank" rel="noopener">افتح الجدول في Drive</a><button class="btn ghost" data-act="hqLoad">حدّث</button><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div>`;
+  <div class="row" style="margin-top:12px">${s.sheet ? `<a class="btn soft" href="${esc(s.sheet)}" target="_blank" rel="noopener">افتح الجدول في Drive</a>` : ''}<button class="btn ghost" data-act="hqLoad">حدّث</button><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div>`;
 }
 const TAB_L = { today: 'اليوم', plan: 'الخطة', juth: 'الجذاذات', ai: 'المساعد', sup: 'المشرف', students: 'الطلاب', ideas: 'الأفكار', meetings: 'المحاضر' };
 const PHR_L = { daily0: 'موعدك مع رسالتك', daily1: 'الصفحة بانتظارك', daily2: 'سطرٌ ثم سطر', daily3: 'قلمك أولى بوقتك', daily4: 'مجلسك مع العلم', dawn0: 'بعد الفجر', dawn1: 'بركة البكور', back30: 'القلم حيث تركته', back31: 'الطريق ما زال لك', back140: 'ما كتبته باقٍ', back300: 'رسالتك محفوظة', done0: 'ما كُتب لا يضيع' };
@@ -13044,17 +13085,28 @@ function hqVer(s) {
   <div class="xs muted" style="margin:8px 0 4px">الإصدار الذي فُتح به مَسار (الأحدث ${verAr(APP_VERSION)})</div>${V.map(([v, n]) => bar(/^\d/.test(v) ? 'إصدار ' + verAr(v) : esc(v), n, A.vTot, /^\d/.test(v) && verCmp(v, APP_VERSION) < 0)).join('')}
   ${dT ? `<div class="xs muted" style="margin:12px 0 4px">نوع الجهاز، ومنها ${pct(pwa / dT * 100)} مثبّت على الشاشة</div>${Object.entries(D).sort((x, y) => y[1] - x[1]).map(([d, n]) => bar(DL[d] || esc(d), n, dT)).join('')}` : ''}</div>`;
 }
+/* المطّلع (لا المالك): يرى اللوحة للقراءة فقط بمفتاح خاص به */
+const HQR = 'masar_hq_role';
+function hqGuest() { if (HQS && HQS.role) return HQS.role === 'guest'; try { return localStorage.getItem(HQR) === 'guest'; } catch (e) { return false; } }
 async function hqLoad(quiet) {
   if (!HQ.url || !hqKey()) return;
   try {
     const r = await fetch(HQ.url + '?key=' + encodeURIComponent(hqKey()) + '&dv=' + hqDv() + '&dn=' + encodeURIComponent(hqDn()) + '&_=' + Date.now(), { cache: 'no-store' });
-    const j = await r.json();
+    let j = await r.json();
+    /* المنح القديم: ينتقل هذا الجهاز إلى مفتاحه الخاص باسم صاحبه */
+    if (j && j.swap && /^[A-Za-z0-9]{40,64}$/.test(j.swap)) {
+      try { localStorage.setItem(HQK, j.swap); localStorage.setItem(HQR, 'guest'); } catch (e) {}
+      const r2 = await fetch(HQ.url + '?key=' + encodeURIComponent(j.swap) + '&dn=' + encodeURIComponent(hqDn()) + '&_=' + Date.now(), { cache: 'no-store' }); j = await r2.json();
+    }
     HQS = j && j.totals ? j : { error: true };
+    if (HQS.role) try { localStorage.setItem(HQR, HQS.role); } catch (e) {}
   } catch (e) { HQS = { error: true }; }
   const b = $('#hqBody'); if (b) b.innerHTML = hqBody();
   const w = $('#hqWrap'); if (w) w.innerHTML = hqBox();
   if (!LABD && HQS && !HQS.error) labLoad().then(() => { const b2 = $('#hqBody'); if (b2) b2.innerHTML = hqBody(); }).catch(() => {});
 }
+/* نبضة كل دقيقة واللوحة مفتوحة أمام المطّلع، ليعرف المالك مدة اطلاعه. لا تُرسل من جهاز المالك */
+setInterval(() => { if (HQ.url && hqKey() && hqGuest() && $('#hqBody') && document.visibilityState === 'visible' && navigator.onLine) fetch(HQ.url + '?key=' + encodeURIComponent(hqKey()) + '&action=beat&_=' + Date.now(), { cache: 'no-store' }).catch(() => {}); }, 60000);
 async function hqTryKey(k) {
   if (!HQ.url) return false;
   let ok = false;
@@ -13064,7 +13116,21 @@ async function hqTryKey(k) {
   closeAllSheets(); toast('فُعّلت لوحة المنظِّم على هذا الجهاز'); A.settings();
   return true;
 }
+async function hqClaim(tok) {
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!HQ.url) return;
+  let r = null; try { r = await fetch(HQ.url + '?action=claim&g=' + tok + '&dv=' + hqDv() + '&dn=' + encodeURIComponent(hqDn()), { cache: 'no-store' }).then(x => x.json()); } catch (e) {}
+  if (r && r.ok && r.key) {
+    try { localStorage.setItem(HQK, r.key); localStorage.setItem(HQR, 'guest'); } catch (e) {}
+    setTimeout(() => toast(`فُعّلت لوحة مَسار على هذا الجهاز${r.n ? ' باسم ' + r.n : ''}. تجدها في الإعدادات`), 600);
+  } else {
+    const why = { used: 'هذا الرابط استُعمل من قبل، فهو لمرة واحدة. اطلب من المالك رابطًا جديدًا', expired: 'انتهت مدة هذا الرابط. اطلب من المالك رابطًا جديدًا', revoked: 'سُحبت هذه الصلاحية' }[r && r.err] || 'تعذّر تفعيل الرابط. تأكد من الاتصال ثم افتحه مرة أخرى';
+    setTimeout(() => toast(why), 600);
+  }
+}
 function hqActivate() {
+  const g = location.hash.match(/^#hqg=([A-Za-z0-9]{32})$/);
+  if (g) { hqClaim(g[1]); return; }
   const m = location.hash.match(/^#hq=([A-Za-z0-9]{12,64})$/);
   if (!m) return;
   try { localStorage.setItem(HQK, m[1]); } catch (e) {}
