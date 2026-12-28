@@ -171,6 +171,7 @@ html.is-desk .nav-fade{display:none!important}
 .btn.danger.solid{background:var(--danger);border-color:var(--danger);color:#fff}
 .btn.block{width:100%}
 .btn.icon{width:44px;padding:0;flex-shrink:0}
+.dk-l,.dk-i{display:none}
 .btn[disabled]{opacity:.5;pointer-events:none}
 
 /* Badges & chips */
@@ -565,6 +566,76 @@ html.is-desk .nc-a{flex-direction:row;align-items:center}
 html.is-desk .overlay{justify-content:flex-start;align-items:stretch;padding:0;background:rgba(10,12,11,.22);backdrop-filter:none;-webkit-backdrop-filter:none}
 html.is-desk .sheet{max-width:500px;height:100vh;max-height:100vh;border-radius:0;padding:14px 26px 24px;transform:translateX(-40px);box-shadow:20px 0 60px -20px rgba(0,0,0,.35)}
 html.is-desk .overlay.open .sheet{transform:none}
+/* ===== اللابتوب: هندسة الانتباه (6.25) ===== */
+html.is-desk:not(.desk-rail) .top-actions .dk-l{display:inline}
+html.is-desk .dk-i{display:inline-flex;font-style:normal}
+html.is-desk .top-actions{gap:2px;padding-top:10px}
+html.is-desk .top-actions .btn.icon{width:100%;min-height:40px;justify-content:flex-start;gap:12px;padding:8px 12px;border-radius:12px;font-size:14px;font-weight:500;color:var(--ink2);background:none}
+html.is-desk .top-actions .btn.icon svg{width:20px;height:20px;flex:none}
+html.is-desk .top-actions .btn.icon:hover{background:var(--soft);color:var(--ink)}
+html.is-desk .top-actions .msg-n{position:static;margin-inline-start:auto;box-shadow:none}
+html.is-desk.desk-rail .top-actions .btn.icon{justify-content:center;padding:8px 0}
+html.is-desk .tk-btn.pulse::before,html.is-desk .tk-btn.pulse::after{animation:none;opacity:0}
+html.is-desk .tk-btn.dot,html.is-desk .tk-btn.pulse{background-image:radial-gradient(circle at 18px 10px,#B99A61 0 3.5px,transparent 4px)}
+html.is-desk .top-actions .btn.guide-btn{order:9;min-height:34px;justify-content:flex-start;gap:12px;padding:6px 12px;margin-top:4px;background:none;border:0;box-shadow:none;font-size:13px;font-weight:500;color:var(--muted);border-radius:12px}
+html.is-desk .top-actions .btn.guide-btn:hover{color:var(--forest);background:var(--soft)}
+html.is-desk .top-actions .btn.guide-btn svg{width:18px;height:18px}
+html.is-desk.desk-rail .top-actions .btn.guide-btn{justify-content:center;padding:6px 0}
+html.is-desk .guide-btn.fresh::after{animation:none;top:50%;left:12px;margin-top:-3.5px;width:7px;height:7px}
+html.is-desk.desk-rail .guide-btn.fresh::after{left:8px}
+html.is-desk .demo-banner{background:none;border:1px dashed var(--border-strong);color:var(--muted);font-weight:500;padding:4px 12px;margin-bottom:12px}
+html.is-desk .demo-banner .linkbtn{display:none}
+html.is-desk .toast,html.is-desk body.fab-on .toast{left:28px;right:auto;bottom:24px;transform:translate(0,16px);max-width:420px}
+html.is-desk .toast.show{transform:none}
+html.is-desk body.fab-on .toast{bottom:84px}
+html.is-desk #micFab{width:44px;height:44px;left:20px;bottom:20px;opacity:.55;box-shadow:0 4px 12px -6px rgba(18,63,53,.5)}
+html.is-desk #micFab svg{width:20px;height:20px}
+html.is-desk #micFab:hover,html.is-desk #micFab:focus-visible,html.is-desk #micFab.rec{opacity:1}
+html.is-desk body.fab-on{padding-bottom:0}
+html.is-desk body.fab-on .wrap{padding-bottom:96px}
+html.is-desk .jfil{display:grid;grid-template-columns:minmax(220px,1fr) minmax(150px,210px) minmax(150px,210px);gap:8px 10px;align-items:center}
+html.is-desk .jfil>.grid{display:contents}
+html.is-desk .jfil>.chips{margin:0!important;order:1;grid-column:1/-1}
+html.is-desk .jfil>.xs{grid-column:1/-1;order:2;margin:2px 0 0!important}
+html.is-desk .pl-cta-t span{display:none}
+html.is-desk .pl-cta{padding-block:12px;align-items:center}
+html.is-desk .sheet:has(#jText){max-width:640px}
+html.is-desk #jText{min-height:220px}
+html.is-desk .dayhero .orb-wrap.core-glass{width:clamp(200px,30vh,280px)}
+.dk-only{display:none!important}html.is-desk .dk-only{display:inline-flex!important}
+/* وضع عدم التشتت */
+body.df-on{padding-right:0!important;padding-bottom:0!important}
+body.df-on .topbar,body.df-on .demo-banner,body.df-on #navMob,body.df-on .nav-fade,body.df-on #micFab,body.df-on #installBar,body.df-on #cheer{display:none!important}
+body.df-on .wrap{max-width:600px;padding-top:44px}
+.df{display:flex;flex-direction:column;gap:18px}
+.df-top{display:flex;align-items:center;justify-content:space-between}
+.df-k{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.df-k svg{width:16px;height:16px}
+.df-ch{display:flex;align-items:center;gap:12px}.df-ch label{font-size:13px;color:var(--muted);white-space:nowrap}.df-ch select{flex:1;font-weight:600}
+.df-clock{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:1px solid var(--border);border-radius:20px;background:var(--paper)}
+.df-time{font-size:52px;font-weight:600;line-height:1;letter-spacing:1px;font-variant-numeric:tabular-nums;color:var(--muted);transition:color .3s}
+.df-time.run{color:var(--forest)}
+.df-tb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.df-done{font-size:14px;font-weight:600;color:var(--forest)}
+.df-wird{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14.5px;color:var(--ink2)}.df-wird .linkbtn{margin-inline-start:auto}
+.df-cap{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border:1px solid var(--border);border-radius:20px;background:var(--paper)}
+.df-cap-h{font-weight:700;font-size:15px}
+.df-tx{min-height:170px;resize:vertical;line-height:1.85;font-size:16px}
+.df-cr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.df-cats{display:flex;gap:6px}
+.df-cats button{border:1px solid var(--border-strong);background:var(--paper);color:var(--ink2);border-radius:99px;padding:5px 12px;min-height:34px;font-size:13px;cursor:pointer}
+.df-cats button[aria-pressed="true"]{background:var(--forest-soft);border-color:var(--forest);color:var(--forest);font-weight:600}
+.df-msg{min-height:20px;font-size:13.5px;color:var(--forest);display:flex;gap:10px;align-items:center}
+.df-rec{display:flex;flex-direction:column;gap:6px}
+.df-ri{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--ink2)}
+.df-rn{flex:none;min-width:24px;height:22px;border-radius:11px;background:var(--soft);font-size:12px;text-align:center;line-height:22px;color:var(--muted)}
+.df-rt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.df-pipb{align-self:flex-start}.df-hint{margin-top:-10px}
+.df-pledge{font-size:13.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+.df-pledge summary{cursor:pointer;font-weight:600;color:var(--ink2)}
+.df-pledge p{margin:8px 0 0;line-height:1.85}
+@media (prefers-reduced-motion:reduce){.df-time{transition:none}}
+
 html.is-desk .sheet .grab{display:none}
 .kbd-b{font-family:inherit;font-size:12.5px;font-weight:600;background:var(--soft);border:1px solid var(--border);border-bottom-width:2px;border-radius:8px;padding:3px 9px;white-space:nowrap}
 /* ===== مدار الإشراف ===== */
@@ -673,7 +744,8 @@ html.is-desk .ideas{grid-template-columns:repeat(auto-fill,minmax(420px,1fr));al
 .ji-grid{display:grid;gap:8px;margin-top:10px}
 .ji-grid>div{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:9px 12px}
 .ji-grid b{display:block;color:var(--forest);font-size:14.5px}.ji-grid span{font-size:13.5px;color:var(--ink2);line-height:1.7}
-.ji-steps{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 2px;padding-right:18px;font-size:14px;font-weight:600;color:var(--ink2)}
+.ji-steps{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 2px;padding-right:0;list-style:none;counter-reset:s;font-size:14px;font-weight:600;color:var(--ink2)}
+.ji-steps li{counter-increment:s}.ji-steps li::before{content:counter(s,arabic-indic) '. '}
 .jintro-open{display:inline-block;margin-bottom:10px}
 body.dark .jintro{background:var(--paper)}
 @media (min-width:700px){.ji-grid{grid-template-columns:repeat(3,1fr)}}
@@ -1963,7 +2035,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.24.0';
+const APP_VERSION = '6.25.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -2246,6 +2318,8 @@ const IC = {
   help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
   play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  pip: '<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/>',
   pause: '<rect x="6.5" y="5" width="3.5" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="3.5" height="14" rx="1" fill="currentColor"/>',
   inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>'
 };
@@ -2491,6 +2565,7 @@ function femStart() {
   FEMD.mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: I18N_ATTR });
 }
 function toast(msg, action) {
+  if (window.DF && !dfToastOK(msg, action)) return;
   msg = femAr(msg);
   const t = $('#toast'), b = $('#toastAct');
   $('#toastMsg').textContent = msg;
@@ -2565,7 +2640,7 @@ function sheetSwipe(ov) {
 }
 function celebrate(msg) {
   msg = femAr(msg);
-  if (state.timer && state.timer.startedAt) { CHEERQ = msg; return; }   /* لا يُقطع التركيز باحتفال */
+  if ((state.timer && state.timer.startedAt) || (window.DF && dfOn())) { CHEERQ = msg; return; }   /* لا يُقطع التركيز باحتفال */
   haptic('success');
   const orb = $('#orb'); if (orb && !reduceMotion()) { orb.classList.remove('cheer'); void orb.offsetWidth; orb.classList.add('cheer'); setTimeout(() => orb.classList.remove('cheer'), 1500); }
   $('#cheer')?.remove();
@@ -3870,7 +3945,7 @@ function updateOrb() {
 }
 
 /* ===================== ساعة التركيز: زجاجية في المقدمة وما خلفها مغبّش ===================== */
-const focusFull = () => state.ui.focusFull !== false;
+const focusFull = () => state.ui.focusFull !== false && !(typeof dfOn === 'function' && dfOn()) && !(isDesk() && state.ui.dfAuto);
 let fxLock = null;
 function openFocus() {
   if ($('#focusOv')) return updateFocus();
@@ -3912,6 +3987,221 @@ function updateFocus() {
   const fr = clamp(1 - timerRemaining() / (T.duration * 60000), 0, 1); $('#fxRing', ov).setAttribute('stroke-dasharray', `${(fr * 100).toFixed(2)} 100`);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#focusOv')) closeFocus(); });
+/* ===================== وضع عدم التشتت (اللابتوب) =====================
+   العمل الحقيقي في Word والمصادر؛ فيصير مَسار مكتبًا هادئًا: المبحث، والساعة، والوِرد، وجذاذة تُقيَّد.
+   ولا يُعِد إلا بما ينفّذه الكود: لا تنبيه ولا تهنئة ولا شارة، والرسائل تنتظر، وما يُقيَّد يُحفظ في لحظته. */
+var DF = { on: null, draft: null, reply: 0, pipBusy: false, reloadQ: null, auto: false, pip: null, pipT: null, last: 0, recent: [], msg: null, done: '', title: '' };
+function dfOn() { if (DF && DF.on === null) DF.on = !!(state.ui && state.ui.df) && isDesk(); return !!DF && DF.on && state.onboarded && state.role === 'researcher' && !!activeProject(); }
+function dfPipOK() { return 'documentPictureInPicture' in window && window.isSecureContext !== false; }
+function dfCh(p) {
+  const L = p.chapters.filter(x => x.level !== 'باب');
+  if (state.ui.dfCh === '') return null;
+  return L.find(x => x.id === state.ui.dfCh) || L.find(x => x.status === 'قيد الكتابة') || null;
+}
+function dfClock() {
+  const T = state.timer, s = Math.ceil((T.startedAt || T.elapsedMs ? timerRemaining() : num(T.duration || 25) * 60000) / 1000);
+  return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`.replace(/\d/g, d => UI_AR ? '٠١٢٣٤٥٦٧٨٩'[d] : d);
+}
+/* المسودة في الذاكرة مصدر واحد للسطحين (الصفحة والنافذة العائمة)، وتُكتب على الجهاز مع كل حرف تقريبًا */
+function dfDr() { if (!DF.draft) DF.draft = Object.assign({ text: '', cite: '', cat: '' }, dfDraft()); return DF.draft; }
+function dfFlush() { clearTimeout(dfFlush.t); const d = DF.draft; if (!d) return; dfDraft(d.text || d.cite || d.cat ? { text: d.text, cite: d.cite, cat: d.cat } : null); }
+function dfInput(doc, el) {
+  const d = dfDr(), pip = doc !== document;
+  if (el.id === (pip ? 'dpText' : 'dfText')) d.text = el.value; else if (el.id === (pip ? 'dpCite' : 'dfCite')) d.cite = el.value; else return;
+  clearTimeout(dfFlush.t); dfFlush.t = setTimeout(dfFlush, 250);
+  const o = pip ? document : DF.pip && !DF.pip.closed && DF.pip.document; if (!o) return;
+  const t = o.getElementById((pip ? 'df' : 'dp') + (el.id.endsWith('Text') ? 'Text' : 'Cite'));
+  if (t && !(o.hasFocus() && o.activeElement === t)) t.value = el.value;
+}
+addEventListener('pagehide', () => { if (DF && DF.draft) dfFlush(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && DF && DF.draft) dfFlush(); });
+function dfDraft(v) {
+  try { if (v === undefined) return JSON.parse(localStorage.getItem('masar_df_draft') || 'null') || { text: '', cite: '', cat: '' }; if (v) localStorage.setItem('masar_df_draft', JSON.stringify(v)); else localStorage.removeItem('masar_df_draft'); } catch (e) {}
+  return { text: '', cite: '', cat: '' };
+}
+function dfEnter(src) {
+  const p = activeProject(); if (state.role !== 'researcher' || !p) return;
+  DF.on = true; DF.auto = src === 'auto'; DF.done = '';
+  if (!DF.auto) { state.ui.df = 1; save(); }
+  closeAllSheets(); if ($('#focusOv')) closeFocus(); hideToast();
+  if (!DF.title) DF.title = document.title;
+  render(); window.scrollTo(0, 0);
+}
+function dfExit() {
+  dfFlush();
+  try { localStorage.setItem('masar_df_pledge', '1'); } catch (e) {}
+  DF.on = false; DF.auto = false; DF.done = ''; DF.msg = null; state.ui.df = 0; save();
+  try { DF.pip && DF.pip.close(); } catch (e) {} DF.pip = null;
+  if (DF.title) { document.title = DF.title; DF.title = ''; }
+  render(); window.scrollTo(0, 0);
+  if (CHEERQ && !state.timer.startedAt) { const m = CHEERQ; CHEERQ = null; setTimeout(() => celebrate(m), 600); }
+  if (DF.reloadQ) { const f = DF.reloadQ; DF.reloadQ = null; setTimeout(f, 300); }
+}
+function dfToggle() { dfOn() ? dfExit() : dfEnter('manual'); }
+/* ما يُسمح به من التنبيهات في الوضع: جواب فعل الباحث، أو التراجع، أو تعذّر */
+function dfToastOK(msg, action) { return !dfOn() || /^(تعذّر|تعذر)/.test(String(msg)) || (action && action.label === 'تراجع') || Date.now() < DF.reply; }
+const dfReply = () => { DF.reply = Date.now() + 2500; };
+const DF_CATS = [['نقل حرفي', 'نقل حرفي'], ['تلخيص', 'تلخيص'], ['تعليق الباحث', 'تعليق']];
+function dfCapHtml(dr, idp) {
+  return `<textarea class="input df-tx" id="${idp}Text" placeholder="${esc(dfL('اكتب النص أو الفكرة'))}" aria-label="${esc(dfL('نص الجذاذة'))}" translate="no">${esc(dr.text || '')}</textarea>
+  <input class="input df-ci" id="${idp}Cite" ${idp === 'df' ? 'list="dfSrcL"' : ''} placeholder="${esc(dfL('المصدر والجزء والصفحة (اختياري)'))}" aria-label="${esc(dfL('المصدر'))}" value="${esc(dr.cite || '')}" translate="no" />
+  <div class="df-cr"><div class="df-cats" role="group" aria-label="التصنيف">${DF_CATS.map(([v, l]) => `<button type="button" data-dfc="${v}" aria-pressed="${(dr.cat || '') === v}">${l}</button>`).join('')}</div><button class="btn primary" data-df="save">تقييد</button></div>`;
+}
+function viewDF(p) {
+  const c = calc(p), ch = dfCh(p), dr = dfDr(), run = !!state.timer.startedAt;
+  const chs = p.chapters.filter(x => x.level !== 'باب');
+  let pledgeSeen = false; try { pledgeSeen = !!localStorage.getItem('masar_df_pledge'); } catch (e) {}
+  const timerBtns = dfTbHtml(dfTbKey());
+  return `<section class="df" aria-label="وضع عدم التشتت">
+  ${dataAlarm()}${needsBackupNudge()}
+  <div class="df-top"><span class="df-k">${ic('moon', 'sm')} بلا مشتتات</span><button class="btn ghost sm" data-act="dfExit" title="الخروج (Esc)">الخروج</button></div>
+  <div class="df-ch"><label for="dfChSel">تكتب الآن</label>${chs.length ? `<select class="input" id="dfChSel" data-change="dfCh"><option value="">${esc(p.title)}</option>${chs.map(x => `<option value="${x.id}" ${ch && ch.id === x.id ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select>` : `<b>${esc(p.title)}</b>`}</div>
+  <div class="df-clock"><div class="df-time ${run ? 'run' : ''}" id="dfTime" dir="ltr">${dfClock()}</div><div class="df-tb" id="dfTb" data-k="${dfTbKey()}">${timerBtns}</div></div>
+  <div class="df-wird">${c.quotaW > 0 ? `ورد الكتابة اليوم: <b>${ar(c.tw)} من ${ar(c.quotaW)}</b>` : `كتبت اليوم <b>${cw(c.tw, W.page)}</b>`}<button class="linkbtn" data-act="logOpen">تسجيل الصفحات</button></div>
+  <div class="df-cap" id="dfCap"><div class="df-cap-h">جذاذة</div>${dfCapHtml(dr, 'df')}<datalist id="dfSrcL">${state.sources.slice(0, 300).map(s => `<option value="${esc(s.title)}"></option>`).join('')}</datalist><div class="df-msg" id="dfMsg" aria-live="polite"></div></div>
+  <div id="dfRecent">${dfRecentHtml(p)}</div>
+  ${dfPipOK() ? `<button class="btn soft df-pipb" data-act="dfPip">${ic('pip', 'sm')} ${DF.pip ? 'النافذة العائمة مفتوحة' : 'نافذة عائمة فوق Word'}</button><div class="xs muted df-hint">نافذة صغيرة تبقى فوق برامجك، فيها الساعة والجذاذة.</div>` : `<div class="xs muted df-hint">ضع هذه النافذة بجانب Word؛ الساعة والجذاذة هنا.</div>`}
+  <details class="df-pledge" ${pledgeSeen ? '' : 'open'}><summary>وعد عدم التشتت</summary><p>ما دمت في هذا الوضع فلا تنبيه ولا تهنئة ولا شارة تقطع عليك، وتنتظرك الرسائل حتى تخرج.</p><p>لا يبقى أمامك إلا مبحثك وساعتك ووردك وجذاذة تقيّدها، ولا تظهر رسالة إلا جوابًا لما فعلته، أو تنبيهًا يحفظ بياناتك.</p><p>وما تقيّده يُحفظ على جهازك في لحظته، ولا يضيع إن أُغلقت النافذة.</p><p>وتخرج متى شئت بزر واحد أو بمفتاح Esc.</p></details>
+</section>`;
+}
+function dfTbKey() { const T = state.timer; return DF.done ? 'done' : T.startedAt ? 'run' : T.elapsedMs ? 'pause' : 'idle'; }
+function dfTbHtml(k) {
+  if (k === 'done') return `<div class="df-done">${esc(DF.done)}</div><button class="btn soft" data-df="toggle">جلسة أخرى</button>`;
+  if (k === 'run') return `<button class="btn soft" data-df="toggle">إيقاف مؤقت</button><button class="btn ghost" data-df="end">إنهاء الجلسة</button>`;
+  if (k === 'pause') return `<button class="btn primary" data-df="toggle">استئناف</button><button class="btn ghost" data-df="end">إنهاء الجلسة</button>`;
+  return `<button class="btn primary" data-df="toggle">${ic('play', 'sm')} بدء الجلسة</button>`;
+}
+function dfRecentHtml(p) {
+  const L = DF.recent.map(id => p.juthadat.find(j => j.id === id)).filter(Boolean).slice(-3).reverse();
+  if (!L.length) return '';
+  return `<div class="df-rec"><div class="xs muted">قيّدت في هذه الجلسة: ${cw(DF.recent.filter(id => p.juthadat.some(j => j.id === id)).length, W.juth)}</div>${L.map(j => `<div class="df-ri"><span class="df-rn">${ar(jNum(p, j))}</span><span class="df-rt">${esc(plainInline(j.text).slice(0, 120))}</span></div>`).join('')}</div>`;
+}
+/* المصدر المكتوب نصًّا: يُربط بمصدر موجود أو يُضاف إلى المصادر (يستعمله الحفظ العادي والتقييد السريع) */
+function jSrcResolve(raw) {
+  const c = citeParse(raw) || {};
+  let title = c.title || raw, l2 = c.loc || '';
+  if (!c.author) { const m = title.match(/^(.*?)[،,\s]*((?:ج\s*[٠-٩\d]+\s*[،,/]?\s*)?ص\s*[٠-٩\d]+(?:\s*[-–]\s*[٠-٩\d]+)?|[٠-٩\d]+\s*\/\s*[٠-٩\d]+)\s*$/); if (m && m[1].trim()) { title = m[1].trim(); l2 = m[2]; } }
+  const ns = { title: title.trim(), author: c.author || '', editor: c.editor || '', publisher: c.publisher || '', place: c.place || '', edition: c.edition || '', year: c.year || '' };
+  const k = srcKey(ns); let ex = state.sources.find(x => srcKey(x) === k);
+  /* «المغني ص٣٤» بلا مؤلف: يُربط بالكتاب الموجود إن كان واحدًا بهذا العنوان، ولا يُكرَّر */
+  if (!ex && !ns.author) { const t = srcNorm(ns.title).replace(/^ال/, ''), same = state.sources.filter(x => srcNorm(x.title).replace(/^ال/, '') === t); if (t && same.length === 1) ex = same[0]; }
+  if (ex) return { sid: ex.id, loc: l2, added: '' };
+  const n2 = Object.assign({ id: uid('src') }, ns); state.sources.push(n2); return { sid: n2.id, loc: l2, added: ns.title };
+}
+function jQuick(p, o) {
+  const text = String(o.text || '').trim(); if (!p || !text) return null;
+  const r = o.cite ? jSrcResolve(String(o.cite).trim()) : { sid: '', loc: '', added: '' };
+  const j = { id: uid('j'), category: CATS.includes(o.cat) ? o.cat : (r.sid ? 'نقل حرفي' : 'تعليق الباحث'), text, source: '', sourceId: r.sid, location: r.loc, chapterIds: o.chId ? [o.chId] : [], createdAt: Date.now(), voice: [], note: '' };
+  p.juthadat.push(j); save();
+  return { j, added: r.added };
+}
+function dfRead(doc, idp) {
+  const t = doc.getElementById(idp + 'Text'), c = doc.getElementById(idp + 'Cite'), d = dfDr();
+  return { text: t ? t.value : d.text, cite: c ? c.value : d.cite, cat: d.cat || '' };
+}
+function dfSaveNote(doc, idp) {
+  const p = activeProject(), dr = dfRead(doc, idp);
+  if (!dr.text.trim()) { dfSay('اكتب نص الجذاذة'); doc.getElementById(idp + 'Text')?.focus(); return; }
+  const ch = dfCh(p), r = jQuick(p, { text: dr.text, cite: dr.cite, cat: dr.cat, chId: ch && ch.id });
+  if (!r) return;
+  dfReply(); DF.draft = { text: '', cite: '', cat: '' }; dfDraft(null); DF.recent.push(r.j.id);
+  [document, DF.pip && DF.pip.document].forEach(d => { if (!d) return; const t = d.getElementById(d === document ? 'dfText' : 'dpText'), ci = d.getElementById(d === document ? 'dfCite' : 'dpCite'); if (t) t.value = ''; if (ci) ci.value = ''; d.querySelectorAll('[data-dfc]').forEach(b => b.setAttribute('aria-pressed', 'false')); });
+  DF.msg = { id: r.j.id, srcAdded: r.added && r.j.sourceId };
+  dfSay(`قُيّدت الجذاذة ${ar(jNum(p, r.j))}` + (r.added ? `، وأُضيف «${r.added}» إلى مصادرك` : ''), true);
+  const rec = $('#dfRecent'); if (rec) rec.innerHTML = dfRecentHtml(p);
+  doc.getElementById(idp + 'Text')?.focus();
+  try { if (kzOn()) kzAfterSave(r.j); } catch (e) {}   /* لا تُفتح نافذة الموافقة في هذا الوضع */
+}
+function dfUndo() {
+  const p = activeProject(), m = DF.msg; if (!p || !m) return; dfReply();
+  p.juthadat = p.juthadat.filter(x => x.id !== m.id);
+  if (m.srcAdded && !state.projects.some(q => q.juthadat.some(j => j.sourceId === m.srcAdded))) state.sources = state.sources.filter(s => s.id !== m.srcAdded);
+  DF.recent = DF.recent.filter(id => id !== m.id); DF.msg = null; save();
+  dfSay('أُعيد كما كان'); const rec = $('#dfRecent'); if (rec) rec.innerHTML = dfRecentHtml(p);
+}
+function dfSay(msg, undo) {
+  msg = femAr(msg);
+  const html = `<span>${esc(msg)}</span>${undo ? `<button type="button" class="linkbtn" data-df="undo">تراجع</button>` : ''}`;
+  const a = $('#dfMsg'); if (a) a.innerHTML = html;
+  const b = DF.pip && DF.pip.document.getElementById('dpMsg'); if (b) b.innerHTML = html.replace(/>تراجع</, `>${dfL('تراجع')}<`).replace(esc(msg), esc(dfL(msg)));
+  clearTimeout(dfSay.t); dfSay.t = setTimeout(() => { if (a) a.innerHTML = ''; const b2 = DF.pip && DF.pip.document.getElementById('dpMsg'); if (b2) b2.innerHTML = ''; }, undo ? 9000 : 3500);
+}
+const dfL = s => I18N.on ? tr(s) : femAr(s);
+function dfSync() {
+  if (!dfOn()) return;
+  const t = dfClock(), T = state.timer, run = !!T.startedAt;
+  const el = $('#dfTime'); if (el) { el.textContent = t; el.classList.toggle('run', run); }
+  if (!DF.title) DF.title = / · مَسار$/.test(document.title) ? 'مَسار' : document.title;
+  if (DF.title) document.title = run || T.elapsedMs ? `${t} · مَسار` : DF.title;
+  const mt = $('#dfTb'), mk = dfTbKey(); if (mt && mt.dataset.k !== mk) { mt.dataset.k = mk; mt.innerHTML = dfTbHtml(mk); }
+  const pb = $('.df-pipb'); if (pb) pb.lastChild.textContent = ' ' + (DF.pip && !DF.pip.closed ? 'النافذة العائمة مفتوحة' : 'نافذة عائمة فوق Word');
+  const pw = DF.pip; if (!pw || pw.closed) return;
+  const d = pw.document, tm = d.getElementById('dpTime'); if (tm) { tm.textContent = t; tm.classList.toggle('run', run); }
+  const tb = d.getElementById('dpTb'); if (tb) { const k = DF.done ? 'done' : run ? 'run' : T.elapsedMs ? 'pause' : 'idle'; if (tb.dataset.k !== k) { tb.dataset.k = k; tb.innerHTML = dfPipBtns(k); } }
+}
+function dfPipBtns(k) {
+  if (k === 'done') return `<span class="dp-done">${esc(dfL(DF.done))}</span><button data-df="toggle">${dfL('جلسة أخرى')}</button>`;
+  if (k === 'run') return `<button data-df="toggle">${dfL('إيقاف مؤقت')}</button><button data-df="end" class="gh">${dfL('إنهاء الجلسة')}</button>`;
+  if (k === 'pause') return `<button data-df="toggle" class="pr">${dfL('استئناف')}</button><button data-df="end" class="gh">${dfL('إنهاء الجلسة')}</button>`;
+  return `<button data-df="toggle" class="pr">${dfL('بدء الجلسة')}</button>`;
+}
+function dfDone(minutes) {
+  if (!dfOn()) return;
+  DF.done = `أتممت الجلسة، وسُجّلت ${cw(minutes, W.minute)}`;
+  /* لا يخرج وحده والباحث يكتب جذاذة */
+  if (DF.auto) setTimeout(() => { const d = dfDr(), typing = document.activeElement && document.activeElement.closest && document.activeElement.closest('#dfCap'); if (DF.on && DF.auto && !state.timer.startedAt && !typing && !d.text.trim() && !d.cite.trim()) dfExit(); }, 2600);
+}
+/* تفاعل الوضع في الصفحة وفي النافذة العائمة: زر واحد يخدم السطحين */
+function dfClick(e, doc) {
+  const b = e.target.closest('[data-df],[data-dfc]'); if (!b) return;
+  if (b.dataset.dfc) { const on = b.getAttribute('aria-pressed') !== 'true', d = dfDr(); d.cat = on ? b.dataset.dfc : ''; [document, DF.pip && !DF.pip.closed && DF.pip.document].forEach(x => x && x.querySelectorAll('[data-dfc]').forEach(y => y.setAttribute('aria-pressed', String(y.dataset.dfc === d.cat)))); dfFlush(); return; }
+  const a = b.dataset.df; haptic(); dfReply();
+  if (a === 'toggle') { DF.done = ''; A.timerToggle(true); dfSync(); }
+  if (a === 'end') { A.timerReset(); DF.done = ''; dfSync(); }
+  if (a === 'save') dfSaveNote(doc, doc === document ? 'df' : 'dp');
+  if (a === 'undo') dfUndo();
+}
+document.addEventListener('click', e => { if (DF.on && e.target.closest('.df')) dfClick(e, document); });
+document.addEventListener('input', e => { if (DF.on && e.target.closest('#dfCap')) dfInput(document, e.target); });
+document.addEventListener('keydown', e => {
+  if (!DF.on || !$('.df')) return;
+  const inCap = e.target.closest && e.target.closest('#dfCap');
+  if (inCap && (e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); dfSaveNote(document, 'df'); return; }
+  if (e.key === 'Escape' && !sheetStack.length) { if (e.target.matches?.('input,textarea,select')) { e.target.blur(); return; } e.preventDefault(); dfExit(); }
+}, true);
+const DF_PIP_CSS = `*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:Plex,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.dp-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.dp-ch{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dpTime{font-size:34px;font-weight:600;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:var(--ink2);line-height:1}#dpTime.run{color:var(--forest)}
+#dpTb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--border-strong);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:32px}
+button.pr{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}button.gh{border-color:transparent;background:none;color:var(--muted)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--forest);outline-offset:1px}
+.dp-done{font-size:13px;color:var(--forest);font-weight:600}textarea,input{font:inherit;font-size:14px;width:100%;border:1px solid var(--border-strong);border-radius:10px;padding:8px 10px;background:var(--paper);color:var(--ink)}textarea{flex:1;min-height:60px;resize:none;line-height:1.7}
+.df-cr{display:flex;gap:6px;align-items:center;justify-content:space-between}.df-cats{display:flex;gap:4px}.df-cats button{padding:3px 9px;min-height:28px;font-size:12px;font-weight:500}.df-cats button[aria-pressed=true]{background:var(--forest-soft);border-color:var(--forest);color:var(--forest)}
+.df-cr .btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary);padding:5px 16px}#dpMsg{font-size:12.5px;color:var(--forest);min-height:18px;display:flex;gap:8px;align-items:center}#dpMsg .linkbtn{border:0;background:none;padding:0;min-height:0;text-decoration:underline;color:var(--forest)}`;
+async function dfPipOpen() {
+  if (!dfPipOK()) return;
+  if (DF.pip && !DF.pip.closed) { try { DF.pip.focus(); } catch (e) {} return; }
+  if (DF.pipBusy) return; DF.pipBusy = true;
+  let pw; try { pw = await documentPictureInPicture.requestWindow({ width: 340, height: 330 }); } catch (e) { DF.pipBusy = false; toast('تعذّر فتح النافذة العائمة'); return; }
+  DF.pipBusy = false;
+  DF.pip = pw; const d = pw.document, cs = getComputedStyle(document.body);
+  d.documentElement.lang = document.documentElement.lang || 'ar'; d.documentElement.dir = document.documentElement.dir || 'rtl';
+  const vars = ['--bg', '--paper', '--soft', '--ink', '--ink2', '--muted', '--border', '--border-strong', '--forest', '--forest-soft', '--primary', '--on-primary'].map(v => `${v}:${cs.getPropertyValue(v)}`).join(';');
+  const st = d.createElement('style'); st.textContent = `:root{${vars}}` + DF_PIP_CSS; d.head.append(st);
+  d.title = 'مَسار';
+  const p = activeProject(), ch = dfCh(p);
+  d.body.innerHTML = `<div class="dp-h"><div id="dpTime" dir="ltr"></div><div class="dp-ch">${esc(ch ? ch.title : p.title)}</div></div><div id="dpTb"></div><div id="dpCap" style="display:flex;flex-direction:column;gap:6px;flex:1">${dfCapHtml(dfDr(), 'dp')}</div><div id="dpMsg" aria-live="polite"></div>`;
+  d.querySelectorAll('.df-cats button, .df-cr .btn').forEach(x => { x.textContent = dfL(x.textContent); });
+  d.addEventListener('click', e => dfClick(e, d));
+  d.addEventListener('input', e => { if (e.target.closest('#dpCap')) dfInput(d, e.target); });
+  d.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && e.target.closest('#dpCap')) { e.preventDefault(); dfSaveNote(d, 'dp'); } });
+  /* الخط من الصفحة نفسها، يُحمَّل في ذاكرة النافذة فيعمل دون إنترنت */
+  try { const css = $('#mainCss')?.textContent || ''; for (const m of css.matchAll(/@font-face\{font-family:'Plex';font-weight:(\d+);[^}]*?src:url\(([^)]+)\)[^}]*?unicode-range:([^;}]+)/g)) fetch(m[2]).then(r => r.arrayBuffer()).then(buf => { const f = new pw.FontFace('Plex', buf, { weight: m[1], unicodeRange: m[3] }); d.fonts.add(f); return f.load(); }).catch(() => {}); } catch (e) {}
+  /* النافذة الظاهرة هي التي تعدّ؛ فالمتصفح يبطئ عدّاد الصفحة المختفية خلف Word */
+  DF.pipT = pw.setInterval(() => { if (state.timer.startedAt && timerRemaining() <= 0) finishTimer(); else dfSync(); }, 1000);
+  pw.addEventListener('pagehide', () => { dfFlush(); if (DF.pip === pw) { DF.pip = null; DF.pipT = null; } if (dfOn()) dfSync(); });
+  dfSync(); render();
+}
+
 document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#focusOv') && !fxLock) try { navigator.wakeLock?.request('screen').then(l => fxLock = l).catch(() => {}); } catch (e) {} });
 /* ===================== خلفيات مَسار للجوال والآيباد والحاسب ===================== */
 const WP_SIZES = { phone: [1290, 2796, 'الجوال'], ipad: [2048, 2732, 'الآيباد'], desk: [2880, 1800, 'الحاسب'] };
@@ -3986,7 +4276,7 @@ function renderChrome() {
   const tabs = role ? TABS[role] : [];
   if (role && !tabs.some(t => t[0] === state.ui.tab) && !(role === 'supervisor' && state.ui.tab === 'dept') && !(role === 'researcher' && state.ui.tab === 'xtool')) state.ui.tab = tabs[0][0];
   const navHtml = tabs.map(([k, label, icon]) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''}>${ic(icon)}<span>${label}</span></button>`).join('');
-  $('#navDesk').innerHTML = tabs.map(([k, label, icon], i) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''} title="${label}">${ic(icon)}<span>${label}</span></button>`).join('');
+  $('#navDesk').innerHTML = tabs.map(([k, label, icon], i) => `<button data-act="tab" data-tab="${k}" ${state.ui.tab === k ? 'aria-current="page"' : ''} title="${I18N.on ? tr(label) : label} (Alt+${i + 1})">${ic(icon)}<span>${label}</span></button>`).join('');
   $('#navMob').innerHTML = navHtml;
   $('#navDesk').classList.toggle('hidden', !role);
   $('#navMob').classList.toggle('hidden', !role);
@@ -3994,7 +4284,7 @@ function renderChrome() {
   $('#brandSub').textContent = brandLine(role);
   let gSeen = false; try { gSeen = !!localStorage.getItem('masar_guide_seen'); } catch (e) {}
   /* الرأس للأساسيات وحدها: الحقيبة، والرسائل حين يرتبط الحساب، والإعدادات. والدليل يظهر للجديد حتى يفتحه مرة، ثم يسكن الحقيبة والإعدادات */
-  $('#topActions').innerHTML = (gSeen && role ? '' : `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><span>دليل الاستخدام</span></a>`) + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث${tkNewN() ? '، فيها جديد' : ''}" title="أدوات الباحث">${ic('toolbox')}</button>${msgBtnHtml()}<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button>` : '');
+  $('#topActions').innerHTML = (gSeen && role ? '' : `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" title="دليل الاستخدام" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><i class="dk-i">${ic('book', 'sm')}</i><span>دليل الاستخدام</span></a>`) + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث${tkNewN() ? '، فيها جديد' : ''}" title="أدوات الباحث">${ic('toolbox')}<span class="dk-l">أدوات الباحث</span></button>${msgBtnHtml()}${role === 'researcher' ? `<button class="btn icon ghost dk-only" data-act="dfEnter" aria-label="بلا مشتتات" title="بلا مشتتات (Alt+Z)">${ic('moon')}<span class="dk-l">بلا مشتتات</span></button>` : ''}<button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}<span class="dk-l">الإعدادات</span></button>` : '');
 }
 let tiltBound = false;
 /* نسبة العدّاد: الرقم والعلامة نصّان مستقلان؛ Safari يضع tspan ذا الإزاحة في النص العربي في غير موضعه */
@@ -4010,6 +4300,8 @@ function gpFix() {
   });
 }
 function render() {
+  let dfFoc = null;
+  if (window.DF && DF.on && $('#dfCap')) { const fa = document.activeElement; if (fa && /^df(Text|Cite)$/.test(fa.id)) dfFoc = [fa.id, fa.selectionStart, fa.selectionEnd]; }
   if (!tiltBound) { tiltBound = true; tiltBind(); }
   applyTheme();
   if (!Array.isArray(state.exams)) state.exams = [];
@@ -4018,10 +4310,13 @@ function render() {
   const app = $('#app');
   let html = '';
   if (!state.onboarded) html = viewWelcome();
+  else if (state.role === 'researcher' && dfOn()) html = viewDF(activeProject());
   else if (state.role === 'researcher') html = ({ today: viewToday, plan: viewPlan, juth: viewJuth, ai: viewAI, sup: viewSupNotes, xtool: viewXTool })[state.ui.tab]();
   else html = state.ui.studentId ? viewStudent() : ({ students: state.ui.sAll ? viewStudents : viewSupHome, ideas: viewIdeas, meetings: viewMeetings, dept: viewDept, exams: viewExams })[state.ui.tab]();
   html = html.replace(/<div class="page-title">([^<]+)<\/div>/, (m, t) => PAGE_SUB[t] ? `<div class="ph-t"><h1 class="page-title">${t}</h1><div class="page-sub">${PAGE_SUB[t]}</div></div>` : m);
-  app.innerHTML = demoBanner() + html;
+  document.body.classList.toggle('df-on', dfOn());
+  app.innerHTML = (dfOn() ? '' : demoBanner()) + html;
+  if (dfFoc) { const el = document.getElementById(dfFoc[0]); if (el) { el.focus(); try { el.setSelectionRange(dfFoc[1], dfFoc[2]); } catch (e) {} } }
   gpFix();
   if (typeof DASH !== 'undefined' && DASH && DASH.ov) dashRefresh();
   if (typeof FAB !== 'undefined' && FAB) { micInit(); micSync(); }
@@ -4306,7 +4601,7 @@ function viewJuth() {
   return `${projectChips()}
   <div class="page-head"><div class="page-title">حقيبة الجذاذات</div><div class="row">${MKOK() ? `<button class="btn soft" data-act="mkOpen">${ic('mihak', 'sm')} مِحَكّ${(() => { const n = mkStats(p).open.length; return n ? ` <span class="mk-badge">${ar(n)}</span>` : ''; })()}</button>` : ''}<button class="btn soft" data-act="srcList">${ic('book', 'sm')} المصادر${state.sources.length ? ' (' + ar(state.sources.length) + ')' : ''}</button><button class="btn soft" data-act="exportJ" ${p.juthadat.length ? '' : 'disabled'}>${ic('word', 'sm')} Word</button><button class="btn primary" data-act="newJ">${ic('plus')} جذاذة جديدة</button></div></div>
   ${juthIntro()}
-  <div class="card flat" style="margin-bottom:14px">
+  <div class="card flat jfil" style="margin-bottom:14px">
     <div class="row" style="flex-wrap:nowrap"><span class="muted">${ic('search')}</span><input class="input" type="search" placeholder="ابحث في نص الجذاذات ومصادرها" value="${esc(u.jq)}" data-input="jq" aria-label="بحث" /></div>
     <div class="chips" style="margin-top:10px">${['الكل', ...CATS].map(c => `<button class="chip" data-act="jcat" data-v="${c}" aria-pressed="${u.jcat === c}">${c}</button>`).join('')}</div>
     <div class="grid g2" style="margin-top:6px;gap:8px">${p.chapters.length ? `<select class="input" data-change="jch" aria-label="المبحث">${chOpts}</select>` : ''}${state.sources.length ? `<select class="input" data-change="jsrc" aria-label="المصدر">${srcOpts}</select>` : ''}</div>
@@ -4316,7 +4611,8 @@ function viewJuth() {
 }
 
 function juthIntro() {
-  if (state.ui.jIntro === false) return `<button class="linkbtn jintro-open" data-act="jIntro" data-v="1">ما الجذاذة؟ ولماذا تفيدك؟</button>`;
+  const p = activeProject();
+  if (state.ui.jIntro === false || (state.ui.jIntro !== true && isDesk() && p && p.juthadat.length)) return `<button class="linkbtn jintro-open" data-act="jIntro" data-v="1">ما الجذاذة؟ ولماذا تفيدك؟</button>`;
   return `<div class="jintro">
     <div class="ji-h"><h2>ما الجذاذة؟</h2><button class="btn ghost sm" data-act="jIntro" data-v="0">فهمت، أخفِ هذا</button></div>
     <p>ورقة صغيرة تكتب فيها <b>معلومة واحدة من مصدر واحد</b>: نصًّا تنقله كما هو، أو خلاصة بكلماتك، أو رأيًا لك فيما قرأت.</p>
@@ -5254,7 +5550,7 @@ async function kzLinkAll(quiet) {
 let KZQ = Promise.resolve(), KZLIM = false;
 function kzAfterSave(j) {
   if (!j || j.category !== 'نقل حرفي' || !kzSrcKey(j)) return;
-  if (!kzOn()) { if (HQ.url && !state.mk.kz.ok && !state.mk.kz.asked && plainInline(j.text).trim().length >= 8) setTimeout(() => A.kzAsk({ id: j.id }), 450); return; }
+  if (!kzOn()) { if (!dfOn() && HQ.url && !state.mk.kz.ok && !state.mk.kz.asked && plainInline(j.text).trim().length >= 8) setTimeout(() => A.kzAsk({ id: j.id }), 450); return; }
   if (!state.mk.kz.auto) { if (!kzBookOf(j) && !state.mk.kz.pend[kzSrcKey(j)]) KZQ = KZQ.then(() => kzAutoLink(kzSrcKey(j))).then(() => render()).catch(() => {}); return; }
   KZQ = KZQ.then(async () => {
     const k = kzSrcKey(j);
@@ -6575,12 +6871,34 @@ function viewMeetings() {
   }, { passive: true });
 })();
 /* ===================== سطح المكتب: كشف الجهاز واختصارات لوحة المفاتيح ===================== */
+function isDesk() { return document.documentElement.classList.contains('is-desk'); }
 function setDesk() {
   const m = window.matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)').matches && !(navigator.maxTouchPoints > 0);
   document.documentElement.classList.toggle('is-desk', m);
   document.documentElement.classList.toggle('desk-rail', m && innerWidth < 1280);
 }
-setDesk(); addEventListener('resize', () => { clearTimeout(setDesk.t); setDesk.t = setTimeout(setDesk, 120); });
+setDesk(); addEventListener('resize', () => { clearTimeout(setDesk.t); setDesk.t = setTimeout(() => { const was = isDesk(); setDesk(); if (was !== isDesk() && state.onboarded) render(); }, 120); });
+/* اختصارات لوحة المفاتيح على اللابتوب: تُطابق بموضع المفتاح فتعمل مع لوحة المفاتيح العربية، ولا تعمل أثناء الكتابة إلا Ctrl/⌘ */
+const KEYS_HELP = [['Alt + ١…٥', 'التنقل بين الأقسام'], ['Alt + N', 'جذاذة جديدة'], ['Alt + P', 'بدء الجلسة أو إيقافها'], ['Alt + Z', 'بلا مشتتات'], ['Ctrl + K', 'أدوات الباحث'], ['/', 'البحث في الجذاذات'], ['Ctrl + Enter', 'الحفظ في النافذة المفتوحة'], ['Esc', 'إغلاق النافذة']];
+document.addEventListener('keydown', e => {
+  if (!state.onboarded || e.defaultPrevented || e.isComposing) return;
+  const t = e.target, typing = t && (t.matches?.('input,textarea,select') || t.isContentEditable), mod = e.ctrlKey || e.metaKey;
+  const sheet = sheetStack[sheetStack.length - 1];
+  if (mod && e.key === 'Enter' && sheet && isDesk()) { const b = sheet.querySelector('.sheet-foot .btn.primary:not([disabled])'); if (b) { e.preventDefault(); b.click(); } return; }
+  if (!isDesk()) return;
+  if (mod && !e.altKey && !e.shiftKey && e.code === 'KeyK') { e.preventDefault(); if (!sheet && state.role === 'researcher') A.tkOpen({}); return; }
+  if (typing || mod) return;
+  if (e.altKey) {
+    const m = /^Digit([1-5])$/.exec(e.code);
+    if (m && !sheet && !$('#focusOv')) { const tabs = TABS[state.role] || [], k = tabs[+m[1] - 1]; if (k) { e.preventDefault(); A.tab({ tab: k[0] }); } return; }
+    if (state.role !== 'researcher' || sheet) return;
+    if (e.code === 'KeyN' && activeProject()) { e.preventDefault(); if ($('#focusOv')) closeFocus(); A.newJ(); }
+    else if (e.code === 'KeyP' && activeProject()) { e.preventDefault(); A.timerToggle($('#focusOv') || dfOn() ? true : undefined); }
+    else if (e.code === 'KeyZ') { e.preventDefault(); dfToggle(); }
+    return;
+  }
+  if (e.code === 'Slash' && !e.shiftKey && !e.altKey && !sheet && state.role === 'researcher' && state.ui.tab === 'juth') { const i = $('[data-input="jq"]'); if (i) { e.preventDefault(); i.focus(); } }
+});
 /* ===================== المؤقت ===================== */
 let timerTick = null;
 function timerRemaining() {
@@ -6591,6 +6909,7 @@ function timerRemaining() {
 function updateTimerUI() {
   updateOrb();
   updateFocus();
+  dfSync();
   const txt = $('#timerText'), btn = $('#timerBtn');
   if (!txt) return;
   const ms = timerRemaining(), s = Math.ceil(ms / 1000);
@@ -6605,11 +6924,13 @@ function timerLoop() {
   }, 1000);
 }
 function finishTimer() {
-  if (CHEERQ) { const m = CHEERQ; CHEERQ = null; setTimeout(() => celebrate(m), 1800); }
+  if (!state.timer.startedAt) return;   /* قد تستدعيه الصفحة والنافذة العائمة معًا */
+  if (CHEERQ && !dfOn()) { const m = CHEERQ; CHEERQ = null; setTimeout(() => celebrate(m), 1800); }
   clearInterval(timerTick);
   const T = state.timer, p = state.projects.find(x => x.id === T.projectId) || activeProject();
   if (p) { p.sessions.push({ id: uid('ss'), date: today(), minutes: clamp(num(T.duration) || 25, 1, 180), manual: false }); phCredit(); }
   state.timer = Object.assign(T, { startedAt: null, elapsedMs: 0 });
+  dfDone(T.duration);
   save(); render();
   try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
   toast(`أحسنت. سُجّلت ${cw(T.duration, W.minute)} من العمل المركّز.`);
@@ -6618,7 +6939,7 @@ function finishTimer() {
 }
 /* دعوة التذكير مرة واحدة، بعد أول جلسة مكتملة، على جهاز يدعم الإشعارات */
 function remInvite() {
-  if (LAB) return;
+  if (LAB || dfOn()) return;
   const r = remGet(); if (r.on || state.role !== 'researcher' || !pushOK() || (isIOSdev() && !isStandalone()) || Notification.permission === 'denied') return;
   try { if (localStorage.getItem('masar_rem_asked')) return; localStorage.setItem('masar_rem_asked', '1'); } catch (e) { return; }
   setTimeout(() => { if (!document.querySelector('.overlay')) A.remOpen({ invite: 1 }); }, 2600);
@@ -7891,6 +8212,9 @@ async function copyText(t, msg = 'نُسخ') {
   catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(msg); } catch (er) { toast('تعذّر النسخ'); } ta.remove(); }
 }
 const A = {
+  dfExit() { dfExit(); },
+  dfEnter() { dfEnter('manual'); },
+  dfPip() { dfPipOpen(); },
   tab(d) {
     if (state.ui.tab === d.tab && !state.ui.studentId) { window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); return; }
     haptic(); pingOnce('tab_' + d.tab); vt(() => { state.ui.tab = d.tab; state.ui.studentId = null; state.ui.examId = null; save(); render(); window.scrollTo(0, 0); });
@@ -8230,12 +8554,12 @@ const A = {
     const ov = openSheet('جلسة التركيز', `<p class="small muted" style="margin-bottom:12px">جلسة عمل مركّز تبعد فيها المشتتات. تبدأها من زر الجلسة تحت ${coreName()}، ويدور حولها خيط ذهبي حتى تنتهي.</p>
       <div class="lbl">المدة</div><div class="seg" id="tmDur">${[25, 45, 60, 90].map(m => `<button type="button" data-m="${m}" aria-pressed="${T.duration === m}" ${active ? 'disabled' : ''}>${ar(m)} د</button>`).join('')}</div>
       ${active ? '<p class="xs muted" style="margin-top:8px">لتغيير المدة أنهِ الجلسة الحالية أولًا.</p>' : ''}
-      <div class="lbl" style="margin-top:14px">ساعة التركيز</div><div class="seg" id="tmFull">${[['on', 'بملء الشاشة'], ['off', 'في الصفحة فقط']].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${(focusFull() ? 'on' : 'off') === k}">${l}</button>`).join('')}</div>
+      <div class="lbl" style="margin-top:14px">ساعة التركيز</div><div class="seg" id="tmFull">${[['on', 'بملء الشاشة'], ['off', 'في الصفحة فقط'], ...(isDesk() ? [['df', 'بلا مشتتات']] : [])].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${(isDesk() && state.ui.dfAuto ? 'df' : focusFull() ? 'on' : 'off') === k}">${l}</button>`).join('')}</div>
       <p class="xs muted" style="margin-top:6px">بملء الشاشة: تظهر ساعة زجاجية للعد التنازلي، ويغبش ما خلفها، وتبقى الشاشة مضيئة حتى تنتهي الجلسة.</p>`,
       `${active ? '<button class="btn soft" data-rst>أنهِ الجلسة</button>' : ''}<button class="btn primary" data-act="closeSheet">تم</button>`);
     $$('#tmDur button', ov).forEach(b => b.onclick = () => { if (active) return; T.duration = +b.dataset.m; save(); $$('#tmDur button', ov).forEach(x => x.setAttribute('aria-pressed', String(x === b))); updateTimerUI(); haptic(); });
     $('[data-rst]', ov)?.addEventListener('click', () => { closeSheet(); A.timerReset(); });
-    $$('#tmFull button', ov).forEach(b => b.onclick = () => { state.ui.focusFull = b.dataset.f === 'on'; save(); $$('#tmFull button', ov).forEach(x => x.setAttribute('aria-pressed', String(x === b))); haptic(); });
+    $$('#tmFull button', ov).forEach(b => b.onclick = () => { state.ui.focusFull = b.dataset.f === 'on'; if (isDesk()) state.ui.dfAuto = b.dataset.f === 'df'; save(); $$('#tmFull button', ov).forEach(x => x.setAttribute('aria-pressed', String(x === b))); haptic(); });
   },
   taskDue(d) {
     if (d.v === 'pick') {
@@ -8846,15 +9170,7 @@ const A = {
     if (sid === '__new') { const t = val('jnTitle'); if (!t) { toast('اكتب عنوان الكتاب'); return; } const ns = { id: uid('src'), title: t, author: val('jnAuthor'), editor: val('jnEditor'), publisher: val('jnPub'), place: '', edition: val('jnEd'), year: val('jnYear') }; state.sources.push(ns); sid = ns.id; }
     let loc = val('jLoc'), addedSrc = '';
     /* المصدر المكتوب نصًّا يدخل قائمة مصادرك (أو يُربط بمصدر موجود) حتى لا يغيب عن قائمة المراجع */
-    if (!sid && val('jSrcTxt')) {
-      const raw = val('jSrcTxt'), c = citeParse(raw) || {};
-      let title = c.title || raw, l2 = c.loc || '';
-      if (!c.author) { const m = title.match(/^(.*?)[،,\s]*((?:ج\s*[٠-٩\d]+\s*[،,/]?\s*)?ص\s*[٠-٩\d]+(?:\s*[-–]\s*[٠-٩\d]+)?|[٠-٩\d]+\s*\/\s*[٠-٩\d]+)\s*$/); if (m && m[1].trim()) { title = m[1].trim(); l2 = m[2]; } }
-      const ns = { title: title.trim(), author: c.author || '', editor: c.editor || '', publisher: c.publisher || '', place: c.place || '', edition: c.edition || '', year: c.year || '' };
-      const k = srcKey(ns), ex = state.sources.find(x => srcKey(x) === k);
-      if (ex) sid = ex.id; else { const n2 = Object.assign({ id: uid('src') }, ns); state.sources.push(n2); sid = n2.id; addedSrc = ns.title; }
-      if (!loc && l2) loc = l2;
-    }
+    if (!sid && val('jSrcTxt')) { const r = jSrcResolve(val('jSrcTxt')); sid = r.sid; addedSrc = r.added; if (!loc && r.loc) loc = r.loc; }
     const o = { category: segVal('jCat') || 'نقل حرفي', text, sourceId: sid, source: '', location: loc, chapterIds: $$('.jch-o[aria-pressed="true"]').map(b => b.dataset.cid) };
     let jj; if (d.id) { jj = p.juthadat.find(x => x.id === d.id); Object.assign(jj, o); } else { jj = Object.assign({ id: uid('j'), createdAt: Date.now() }, o); p.juthadat.push(jj); }
     save(); closeSheet(); render();
@@ -8915,6 +9231,7 @@ const A = {
     if (T.startedAt) { T.elapsedMs += Date.now() - T.startedAt; T.startedAt = null; }
     else { T.startedAt = Date.now(); T.projectId = p?.id || null; }
     save(); updateTimerUI(); timerLoop();
+    if (T.startedAt && fromFocus !== true && isDesk() && state.ui.dfAuto && !dfOn() && state.role === 'researcher') { dfEnter('auto'); return; }
     if (T.startedAt && focusFull() && fromFocus !== true) openFocus();
   },
   timerReset() { Object.assign(state.timer, { startedAt: null, elapsedMs: 0 }); clearInterval(timerTick); closeFocus(); save(); render(); },
@@ -9569,6 +9886,7 @@ const C = {
   reportFile(d, el) { readJsonFile(el, j => { const r = legacyReport(j); if (!r) { toast('هذا الملف ليس تقرير طالب'); return; } closeAllSheets(); importReportFlow(r); }); },
   toggleMs(d, el) { const m = activeProject().milestones.find(x => x.id === d.id); m.done = el.checked; save(); render(); if (m.done) toast('أُنجزت المرحلة'); },
   jch(d, el) { state.ui.jch = el.value; save(); render(); },
+  dfCh(d, el) { state.ui.dfCh = el.value; save(); const p = activeProject(), ch = dfCh(p), t = DF.pip && DF.pip.document.querySelector('.dp-ch'); if (t) t.textContent = ch ? ch.title : p.title; },
   jsrc(d, el) { state.ui.jsrc = el.value; save(); render(); },
   mfilter(d, el) { state.ui.mfilter = el.value; save(); render(); },
   quickStage(d, el) { const s = state.students.find(x => x.id === d.id); s.stage = el.value; save(); render(); toast('حُدّثت المرحلة'); },
@@ -9764,7 +10082,7 @@ async function msgPull() {
 }
 function msgUnread() { const L = msgLog(); return Object.values(L).reduce((a, arr) => a + arr.filter(m => m.dir === 'in' && !m.rd).length, 0) + msgReqs().length; }
 function msgBadge() { const b = $('.msg-btn'); if (!b) return; const n = msgUnread(); let s = b.querySelector('.msg-n'); if (n) { if (!s) { s = document.createElement('span'); s.className = 'msg-n'; b.appendChild(s); } s.textContent = ar(n > 99 ? 99 : n); b.setAttribute('aria-label', `الرسائل، ${ar(n)} غير مقروءة`); } else { s && s.remove(); b.setAttribute('aria-label', 'الرسائل'); } }
-function msgBtnHtml() { if (!msgOn()) return ''; const n = msgUnread(); return `<button class="btn icon ghost msg-btn" data-act="msgOpen" aria-label="الرسائل${n ? '، ' + ar(n) + ' غير مقروءة' : ''}" title="الرسائل">${ic('mail')}${n ? `<span class="msg-n">${ar(n > 99 ? 99 : n)}</span>` : ''}</button>`; }
+function msgBtnHtml() { if (!msgOn()) return ''; const n = msgUnread(); return `<button class="btn icon ghost msg-btn" data-act="msgOpen" aria-label="الرسائل${n ? '، ' + ar(n) + ' غير مقروءة' : ''}" title="الرسائل">${ic('mail')}<span class="dk-l">الرسائل</span>${n ? `<span class="msg-n">${ar(n > 99 ? 99 : n)}</span>` : ''}</button>`; }
 let MSGT = null;
 function msgStart() {
   if (MSGT || PREVIEW) return;
@@ -11363,6 +11681,7 @@ document.addEventListener('click', e => {
   const fn = A[el.dataset.act];
   if (!fn) return;
   if (el.tagName === 'A') e.preventDefault();
+  if (window.DF && DF.on) dfReply();
   fn(el.dataset, el, e);
 });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')) { e.preventDefault(); e.target.click(); } if (e.key === 'Enter' && !e.isComposing && e.target.dataset && e.target.dataset.enter && A[e.target.dataset.enter]) { e.preventDefault(); A[e.target.dataset.enter]({}); } if (e.key === 'Enter' && e.target.id === 'taskIn' && !e.isComposing) { e.preventDefault(); A.addTask(); } });
@@ -12874,7 +13193,7 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   if (state.role === 'supervisor' && /^6\.(9|10)$/.test(state.seenVer)) { state.seenVer = V; saveQuiet(); return; }
   if (!state.onboarded) { state.seenVer = V; saveQuiet(); return; }
   setTimeout(() => {
-    if (sheetStack.length) return;
+    if (sheetStack.length || dfOn()) return;
     state.seenVer = V; saveQuiet();
     const r = state.role === 'researcher' && activeProject();
     const li = (state.role === 'supervisor' ? [
@@ -12922,6 +13241,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const reloadNow = () => { if (reloading) return; reloading = true; saveQuiet(); location.reload(); };
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadCtrl) { hadCtrl = true; return; }
+    if (window.DF && dfOn()) { DF.reloadQ = reloadNow; return; }   /* لا تُغلق النافذة العائمة وسط الجلسة؛ يُحدَّث عند الخروج */
     if (document.hidden || !state.onboarded) return reloadNow();
     toast('وصلت نسخة جديدة من مَسار', { label: 'حدّث الآن', fn: reloadNow });
     document.addEventListener('visibilitychange', () => { if (document.hidden) reloadNow(); }, { once: true });
