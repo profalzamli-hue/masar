@@ -25,6 +25,10 @@ def summary():
     g = s['guard']
     day = MODE['today'].replace('-', '')
     g['days'] = {day: list(g['days'].values())[0]}
+    s['a']['tool'] = {'guard': [5, 1, 0], 'kz-alam': [2, 0, 0], 'mihak': [9, 0, 0]}
+    s['a']['toolP'] = {'guard': 4, 'mihak': 12}
+    import time
+    g['seen'] = [{'id': MODE.get('me', 'xxxx'), 'n': 'iPhone · Safari', 'f': int(time.time() * 1000) - 86400000 * 3, 'l': int(time.time() * 1000) - 60000, 'c': 4}, {'id': 'zzzz', 'n': 'Windows · Chrome', 'f': int(time.time() * 1000) - 86400000 * 9, 'l': int(time.time() * 1000) - 86400000 * 2, 'c': 2}]
     return s
 
 
@@ -58,8 +62,20 @@ async def main():
         await pg.click('[data-act="obRole"][data-role="researcher"]'); await pg.wait_for_timeout(200)
         await pg.fill('#qsTitle', 'بحث'); await pg.click('[data-act="obStart"]'); await pg.wait_for_timeout(800)
         await pg.evaluate(f"closeAllSheets(); localStorage.setItem(HQK, '{KEY}'); A.hqOpen && A.hqOpen();"); await pg.wait_for_timeout(1200)
-        if not await pg.locator('.hq-gd').count():
-            await pg.evaluate("hqLoad()"); await pg.wait_for_timeout(800)
+        MODE['me'] = (await pg.evaluate("hqDv()"))[:4]
+        await pg.evaluate("hqLoad()"); await pg.wait_for_timeout(800)
+        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        ok('dashboard opens on «الآن» with tabs and a guard banner', 'الأمان' in tb and 'الحارس:' in tb and 'المحلل' in tb, tb[:200])
+        last0 = [c for c in CALLS if c.get('key') and not c.get('action')][-1]
+        ok('organizer device id and name sent', len(last0.get('dv', '')) == 12 and last0.get('dn'), last0)
+        await pg.screenshot(path=out('g0-now.png'))
+        await pg.locator('.hq-tabs [data-act=hqTab][data-v=use]').click(); await pg.wait_for_timeout(300)
+        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        ok('usage tab ranks tools by name with change', 'أكثر الأدوات استعمالًا' in tb and tb.index('لوحة مِحَكّ') < tb.index('حارس العزو') and '▼' in tb and 'جديدة' in tb, tb[:300])
+        await pg.screenshot(path=out('g2-tools.png'))
+        await pg.locator('.hq-tabs [data-act=hqTab][data-v=sec]').click(); await pg.wait_for_timeout(300)
+        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        ok('security tab lists organizer devices, marks this one', 'من يرى اللوحة' in tb and 'هذا الجهاز' in tb and 'Windows' in tb and 'Chrome' in tb, tb[-400:])
         t = (await pg.locator('.hq-gd').first.inner_text()).replace('\n', ' ')
         ok('guard card at the top of the dashboard', 'حارس مَسار' in t, t[:120])
         ok('headline counts decisions needed', 'يحتاج قرارك' in t or 'تحتاج قرارك' in t or 'يحتاجان قرارك' in t, t[:160])

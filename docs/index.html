@@ -1224,6 +1224,7 @@ body.dark .hq-rec{background:rgba(0,0,0,.22)}
 body.dark .hq-gd{background:linear-gradient(135deg,#15241C,#1C3126);border-color:#2F5240;color:#E5EFE8}body.dark .hq-gd.alarm{background:linear-gradient(135deg,#2E1A12,#3B2217);border-color:#7A3E24}
 .hq-rec.info{border-inline-start-color:var(--muted)}
 .gd-bars{display:flex;align-items:flex-end;gap:3px;height:42px;margin:12px 0 4px}.gd-bars i{flex:1;height:max(3px,var(--h));background:currentColor;opacity:.45;border-radius:3px 3px 0 0}.gd-bars i:last-child{opacity:.85}
+.tl-list{display:flex;flex-direction:column;gap:6px}.tl-r{display:grid;grid-template-columns:minmax(90px,1.3fr) 2fr auto auto;gap:8px;align-items:center;font-size:13.5px}.tl-r>.xs:last-child{grid-column:1/-1;margin-top:-4px}.tl-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-b{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.tl-b i{display:block;height:100%;background:var(--forest);border-radius:4px}
 .hq-more{margin-top:8px}.hq-more summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--gold-ink);padding:6px 2px;list-style-position:inside}
 .hq-anf{margin-top:10px;line-height:1.7;opacity:.85}
 .hq-roles .hq-spark{height:90px}.hq-roles polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}
@@ -1962,7 +1963,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.22.0';
+const APP_VERSION = '6.23.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -8705,7 +8706,7 @@ const A = {
   },
   hqLoad() { HQS = null; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); hqLoad(); },
   hqFilter(d) { HQF = d.v; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); },
-  hqGoInbox() { HQF = 'new'; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); $('#hqInbox')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  hqGoInbox() { HQF = 'new'; HQT = 'inbox'; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); $('#hqInbox')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   async hqStatus(d) {
     const f = HQS && (HQS.feedback || []).find(x => x.id === d.id); if (!f) return;
     const prev = f.status; f.status = d.s; const b = $('#hqBody'); if (b) b.innerHTML = hqBody();
@@ -8735,6 +8736,7 @@ const A = {
     if (!(await confirmBox('تغيير مفتاح المنظِّم', 'يتوقف المفتاح الحالي فورًا على كل الأجهزة، ومنها أي جهاز حصل عليه بغير إذنك. يبقى هذا الجهاز مفتوحًا بالمفتاح الجديد، ثم تمنح الصلاحية لمن تريد من جديد.', 'غيّر المفتاح', true))) return;
     try { const r = await hqAdmin('rotate'); if (!r.key || !/^[A-Za-z0-9]{24,64}$/.test(r.key)) throw new Error('old'); try { localStorage.setItem(HQK, r.key); } catch (e) {} toast('تغيّر المفتاح. امنح الصلاحية من جديد لمن تريد'); hqLoad(); } catch (e) { toast('يحتاج تحديث الخادم إلى ٦٫٢١'); }
   },
+  hqTab(d) { HQT = HQ_TABS.some(([k]) => k === d.v) ? d.v : 'now'; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); },
   hqShare() {
     const link = location.origin + location.pathname + '#hq=' + hqKey();
     openSheet('امنح صلاحية اللوحة', `<div class="stack" style="gap:10px"><p class="small" style="margin:0">أرسل هذا الرابط لمن تريد أن يرى لوحة المنظِّم. يفتحه مرة واحدة على جهازه، فتظهر له اللوحة في الإعدادات. ولسحب الصلاحية من الجميع، غيّر المفتاح في الخادم (الدالة rotateKey).</p><div class="hq-link" dir="ltr">${esc(link)}</div></div>`,
@@ -11054,6 +11056,7 @@ Object.assign(A, {
     const t = TK.find(x => x.id === d.id); if (!t) return;
     const why = tkNeed(t); if (why) return toast(why);
     const U = tkUses(); U[t.id] = Date.now(); try { localStorage.setItem(TKU, JSON.stringify(U)); } catch (e) {}
+    hqEvt('tool', t.id);   /* عدّ مجهول: اسم الأداة مرة في اليوم على الأكثر (معلن في صفحة الخصوصية) */
     closeAllSheets();
     try { t.go(); } catch (e) { toast('تعذّر فتح الأداة الآن'); }
   },
@@ -12339,6 +12342,33 @@ async function hqAdmin(action, extra) {
   if (!r || !r.ok || (r.totals && !r.backup && action !== 'status')) throw new Error('old');
   return r;
 }
+/* جهاز المنظِّم: رقم عشوائي على هذا الجهاز وحده واسم نوعه، ليرى المنظِّم أي أجهزته فتحت اللوحة */
+function hqDv() { let v = ''; try { v = localStorage.getItem('masar_hq_dv') || ''; if (!/^[A-Za-z0-9]{12}$/.test(v)) { v = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join(''); localStorage.setItem('masar_hq_dv', v); } } catch (e) {} return v; }
+function hqDn() { const u = navigator.userAgent; const os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'جهاز'; const br = /Edg\//.test(u) ? 'Edge' : /CriOS|Chrome\//.test(u) ? 'Chrome' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Safari/.test(u) ? 'Safari' : ''; return (os + (br ? ' · ' + br : '')).slice(0, 40); }
+/* من يرى اللوحة */
+function hqAccess(s) {
+  const g = s.guard; if (!g || !g.seen) return '';
+  const me = hqDv().slice(0, 4), ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `قبل ${cw(Math.max(1, m), { one: 'دقيقة', two: 'دقيقتين', few: 'دقائق', many: 'دقيقة', sing: 'دقيقة' })}` : m < 1440 ? `قبل ${cw(Math.round(m / 60), { one: 'ساعة', two: 'ساعتين', few: 'ساعات', many: 'ساعة', sing: 'ساعة' })}` : fmtShort(isoOf(new Date(t))); };
+  return `<div class="card" style="margin-top:12px"><div class="sec-title">من يرى اللوحة</div>
+    <p class="small" style="margin:4px 0 8px">يراها كل جهاز فيه مفتاح المنظِّم: جهازك، ومن أرسلت إليه رابط «امنح الصلاحية». وهذه الأجهزة التي فتحتها فعلًا:</p>
+    <div class="list">${g.seen.length ? g.seen.map(x => `<div class="item"><div class="item-main"><div class="item-t">${esc(x.n || 'جهاز')}${x.id === me ? ' <span class="badge b-good">هذا الجهاز</span>' : ''}</div><div class="xs muted">آخر فتح ${ago(x.l)} · ${cw(num(x.c), { one: 'مرة', two: 'مرتان', few: 'مرات', many: 'مرة', sing: 'مرة' })} منذ ${fmtShort(isoOf(new Date(x.f)))}</div></div></div>`).join('') : '<div class="empty" style="padding:10px">لم يُسجَّل جهاز بعد.</div>'}</div>
+    <p class="xs muted" style="margin:8px 0 0">لا يُعرف حامل المفتاح إلا حين يفتح اللوحة. فإن رأيت جهازًا لا تعرفه، أو أردت سحب الصلاحية ممن أعطيتهم، فغيّر المفتاح فيبقى هذا الجهاز وحده.</p>
+    <button class="btn soft sm" style="margin-top:8px" data-act="hqRotate">غيّر مفتاح المنظِّم</button></div>`;
+}
+/* أكثر الأدوات استعمالًا: أيام-أجهزة في ٣٠ يومًا، ومقارنتها بالثلاثين قبلها، والأدوات التي لم تُفتح */
+function hqTools(s) {
+  const T = (s.a && s.a.tool) || {}, P = (s.a && s.a.toolP) || {}, ids = Object.keys(T);
+  if (!s.a || !('tool' in s.a)) return `<div class="card" style="margin-top:12px"><div class="sec-title">أكثر الأدوات استعمالًا</div><p class="small muted">يظهر بعد تحديث الخادم إلى ٦٫٢٣، ويبدأ العدّ من التحديث.</p></div>`;
+  const tot = k => (T[k] || []).reduce((a, b) => a + num(b), 0), L = ids.sort((a, b) => tot(b) - tot(a)), mx = Math.max(1, ...L.map(tot));
+  const nm = id => (TK.find(t => t.id === id) || {}).name || id, all = L.reduce((a, k) => a + tot(k), 0);
+  const never = all >= 30 ? TK.filter(t => !T[t.id]).map(t => t.name) : [];
+  const ch = k => { const a = tot(k), b = num(P[k]); if (!b) return a ? '<span class="xs" style="color:var(--good)">جديدة</span>' : ''; const d = Math.round((a - b) / b * 100); return `<span class="xs" style="color:${d >= 0 ? 'var(--good)' : 'var(--warn)'}">${d >= 0 ? '▲' : '▼'} ${ar(Math.abs(d))}٪</span>`; };
+  return `<div class="card" style="margin-top:12px"><div class="sec-title">أكثر الأدوات استعمالًا</div><p class="xs muted" style="margin:2px 0 8px">كم يومَ-جهازٍ فُتحت كل أداة من الحقيبة في ٣٠ يومًا (مرة في اليوم لكل جهاز)، والسهم مقارنة بالثلاثين قبلها.</p>
+    ${L.length ? `<div class="tl-list">${L.slice(0, 15).map(k => { const r = T[k] || [0, 0, 0]; return `<div class="tl-r"><span class="tl-n">${esc(nm(k))}</span><span class="tl-b"><i style="width:${Math.round(tot(k) / mx * 100)}%"></i></span><b>${ar(tot(k))}</b>${ch(k)}<span class="xs muted">${num(r[0]) ? 'باحث ' + ar(r[0]) : ''}${num(r[1]) ? (num(r[0]) ? '، ' : '') + 'مشرف ' + ar(r[1]) : ''}</span></div>`; }).join('')}</div>` : '<p class="small muted">لم تُفتح أداة بعد منذ بدء العدّ.</p>'}
+    ${never.length ? `<details class="hq-more"><summary>أدوات لم يفتحها أحد في ٣٠ يومًا (${ar(never.length)})</summary><p class="small">${esc(never.join('، '))}</p><p class="xs muted">قد تحتاج إلى موضع أوضح في التطبيق أو في الدليل، أو لا حاجة إليها.</p></details>` : ''}</div>`;
+}
+const HQ_TABS = [['now', 'الآن'], ['use', 'الاستعمال'], ['aud', 'الجمهور'], ['inbox', 'الرسائل'], ['sec', 'الأمان']];
+var HQT = 'now';
 function hqBox() {
   if (!hqKey()) return '';
   const s = HQS, t = (s && s.totals) || {};
@@ -12364,8 +12394,10 @@ function hqBody() {
   const tz = Object.entries(s.tz || {}).reduce((m, [k, n]) => { const c = TZC[k] || 'أخرى'; m[c] = (m[c] || 0) + n; return m; }, {});
   const tzTop = Object.entries(tz).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const list = fb.filter(f => HQF === 'all' ? f.status !== 'archived' : f.status === HQF);
-  return `${hqGuard(s)}${hqAnalystCard(s)}
-  <div class="hq-grid" style="margin-top:12px">
+  const G = hqGuard(s), gw = s.guard ? hqGuardFind(s).filter(f => f.tone === 'warn').length : 0, nNew = cnt('new');
+  const tabs = `<div class="seg hq-tabs" role="tablist" style="margin-bottom:12px;flex-wrap:wrap">${HQ_TABS.map(([k, l]) => `<button type="button" role="tab" data-act="hqTab" data-v="${k}" aria-pressed="${HQT === k}">${l}${k === 'sec' && gw ? ` <span class="badge b-warn">${ar(gw)}</span>` : k === 'inbox' && nNew ? ` <span class="badge b-good">${ar(nNew)}</span>` : ''}</button>`).join('')}</div>`;
+  const alarm = gw && HQT !== 'sec' ? `<div class="nudge warn" style="margin-bottom:12px"><div class="small"><b>الحارس:</b> ${cw(gw, { one: 'أمر يحتاج قرارك', two: 'أمران يحتاجان قرارك', few: 'أمور تحتاج قرارك', many: 'أمرًا يحتاج قرارك', sing: 'أمر' })}.</div><button class="btn soft sm" data-act="hqTab" data-v="sec">افتح «الأمان»</button></div>` : '';
+  const grid = `<div class="hq-grid" style="margin-top:12px">
     ${hqTile(t.install || 0, 'التثبيتات', 'أجهزة فتحته أول مرة')}
     ${hqTile(s.todayOpen || 0, 'نشطون اليوم', 'جهاز فتحه اليوم')}
     ${hqTile(s.weekOpen || 0, 'نشاط الأسبوع', 'فتحات يومية في ٧ أيام')}
@@ -12386,16 +12418,19 @@ function hqBody() {
     ${hqTile(t.ai_log || 0, 'سجّلوا استعانة بالذكاء الاصطناعي', `وصاغ ${ar(t.ai_disc || 0)} بيان إفصاح`)}
     ${hqTile(t.prl_copy || 0, 'نسخوا قالبًا من مكتبة الأوامر')}
     ${hqTile(Object.keys(tz).length, 'البلدان', tzTop.map(([c, n]) => `${c} ${ar(n)}`).join('، ') || '—')}
-  </div>
-  ${s.a ? hqRoles(s) : `<div class="card" style="margin-top:12px"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>`}
-  ${s.a ? hqGeo(s) + hqVer(s) : ''}
-  ${hqLearn(s)}
-  <div class="hq-inbox" id="hqInbox"><div class="hq-ih"><b>الرسائل</b><div class="seg" id="hqF">${[['new', 'جديدة'], ['doing', 'قيد العمل'], ['done', 'تمّت'], ['all', 'الكل']].map(([k, l]) => `<button type="button" data-act="hqFilter" data-v="${k}" aria-pressed="${HQF === k}">${l} <small>${ar(k === 'all' ? fb.filter(f => f.status !== 'archived').length : cnt(k))}</small></button>`).join('')}</div></div>
+  </div>`;
+  const inbox = `<div class="hq-inbox" id="hqInbox"><div class="hq-ih"><b>الرسائل</b><div class="seg" id="hqF">${[['new', 'جديدة'], ['doing', 'قيد العمل'], ['done', 'تمّت'], ['all', 'الكل']].map(([k, l]) => `<button type="button" data-act="hqFilter" data-v="${k}" aria-pressed="${HQF === k}">${l} <small>${ar(k === 'all' ? fb.filter(f => f.status !== 'archived').length : cnt(k))}</small></button>`).join('')}</div></div>
   ${list.length ? list.map(f => `<article class="hq-msg ${f.type}"><div class="hq-mh"><span class="hq-tag">${FB_L[f.type] || f.type}</span><span class="small">${fmtShort(isoOf(new Date(f.at)))}${f.v ? ' · إصدار ' + verAr(f.v) : ''}${f.dev ? ' · ' + esc(f.dev) : ''}${f.tz ? ' · ' + (TZC[f.tz] || esc(f.tz)) : ''}</span></div>
     <p>${esc(f.text)}</p>
     ${f.contact ? `<div class="small">للرد: ${/@/.test(f.contact) ? `<a href="mailto:${esc(f.contact)}">${esc(f.contact)}</a>` : /^[+\d\s-]{8,}$/.test(f.contact) ? `<a href="https://wa.me/${esc(f.contact.replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(f.contact)}</a>` : esc(f.contact)}</div>` : ''}
     <div class="row hq-act">${['new', 'doing', 'done', 'archived'].filter(k => k !== f.status).map(k => `<button class="btn ghost sm" data-act="hqStatus" data-id="${esc(f.id)}" data-s="${k}">${k === 'archived' ? 'أرشف' : 'اجعلها: ' + ST_L[k]}</button>`).join('')}</div></article>`).join('') : `<div class="empty">لا رسائل هنا.</div>`}
-  </div>
+  </div>`;
+  const sec = HQT === 'now' ? `${hqAnalystCard(s)}<div class="hq-grid" style="margin-top:12px">${hqTile(t.install || 0, 'التثبيتات', 'أجهزة فتحته أول مرة')}${hqTile(s.todayOpen || 0, 'نشطون اليوم', 'جهاز فتحه اليوم')}${hqTile(s.weekOpen || 0, 'نشاط الأسبوع', 'فتحات يومية في ٧ أيام')}${hqTile(nNew, 'رسائل جديدة')}</div>${s.a ? hqRoles(s) : `<div class="card" style="margin-top:12px"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>`}`
+    : HQT === 'use' ? `${hqTools(s)}${hqLearn(s)}<details class="hq-more" style="margin-top:12px"><summary>كل العدّادات</summary>${grid}</details>`
+    : HQT === 'aud' ? `${s.a ? hqRoles(s) + hqGeo(s) + hqVer(s) : `<div class="card"><b class="small">الأجهزة النشطة يوميًا، آخر ٣٠ يومًا</b>${hqSpark(s.byDay)}</div>`}`
+    : HQT === 'inbox' ? inbox
+    : `${G}${hqAccess(s)}`;
+  return `${tabs}${alarm}${sec}
   <div class="row" style="margin-top:12px"><a class="btn soft" href="${esc(s.sheet || '#')}" target="_blank" rel="noopener">افتح الجدول في Drive</a><button class="btn ghost" data-act="hqLoad">حدّث</button><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div>`;
 }
 const TAB_L = { today: 'اليوم', plan: 'الخطة', juth: 'الجذاذات', ai: 'المساعد', sup: 'المشرف', students: 'الطلاب', ideas: 'الأفكار', meetings: 'المحاضر' };
@@ -12559,7 +12594,7 @@ function hqVer(s) {
 async function hqLoad(quiet) {
   if (!HQ.url || !hqKey()) return;
   try {
-    const r = await fetch(HQ.url + '?key=' + encodeURIComponent(hqKey()) + '&_=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch(HQ.url + '?key=' + encodeURIComponent(hqKey()) + '&dv=' + hqDv() + '&dn=' + encodeURIComponent(hqDn()) + '&_=' + Date.now(), { cache: 'no-store' });
     const j = await r.json();
     HQS = j && j.totals ? j : { error: true };
   } catch (e) { HQS = { error: true }; }
