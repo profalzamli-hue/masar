@@ -1887,6 +1887,11 @@ html[dir=ltr] .msg-b.out{align-self:flex-end}html[dir=ltr] .msg-b.in{align-self:
 
 body.dark .ai{--aiF:#E8E2D4;--aiG:#D8C38E}
 .gd{margin:0 0 14px}.gd-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.gd-h b{font-size:15px;color:var(--forest)}.gd-h span{font-size:12.5px;color:var(--muted)}.gd-h .linkbtn{margin-inline-start:auto;font-size:13px}
+.gd-nav{display:none;gap:4px;margin-inline-start:6px}
+.gd-nav button{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper);color:var(--forest);cursor:pointer;padding:0}
+.gd-nav button svg{width:15px;height:15px;transform:rotate(-90deg)}.gd-nav button[data-gd="-1"] svg{transform:rotate(90deg)}
+.gd-nav button:disabled{opacity:.35;cursor:default}
+@media (hover:hover) and (pointer:fine){.gd-nav{display:inline-flex}.gd-row{scrollbar-width:thin}.gd-row::-webkit-scrollbar{display:block;height:6px}.gd-row::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:3px}}
 .gd-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}.gd-row::-webkit-scrollbar{display:none}
 .gd-c{flex:0 0 min(78%,250px);scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:linear-gradient(170deg,#FCF8EE,#F4EAD3);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);transition:opacity .25s,transform .25s}
 body.dark .gd-c{background:rgba(216,195,142,.08)}
@@ -2035,7 +2040,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.25.0';
+const APP_VERSION = '6.25.1';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -10947,9 +10952,23 @@ function gdList() {
 function gdStrip() {
   const L = gdList(), r = state.role === 'supervisor' ? 's' : 'r', all = GD.filter(g => g.r.includes(r)).length;
   if (!L.length) return `<div class="gd-done">${aiSvg('star')}<span><b>جرّبت ما في دليلك</b><small>والشرح كله في الدليل متى احتجته.</small></span><a class="linkbtn" href="guide.html">الدليل</a></div>`;
-  return `<div class="gd"><div class="gd-h"><b>دليلك</b><span>${ar(all - L.length)} من ${ar(all)}</span><a class="linkbtn" href="guide.html">الدليل كاملًا</a></div>
+  return `<div class="gd"><div class="gd-h"><b>دليلك</b><span>${ar(all - L.length)} من ${ar(all)}</span><a class="linkbtn" href="guide.html">الدليل كاملًا</a>${L.length > 1 ? `<span class="gd-nav"><button type="button" data-gd="-1" aria-label="السابق" disabled>${ic('chev', 'sm')}</button><button type="button" data-gd="1" aria-label="التالي">${ic('chev', 'sm')}</button></span>` : ''}</div>
     <div class="gd-row" role="list">${L.slice(0, 6).map((g, i) => `<div class="gd-c" role="listitem">${aiSvg(g.ic, -(i % 4) * .6)}<b>${esc(g.t)}</b><span>${esc(g.s)}</span><div class="gd-a"><button class="btn primary sm" data-act="gdGo" data-id="${g.id}">جرّبها</button><button class="btn ghost sm" data-act="gdOk" data-id="${g.id}">فهمت</button></div></div>`).join('')}</div></div>`;
 }
+/* بطاقات «دليلك» بالفأرة: سهمان يحرّكان الشريط بطاقةً بطاقة (اللمس يسحبها كما كان) */
+function gdNavSync(row) {
+  const box = row && row.closest('.gd'); if (!box) return;
+  const max = row.scrollWidth - row.clientWidth, x = Math.abs(row.scrollLeft);
+  const [p, n] = box.querySelectorAll('[data-gd]'); if (p) p.disabled = x <= 2; if (n) n.disabled = x >= max - 2;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-gd]'); if (!b) return;
+  const row = b.closest('.gd')?.querySelector('.gd-row'); if (!row) return;
+  const c = row.querySelector('.gd-c'), step = (c ? c.offsetWidth + 10 : 240) * +b.dataset.gd, rtl = getComputedStyle(row).direction === 'rtl';
+  row.scrollBy({ left: rtl ? -step : step, behavior: reduceMotion() ? 'auto' : 'smooth' });
+  setTimeout(() => gdNavSync(row), 450);
+});
+document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('gd-row')) gdNavSync(e.target); }, true);
 function gdMark(id) { const D = gdDone(); D[id] = 1; try { localStorage.setItem(GDK, JSON.stringify(D)); } catch (e) {} }
 Object.assign(A, {
   gdGo(d) { const g = GD.find(x => x.id === d.id); if (!g) return; gdMark(g.id); if (g.go) { closeAllSheets(); g.go(); } else A.tkRun({ id: g.tool }); },
