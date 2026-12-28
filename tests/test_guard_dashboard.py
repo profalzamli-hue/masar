@@ -1,0 +1,96 @@
+"""حارس مَسار في لوحة المنظِّم: يُقرأ ملخص حقيقي أخرجه كود الخادم نفسه (tests/fixtures/hq_summary.json)،
+فتظهر المحاولات المريبة مرتبة ومعها أزرارها، وتُرسل أوامر الإيقاف والنسخ وتغيير المفتاح، ومع الخادم القديم تظهر رسالة التحديث."""
+import json
+import pathlib
+from urllib.parse import urlparse, parse_qs
+
+from playwright.async_api import async_playwright
+
+from common import URL, Checks, new_context, out, run
+
+C = Checks('guard_dashboard')
+ok = C.ok
+SUM = json.loads((pathlib.Path(__file__).parent / 'fixtures' / 'hq_summary.json').read_text(encoding='utf-8'))
+KEY = 'abcdefghijklmnopqrstuvwx'
+NEWKEY = 'n' * 40
+CALLS = []
+MODE = {'old': False, 'today': ''}
+
+
+def summary():
+    s = json.loads(json.dumps(SUM))
+    if MODE['old']:
+        s.pop('guard', None)
+        return s
+    g = s['guard']
+    day = MODE['today'].replace('-', '')
+    g['days'] = {day: list(g['days'].values())[0]}
+    return s
+
+
+async def hq(route):
+    q = {k: v[0] for k, v in parse_qs(urlparse(route.request.url).query).items()}
+    CALLS.append(q)
+    a = q.get('action')
+    if q.get('key') not in (KEY, NEWKEY):
+        body = {'ok': True}
+    elif a == 'lock':
+        body = {'ok': True, 'lock': 0 if q.get('h') == '0' else 4102444800000}
+    elif a == 'backup':
+        body = {'ok': True, 'backup': {'at': 1, 'day': '2026-12-28', 'rows': {'events': 10}, 'url': 'https://docs.google.com/spreadsheets/d/b'}}
+    elif a == 'rotate':
+        body = summary() if MODE['old'] else {'ok': True, 'key': NEWKEY}
+    else:
+        body = summary()
+    await route.fulfill(status=200, content_type='application/json', headers={'Access-Control-Allow-Origin': '*'}, body=json.dumps(body, ensure_ascii=False))
+
+
+async def main():
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch()
+        ctx = await new_context(b, device_scale_factor=2, locale='ar')
+        await ctx.route(lambda u: u.startswith('https://script.google.com/'), hq)
+        pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.goto(URL, wait_until='domcontentloaded'); await pg.wait_for_timeout(600)
+        MODE['today'] = await pg.evaluate("today()")
+        await pg.click('[data-act="obRole"][data-role="researcher"]'); await pg.wait_for_timeout(200)
+        await pg.fill('#qsTitle', 'بحث'); await pg.click('[data-act="obStart"]'); await pg.wait_for_timeout(800)
+        await pg.evaluate(f"closeAllSheets(); localStorage.setItem(HQK, '{KEY}'); A.hqOpen && A.hqOpen();"); await pg.wait_for_timeout(1200)
+        if not await pg.locator('.hq-gd').count():
+            await pg.evaluate("hqLoad()"); await pg.wait_for_timeout(800)
+        t = (await pg.locator('.hq-gd').first.inner_text()).replace('\n', ' ')
+        ok('guard card at the top of the dashboard', 'حارس مَسار' in t, t[:120])
+        ok('headline counts decisions needed', 'يحتاج قرارك' in t or 'تحتاج قرارك' in t or 'يحتاجان قرارك' in t, t[:160])
+        ok('wrong-key attempts flagged with rotate button', 'بمفتاح خاطئ في آخر ساعة' in t and await pg.locator('.hq-gd [data-act=hqRotate]').count() >= 1, t[:300])
+        ok('flood flagged, figures said to be safe', 'فوق الحد' in t and 'أرقام اللوحة سليمة' in t, t[:400])
+        ok('duplicate/rapid messages reported', 'مكررة أو متتابعة' in t, t)
+        ok('privacy line present', 'لا يرى الخادم عناوين الأجهزة' in (await pg.locator('.hq-gd').first.inner_html()))
+        await pg.locator('.hq-gd').first.scroll_into_view_if_needed()
+        await pg.screenshot(path=out('g1-guard.png'))
+        # lock
+        await pg.locator('.hq-gd [data-act=hqGuardLock][data-h="6"]').first.click(); await pg.wait_for_timeout(300)
+        await pg.locator('.sheet [data-ok]').click(); await pg.wait_for_timeout(600)
+        ok('lock sends action with hours', any(c.get('action') == 'lock' and c.get('h') == '6' for c in CALLS))
+        # backup
+        await pg.locator('.hq-gd [data-act=hqBackup]').last.click(); await pg.wait_for_timeout(600)
+        ok('backup action sent', any(c.get('action') == 'backup' for c in CALLS))
+        # rotate
+        await pg.locator('.hq-gd [data-act=hqRotate]').last.click(); await pg.wait_for_timeout(300)
+        await pg.locator('.sheet [data-ok]').click(); await pg.wait_for_timeout(800)
+        k = await pg.evaluate("localStorage.getItem(HQK)")
+        ok('rotate stores the new key on this device', k == NEWKEY, k)
+        last = [c for c in CALLS if c.get('key') and not c.get('action')][-1]
+        ok('dashboard reloads with the new key', last.get('key') == NEWKEY, last)
+        # old server
+        MODE['old'] = True
+        await pg.evaluate("hqLoad()"); await pg.wait_for_timeout(800)
+        t = (await pg.locator('.hq-gd').first.inner_text()).replace('\n', ' ')
+        ok('old server: card explains the update', 'بعد تحديث الخادم' in t, t[:120])
+        await pg.evaluate("setTimeout(() => A.hqRotate(), 0)"); await pg.wait_for_timeout(400)
+        await pg.locator('.sheet [data-ok]').click(); await pg.wait_for_timeout(600)
+        ok('old server: rotate does not touch the key', (await pg.evaluate("localStorage.getItem(HQK)")) == NEWKEY)
+        ok('no page errors', not errs, errs[:3])
+        await ctx.close(); await b.close()
+    return C.finish()
+
+run(main)
