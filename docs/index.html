@@ -1112,6 +1112,7 @@ body.dark .me-av{color:#123A2E}
 .me-r{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pv-bar{position:sticky;top:0;z-index:60;background:var(--gold);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 12px;line-height:1.6}.pv-bar a{color:#fff;text-decoration:underline;margin-inline-start:6px}
 .demo-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--gold-soft);color:var(--gold-ink);border-radius:var(--r-md);padding:10px 14px;font-size:13.5px;font-weight:600;margin-bottom:14px}
+.nudge.warn{border-color:#D59A7A;background:linear-gradient(135deg,#FBEDE5,#F6E2D6)}body.dark .nudge.warn{background:#3B2217;border-color:#7A3E24}
 .nudge{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--border);background:var(--soft);border-radius:var(--r-md);padding:12px 14px}
 
 /* Print */
@@ -1961,7 +1962,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.21.0';
+const APP_VERSION = '6.22.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -4159,7 +4160,7 @@ function viewToday() {
   const wkMin = minutesSince(p, addDays(t, -6));
   const reviewMsg = wkW >= c.quotaW * wkPlanned && wkW > 0 ? 'أسبوع على الخطة. استمر.' : wkW > 0 ? `كتبت هذا الأسبوع ${cw(wkW, W.page)}. وإن تغيّرت ظروفك فأعد التخطيط، فالخطة تخدمك ولا تُثقلك.` : 'لا إنجاز مسجّل هذا الأسبوع بعد.';
   return `${projectChips()}
-  ${dayHero(p, c)}
+  ${dataAlarm()}${dayHero(p, c)}
   ${syncPillHtml()}
   ${easeCard(p) || bpWeekCard(p)}
   ${wdChip(p)}
@@ -6842,7 +6843,8 @@ function printStudent(s) {
 async function doBackup() {
   const data = JSON.stringify(Object.assign({}, state, { exportedAt: new Date().toISOString(), app: 'masar', appVersion: APP_VERSION }), null, 1);
   const ok = await deliverFile(new Blob([data], { type: 'application/json' }), `masar-backup-${today()}.json`);
-  if (ok) { state.settings.lastBackupAt = Date.now(); save(); render(); toast('حُفظت النسخة الاحتياطية'); }
+  let sane = false; try { const o = JSON.parse(data); sane = counts(migrate(o)).j === counts(state).j; } catch (e) {}
+  if (ok) { state.settings.lastBackupAt = Date.now(); save(); render(); toast(sane ? 'حُفظت النسخة الاحتياطية، وفُحصت فقُرئت كاملة' : 'حُفظت النسخة الاحتياطية'); }
 }
 function counts(s) { return { p: s.projects.length, j: sum(s.projects, p => p.juthadat.length), st: s.students.length, l: s.supervisionLogs.length, src: s.sources.length }; }
 function readJsonFile(input, cb) {
@@ -7082,18 +7084,58 @@ async function snapList() {
   }
   return ix;
 }
-function snapCount(data) { try { const c = counts(migrate(JSON.parse(data))); return { p: c.p, j: c.j, st: c.st }; } catch (e) { return null; } }
+function snapCount(data) { try { const s = migrate(JSON.parse(data)), c = counts(s); return { p: c.p, j: c.j, st: c.st, src: c.src, ch: sum(s.projects, p => p.chapters.length), lg: sum(s.projects, p => p.log.length) }; } catch (e) { return null; } }
+/* بصمة سلامة لكل نسخة: تكشف أن النسخة نفسها تغيّرت أو تلفت بعد حفظها */
+async function snapHash(data) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data)); return [...new Uint8Array(b)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { return ''; } }
+/* فحص الاستعادة: تُقرأ النسخة وتُفحص بصمتها وتُحوَّل كما لو استُعيدت، دون أن تمسّ بياناتك */
+const VFY_K = 'masar_vfy';
+const vfyGet = () => { try { return JSON.parse(localStorage.getItem(VFY_K) || 'null'); } catch (e) { return null; } };
+async function snapVerify(x) {
+  let data = null; try { data = await IDB.get('snapd:' + x.id); } catch (e) {}
+  if (!data) return { ok: false, why: 'missing' };
+  if (x.h && (await snapHash(data)) !== x.h) return { ok: false, why: 'hash' };
+  const n = snapCount(data); if (!n) return { ok: false, why: 'parse' };
+  return { ok: true, n };
+}
+async function restoreTest(force) {
+  const v = vfyGet(); if (!force && v && Date.now() - v.at < 30 * 864e5) return v;
+  const L = (STOR.snaps || []).slice(0, 6); if (!L.length) return v;
+  let res = null, bad = 0;
+  for (const x of L) { const r = await snapVerify(x); if (r.ok) { res = { at: Date.now(), ok: true, day: x.day, why: x.why, n: r.n, bad }; break; } bad++; }
+  if (!res) res = { at: Date.now(), ok: false, bad };
+  try { localStorage.setItem(VFY_K, JSON.stringify(res)); } catch (e) {}
+  return res;
+}
+/* تغيّر غير متوقع: نقص كبير مفاجئ في الجذاذات أو المصادر أو الفصول أو السجل عمّا كان في نسخ الأيام الثلاثة الماضية */
+const ANOM_K = { j: 'الجذاذات', src: 'المصادر', ch: 'الفصول والمباحث', lg: 'أيام السجل', st: 'الطلاب' };
+function dataAnomaly() {
+  if (PREVIEW || !hasUserData()) return null;
+  const k0 = counts(state), c = { j: k0.j, src: k0.src, st: k0.st, ch: sum(state.projects, p => p.chapters.length), lg: sum(state.projects, p => p.log.length) };
+  const t = today(), prev = (STOR.snaps || []).filter(x => x.why === 'day' && x.day < t && x.day >= addDays(t, -3) && x.n);
+  for (const x of prev) for (const k of Object.keys(ANOM_K)) {
+    const a = num(x.n[k]), b = num(c[k]);
+    if (a >= 5 && a - b >= 5 && (a - b) / a >= .2) return { k, a, b, snap: x, sig: k + ':' + a + '>' + b + '@' + x.day };
+  }
+  return null;
+}
+function dataAlarm() {
+  const A = dataAnomaly(); if (!A) return '';
+  try { if (localStorage.getItem('masar_anom') === A.sig) return ''; } catch (e) {}
+  const i = (STOR.snaps || []).indexOf(A.snap);
+  return `<div class="nudge warn" style="margin-bottom:14px"><div class="small"><b>نقصت ${ANOM_K[A.k]} فجأة:</b> كانت ${ar(A.a)} في نسخة ${fmtShort(A.snap.day)}، وهي الآن ${ar(A.b)}. إن لم يكن الحذف منك، فنسخة ذلك اليوم محفوظة.</div><div class="row"><button class="btn primary" data-act="restoreSnap" data-i="${i}">استعادة نسخة ${fmtShort(A.snap.day)}</button><button class="btn ghost" data-act="anomOk" data-v="${esc(A.sig)}">الحذف مني</button></div></div>`;
+}
 async function snapTake(why = 'day') {
   if (PREVIEW || !hasUserData()) return null;
   const data = JSON.stringify(state), d = today();   /* تُلتقط الحالة فورًا، قبل أي انتظار */
   try {
+    const h = await snapHash(data);
     let ix = await snapList();
     if (why === 'sync' && ix.some(x => x.why === 'sync' && Date.now() - x.at < 6 * 3600e3)) return null;
     if (why === 'day' && ix.some(x => x.why === 'day' && x.day === d)) {   /* نسخة اليوم تُحدَّث ولا تتكرر */
-      const x = ix.find(x => x.why === 'day' && x.day === d); await IDB.set('snapd:' + x.id, data); x.at = Date.now(); x.n = snapCount(data);
+      const x = ix.find(x => x.why === 'day' && x.day === d); await IDB.set('snapd:' + x.id, data); x.at = Date.now(); x.n = snapCount(data); x.h = h;
     } else {
       const id = 'sd' + Date.now() + Math.random().toString(36).slice(2, 6);
-      await IDB.set('snapd:' + id, data); ix.unshift({ id, day: d, at: Date.now(), why, n: snapCount(data) });
+      await IDB.set('snapd:' + id, data); ix.unshift({ id, day: d, at: Date.now(), why, n: snapCount(data), h });
     }
     ix.sort((a, b) => b.at - a.at);
     const days = ix.filter(x => x.why === 'day'), ev = ix.filter(x => x.why !== 'day');
@@ -7137,6 +7179,7 @@ function trustRows() {
     fs ? row(STOR.folder ? STOR.folderOk : null, 'archive', 'نسخ تلقائي إلى مجلد تملكه', STOR.folder ? (STOR.folderOk ? `يُنسخ تلقائيًا إلى مجلد «${esc(STOR.folder.name)}»${st.folderBackupAt ? '، آخرها ' + fmtShort(isoOf(new Date(st.folderBackupAt))) : ''}. اختر مجلدًا في OneDrive أو Google Drive أو iCloud ليُحفظ خارج جهازك أيضًا.` : `اختير مجلد «${esc(STOR.folder.name)}»، ويحتاج إذنك من جديد.`) : 'اختر مجلدًا مرة واحدة، فيحفظ مَسار فيه نسخة تلقائيًا كلما عملت.', STOR.folder && STOR.folderOk ? `<button class="btn ghost sm" data-act="unsetFolder">إلغاء</button>` : `<button class="btn soft sm" data-act="${STOR.folder ? 'regrantFolder' : 'chooseFolder'}">${STOR.folder ? 'اسمح' : 'اختر مجلدًا'}</button>`)
        : row(last && Date.now() - last < 8 * 864e5, 'archive', 'نسخة أسبوعية بضغطة', `${last ? 'آخر نسخة ' + fmtShort(isoOf(new Date(last))) + '.' : 'لم تحفظ نسخة بعد.'} يذكّرك مَسار كل أسبوع، فتحفظها بضغطة في «الملفات» أو iCloud أو Google Drive.`, ''),
     driveReady() ? row(st.drive?.sync ? true : null, 'cloud', 'أجهزتي وGoogle Drive', st.drive?.sync ? `${cw(Object.keys(st.drive.devs || {}).length, { one: 'جهاز واحد', two: 'جهازان', few: 'أجهزة', many: 'جهازًا', sing: 'جهاز' })} متزامنة، آخرها ${fmtShort(isoOf(new Date(st.drive.at)))}. في مجلد «مَسار» في حسابك، ولا يرى مَسار غير ملفاته.` : 'اربط جوالك وآيبادك وحاسبك فيصل ما تكتبه في أحدها إلى الباقي، مع نسخة في حسابك أنت على Google Drive.', `<button class="btn soft sm" data-act="driveSheet">${st.drive?.sync ? 'أجهزتي' : 'اربط'}</button>`) : '',
+    (() => { const v = vfyGet(); return row(v ? !!v.ok : null, 'check', 'فحص الاستعادة', v ? (v.ok ? `آخر نسخة سليمة فُحصت ${fmtShort(isoOf(new Date(v.at)))}: قُرئت كاملة بـ${cw(num(v.n && v.n.j), { one: 'جذاذة واحدة', two: 'جذاذتين', few: 'جذاذات', many: 'جذاذة', sing: 'جذاذة' })} وتطابقت بصمتها. يُعاد الفحص كل شهر وحده.` : 'تعذّرت قراءة النسخ الداخلية في آخر فحص. احفظ نسخة في ملف الآن.') : 'يفحص مَسار كل شهر أن نسخة داخلية تُقرأ كاملة وتطابق بصمتها، دون أن يمسّ بياناتك.', `<button class="btn soft sm" data-act="restoreTestNow">فحص الآن</button>`); })(),
     row(STOR.snaps.length ? true : null, 'clock', 'نسخ داخلية للاستعادة', STOR.snaps.length ? `يحتفظ مَسار بـ${cw(STOR.snaps.length, { one: 'نسخة واحدة', two: 'نسختين', few: 'نسخ', many: 'نسخة', sing: 'نسخة' })} داخلية: يومية لآخر أسبوعين، وقبل كل استعادة أو دمج، لتتراجع عن خطأ وقع.` : 'تُحفظ نسخة يومية داخلية بعد أن تبدأ العمل.', STOR.snaps.length ? `<button class="btn ghost sm" data-act="snapSheet">استعد</button>` : '')
   ].join('');
   return rows;
@@ -8678,6 +8721,16 @@ const A = {
     toast('تُنسخ اللوحة…');
     try { const r = await hqAdmin('backup'), B = r.backup || {}; toast(B.err ? 'تعذّر النسخ: ' + String(B.err).slice(0, 80) : 'نُسخت الأحداث والرسائل إلى جدول النسخ الاحتياطية'); hqLoad(); } catch (e) { toast('يحتاج تحديث الخادم إلى ٦٫٢١'); }
   },
+  async hqExport() {
+    toast('تُجهَّز النسخة…');
+    try {
+      const r = await hqAdmin('export'), X = r.export; if (!X || X.kind !== 'masar-hq-export') throw new Error('old');
+      const txt = JSON.stringify(X), h = await snapHash(txt);
+      const ok = await deliverFile(new Blob([txt], { type: 'application/json' }), `masar-hq-${today()}.json`);
+      if (ok) toast(`نُزّلت: ${ar(Math.max(0, X.events.length - 1))} حدثًا و${ar(Math.max(0, X.feedback.length - 1))} رسالة. بصمتها ${h.slice(0, 12)}`);
+      hqLoad();
+    } catch (e) { toast('يحتاج تحديث الخادم إلى ٦٫٢٢'); }
+  },
   async hqRotate() {
     if (!(await confirmBox('تغيير مفتاح المنظِّم', 'يتوقف المفتاح الحالي فورًا على كل الأجهزة، ومنها أي جهاز حصل عليه بغير إذنك. يبقى هذا الجهاز مفتوحًا بالمفتاح الجديد، ثم تمنح الصلاحية لمن تريد من جديد.', 'غيّر المفتاح', true))) return;
     try { const r = await hqAdmin('rotate'); if (!r.key || !/^[A-Za-z0-9]{24,64}$/.test(r.key)) throw new Error('old'); try { localStorage.setItem(HQK, r.key); } catch (e) {} toast('تغيّر المفتاح. امنح الصلاحية من جديد لمن تريد'); hqLoad(); } catch (e) { toast('يحتاج تحديث الخادم إلى ٦٫٢١'); }
@@ -9409,6 +9462,8 @@ const A = {
   },
   delLogS(d) { withUndo('حُذف المحضر', () => { state.supervisionLogs = state.supervisionLogs.filter(x => x.id !== d.id); }); },
   backup() { doBackup(); },
+  anomOk(d) { try { localStorage.setItem('masar_anom', d.v); } catch (e) {} render(); toast('حسنًا. ونسخ الأيام الماضية باقية إن احتجتها'); },
+  async restoreTestNow() { toast('يُفحص…'); const r = await restoreTest(true); const w = $('#trustWrap'); if (w) w.innerHTML = trustCard(); toast(r && r.ok ? `النسخة سليمة وقابلة للاستعادة: ${cw(r.n.j, { one: 'جذاذة', two: 'جذاذتان', few: 'جذاذات', many: 'جذاذة', sing: 'جذاذة' })}` : 'لم تُقرأ النسخ الداخلية. احفظ نسخة في ملف الآن'); },
   snoozeBackup() { state.settings.backupNudgeAt = Date.now(); save(); render(); },
   restore() { $('#fileRestore').click(); },
   loadDemo() { closeAllSheets(); loadDemo(); },
@@ -12252,6 +12307,8 @@ function hqGuardFind(s) {
   const B = h.backup || {}, age = B.at ? Math.floor((Date.now() - B.at) / 864e5) : null;
   if (B.err) add('warn', ic('alert', 'sm'), 'تعذّرت النسخة الاحتياطية الأخيرة', String(B.err).slice(0, 120), ['hqBackup', 0, 'جرّب النسخ الآن']);
   else if (age == null || age > 8) add('warn', ic('alert', 'sm'), age == null ? 'لا نسخة احتياطية بعد' : `آخر نسخة احتياطية قبل ${ar(age)} يومًا`, 'تُنسخ الأحداث والرسائل إلى جدول مستقل كل أسبوع، ويُبقى أحدث نسختين.', ['hqBackup', 0, 'انسخ الآن']);
+  if (h.export) { const X = h.export, xa = X.at ? Math.floor((Date.now() - X.at) / 864e5) : null;
+    if (xa == null || xa > 31) add('warn', ic('download', 'sm'), xa == null ? 'لا نسخة من اللوحة خارج حساب Google' : `آخر نسخة خارج حساب Google قبل ${ar(xa)} يومًا`, 'النسختان الأسبوعيتان في حسابك نفسه، فإن ضاع الحساب ذهبتا معه. نزّل نسخة إلى جهازك كل شهر.', ['hqExport', 0, 'نزّل نسخة إلى جهازك']); }
   const wk = Object.values(s.byDay || {}), avg = wk.length ? wk.reduce((a, b) => a + b, 0) / Math.max(1, wk.length) : 0;
   if (avg >= 5 && num(s.todayOpen) > Math.max(50, avg * 4)) add('warn', ar(s.todayOpen), 'فتحات اليوم أربعة أضعاف المعتاد فأكثر', `المعدل نحو ${ar(Math.round(avg))} في اليوم. قد تكون شهرة مفاجئة، أو إحصاءات مصطنعة.`);
   return F;
@@ -12272,9 +12329,10 @@ function hqGuard(s) {
       ${row('الخزانة اليوم', `${ar(num((h.khz || {}).r))} من ${ar(num((h.khz || {}).rCap))} طلب، و${ar(num((h.khz || {}).p))} من ${ar(num((h.khz || {}).pCap))} صفحة`)}
       ${row('النسخة الاحتياطية', B.at ? `${fmtShort(isoOf(new Date(B.at)))}${B.url ? ` · <a href="${esc(B.url)}" target="_blank" rel="noopener">افتحها</a>` : ''}` : 'لم تُنسخ بعد')}
       ${row('مفتاح المنظِّم', h.keyOk ? 'قوي' : 'قصير')}
+      ${h.export ? row('نسخة على جهازك', h.export.at ? `${fmtShort(isoOf(new Date(h.export.at)))}، ${ar(num(h.export.ev))} حدثًا و${ar(num(h.export.fb))} رسالة` : 'لم تُنزَّل بعد') : ''}
       ${Object.keys(GRD_L).map(k => { const n = days.reduce((a, d) => a + grdDay(g.days[d], k), 0); return n ? row(GRD_L[k], `${ar(n)} في ${ar(days.length)} يومًا${num((g.hour || {})[k]) ? `، منها ${ar(g.hour[k])} في آخر ساعة` : ''}`) : ''; }).join('')}
     </div><p class="xs muted" style="margin:6px 0 0">لا يرى الخادم عناوين الأجهزة، ولا يحفظ معرّفًا لأحد. الحارس يعدّ أنواع المرفوض فقط.</p></details>
-    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn soft sm" data-act="hqLoad">${ic('search', 'sm')} افحص الآن</button><button class="btn soft sm" data-act="hqBackup">${ic('download', 'sm')} نسخة احتياطية الآن</button>${g.lock > Date.now() ? `<button class="btn soft sm" data-act="hqGuardLock" data-h="0">استأنف الاستقبال</button>` : `<button class="btn ghost sm" data-act="hqGuardLock" data-h="6">أوقف الاستقبال مؤقتًا</button>`}<button class="btn ghost sm" data-act="hqRotate">غيّر مفتاح المنظِّم</button></div></div>`;
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn soft sm" data-act="hqLoad">${ic('search', 'sm')} افحص الآن</button><button class="btn soft sm" data-act="hqBackup">${ic('archive', 'sm')} نسخة احتياطية الآن</button><button class="btn soft sm" data-act="hqExport">${ic('download', 'sm')} نزّل نسخة إلى جهازك</button>${g.lock > Date.now() ? `<button class="btn soft sm" data-act="hqGuardLock" data-h="0">استأنف الاستقبال</button>` : `<button class="btn ghost sm" data-act="hqGuardLock" data-h="6">أوقف الاستقبال مؤقتًا</button>`}<button class="btn ghost sm" data-act="hqRotate">غيّر مفتاح المنظِّم</button></div></div>`;
 }
 async function hqAdmin(action, extra) {
   const r = await fetch(HQ.url + '?key=' + encodeURIComponent(hqKey()) + '&action=' + action + (extra || '') + '&_=' + Date.now(), { cache: 'no-store' }).then(x => x.json());
@@ -12769,7 +12827,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-refreshStorage().then(snapshotDaily);
+refreshStorage().then(snapshotDaily).then(() => setTimeout(() => restoreTest(false), 4000));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && !PREVIEW) { snapshotDaily(); if (STOR.folder && STOR.folderOk) writeFolderBackup(false); } });
 </script>
 </body>

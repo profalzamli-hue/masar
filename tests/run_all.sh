@@ -15,7 +15,7 @@ OUT="$(cd "$OUT" && pwd)"; export OUT
 export PYTHONUNBUFFERED=1
 export TEST_TIMEOUT="${TEST_TIMEOUT:-900}"
 
-TESTS=(test_qa_lab test_word_link test_hours_disclosure_restore test_history_verdict test_feminine_layer test_guide test_khizana_drafts test_guard_dashboard)
+TESTS=(test_qa_lab test_word_link test_hours_disclosure_restore test_history_verdict test_feminine_layer test_guide test_khizana_drafts test_guard_dashboard test_backup_safety)
 [ "$#" -gt 0 ] && TESTS=("$@")
 
 url_ok() { "$PY" - "$1" <<'EOF'

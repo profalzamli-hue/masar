@@ -38,6 +38,8 @@ async def hq(route):
         body = {'ok': True, 'lock': 0 if q.get('h') == '0' else 4102444800000}
     elif a == 'backup':
         body = {'ok': True, 'backup': {'at': 1, 'day': '2026-12-28', 'rows': {'events': 10}, 'url': 'https://docs.google.com/spreadsheets/d/b'}}
+    elif a == 'export':
+        body = summary() if MODE['old'] else {'ok': True, 'export': {'kind': 'masar-hq-export', 'v': 1, 'at': 'x', 'events': [['h'], [1], [2]], 'feedback': [['h'], [1]]}}
     elif a == 'rotate':
         body = summary() if MODE['old'] else {'ok': True, 'key': NEWKEY}
     else:
@@ -74,6 +76,13 @@ async def main():
         # backup
         await pg.locator('.hq-gd [data-act=hqBackup]').last.click(); await pg.wait_for_timeout(600)
         ok('backup action sent', any(c.get('action') == 'backup' for c in CALLS))
+        # export to this device
+        async with pg.expect_download() as dl:
+            await pg.locator('.hq-gd [data-act=hqExport]').last.click()
+        d = await dl.value
+        ok('export downloads a dated JSON file', d.suggested_filename.startswith('masar-hq-') and d.suggested_filename.endswith('.json'), d.suggested_filename)
+        await pg.wait_for_timeout(300)
+        ok('export toast shows counts and fingerprint', 'بصمتها' in (await pg.locator('#toast').inner_text()))
         # rotate
         await pg.locator('.hq-gd [data-act=hqRotate]').last.click(); await pg.wait_for_timeout(300)
         await pg.locator('.sheet [data-ok]').click(); await pg.wait_for_timeout(800)
