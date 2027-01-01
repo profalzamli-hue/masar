@@ -74,26 +74,28 @@ async def main():
         MODE['me'] = (await pg.evaluate("hqDv()"))[:4]
         APPV[0] = await pg.evaluate("APP_VERSION")
         await pg.evaluate("hqLoad()"); await pg.wait_for_timeout(800)
-        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
-        ok('dashboard opens on «الآن» with tabs and a guard banner', 'الأمان' in tb and 'الحارس:' in tb and 'المحلل' in tb, tb[:200])
+        async def scr(*ids):
+            txt = ''
+            for i in ids:
+                await pg.evaluate(f"roomGo('{i}')"); await pg.wait_for_timeout(250)
+                txt += ' ' + (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+            return txt
+        tb = (await pg.locator('#room').inner_text()).replace('\n', ' ')
+        ok('command room opens on «الآن» with groups, decisions and analyst', 'الأمان' in tb and 'ما يحتاج قرارك' in tb and 'المحلل' in tb and 'غرفة القيادة' in tb, tb[:300])
         last0 = [c for c in CALLS if c.get('key') and not c.get('action')][-1]
         ok('organizer device id and name sent', len(last0.get('dv', '')) == 12 and last0.get('dn'), last0)
         await pg.screenshot(path=out('g0-now.png'))
-        await pg.locator('.hq-tabs [data-act=hqTab][data-v=use]').click(); await pg.wait_for_timeout(300)
-        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        tb = await scr('tools', 'khz')
         ok('usage tab ranks tools by name with change', 'أكثر الأدوات استعمالًا' in tb and tb.index('لوحة مِحَكّ') < tb.index('حارس العزو') and '▼' in tb and 'جديدة' in tb, tb[:300])
         ok('Khizana 30-day chart with near-cap note', 'خدمة الخزانة يومًا بيوم' in tb and 'اقتربت من الحد' in tb, tb[-300:])
         await pg.screenshot(path=out('g2-tools.png'))
-        await pg.locator('.hq-tabs [data-act=hqTab][data-v=aud]').click(); await pg.wait_for_timeout(300)
-        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        tb = await scr('growth')
         ok('funnel and week-1 return', 'من التثبيت إلى العودة' in tb and 'اختاروا دورًا' in tb and 'عاد ٧٠٪' in tb, tb[:400])
         ok('version adoption line', 'الانتقال إلى الإصدار الأحدث' in tb and 'بعد ٠' not in tb and ('بلغ ٨٠٪' in tb), tb[-500:])
         await pg.screenshot(path=out('g3-aud.png'), full_page=True)
-        await pg.locator('.hq-tabs [data-act=hqTab][data-v=inbox]').click(); await pg.wait_for_timeout(300)
-        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        tb = await scr('inbox')
         ok('inbox shows response times and oldest new message', 'أول ردّ منك' in tb and 'ساعات' in tb and 'يومين' in tb and 'أقدم رسالة جديدة' in tb, tb[:300])
-        await pg.locator('.hq-tabs [data-act=hqTab][data-v=sec]').click(); await pg.wait_for_timeout(300)
-        tb = (await pg.locator('#hqBody').inner_text()).replace('\n', ' ')
+        tb = await scr('versions', 'access', 'guard')
         ok('errors card with codes and versions; guard warns for current version', 'الأعطال' in tb and 'التخزين الداخلي' in tb and 'إشارة عطل في الإصدار' in tb, tb[:600])
         ok('security tab lists organizer devices, marks this one', 'من يرى اللوحة' in tb and 'هذا الجهاز' in tb and 'Windows' in tb and 'Chrome' in tb, tb[-400:])
         t = (await pg.locator('.hq-gd').first.inner_text()).replace('\n', ' ')

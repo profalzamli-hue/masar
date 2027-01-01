@@ -603,6 +603,77 @@ html.is-desk .sheet:has(#jText){max-width:640px}
 html.is-desk #jText{min-height:220px}
 html.is-desk .dayhero .orb-wrap.core-glass{width:clamp(200px,30vh,280px)}
 .dk-only{display:none!important}html.is-desk .dk-only{display:inline-flex!important}
+/* ===== غرفة القيادة ===== */
+body.room-on{overflow:hidden}
+#room{position:fixed;inset:0;z-index:90;display:grid;grid-template-columns:252px minmax(0,1fr);background:var(--bg);color:var(--ink)}
+.rm-side{background:#123A2E;color:#E6EFE9;display:flex;flex-direction:column;min-height:0;padding:16px 12px 12px;gap:10px}
+body.dark .rm-side{background:#0C2620}
+.rm-brand{display:flex;gap:10px;align-items:center;padding:2px 8px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.rm-brand svg{width:26px;height:26px;color:#E2C98F}.rm-brand b{display:block;font-size:16px;color:#fff}.rm-brand span{display:block;font-size:12px;color:#B9CCC2}
+#rmNav{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.rm-gh{font-size:11.5px;font-weight:700;color:#CDB37A;padding:0 10px 4px;letter-spacing:.2px}
+.rm-g button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:#DCE7E1;font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;cursor:pointer;text-align:start}
+.rm-g button svg{width:17px;height:17px;flex:none;opacity:.85}
+.rm-g button:hover{background:rgba(255,255,255,.07);color:#fff}
+.rm-g button[aria-current="page"]{background:rgba(226,201,143,.16);color:#fff;font-weight:600;box-shadow:inset -3px 0 0 #E2C98F}
+.rm-g button span{flex:1}
+.rm-b{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#2E7D5B;color:#fff;font-size:11.5px;font-weight:700;display:inline-grid;place-items:center}
+.rm-b.w{background:#C8893A}
+.rm-foot{display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.1);padding-top:8px}
+.rm-foot button{display:flex;align-items:center;gap:10px;border:0;background:none;color:#C9D8D0;font:inherit;font-size:13.5px;padding:8px 10px;border-radius:10px;cursor:pointer}
+.rm-foot button:hover{background:rgba(255,255,255,.07);color:#fff}.rm-foot button span{flex:1;text-align:start}
+.rm-foot kbd,.rm-chint kbd{font:inherit;font-size:11px;border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.7;direction:ltr}
+.rm-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.rm-bar{display:flex;align-items:center;gap:10px;padding:12px 22px;border-bottom:1px solid var(--border);background:var(--paper)}
+.rm-tt{flex:1;min-width:0}.rm-tt small{display:block;font-size:12px;color:var(--muted)}.rm-tt h2{margin:0;font-size:20px;line-height:1.3}
+.rm-menu{display:none;border:0;background:none;color:var(--ink);padding:6px;cursor:pointer}
+.rm-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;font-weight:600;background:var(--paper);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.rm-pill svg{width:15px;height:15px}
+.rm-pill.good{color:#1E6B4A;border-color:#BFDCCB;background:#EEF7F1}.rm-pill.warn{color:#8A5A17;border-color:#E8CFA0;background:#FBF3E4}.rm-pill.info{color:var(--forest)}.rm-pill.bad{color:#9B3B2E;border-color:#E9C2BA;background:#FBEDEA}
+body.dark .rm-pill.good{background:rgba(46,125,91,.15);color:#8FD3AE;border-color:rgba(143,211,174,.3)}body.dark .rm-pill.warn{background:rgba(200,137,58,.15);color:#E8C48A;border-color:rgba(232,196,138,.3)}
+.rm-range[hidden]{display:none}.rm-range{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.rm-range select{font:inherit;font-size:13px;border:1px solid var(--border-strong);border-radius:10px;padding:4px 8px;background:var(--paper);color:var(--ink)}
+.rm-view{flex:1;overflow:auto;padding:20px 22px 60px}
+.rm-view>*{max-width:1040px}
+.rm-view .hq-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.rm-scrim{display:none}
+.rm-needs .list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.rm-need{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--paper);font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.rm-need span{flex:1}.rm-need svg{width:15px;height:15px;transform:rotate(-90deg);color:var(--muted)}
+.rm-need.warn{border-color:#E8CFA0;background:#FDF8EE}.rm-need.warn::before{content:'';width:8px;height:8px;border-radius:50%;background:#C8893A;flex:none}
+.rm-need.info::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--forest);flex:none;opacity:.6}
+body.dark .rm-need.warn{background:rgba(200,137,58,.1)}
+.rm-chart{width:100%;height:auto;margin-top:8px;overflow:visible}.rm-chart text{font-size:11px;fill:var(--muted)}.rm-chart .mx{font-weight:600}
+.rm-leg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:4px}.rm-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.rm-live,.rm-aud{display:flex;flex-direction:column}
+.rm-li,.rm-ai{display:grid;grid-template-columns:84px minmax(0,1fr);gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rm-li time,.rm-ai time{grid-row:span 2;font-size:12px;color:var(--muted);padding-top:2px}
+.rm-li span,.rm-ai span{font-size:12.5px;color:var(--muted)}
+.rm-li.hi b{color:var(--forest)}.rm-li.bad b{color:#9B3B2E}.rm-ai.v b{color:var(--ink2);font-weight:500}
+.rm-rep{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.9;background:var(--soft);border-radius:12px;padding:14px 16px;margin:0;max-height:60vh;overflow:auto}
+.rm-m{margin:10px 0}.rm-mh{display:flex;justify-content:space-between;font-size:14px}.rm-mb{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:6px}.rm-mb i{display:block;height:100%;background:var(--forest);border-radius:4px}.rm-mb i.i{background:var(--gold)}.rm-mb i.w{background:#C8893A}.rm-m small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.rm-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rm-tool{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;border:1px solid var(--border);border-radius:16px;padding:16px;background:var(--paper);font:inherit;color:var(--ink);cursor:pointer;text-decoration:none}
+.rm-tool:hover{border-color:var(--gold)}.rm-tool svg{width:24px;height:24px;color:var(--forest)}.rm-tool b{font-size:15px}.rm-tool span{font-size:13px;color:var(--muted);line-height:1.6}
+.rm-flash{animation:rmF 1.6s ease}@keyframes rmF{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:none}}
+#rmCmd{position:fixed;inset:0;z-index:95;background:rgba(10,20,16,.4);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
+.rm-cbox{width:min(620px,92vw);background:var(--paper);border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);overflow:hidden;border:1px solid var(--border)}
+#rmCq{width:100%;border:0;border-bottom:1px solid var(--border);padding:16px 18px;font:inherit;font-size:16px;background:none;color:var(--ink);outline:none}
+#rmCr{max-height:52vh;overflow:auto;padding:6px}
+#rmCr button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;color:var(--ink);padding:9px 12px;border-radius:10px;cursor:pointer;text-align:start}
+#rmCr button b{flex:1;font-weight:500;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rmCr button small{font-size:12px;color:var(--muted)}#rmCr button svg{width:16px;height:16px;color:var(--forest)}
+#rmCr button[aria-selected="true"]{background:var(--soft)}
+.rm-chint{font-size:12px;color:var(--muted);padding:8px 14px;border-top:1px solid var(--border);display:flex;gap:6px;align-items:center}
+@media (max-width:899px){
+  #room{grid-template-columns:minmax(0,1fr)}
+  .rm-side{position:fixed;top:0;bottom:0;right:0;width:min(290px,84vw);z-index:2;transform:translateX(105%);transition:transform .22s;padding-top:max(16px,env(safe-area-inset-top))}
+  #room.nav-open .rm-side{transform:none}
+  #room.nav-open .rm-scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1}
+  .rm-menu{display:inline-flex}.rm-bar{padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));flex-wrap:wrap}
+  .rm-tt h2{font-size:17px}.rm-view{padding:14px 12px 80px}.rm-pill{font-size:12px;padding:4px 10px}
+  .rm-range{order:9;width:100%}.rm-ref{display:none}
+  .rm-li,.rm-ai{grid-template-columns:64px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.rm-side{transition:none}.rm-flash{animation:none}}
 /* وضع عدم التشتت */
 body.df-on{padding-right:0!important;padding-bottom:0!important}
 body.df-on .topbar,body.df-on .demo-banner,body.df-on #navMob,body.df-on .nav-fade,body.df-on #micFab,body.df-on #installBar,body.df-on #cheer{display:none!important}
@@ -2054,7 +2125,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.27.0';
+const APP_VERSION = '6.28.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -6901,7 +6972,7 @@ setDesk(); addEventListener('resize', () => { clearTimeout(setDesk.t); setDesk.t
 /* اختصارات لوحة المفاتيح على اللابتوب: تُطابق بموضع المفتاح فتعمل مع لوحة المفاتيح العربية، ولا تعمل أثناء الكتابة إلا Ctrl/⌘ */
 const KEYS_HELP = [['Alt + ١…٥', 'التنقل بين الأقسام'], ['Alt + N', 'جذاذة جديدة'], ['Alt + P', 'بدء الجلسة أو إيقافها'], ['Alt + Z', 'بلا مشتتات'], ['Ctrl + K', 'أدوات الباحث'], ['/', 'البحث في الجذاذات'], ['Ctrl + Enter', 'الحفظ في النافذة المفتوحة'], ['Esc', 'إغلاق النافذة']];
 document.addEventListener('keydown', e => {
-  if (!state.onboarded || e.defaultPrevented || e.isComposing) return;
+  if (!state.onboarded || e.defaultPrevented || e.isComposing || $('#room')) return;
   const t = e.target, typing = t && (t.matches?.('input,textarea,select') || t.isContentEditable), mod = e.ctrlKey || e.metaKey;
   const sheet = sheetStack[sheetStack.length - 1];
   if (mod && e.key === 'Enter' && sheet && isDesk()) { const b = sheet.querySelector('.sheet-foot .btn.primary:not([disabled])'); if (b) { e.preventDefault(); b.click(); } return; }
@@ -9045,13 +9116,10 @@ const A = {
   async labSeed() { toast('يجهّز المختبر…'); await labOpen('r'); const reps = qe('r', '(__qa.seed(), JSON.parse(JSON.stringify(__qa.reports())))'); await labOpen('s'); qe('s', "__qa.reset('supervisor')"); reps.forEach(r => qe('s', `applyReport(${JSON.stringify(r)})`)); qe('s', "(()=>{state.students.forEach((s,i)=>{const l=normLog({studentId:s.id,studentName:s.studentName,date:addDays(today(),-7-i),supervisorDecision:'مراجعة الخطة الزمنية وتوزيع الفصول',nextAction:'إرسال الفصل الحالي',nextDue:addDays(today(), i===2?-3:10)}); state.supervisionLogs.push(l);}); save();})()"); Object.values(QX.fr).forEach(f => f.remove()); QX.fr = {}; toast('جاهز: خمسة باحثين ومشرف يتابعهم'); },
   labView(d) { window.open(`./?lab=${d.k}`, '_blank', 'noopener'); },
   async labReset() { if (!await confirmBox('أعد ضبط المختبر', 'تُمحى بيانات المختبر التجريبية وحدها، ولا تُمس بياناتك الحقيقية ولا سجل الفحوص.', 'أعد الضبط', true)) return; labClear('r'); labClear('s'); await A.labSeed(); },
-  hqOpen() {
-    openSheet('لوحة المنظِّم', `<div id="hqBody">${hqBody()}</div>`, `<button class="btn soft" data-act="closeSheet">إغلاق</button>`);
-    hqLoad();
-  },
+  hqOpen(d) { closeAllSheets(); roomOpen(d && d.s); hqLoad(); },
   hqLoad() { HQS = null; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); hqLoad(); },
   hqFilter(d) { HQF = d.v; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); },
-  hqGoInbox() { HQF = 'new'; HQT = 'inbox'; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); $('#hqInbox')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  hqGoInbox() { HQF = 'new'; HQT = 'inbox'; if ($('#room')) roomRender(); else { closeAllSheets(); roomOpen('inbox'); } },
   async hqStatus(d) {
     const f = HQS && (HQS.feedback || []).find(x => x.id === d.id); if (!f) return;
     const prev = f.status; f.status = d.s; const b = $('#hqBody'); if (b) b.innerHTML = hqBody();
@@ -9088,7 +9156,7 @@ const A = {
     if (!(await confirmBox('تغيير مفتاح المنظِّم', 'يتوقف المفتاح الحالي فورًا على كل الأجهزة، ومنها أي جهاز حصل عليه بغير إذنك. يبقى هذا الجهاز مفتوحًا بالمفتاح الجديد، ثم تمنح الصلاحية لمن تريد من جديد.', 'غيّر المفتاح', true))) return;
     try { const r = await hqAdmin('rotate'); if (!r.key || !/^[A-Za-z0-9]{24,64}$/.test(r.key)) throw new Error('old'); try { localStorage.setItem(HQK, r.key); } catch (e) {} toast('تغيّر المفتاح. امنح الصلاحية من جديد لمن تريد'); hqLoad(); } catch (e) { toast('يحتاج تحديث الخادم إلى ٦٫٢١'); }
   },
-  hqTab(d) { HQT = HQ_TABS.some(([k]) => k === d.v) ? d.v : 'now'; const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); },
+  hqTab(d) { HQT = ROOM_OLD[d.v] || d.v; if ($('#room')) roomRender(); else { const b = $('#hqBody'); if (b) b.innerHTML = hqBody(); } },
   hqShare() {
     openSheet('امنح صلاحية الاطلاع', `<div class="stack" style="gap:10px"><p class="small" style="margin:0">يأخذ رابطًا باسمه، يعمل مرة واحدة على جهاز واحد خلال ٧ أيام، ويرى به اللوحة للقراءة فقط. ولا يرى قائمة المطّلعين ولا يمنح غيره، وتسحب صلاحيته وحده متى شئت.</p>
       <label class="small" for="hqGn"><b>اسم من تمنحه</b></label><input class="input" id="hqGn" maxlength="60" autocomplete="off" placeholder="مثال: د. فلان الفلاني" /></div>`,
@@ -9124,7 +9192,7 @@ const A = {
     const m = val('hqKeyIn').trim().match(/([A-Za-z0-9]{12,64})\s*$/);
     if (!m || !(await hqTryKey(m[1]))) toast('لم يُقبل المفتاح، تأكد منه ومن الاتصال');
   },
-  hqForget() { try { localStorage.removeItem(HQK); localStorage.removeItem(HQR); } catch (e) {} HQS = null; closeAllSheets(); toast('أُزيلت اللوحة من هذا الجهاز'); },
+  hqForget() { try { localStorage.removeItem(HQK); localStorage.removeItem(HQR); } catch (e) {} HQS = null; closeAllSheets(); roomClose(); toast('أُزيلت اللوحة من هذا الجهاز'); },
   segPick(d, el) { $$('button', el.parentElement).forEach(b => b.setAttribute('aria-pressed', String(b === el)));
     const pid = el.parentElement.id;
     if (pid === 'setTheme' && d.v) { state.theme = d.v; applyTheme(); saveQuiet(); }   /* يظهر المظهر فور اختياره */
@@ -12111,7 +12179,7 @@ function feedbackForm() {
   <label class="chk"><input type="checkbox" id="fbInfo" checked> أرفق الإصدار ونوع الجهاز، ليسهل تتبع العطل</label>
   </div>`;
 }
-function hqTile(n, label, sub) { return `<div class="hq-t"><span>${label}</span><b>${typeof n === 'number' ? ar(n.toLocaleString('en')) : n}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
+function hqTile(n, label, sub) { if (typeof n === 'number' && !isFinite(n)) n = 0; return `<div class="hq-t"><span>${label}</span><b>${typeof n === 'number' ? ar(n) : n}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
 let HQS = null, HQF = 'new';
 /* ===================== مركز ضمان الجودة | MASAR Quality Assurance Center =====================
    لمسؤول النظام وحده (يظهر مع مفتاح المنظِّم). يشغّل التطبيق الحقيقي في إطار مخفي بوضع «المختبر»:
@@ -12867,9 +12935,9 @@ function hqBox() {
   if (hqGuest()) return `<div class="hq-box"><div class="hq-h">${ic('chart')}<div><b>لوحة مَسار</b><span>${s && s.me ? 'اطلاع خاص بـ' + esc(s.me) + '، للقراءة فقط' : 'اطلاع خاص بك، للقراءة فقط'}. يُسجَّل وقت الدخول ومدته</span></div></div>
   ${s && s.totals ? `<div class="hq-mini">${hqTile(t.install || 0, 'التثبيتات')}${hqTile(s.todayOpen || 0, 'نشطون اليوم')}${hqTile(fresh, 'رسائل جديدة')}</div>` : ''}
   <div class="row" style="margin-top:10px"><button class="btn primary" data-act="hqOpen">${ic('chart', 'sm')} افتح اللوحة</button><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div></div>`;
-  return `<div class="hq-box"><div class="hq-h">${ic('chart')}<div><b>لوحة المنظِّم</b><span>${HQ.url ? (s ? 'آخر تحديث ' + new Date(s.at).toLocaleTimeString('ar-SA-u-nu-arab', { hour: 'numeric', minute: '2-digit' }) : 'تظهر لك وحدك، ولمن منحته المفتاح') : 'لم يُربط الخادم بعد: أضف رابطه في الإعداد'}</span></div></div>
-  ${s ? `<div class="hq-mini">${hqTile(t.install || 0, 'التثبيتات')}${hqTile(s.todayOpen || 0, 'نشطون اليوم')}${hqTile(fresh, 'رسائل جديدة')}</div>` : ''}
-  <div class="row" style="margin-top:10px"><button class="btn primary" data-act="hqOpen">${ic('chart', 'sm')} افتح اللوحة</button><button class="btn soft" data-act="hqShare">امنح الصلاحية</button><button class="btn soft" data-act="mrjAdmin">${ic('bookx', 'sm')} القائمة الافتراضية للمراجع</button><button class="btn soft" data-act="labOpen">${ic('book', 'sm')} مختبر الدراسات</button><button class="btn soft" data-act="qaOpen">${ic('shield', 'sm')} مركز ضمان الجودة</button></div></div>`;
+  return `<div class="hq-box"><div class="hq-h">${ic('chart')}<div><b>غرفة القيادة</b><span>${HQ.url ? (s && s.totals ? 'آخر تحديث ' + new Date(s.at).toLocaleTimeString('ar-SA-u-nu-arab', { hour: 'numeric', minute: '2-digit' }) : 'تظهر لك وحدك، ولمن منحته الاطلاع') : 'لم يُربط الخادم بعد: أضف رابطه في الإعداد'}</span></div></div>
+  ${s && s.totals ? `<div class="hq-mini">${hqTile(t.install || 0, 'التثبيتات')}${hqTile(s.todayOpen || 0, 'نشطون اليوم')}${hqTile(fresh, 'رسائل جديدة')}</div>` : ''}
+  <div class="row" style="margin-top:10px"><button class="btn primary" data-act="hqOpen">${ic('chart', 'sm')} ادخل غرفة القيادة</button></div><p class="xs muted" style="margin:8px 0 0">فيها الحارس والرسائل والمطّلعون وأدوات المنظِّم كلها، والبحث بـ Ctrl+K.</p></div>`;
 }
 function hqSpark(byDay) {
   const days = []; for (let i = 29; i >= 0; i--) days.push(addDays(today(), -i));
@@ -12888,6 +12956,7 @@ function hqBody() {
   const tz = Object.entries(s.tz || {}).reduce((m, [k, n]) => { const c = TZC[k] || 'أخرى'; m[c] = (m[c] || 0) + n; return m; }, {});
   const tzTop = Object.entries(tz).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const list = fb.filter(f => HQF === 'all' ? f.status !== 'archived' : f.status === HQF);
+  if ($('#room')) { queueMicrotask(roomChrome); return roomScreen(roomCur().id, s); }
   const G = hqGuard(s), gw = s.guard ? hqGuardFind(s).filter(f => f.tone === 'warn').length : 0, nNew = cnt('new');
   const tabs = `<div class="seg hq-tabs" role="tablist" style="margin-bottom:12px;flex-wrap:wrap">${HQ_TABS.map(([k, l]) => `<button type="button" role="tab" data-act="hqTab" data-v="${k}" aria-pressed="${HQT === k}">${l}${k === 'sec' && gw ? ` <span class="badge b-warn">${ar(gw)}</span>` : k === 'inbox' && nNew ? ` <span class="badge b-good">${ar(nNew)}</span>` : ''}</button>`).join('')}</div>`;
   const alarm = gw && HQT !== 'sec' ? `<div class="nudge warn" style="margin-bottom:12px"><div class="small"><b>الحارس:</b> ${cw(gw, { one: 'أمر يحتاج قرارك', two: 'أمران يحتاجان قرارك', few: 'أمور تحتاج قرارك', many: 'أمرًا يحتاج قرارك', sing: 'أمر' })}.</div><button class="btn soft sm" data-act="hqTab" data-v="sec">افتح «الأمان»</button></div>` : '';
@@ -12927,6 +12996,261 @@ function hqBody() {
   return `${tabs}${alarm}${sec}
   <div class="row" style="margin-top:12px">${s.sheet ? `<a class="btn soft" href="${esc(s.sheet)}" target="_blank" rel="noopener">افتح الجدول في Drive</a>` : ''}<button class="btn ghost" data-act="hqLoad">حدّث</button><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div>`;
 }
+/* ===================== غرفة القيادة (6.28) =====================
+   مكان واحد منظّم لكل ما يخص المنظِّم: ست مجموعات، وسبع عشرة شاشة، وشريط حالة يقول ما يحتاج قرارك،
+   وبحث وأوامر بـ Ctrl+K، ومدة ٧ أو ٣٠ أو ٩٠ يومًا، وبث حي، وتقرير يُنسخ، وسجل قرارات.
+   المطّلع يرى ما يخصه للقراءة فقط، ولا يرى شاشات المفاتيح والقرارات والأدوات. */
+const ROOM = [
+  ['المتابعة', [['now', 'الآن', 'compass'], ['live', 'البث الحي', 'spark'], ['report', 'التقرير', 'notes']]],
+  ['الجمهور', [['growth', 'النمو', 'chart'], ['people', 'الأدوار والبلدان', 'users'], ['versions', 'الإصدارات والأعطال', 'alert']]],
+  ['الاستعمال', [['tools', 'الأدوات', 'toolbox'], ['khz', 'الخزانة', 'book'], ['learn', 'التعلّم والتذكير', 'cap'], ['counters', 'كل العدّادات', 'cards']]],
+  ['الرسائل', [['inbox', 'صندوق الرسائل', 'inbox']]],
+  ['الأمان', [['guard', 'الحارس', 'shield'], ['access', 'المطّلعون والمفاتيح', 'finger', 1], ['audit', 'سجل القرارات', 'flag', 1]]],
+  ['النظام', [['health', 'صحة الخادم', 'power'], ['admin', 'أدوات المنظِّم', 'gear', 1], ['settings', 'الإعدادات', 'more']]]
+];
+const ROOM_OLD = { use: 'tools', aud: 'growth', sec: 'guard' };
+const RM = { range: 30, nav: false, live: null, liveAt: 0, liveT: 0, liveErr: false };
+function roomList() { return ROOM.flatMap(([g, L]) => L.filter(x => !(x[3] && hqGuest())).map(x => ({ id: x[0], l: x[1], ic: x[2], g }))); }
+function roomCur() { const L = roomList(); HQT = ROOM_OLD[HQT] || HQT; return L.find(x => x.id === HQT) || L[0]; }
+function roomNeeds(s) {
+  if (!s || !s.totals) return [];
+  const N = [], fb = s.feedback || [], nNew = fb.filter(f => f.status === 'new').length;
+  if (s.guard) hqGuardFind(s).filter(f => f.tone === 'warn').forEach(f => N.push({ go: 'guard', t: f.title, tone: 'warn' }));
+  if (nNew) N.push({ go: 'inbox', t: cw(nNew, { one: 'رسالة جديدة تنتظر ردك', two: 'رسالتان جديدتان تنتظران ردك', few: 'رسائل جديدة تنتظر ردك', many: 'رسالة جديدة تنتظر ردك', sing: 'رسالة' }), tone: nNew > 4 ? 'warn' : 'info' });
+  if (!hqGuest()) {
+    if (!s.guests) N.push({ go: 'settings', t: 'الخادم أقدم من اللوحة: حدّثه لتعمل المنح الخاصة وسجل القرارات', tone: 'warn' });
+    (s.guests || []).forEach(g => {
+      if (g.legacy && !g.mig && !g.rv) N.push({ go: 'access', t: `${g.n} ما زال بالمفتاح العام القديم${g.adv ? '، وينتقل حين يفتح اللوحة' : '؛ اختر جهازه'}`, tone: g.adv ? 'info' : 'warn' });
+      if (g.legacy && g.mig && !g.rv && !(s.audit || []).some(a => a.a === 'rotate' && a.t > g.mig)) N.push({ go: 'access', t: `انتقل ${g.n} إلى مفتاحه الخاص: غيّر المفتاح العام ليتوقف الرابط القديم`, tone: 'warn' });
+      if (g.pend === 'wait' && Date.now() - g.c > 3 * 864e5) N.push({ go: 'access', t: `${g.n} لم يفتح رابطه منذ ${cw(Math.floor((Date.now() - g.c) / 864e5), W.day)}`, tone: 'info' });
+    });
+  }
+  return N;
+}
+function roomPill(s) {
+  if (!s) return `<span class="rm-pill">${ic('clock', 'sm')} يجلب…</span>`;
+  if (s.error) return `<button type="button" class="rm-pill bad" data-act="hqLoad">${ic('alert', 'sm')} تعذّر الاتصال</button>`;
+  const N = roomNeeds(s), w = N.filter(x => x.tone === 'warn').length;
+  return `<button type="button" class="rm-pill ${w ? 'warn' : N.length ? 'info' : 'good'}" data-act="roomGo" data-s="now">${w ? ic('alert', 'sm') : ic('check', 'sm')} ${N.length ? cw(N.length, { one: 'أمر يحتاجك', two: 'أمران يحتاجانك', few: 'أمور تحتاجك', many: 'أمرًا يحتاجك', sing: 'أمر' }) : 'كل شيء بخير'}</button>`;
+}
+function roomBadge(id, s) {
+  if (!s || !s.totals) return '';
+  if (id === 'inbox') { const n = (s.feedback || []).filter(f => f.status === 'new').length; return n ? `<i class="rm-b">${ar(n)}</i>` : ''; }
+  if (id === 'guard' && s.guard) { const n = hqGuardFind(s).filter(f => f.tone === 'warn').length; return n ? `<i class="rm-b w">${ar(n)}</i>` : ''; }
+  if (id === 'access') { const n = roomNeeds(s).filter(x => x.go === 'access').length; return n ? `<i class="rm-b w">${ar(n)}</i>` : ''; }
+  return '';
+}
+function roomChrome() {
+  const el = $('#room'); if (!el) return;
+  const s = HQS, cur = roomCur();
+  const nav = $('#rmNav', el); if (nav) nav.innerHTML = ROOM.map(([g, L]) => { const V = L.filter(x => !(x[3] && hqGuest())); return V.length ? `<div class="rm-g"><div class="rm-gh">${g}</div>${V.map(([id, l, i]) => `<button type="button" data-act="roomGo" data-s="${id}" ${cur.id === id ? 'aria-current="page"' : ''}>${ic(i, 'sm')}<span>${l}</span>${roomBadge(id, s)}</button>`).join('')}</div>` : ''; }).join('');
+  const t = $('#rmTitle', el); if (t) t.textContent = cur.l;
+  const g = $('#rmGroup', el); if (g) g.textContent = cur.g;
+  const p = $('#rmPill', el); if (p) p.innerHTML = roomPill(s);
+  const rg = $('#rmRange', el); if (rg) rg.hidden = !['growth', 'counters', 'report'].includes(cur.id);
+  el.classList.toggle('nav-open', RM.nav);
+}
+function roomOpen(scr) {
+  if (scr) HQT = scr;
+  let el = $('#room');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'room'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'غرفة القيادة'); el.setAttribute('translate', 'no');
+    el.innerHTML = `<aside class="rm-side"><div class="rm-brand">${ic('chart')}<div><b>${hqGuest() ? 'لوحة مَسار' : 'غرفة القيادة'}</b><span>${hqGuest() ? 'اطلاع للقراءة فقط' : 'مَسار · للمنظِّم'}</span></div></div><nav id="rmNav" aria-label="أقسام الغرفة"></nav>
+      <div class="rm-foot"><button type="button" data-act="roomCmd">${ic('search', 'sm')}<span>ابحث أو نفّذ أمرًا</span><kbd>Ctrl K</kbd></button><button type="button" data-act="roomClose">${ic('x', 'sm')}<span>العودة إلى مَسار</span></button></div></aside>
+      <div class="rm-main"><header class="rm-bar"><button type="button" class="rm-menu" data-act="roomNav" aria-label="الأقسام">${ic('more')}</button><div class="rm-tt"><small id="rmGroup"></small><h2 id="rmTitle"></h2></div><span id="rmPill"></span>
+        <label class="rm-range" id="rmRange">المدة <select data-change="roomRange"><option value="7">٧ أيام</option><option value="30" selected>٣٠ يومًا</option><option value="90">٩٠ يومًا</option></select></label>
+        <button type="button" class="btn ghost sm rm-ref" data-act="hqLoad" title="حدّث">${ic('undo', 'sm')}</button><button type="button" class="btn ghost sm rm-x" data-act="roomClose" aria-label="إغلاق">${ic('x', 'sm')}</button></header>
+        <main class="rm-view" id="hqBody"></main></div><div class="rm-scrim" data-act="roomNav"></div>`;
+    document.body.append(el); document.body.classList.add('room-on');
+    const sel = $('[data-change="roomRange"]', el); if (sel) sel.value = String(RM.range);
+  }
+  RM.nav = false; roomRender();
+  if (!HQS) hqLoad();
+  if (!RM.ver && HQ.url) fetch(HQ.url + '?action=ver', { cache: 'no-store' }).then(r => r.json()).then(j => { RM.ver = j && j.v ? String(j.v) : ''; const v = $('#rmVer'); if (v && RM.ver) v.textContent = 'إصدار ' + RM.ver; }).catch(() => {});
+}
+function roomRender() { const b = $('#hqBody'); if (b) { b.innerHTML = hqBody(); b.scrollTop = 0; } roomChrome(); roomLiveTick(); }
+function roomClose() { clearTimeout(RM.liveT); $('#room')?.remove(); $('#rmCmd')?.remove(); document.body.classList.remove('room-on'); }
+/* ——— الشاشات ——— */
+const RM_EV = { install: 'ثبّت مَسار', open: 'فتح مَسار', pwa: 'أضافه إلى الشاشة', role_researcher: 'اختار: باحث', role_supervisor: 'اختار: مشرف', demo: 'جرّب المثال', about: 'زار صفحة التعريف', guide: 'فتح الدليل', iban_copy: 'نسخ رقم التبرع', feedback: 'أرسل رسالة', notif_on: 'فعّل التذكير', nshow: 'وصله تذكير', nopen: 'فتح تذكيرًا', start: 'بدأ رحلته', wk1: 'أتم أسبوعه الأول', err: 'إشارة عطل', tool: 'استعمل أداة' };
+const RM_TAB = { today: 'اليوم', plan: 'الخطة', juth: 'الجذاذات', ai: 'المساعد', sup: 'المشرف', students: 'الطلاب', ideas: 'الأفكار', meetings: 'المحاضر' };
+function rmEvText(ev, x) {
+  if (ev === 'tool') { const t = TK.find(k => k.id === x); return 'استعمل: ' + (t ? t.name : x || 'أداة'); }
+  if (ev === 'err') return 'إشارة عطل: ' + (ERR_L[x] || x || '');
+  if (ev.indexOf('tab_') === 0) return 'فتح قسم ' + (RM_TAB[ev.slice(4)] || ev.slice(4));
+  return RM_EV[ev] || ev;
+}
+function rmAgo(t) { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 1 ? 'الآن' : m < 60 ? `قبل ${ar(m)} د` : m < 1440 ? `قبل ${ar(Math.round(m / 60))} س` : fmtShort(isoOf(new Date(t))); }
+function rmDays(n) { const d = []; for (let i = n - 1; i >= 0; i--) d.push(addDays(today(), -i)); return d; }
+/* رسم خطين: الفتح اليومي (خط ذهبي) والتثبيت (أعمدة خضراء)، بمحاور مقروءة */
+function rmChart(open, inst, n) {
+  const D = rmDays(n), o = D.map(d => num((open || {})[d])), i = D.map(d => num((inst || {})[d])), mx = Math.max(1, ...o, ...i), W = 640, H = 180, P = 26;
+  const x = k => P + (n === 1 ? 0 : (W - 2 * P) * (n - 1 - k) / (n - 1)), y = v => H - 22 - v / mx * (H - 40);   /* من اليمين إلى اليسار كالقراءة العربية */
+  const bw = Math.max(2, (W - 2 * P) / n * .55);
+  const bars = i.map((v, k) => v ? `<rect x="${(x(k) - bw / 2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(H - 22 - y(v)).toFixed(1)}" rx="1.5" fill="var(--forest)" opacity=".55"><title>${fmtShort(D[k])}: ${ar(v)} تثبيت</title></rect>` : '').join('');
+  const line = o.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const dots = o.map((v, k) => `<circle cx="${x(k).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${n > 40 ? 0 : 2.6}" fill="var(--gold)"><title>${fmtShort(D[k])}: ${ar(v)} فتح</title></circle>`).join('');
+  const sd = d => fmtShort(d).replace(/\s*[٠-٩0-9]{4}.*$/, ''), cx = k => Math.min(W - P - 34, Math.max(P + 34, x(k)));
+  const lab = [0, Math.floor((n - 1) / 2), n - 1].map(k => `<text x="${cx(k).toFixed(1)}" y="${H - 5}" text-anchor="middle">${sd(D[k])}</text>`).join('');
+  return `<svg class="rm-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="الفتح اليومي والتثبيت في ${ar(n)} يومًا"><line x1="${P}" x2="${W - P}" y1="${H - 22}" y2="${H - 22}" stroke="var(--border-strong)"/><text x="${W - P}" y="14" text-anchor="start" class="mx">${ar(mx)}</text>${bars}<polyline points="${line}" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round"/>${dots}${lab}</svg>
+  <div class="rm-leg"><span><i style="background:var(--gold)"></i>أجهزة فتحت مَسار</span><span><i style="background:var(--forest);opacity:.6"></i>تثبيتات جديدة</span></div>`;
+}
+function rmSum(o, days) { const D = new Set(rmDays(days)); return Object.entries(o || {}).reduce((n, [d, v]) => n + (D.has(d) ? num(v) : 0), 0); }
+function rmWin(s) { const a = s.a || {}; return RM.range === 7 ? a.e7 : RM.range === 90 ? a.e90 : a.e30; }
+function roomScreen(id, s) {
+  const t = s.totals || {}, fb = s.feedback || [], nNew = fb.filter(f => f.status === 'new').length, a = s.a || {};
+  if (id === 'now') {
+    const N = roomNeeds(s);
+    return `<div class="card rm-needs"><div class="sec-title">${N.length ? 'ما يحتاج قرارك' : 'لا شيء ينتظرك'}</div>${N.length ? `<div class="list">${N.map(x => `<button type="button" class="rm-need ${x.tone}" data-act="roomGo" data-s="${x.go}"><span>${esc(x.t)}</span>${ic('chev', 'sm')}</button>`).join('')}</div>` : `<p class="small muted" style="margin:4px 0 0">الحارس هادئ، والرسائل مقروءة، والمفاتيح في أيدي أصحابها.</p>`}</div>
+      <div class="hq-grid" style="margin-top:12px">${hqTile(t.install || 0, 'التثبيتات', 'منذ البداية')}${hqTile(s.todayOpen || 0, 'نشطون اليوم', 'جهاز فتحه اليوم')}${hqTile(s.weekOpen || 0, 'نشاط الأسبوع', 'فتحات يومية في ٧ أيام')}${hqTile(nNew, 'رسائل جديدة')}${hqTile(s.council || 0, 'يكتبون الآن', 'في جلسة هذه اللحظة')}${hqTile(s.subs || 0, 'مفعّلو التذكير')}</div>
+      ${hqAnalystCard(s)}
+      <div class="card" style="margin-top:12px"><b class="small">آخر ٣٠ يومًا</b>${a.bd90 ? rmChart(a.bd90, a.in90, 30) : hqSpark(s.byDay)}</div>`;
+  }
+  if (id === 'live') {
+    const L = RM.live;
+    return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div class="sec-title" style="margin:0">ما يصل الآن</div><span class="xs muted">${RM.liveAt ? 'يتجدد كل ٣٠ ثانية · آخر تحديث ' + rmAgo(RM.liveAt) : ''}</span></div>
+      <p class="xs muted" style="margin:4px 0 10px">كل حدث كما وصل: نوعه، والبلد من منطقة الوقت، ونوع الجهاز والإصدار. لا اسم ولا معرّف لأحد.</p>
+      ${RM.liveErr ? `<div class="empty">البث الحي يعمل بعد تحديث الخادم إلى ٦٫٢٨.</div>` : !L ? `<div class="empty">${ic('clock')} يجلب…</div>` : !L.length ? `<div class="empty">لا أحداث بعد.</div>`
+        : `<div class="rm-live">${L.map(([tm, ev, x, tz, dev, v, role]) => `<div class="rm-li ${ev === 'err' ? 'bad' : ev === 'install' || ev === 'feedback' ? 'hi' : ''}"><time>${rmAgo(tm)}</time><b>${esc(rmEvText(ev, x))}</b><span>${[TZC[tz] || '', dev === 'phone' ? 'جوال' : dev === 'desktop' ? 'كمبيوتر' : dev === 'tablet' ? 'لوحي' : esc(dev || ''), role === 'researcher' ? 'باحث' : role === 'supervisor' ? 'مشرف' : '', v ? verAr(v) : ''].filter(Boolean).join(' · ')}</span></div>`).join('')}</div>`}</div>`;
+  }
+  if (id === 'report') {
+    const txt = roomReport(s);
+    return `<div class="card"><div class="sec-title">تقرير ${RM.range === 7 ? 'الأسبوع' : RM.range === 90 ? 'ثلاثة أشهر' : 'الشهر'}</div><p class="xs muted" style="margin:2px 0 10px">نص جاهز للنسخ أو الإرسال، من أرقام اللوحة نفسها.</p><pre class="rm-rep" id="rmRep" dir="rtl">${esc(txt)}</pre>
+      <div class="row" style="margin-top:10px;gap:8px"><button class="btn primary sm" data-act="roomRepCopy">${ic('copy', 'sm')} انسخ التقرير</button><a class="btn soft sm" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${ic('send', 'sm')} أرسله في واتساب</a></div></div>`;
+  }
+  if (id === 'growth') {
+    const n = RM.range, op = a.bd90 ? rmSum(a.bd90, n) : null, ins = a.in90 ? rmSum(a.in90, n) : null, E = rmWin(s);
+    return `<div class="hq-grid">${hqTile(ins != null ? ins : (E || {}).install || 0, 'تثبيتات جديدة', `في ${ar(n)} يومًا`)}${hqTile(op != null ? op : '—', 'فتحات يومية', `جهاز في اليوم، ${ar(n)} يومًا`)}${hqTile(op != null && n ? Math.round(op / n) : '—', 'متوسط النشطين يوميًا')}${hqTile((E || {}).role_researcher || 0, 'باحثون جدد')}${hqTile((E || {}).role_supervisor || 0, 'مشرفون جدد')}${hqTile((E || {}).pwa || 0, 'ثبّتوه على الشاشة')}</div>
+      <div class="card" style="margin-top:12px"><b class="small">الفتح والتثبيت يومًا بيوم</b>${a.bd90 ? rmChart(a.bd90, a.in90, n) : `${hqSpark(s.byDay)}<p class="xs muted">مدة ٧ و٩٠ يومًا بعد تحديث الخادم إلى ٦٫٢٨.</p>`}</div>
+      ${s.a ? hqFunnel(s) + hqAdopt(s) : ''}`;
+  }
+  if (id === 'people') return s.a ? hqRoles(s) + hqGeo(s) : `<div class="empty">يظهر بعد تحديث الخادم.</div>`;
+  if (id === 'versions') return (s.a ? hqVer(s) : '') + hqErrors(s);
+  if (id === 'tools') return hqTools(s);
+  if (id === 'khz') return hqKhz(s) || `<div class="card"><div class="sec-title">خدمة الخزانة</div><p class="small muted">لم تصل طلبات للخزانة في هذه المدة. تظهر هنا طلبات الترجمة والتخريج والمعاجم يومًا بيوم، وقربها من الحد اليومي.</p></div>`;
+  if (id === 'learn') return hqLearn(s);
+  if (id === 'counters') return roomCounters(s);
+  if (id === 'inbox') return hqResp(s) + roomInbox(s);
+  if (id === 'guard') return hqGuard(s) || `<div class="empty">الحارس يعمل بعد تحديث الخادم.</div>`;
+  if (id === 'access') return hqGuests(s) + hqAccess(s);
+  if (id === 'audit') return roomAudit(s);
+  if (id === 'health') return roomHealth(s);
+  if (id === 'admin') return `<div class="rm-tools">${[['mrjAdmin', 'bookx', 'القائمة الافتراضية للمراجع', 'المراجع غير المعتمدة التي يفحصها «اكتشاف المراجع المحظورة» عند الجميع'], ['labOpen', 'book', 'مختبر الدراسات', 'بيانات تجريبية معزولة لتجربة الميزات قبل نشرها'], ['qaOpen', 'shield', 'مركز ضمان الجودة', 'يشغّل فحوص التطبيق الحقيقي في إطار معزول ويصدر تقرير الجاهزية'], ['hqShare', 'finger', 'امنح شخصًا الاطلاع', 'رابط خاص باسمه، لمرة واحدة، للقراءة فقط']].map(([act, i, l, d]) => `<button type="button" class="rm-tool" data-act="${act}">${ic(i)}<b>${l}</b><span>${d}</span></button>`).join('')}${s.sheet ? `<a class="rm-tool" href="${esc(s.sheet)}" target="_blank" rel="noopener">${ic('link')}<b>جدول اللوحة في Drive</b><span>الأحداث والرسائل كما حفظها الخادم</span></a>` : ''}</div>`;
+  if (id === 'settings') return `<div class="card"><div class="sec-title">هذا الجهاز</div><div class="list">
+      <div class="item"><div class="item-main"><div class="item-t">${hqGuest() ? 'مفتاح خاص بك' : 'مفتاح المنظِّم'}</div><div class="xs muted">${hqGuest() ? 'يعمل على هذا الجهاز وحده، ويسحبه المالك متى شاء' : 'المفتاح الرئيس؛ لا يُرسل لأحد، ومن يطّلع يأخذ رابطه الخاص'}</div></div></div>
+      <div class="item"><div class="item-main"><div class="item-t">الخادم</div><div class="xs muted" id="rmVer">${RM.ver ? 'إصدار ' + esc(RM.ver) : 'يُفحص…'}${!hqGuest() && s.guests === undefined ? ' · أقدم من اللوحة، ويحتاج تحديثًا' : ''}</div></div></div>
+      <div class="item"><div class="item-main"><div class="item-t">اختصارات الغرفة</div><div class="xs muted">Ctrl+K للبحث والأوامر · Esc للعودة إلى مَسار</div></div></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="hqForget">أزل اللوحة من هذا الجهاز</button></div></div>`;
+  return '';
+}
+function roomCounters(s) {
+  const E = rmWin(s), t = s.totals || {}, v = k => E ? num(E[k]) : num(t[k]);
+  const tz = Object.entries(s.tz || {}).reduce((m, [k, n]) => { const c = TZC[k] || 'أخرى'; m[c] = (m[c] || 0) + n; return m; }, {});
+  const R = [['install', 'التثبيتات'], ['pwa', 'ثُبّت على الشاشة'], ['role_researcher', 'اختاروا: باحث'], ['role_supervisor', 'اختاروا: مشرف'], ['demo', 'جرّبوا المثال'], ['about', 'زيارات صفحة التعريف'], ['guide', 'زيارات الدليل'], ['iban_copy', 'نسخوا رقم التبرع'], ['ease_on', 'خفّفوا الوِرد'], ['ret_log', 'عادوا بعد رسالة العودة'], ['fb_steps', 'قسّموا ملاحظات المشرف'], ['mirror_set', 'غيّروا وقتهم بالمرآة'], ['adapt_off', 'أوقفوا الرسائل المتكيّفة'], ['ai_log', 'سجّلوا استعانة بالذكاء الاصطناعي'], ['ai_disc', 'صاغوا بيان إفصاح'], ['prl_copy', 'نسخوا قالبًا من مكتبة الأوامر'], ['notif_on', 'فعّلوا التذكير'], ['feedback', 'أرسلوا رسائل']];
+  return `<p class="xs muted" style="margin:0 0 10px">${E ? `في آخر ${ar(RM.range)} يومًا` : 'منذ البداية (المدد بعد تحديث الخادم)'}. كل عدّاد مرة لكل جهاز في اليوم على الأكثر.</p>
+    <div class="hq-grid">${R.map(([k, l]) => hqTile(v(k), l)).join('')}${hqTile(s.subs || 0, 'مفعّلو التذكير الآن')}${hqTile(Object.keys(tz).length, 'البلدان', Object.entries(tz).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([c, n]) => `${c} ${ar(n)}`).join('، ') || '—')}</div>`;
+}
+function roomInbox(s) {
+  const fb = s.feedback || [], cnt = k => fb.filter(f => f.status === k).length, list = fb.filter(f => HQF === 'all' ? f.status !== 'archived' : f.status === HQF);
+  return `<div class="hq-inbox" id="hqInbox"><div class="hq-ih"><b>الرسائل</b><div class="seg" id="hqF">${[['new', 'جديدة'], ['doing', 'قيد العمل'], ['done', 'تمّت'], ['all', 'الكل']].map(([k, l]) => `<button type="button" data-act="hqFilter" data-v="${k}" aria-pressed="${HQF === k}">${l} <small>${ar(k === 'all' ? fb.filter(f => f.status !== 'archived').length : cnt(k))}</small></button>`).join('')}</div></div>
+  ${list.length ? list.map(f => `<article class="hq-msg ${f.type}" id="m-${esc(f.id)}"><div class="hq-mh"><span class="hq-tag">${FB_L[f.type] || f.type}</span><span class="small">${fmtShort(isoOf(new Date(f.at)))}${f.v ? ' · إصدار ' + verAr(f.v) : ''}${f.dev ? ' · ' + esc(f.dev) : ''}${f.tz ? ' · ' + (TZC[f.tz] || esc(f.tz)) : ''}</span></div>
+    <p>${esc(f.text)}</p>
+    ${f.contact ? `<div class="small">للرد: ${/@/.test(f.contact) ? `<a href="mailto:${esc(f.contact)}">${esc(f.contact)}</a>` : /^[+\d\s-]{8,}$/.test(f.contact) ? `<a href="https://wa.me/${esc(f.contact.replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(f.contact)}</a>` : esc(f.contact)}</div>` : ''}
+    ${hqGuest() ? '' : `<div class="row hq-act">${['new', 'doing', 'done', 'archived'].filter(k => k !== f.status).map(k => `<button class="btn ghost sm" data-act="hqStatus" data-id="${esc(f.id)}" data-s="${k}">${k === 'archived' ? 'أرشف' : 'اجعلها: ' + ST_L[k]}</button>`).join('')}</div>`}</article>`).join('') : `<div class="empty">لا رسائل هنا.</div>`}
+  </div>`;
+}
+const RM_AUD = { rotate: 'غيّر مفتاح المنظِّم', lock: 'أوقف الاستقبال مؤقتًا', unlock: 'استأنف الاستقبال', backup: 'أخذ نسخة احتياطية', archive: 'نقل القديم إلى الأرشيف', export: 'نزّل نسخة إلى جهازه', grant: 'منح الاطلاع', revoke: 'سحب الصلاحية', adopt: 'ربط جهاز المنح القديم', status: 'غيّر حالة رسالة' };
+function roomAudit(s) {
+  if (!s.audit) return `<div class="empty">سجل القرارات يعمل بعد تحديث الخادم إلى ٦٫٢٨.</div>`;
+  const L = s.audit.slice().reverse(), V = (s.guests || []).filter(g => g.l).map(g => ({ t: g.l, w: g.n, a: 'visit', x: `${ar(num(g.v))} دخول` }));
+  const all = L.concat(V).sort((x, y) => y.t - x.t).slice(0, 120);
+  return `<div class="card"><div class="sec-title">سجل القرارات</div><p class="xs muted" style="margin:2px 0 10px">كل قرار اتُّخذ من اللوحة: متى، ومن، وما هو. وآخر دخول لكل مطّلع. تراه أنت وحدك.</p>
+    ${all.length ? `<div class="rm-aud">${all.map(x => `<div class="rm-ai ${x.a === 'visit' ? 'v' : ''}"><time>${rmAgo(x.t)}</time><b>${esc(x.w || '')}</b><span>${x.a === 'visit' ? 'دخل اللوحة' : (RM_AUD[x.a] || esc(x.a))}${x.x ? ` · ${esc(x.a === 'status' ? (ST_L[String(x.x).split('→')[1]] || x.x) : x.x)}` : ''}</span></div>`).join('')}</div>` : `<div class="empty">لم يُتخذ قرار بعد.</div>`}</div>`;
+}
+function rmMeter(label, v, cap, note) { const p = cap ? Math.min(100, Math.round(v / cap * 100)) : 0; return `<div class="rm-m"><div class="rm-mh"><span>${label}</span><b>٪${ar(p)}</b></div><div class="rm-mb"><i style="width:${p}%" class="${p >= 70 ? 'w' : p >= 50 ? 'i' : ''}"></i></div>${note ? `<small>${note}</small>` : ''}</div>`; }
+function roomHealth(s) {
+  const h = (s.guard && s.guard.health) || {}, k = h.khz || {}, B = h.backup || {}, X = h.export || {}, age = t => t ? Math.floor((Date.now() - t) / 864e5) : null;
+  const ba = age(B.at), xa = age(X.at);
+  return `<div class="card"><div class="sec-title">السعة</div>
+    ${rmMeter('خلايا جدول اللوحة', num(h.cells), num(h.cellCap) || 1e7, `${ar(num(h.cells))} من ${ar(num(h.cellCap) || 1e7)}، وحد Google عشرة ملايين`)}
+    ${rmMeter('ذاكرة الخادم', num(h.props), num(h.propCap) || 5e5)}
+    ${rmMeter('طلبات الخزانة اليوم', num(k.r), num(k.rCap) || 1, `${ar(num(k.r))} من ${ar(num(k.rCap))}`)}
+    ${rmMeter('صفحات الخزانة اليوم', num(k.p), num(k.pCap) || 1, `${ar(num(k.p))} من ${ar(num(k.pCap))}`)}</div>
+    <div class="card" style="margin-top:12px"><div class="sec-title">الحفظ</div><div class="list">
+      <div class="item"><div class="item-main"><div class="item-t">النسخة الاحتياطية الأسبوعية ${ba == null ? '<span class="badge b-warn">لم تُنسخ</span>' : ba > 8 ? '<span class="badge b-warn">قديمة</span>' : '<span class="badge b-good">حديثة</span>'}</div><div class="xs muted">${ba == null ? 'تُؤخذ تلقائيًا كل أسبوع' : `قبل ${cw(ba, W.day)}`}</div></div>${hqGuest() ? '' : `<button class="btn soft sm" data-act="hqBackup">الآن</button>`}</div>
+      <div class="item"><div class="item-main"><div class="item-t">نسخة على جهازك ${xa == null || xa > 31 ? '<span class="badge b-warn">أكثر من شهر</span>' : '<span class="badge b-good">حديثة</span>'}</div><div class="xs muted">${xa == null ? 'لم تُنزَّل بعد' : `قبل ${cw(xa, W.day)}، ${ar(num(X.ev))} حدثًا و${ar(num(X.fb))} رسالة`}</div></div>${hqGuest() ? '' : `<button class="btn soft sm" data-act="hqExport">نزّل</button>`}</div>
+      <div class="item"><div class="item-main"><div class="item-t">الأرشيف</div><div class="xs muted">${s.a && s.a.arch && s.a.arch.rows ? `${ar(num(s.a.arch.rows))} حدثًا حتى ${fmtShort(s.a.arch.upto)}` : 'لا شيء مؤرشف؛ يُنقل القديم حين يقترب الجدول من الحد'}</div></div></div>
+      <div class="item"><div class="item-main"><div class="item-t">مفتاح المنظِّم ${h.keyOk ? '<span class="badge b-good">قوي</span>' : '<span class="badge b-warn">قصير</span>'}</div><div class="xs muted">مفتاح الخزانة ${h.khzKey ? 'محفوظ في الخادم وحده' : 'غير مضبوط'}</div></div></div></div></div>`;
+}
+function roomReport(s) {
+  const n = RM.range, a = s.a || {}, E = rmWin(s) || {}, fb = s.feedback || [], since = Date.now() - n * 864e5;
+  const ins = a.in90 ? rmSum(a.in90, n) : num(E.install), op = a.bd90 ? rmSum(a.bd90, n) : null;
+  const tools = Object.entries(a.tool || {}).map(([k, v]) => [k, v[0] + v[1] + v[2]]).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k, v]) => `${(TK.find(t => t.id === k) || {}).name || k} (${ar(v)})`);
+  const msgs = fb.filter(f => Date.parse(f.at) >= since), errs = Object.values(a.err || {}).reduce((x, o) => x + Object.values(o).reduce((y, z) => y + z, 0), 0);
+  const N = roomNeeds(s), G = (s.guests || []).filter(g => !g.rv && g.l >= since);
+  const L = [`تقرير مَسار، آخر ${ar(n)} يومًا (حتى ${fmtShort(today())})`, '',
+    `• تثبيتات جديدة: ${ar(ins)}`, op != null ? `• متوسط النشطين يوميًا: ${ar(Math.round(op / n))}` : `• نشطون اليوم: ${ar(num(s.todayOpen))}`,
+    `• باحثون جدد: ${ar(num(E.role_researcher))}، ومشرفون جدد: ${ar(num(E.role_supervisor))}`,
+    tools.length ? `• أكثر الأدوات استعمالًا (٣٠ يومًا): ${tools.join('، ')}` : '',
+    `• الرسائل: ${ar(msgs.length)} وصلت، و${ar(fb.filter(f => f.status === 'new').length)} تنتظر الرد`,
+    a.resp && a.resp.first != null ? `• وسيط أول رد: ${ar(a.resp.first)} ساعة` : '',
+    `• إشارات الأعطال (٣٠ يومًا): ${ar(errs)}`,
+    G.length ? `• المطّلعون على اللوحة: ${G.map(g => `${g.n} (${ar(num(g.v))} دخول)`).join('، ')}` : '',
+    '', N.length ? 'ما يحتاج قرارًا:\n' + N.map(x => '– ' + x.t).join('\n') : 'لا شيء ينتظر قرارًا.'];
+  return L.filter(x => x != null && x !== false).join('\n').replace(/\n{3,}/g, '\n\n').replace(/\n\n(?=•)/g, '\n');
+}
+/* ——— البث الحي ——— */
+async function roomLiveTick() {
+  clearTimeout(RM.liveT);
+  if (!$('#room') || roomCur().id !== 'live') return;
+  if (document.visibilityState === 'visible' && navigator.onLine && HQ.url && hqKey()) {
+    try { const r = await fetch(HQ.url + '?key=' + encodeURIComponent(hqKey()) + '&action=live&_=' + Date.now(), { cache: 'no-store' }).then(x => x.json()); if (r && Array.isArray(r.live)) { RM.live = r.live; RM.liveAt = Date.now(); RM.liveErr = false; } else RM.liveErr = true; } catch (e) {}
+    if ($('#room') && roomCur().id === 'live') { const b = $('#hqBody'); if (b) b.innerHTML = roomScreen('live', HQS || {}); }
+  }
+  RM.liveT = setTimeout(roomLiveTick, 30000);
+}
+/* ——— لوحة الأوامر: Ctrl+K ——— */
+function roomCmdItems(q) {
+  const s = HQS || {}, own = !hqGuest(), norm = srcNorm, Q = norm(q || '');
+  const scr = roomList().map(x => ({ k: 'scr', t: x.l, d: x.g, i: x.ic, run: () => roomGo(x.id) }));
+  const cmd = [['حدّث الأرقام', 'undo', () => A.hqLoad()], ['انسخ التقرير', 'copy', () => { roomGo('report'); setTimeout(() => A.roomRepCopy(), 50); }],
+    ...(own ? [['امنح شخصًا الاطلاع', 'finger', () => A.hqShare()], ['نسخة احتياطية الآن', 'archive', () => A.hqBackup && A.hqBackup()], ['نزّل نسخة إلى جهازك', 'download', () => A.hqExport && A.hqExport()], ['غيّر مفتاح المنظِّم', 'shield', () => A.hqRotate && A.hqRotate()], ['أوقف الاستقبال مؤقتًا', 'pause', () => A.hqGuardLock && A.hqGuardLock({ h: '6' })], ['القائمة الافتراضية للمراجع', 'bookx', () => A.mrjAdmin()], ['مركز ضمان الجودة', 'shield', () => A.qaOpen()]] : []),
+    ['العودة إلى مَسار', 'x', () => roomClose()]].map(([t, i, run]) => ({ k: 'cmd', t, d: 'أمر', i, run }));
+  const msg = Q.length >= 2 ? (s.feedback || []).filter(f => norm(f.text).includes(Q)).slice(0, 6).map(f => ({ k: 'msg', t: f.text.slice(0, 70), d: 'رسالة · ' + (ST_L[f.status] || ''), i: 'mail', run: () => { HQF = f.status === 'archived' ? 'all' : f.status; roomGo('inbox'); setTimeout(() => { const m = document.getElementById('m-' + f.id); if (m) { m.scrollIntoView({ block: 'center' }); m.classList.add('rm-flash'); } }, 60); } })) : [];
+  const gst = own && Q.length >= 2 ? (s.guests || []).filter(g => norm(g.n).includes(Q)).map(g => ({ k: 'gst', t: g.n, d: 'مطّلع', i: 'finger', run: () => roomGo('access') })) : [];
+  return scr.concat(cmd).filter(x => !Q || norm(x.t + ' ' + x.d).includes(Q)).concat(msg, gst).slice(0, 14);
+}
+function roomCmd() {
+  if ($('#rmCmd')) return;
+  const d = document.createElement('div'); d.id = 'rmCmd'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'البحث والأوامر');
+  d.innerHTML = `<div class="rm-cbox"><input id="rmCq" type="search" placeholder="شاشة، أو أمر، أو نص رسالة…" autocomplete="off" aria-controls="rmCr" /><div id="rmCr" role="listbox"></div><div class="rm-chint"><kbd>↑</kbd><kbd>↓</kbd> للتنقل · <kbd>Enter</kbd> للتنفيذ · <kbd>Esc</kbd> للإغلاق</div></div>`;
+  document.body.append(d);
+  let sel = 0, items = [];
+  const draw = () => { items = roomCmdItems($('#rmCq').value); sel = Math.min(sel, Math.max(0, items.length - 1)); $('#rmCr').innerHTML = items.length ? items.map((x, i) => `<button type="button" role="option" data-i="${i}" aria-selected="${i === sel}">${ic(x.i, 'sm')}<b>${esc(x.t)}</b><small>${esc(x.d)}</small></button>`).join('') : `<div class="empty">لا نتيجة.</div>`; };
+  const close = () => d.remove(), go = i => { const x = items[i]; if (!x) return; close(); x.run(); };
+  d.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); else if (e.target === d) close(); });
+  $('#rmCq').addEventListener('input', () => { sel = 0; draw(); });
+  $('#rmCq').addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, items.length); draw(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + items.length) % Math.max(1, items.length); draw(); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(sel); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+  });
+  draw(); setTimeout(() => $('#rmCq')?.focus(), 20);
+}
+function roomGo(id) { HQT = id; RM.nav = false; roomRender(); }
+document.addEventListener('keydown', e => {
+  if (!$('#room')) return;
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK') { e.preventDefault(); e.stopImmediatePropagation(); if ($('#rmCmd')) $('#rmCmd').remove(); else if (!sheetStack.length) roomCmd(); return; }
+  if (e.key === 'Escape' && !sheetStack.length && !$('#rmCmd')) { e.preventDefault(); if (RM.nav) { RM.nav = false; roomChrome(); } else roomClose(); }
+}, true);
+Object.assign(A, {
+  roomGo(d) { roomGo(d.s); },
+  roomClose() { roomClose(); },
+  roomCmd() { roomCmd(); },
+  roomNav() { RM.nav = !RM.nav; roomChrome(); },
+  async roomRepCopy() { try { await navigator.clipboard.writeText(roomReport(HQS || {})); toast('نُسخ التقرير'); } catch (e) { toast('انسخه من المربع'); } }
+});
+Object.assign(C, { roomRange(d, el) { RM.range = +el.value || 30; roomRender(); } });
 const TAB_L = { today: 'اليوم', plan: 'الخطة', juth: 'الجذاذات', ai: 'المساعد', sup: 'المشرف', students: 'الطلاب', ideas: 'الأفكار', meetings: 'المحاضر' };
 const PHR_L = { daily0: 'موعدك مع رسالتك', daily1: 'الصفحة بانتظارك', daily2: 'سطرٌ ثم سطر', daily3: 'قلمك أولى بوقتك', daily4: 'مجلسك مع العلم', dawn0: 'بعد الفجر', dawn1: 'بركة البكور', back30: 'القلم حيث تركته', back31: 'الطريق ما زال لك', back140: 'ما كتبته باقٍ', back300: 'رسالتك محفوظة', done0: 'ما كُتب لا يضيع' };
 /* الأقسام لكل دور: في كم من أيام نشاط هذا الدور فُتح القسم (آخر ٣٠ يومًا) */
