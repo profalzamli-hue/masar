@@ -1543,6 +1543,48 @@ body.dark .dc-act .btn.primary{background:var(--primary);border-color:var(--prim
 .rec-dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:recp 1s infinite}
 @keyframes recp{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.rec-dot{animation:none}}
+/* المسجّل المرئي: موجة من الصوت نفسه بالذهبي على الورق، ولون تنبيه واحد للتسجيل */
+.vo-rec{--rec:#B0472F;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:18px;background:var(--paper);border:1px solid var(--border);text-align:start}
+.vo-live{height:56px;color:#B47A2E}
+.vo-live canvas{display:block;width:100%;height:100%}
+.vo-rec.paused .vo-live{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+.vo-lv{display:flex;align-items:center;gap:8px;min-width:0}
+.vo-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--rec);animation:vodot 1.8s ease-in-out infinite}
+@keyframes vodot{50%{opacity:.35}}
+.vo-rec.paused .vo-dot{animation:none;background:var(--muted)}
+.vo-time{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.vo-max{font-size:12px;color:var(--muted);white-space:nowrap}
+.vo-meter{flex:1;min-width:60px;height:8px;border-radius:99px;position:relative;overflow:hidden;background:linear-gradient(to left,color-mix(in srgb,var(--muted) 18%,transparent) 0 35%,color-mix(in srgb,var(--forest) 14%,transparent) 35% 85%,color-mix(in srgb,#B0472F 22%,transparent) 85%)}
+.vo-meter i{position:absolute;inset:0;background:var(--forest);transform-origin:right center;transform:scaleX(0);border-radius:inherit}
+.vo-meter.clip i{background:#B0472F}
+.vo-st{margin:0;font-size:13px;line-height:1.6;color:var(--ink2);min-height:1.6em}
+.vo-st[data-st=weak],.vo-st[data-st=clip],.vo-st[data-st=silent],.vo-st[data-st=near]{color:#A23D27;font-weight:600}
+body.dark .vo-st[data-st=weak],body.dark .vo-st[data-st=clip],body.dark .vo-st[data-st=silent],body.dark .vo-st[data-st=near]{color:#E59A84}
+.vo-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.vo-ctl .btn{flex:1;min-height:44px}
+.vo-ctl .btn.vo-end{background:var(--rec);border-color:var(--rec);color:#fff}
+.vo-steps{list-style:none;margin:0;padding:0;display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+.vo-steps li::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--border-strong)}
+.vo-steps li.ok{color:var(--forest)}.vo-steps li.ok::before{background:var(--forest)}
+.vo-steps li.now::before{background:#B47A2E;animation:vodot 1.2s ease-in-out infinite}
+.vo-ready{display:block;margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.vo-why{margin:0 0 4px;padding-inline-start:18px;line-height:1.9;font-size:14px}
+#voFloat{position:fixed;z-index:65;left:12px;right:12px;max-width:440px;margin:0 auto;box-shadow:0 18px 40px -20px rgba(20,35,29,.55);border-radius:18px}
+html.is-desk #voFloat{left:28px;right:auto;width:380px;margin:0}
+.qrec-on{padding:0;background:none;align-items:stretch}
+.qrec-on>.vo-rec{width:100%;box-sizing:border-box}
+.qrec .vo-ready{text-align:center;margin:0}
+.vo-wv{position:relative;height:26px;cursor:pointer;touch-action:manipulation;border-radius:6px}
+.vo-wv:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vo-wv>span{position:absolute;inset:0;display:flex;align-items:center;gap:2px}
+.vo-wv i{flex:1;min-width:2px;max-width:4px;border-radius:2px;height:calc(var(--h)*10%)}
+.vo-wb i{background:color-mix(in srgb,var(--muted) 40%,transparent)}
+.vo-wp{clip-path:inset(0 0 0 100%)}
+.vo-wp i{background:#B47A2E}
+.vo-row .vo-m b{margin-top:2px;font-weight:600;color:var(--ink2)}
+.vo-rt{flex:none;min-width:36px;height:32px;padding:0 4px;border:0;border-radius:8px;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.vo-rt:hover,.vo-row .vo-x:hover{background:var(--paper)}
+@media(prefers-reduced-motion:reduce){.vo-dot,.vo-steps li.now::before{animation:none}}
 .dc-note{width:100%;margin-top:10px;min-height:70px}
 .dc-cite .dc-big b{font-size:26px}
 .ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -2182,7 +2224,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.31.0';
+const APP_VERSION = '6.32.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -5257,7 +5299,13 @@ const mmss = s => { s = Math.max(0, Math.round(s)); return ar(Math.floor(s / 60)
 const isoMs = ms => { const d = new Date(ms); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const ageTxt = ms => { const n = daysSince(isoMs(ms)); return n <= 0 ? 'اليوم' : n === 1 ? 'أمس' : cw(n, W.day); };
 var DASH = { ov: null, k: '', id: '', note: false };
-var VO = { rec: null, chunks: [], stream: null, ctx: null, an: null, t0: 0, pk: [], tick: 0, owner: null, audio: null, url: '', playing: '' };
+/* ===================== المسجّل المرئي (٦٫٣٢) =====================
+ * موجة حية من الصوت نفسه (AnalyserNode)، ومؤشر مستوى يبين الضعف والتشبع، وإيقاف مؤقت واستئناف، وحد معلن (١٠ دقائق)،
+ * وتنبيه عند طول الصمت، واسترداد إن أُغلقت الصفحة أثناء التسجيل. لا مكتبة خارجية، ولا رفع، ولا تفريغ نصي:
+ * التسجيل على جهاز الباحث وحده، ولا يسجّل مَسار والصفحة في الخلفية (يتوقف مؤقتًا). */
+const VO_MAX = 600, VO_COL = 90, VOL_K = 'masar_vo_live', VRATE_K = 'masar_vo_rate', MICOK_K = 'masar_mic_ok';
+const VO_RATES = [1, 1.25, 1.5, 2];
+var VO = { rec: null, chunks: [], stream: null, ctx: null, an: null, t0: 0, pk: [], tick: 0, owner: null, audio: null, url: '', playing: '', acc: 0, runAt: 0, paused: false, busy: '', cols: [], cur: 0, colAt: 0, lastVoice: 0, db: -90, peakAt: 0, st: '', sid: '', raf: 0, praf: 0, fbuf: null, said: '', maxHit: false, autoP: false, drawAt: 0, persAt: 0, near: false };
 function voiceOwner(o) {
   if (!o) return null;
   if (o.k === 'j') { for (const p of state.projects) { const j = p.juthadat.find(x => x.id === o.id); if (j) return j; } return null; }
@@ -5267,65 +5315,273 @@ function voiceOwner(o) {
   return null;
 }
 function downsample(a, n) { if (!a.length) return []; const out = []; for (let i = 0; i < n; i++) { const s = Math.floor(i * a.length / n), e = Math.max(s + 1, Math.floor((i + 1) * a.length / n)); let m = 0; for (let k = s; k < e && k < a.length; k++) m = Math.max(m, a[k]); out.push(clamp(Math.round(m), 1, 9)); } return out; }
+function downsample(a, n) { if (!a.length) return []; const out = []; for (let i = 0; i < n; i++) { const s = Math.floor(i * a.length / n), e = Math.max(s + 1, Math.floor((i + 1) * a.length / n)); let m = 0; for (let k = s; k < e && k < a.length; k++) m = Math.max(m, a[k]); out.push(clamp(Math.round(m), 1, 9)); } return out; }
+const voElapsed = () => (VO.acc + (VO.rec && !VO.paused ? Date.now() - VO.runAt : 0)) / 1000;
+const voRtl = () => document.documentElement.dir !== 'ltr';
+function voSay(t) { let el = $('#voSR'); if (!el) { el = document.createElement('div'); el.id = 'voSR'; el.className = 'sr'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); } el.textContent = ''; setTimeout(() => { el.textContent = t; }, 60); }
+/* إذن الميكروفون: يُشرح سببه قبل أول طلب، ولا يُطلب إلا حين يبدأ الباحث تسجيلًا */
+async function voPermOk(o) {
+  if (VO.permGo) { VO.permGo = false; return true; }
+  try { if (localStorage.getItem(MICOK_K)) return true; } catch (e) {}
+  try { if (navigator.permissions && navigator.permissions.query) { const p = await navigator.permissions.query({ name: 'microphone' }); if (p.state === 'granted') return true; } } catch (e) {}
+  VO.pend = o;
+  openSheet('سجّل فكرتك بصوتك', `<p style="margin-top:0">سيطلب المتصفح الآن إذنًا باستعمال الميكروفون، ليسجّل مَسار ما تقوله.</p>
+    <ul class="vo-why"><li>يُحفظ التسجيل على جهازك وحده، ولا يسمعه غيرك، ولا يُرفع إلى أي خدمة، ولا يُفرَّغ نصًّا.</li><li>لا يعمل الميكروفون إلا وأنت تسجّل، ويتوقف التسجيل مؤقتًا إن غادرت الصفحة.</li><li>أقصى مدة للتسجيل الواحد ${cw(VO_MAX / 60, W.minute)}.</li></ul>`, `<button class="btn primary" data-act="voPermGo">${ic('mic', 'sm')} اسمح وابدأ التسجيل</button><button class="btn soft" data-act="voWrite">اكتب فكرتك بدلًا من ذلك</button>`);
+  return false;
+}
+function voNoMic(kind, o) {
+  VO.pend = o;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const how = ios ? 'في iPhone أو iPad: افتح «الإعدادات» ثم Safari ثم «الميكروفون» واختر «السماح»، أو المس «aA» في شريط العنوان ثم «إعدادات موقع الويب».' : 'المس رمز القفل أو الإعدادات بجوار عنوان الموقع، ثم «الأذونات» أو «إعدادات الموقع»، واجعل «الميكروفون» مسموحًا، ثم أعد المحاولة.';
+  const M = {
+    unsupported: ['التسجيل غير مدعوم هنا', 'متصفحك لا يدعم التسجيل الصوتي. جرّب Safari أو Chrome في إصدار حديث.'],
+    NotAllowedError: ['لم يُسمح باستعمال الميكروفون', how],
+    SecurityError: ['لم يُسمح باستعمال الميكروفون', how],
+    NotFoundError: ['لا يوجد ميكروفون', 'لم يُعثر على ميكروفون في هذا الجهاز. صِل سماعة فيها ميكروفون ثم أعد المحاولة.'],
+    NotReadableError: ['الميكروفون مشغول', 'يستعمل تطبيق آخر الميكروفون الآن. أغلقه ثم أعد المحاولة.']
+  }, m = M[kind] || M.NotReadableError;
+  openSheet(m[0], `<p style="margin-top:0">${m[1]}</p><p class="small muted" style="margin:0">وتستطيع أن تكتب فكرتك نصًّا في الموضع نفسه.</p>`, `<button class="btn primary" data-act="voWrite">اكتب فكرتك نصًّا</button><button class="btn soft" data-act="closeSheet">إغلاق</button>`);
+}
 async function voiceStart(o) {
   if (VO.rec) return voiceStop();
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { toast('متصفحك لا يدعم التسجيل الصوتي. جرّب Safari أو Chrome في إصدار حديث'); return; }
-  let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { toast('اسمح لمَسار باستعمال الميكروفون من إعدادات المتصفح، ثم أعد المحاولة'); return; }
+  if (VO.busy) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { voNoMic('unsupported', o); return; }
+  if (!(await voPermOk(o))) return;
+  let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { voNoMic(e && e.name, o); return; }
+  try { localStorage.setItem(MICOK_K, '1'); } catch (e) {}
   voicePause();
   const mt = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'].find(t => { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } });
   let mr; try { mr = mt ? new MediaRecorder(st, { mimeType: mt }) : new MediaRecorder(st); } catch (e) { st.getTracks().forEach(t => t.stop()); toast('تعذّر بدء التسجيل'); return; }
-  Object.assign(VO, { rec: mr, chunks: [], stream: st, t0: Date.now(), pk: [], owner: o, ctx: null, an: null });
-  try { const AC = window.AudioContext || window.webkitAudioContext; VO.ctx = new AC(); const src = VO.ctx.createMediaStreamSource(st); VO.an = VO.ctx.createAnalyser(); VO.an.fftSize = 512; src.connect(VO.an); } catch (e) { VO.an = null; }
-  mr.ondataavailable = e => { if (e.data && e.data.size) VO.chunks.push(e.data); };
+  const now = Date.now();
+  Object.assign(VO, { rec: mr, chunks: [], stream: st, t0: now, acc: 0, runAt: now, paused: false, pk: [], cols: [], cur: 0, colAt: performance.now(), lastVoice: now, db: -90, peakAt: 0, st: '', said: '', owner: o, ctx: null, an: null, sid: uid('vs'), maxHit: false, autoP: false, near: false, persAt: 0 });
+  try { const AC = window.AudioContext || window.webkitAudioContext; VO.ctx = new AC(); const src = VO.ctx.createMediaStreamSource(st); VO.an = VO.ctx.createAnalyser(); VO.an.fftSize = 1024; VO.an.smoothingTimeConstant = 0; src.connect(VO.an); VO.fbuf = null; if (VO.ctx.state === 'suspended') VO.ctx.resume().catch(() => {}); } catch (e) { VO.an = null; }
+  mr.ondataavailable = e => { if (e.data && e.data.size) { VO.chunks.push(e.data); voPersist(); } };
   mr.onstop = () => voiceSave();
   mr.start(1000);
-  const buf = VO.an ? new Uint8Array(VO.an.fftSize) : null;
-  VO.tick = setInterval(() => {
-    let lv = 1 + Math.random() * 2;
-    if (VO.an) { VO.an.getByteTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; s += v * v; } lv = Math.min(9, 1 + Math.sqrt(s / buf.length) * 45); }
-    VO.pk.push(lv);
-    const el = $('#voLive'); if (el) el.innerHTML = VO.pk.slice(-44).map(v => `<i style="--h:${Math.round(v)}"></i>`).join('');
-    const tm = $('#voTime'); if (tm) tm.textContent = mmss((Date.now() - VO.t0) / 1000);
-    const mt = $('#micT'); if (mt && VO.owner && VO.owner.fab) mt.textContent = mmss((Date.now() - VO.t0) / 1000);
-    if (Date.now() - VO.t0 > 600000) voiceStop();
-  }, 130);
-  haptic(); voUi();
+  voMeta();
+  VO.tick = setInterval(voTick, 250);
+  VO.raf = requestAnimationFrame(voFrame);
+  haptic(); voSay('بدأ التسجيل'); voUi();
 }
+/* قراءة الصوت كل إطار: مستوى الجذر التربيعي بالديسبل، والقمة للتشبع. العمود الأخير يتحرك مع الصوت فورًا */
+function voFrame(now) {
+  VO.raf = 0; if (!VO.rec) return;
+  if (VO.an && !VO.paused) {
+    let s2 = 0, pk = 0, n = VO.an.fftSize;
+    if (VO.an.getFloatTimeDomainData) { const b = VO.fbuf || (VO.fbuf = new Float32Array(n)); VO.an.getFloatTimeDomainData(b); for (let i = 0; i < n; i++) { const v = b[i]; s2 += v * v; const a = v < 0 ? -v : v; if (a > pk) pk = a; } }
+    else { const b = VO.fbuf || (VO.fbuf = new Uint8Array(n)); VO.an.getByteTimeDomainData(b); for (let i = 0; i < n; i++) { const v = (b[i] - 128) / 128; s2 += v * v; const a = v < 0 ? -v : v; if (a > pk) pk = a; } }
+    const rms = Math.sqrt(s2 / n), db = rms > 1e-5 ? 20 * Math.log10(rms) : -100;
+    VO.db = VO.db * .55 + db * .45;
+    if (pk >= .985) VO.peakAt = Date.now();
+    if (db > -50) VO.lastVoice = Date.now();
+    const lv = clamp((db + 60) / 54, 0, 1);
+    VO.cur = Math.max(VO.cur, lv);
+    if (now - VO.colAt >= VO_COL) { VO.cols.push(VO.cur); if (VO.cols.length > 480) VO.cols.splice(0, VO.cols.length - 480); VO.pk.push(1 + VO.cur * 8); VO.cur = 0; VO.colAt = now; }
+  }
+  if (!reduceMotion() || now - VO.drawAt > 250) { VO.drawAt = now; voDraw(); }
+  VO.raf = requestAnimationFrame(voFrame);
+}
+function voDraw() {
+  const rtl = voRtl(), lvNow = clamp((VO.db + 60) / 54, 0, 1);
+  $$('.vo-live canvas').forEach(cv => {
+    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const g = cv.getContext('2d'); g.clearRect(0, 0, W, H);
+    g.fillStyle = getComputedStyle(cv).color;
+    const bw = 3 * dpr, step = 5 * dpr, n = Math.max(1, Math.floor(W / step));
+    const L = VO.cols.slice(-(n - 1)); if (!VO.paused) L.push(VO.cur);
+    for (let k = 0; k < L.length; k++) {
+      const h = Math.max(2 * dpr, L[k] * (H - 4 * dpr)), pos = k * step;
+      const x = rtl ? W - pos - bw : pos; g.globalAlpha = k === L.length - 1 ? 1 : .82;
+      g.fillRect(x, (H - h) / 2, bw, h);
+    }
+    g.globalAlpha = 1;
+  });
+  $$('.vo-meter i').forEach(i => { i.style.transform = `scaleX(${VO.paused ? 0 : lvNow.toFixed(3)})`; });
+  $$('.vo-meter').forEach(m => m.classList.toggle('clip', Date.now() - VO.peakAt < 1200));
+}
+function voStatus() {
+  const t = Date.now(), el = voElapsed();
+  if (VO.paused) return ['paused', VO.autoP ? 'أُوقف مؤقتًا لمّا غادرت الصفحة، فلا يسجّل مَسار في الخلفية. ولم يضع شيء مما سجّلته.' : 'متوقف مؤقتًا، ولم يضع شيء مما سجّلته.'];
+  if (el >= VO_MAX - 30) return ['near', `بقيت ${cw(Math.max(1, Math.ceil(VO_MAX - el)), { one: 'ثانية', two: 'ثانيتان', few: 'ثوانٍ', many: 'ثانية', sing: 'ثانية' })} على حد التسجيل، ثم يُحفظ وحده.`];
+  if (!VO.an) return ['na', 'يسجّل الآن، وعرض الموجة غير متاح في هذا المتصفح.'];
+  if (t - VO.peakAt < 1200) return ['clip', 'الصوت مرتفع جدًا فيتشوّه: ابتعد قليلًا عن الميكروفون.'];
+  const q = Math.floor((t - VO.lastVoice) / 1000);
+  if (q >= 8) return ['silent', `لا يصل صوت منذ ${cw(q, { one: 'ثانية', two: 'ثانيتين', few: 'ثوانٍ', many: 'ثانية', sing: 'ثانية' })}. هل الميكروفون مكتوم؟`];
+  const rec = VO.cols.slice(-22); const mx = rec.length ? Math.max(...rec) : 0;
+  if (rec.length >= 11 && mx > .12 && mx < .36) return ['weak', 'الصوت ضعيف: اقترب من الميكروفون أو ارفع صوتك قليلًا.'];
+  return ['ok', 'صوتك يصل جيدًا.'];
+}
+function voTick() {
+  if (!VO.rec) return;
+  const el = voElapsed();
+  $$('.vo-time').forEach(x => { x.textContent = mmss(el); });
+  const mt = $('#micT'); if (mt && VO.owner && VO.owner.fab) mt.textContent = mmss(el);
+  const [k, txt] = voStatus();
+  if (k !== VO.st) { VO.st = k; $$('.vo-st').forEach(x => { x.dataset.st = k; x.textContent = txt; }); if (['weak', 'clip', 'silent', 'near'].includes(k) && VO.said !== k) { VO.said = k; voSay(txt); } }
+  else if (k === 'silent' || k === 'near') $$('.vo-st').forEach(x => { x.textContent = txt; });
+  if (Date.now() - VO.persAt > 2000) voMeta();
+  if (el >= VO_MAX) { VO.maxHit = true; voiceStop(); }
+}
+function voPauseRec(auto) {
+  if (!VO.rec || VO.paused || typeof VO.rec.pause !== 'function' || VO.rec.state !== 'recording') return false;
+  try { VO.rec.pause(); } catch (e) { return false; }
+  VO.acc += Date.now() - VO.runAt; VO.paused = true; VO.autoP = !!auto; VO.st = '';
+  try { VO.rec.requestData(); } catch (e) {}
+  voMeta(); if (!auto) voSay('توقف التسجيل مؤقتًا'); voUi(); return true;
+}
+function voResume() {
+  if (!VO.rec || !VO.paused) return;
+  try { VO.rec.resume(); } catch (e) { return; }
+  Object.assign(VO, { paused: false, autoP: false, runAt: Date.now(), lastVoice: Date.now(), st: '', colAt: performance.now() });
+  voSay('استُؤنف التسجيل'); voUi();
+}
+/* الاسترداد: ما سُجّل يُحفظ على الجهاز أولًا بأول، فإن أُغلقت الصفحة عُرض حفظه عند العودة */
+function voMeta() {
+  if (!VO.rec || !VO.sid) return; VO.persAt = Date.now();
+  const o = VO.owner || {};
+  try { localStorage.setItem(VOL_K, JSON.stringify({ sid: VO.sid, k: o.k, id: o.id || '', ch: o.ch ? o.ch() : [], type: VO.rec.mimeType || 'audio/webm', at: VO.t0, dur: Math.round(voElapsed()), pk: downsample(VO.pk, 40) })); } catch (e) {}
+}
+function voPersist() { if (!VO.sid) return; const sid = VO.sid, c = VO.chunks.slice(); IDB.set('audrec:' + sid, c).catch(() => {}); }
+function voLiveClear(sid) { try { const m = JSON.parse(localStorage.getItem(VOL_K) || 'null'); if (!m || !sid || m.sid === sid) localStorage.removeItem(VOL_K); } catch (e) {} if (sid) IDB.del('audrec:' + sid).catch(() => {}); }
 function voUi() {
   dashRefresh(); if (typeof micSync === 'function') micSync();
   const q = $('.qrec'); if (q) q.outerHTML = qrecHtml();
+  voFloatSync();
   if (!dashAlive() && state.role === 'supervisor' && state.ui.studentId) { const y = scrollY; render(); scrollTo(0, y); }
+  VO.st = ''; if (VO.rec) { voTick(); voDraw(); }
 }
-function voiceStop() { if (!VO.rec) return; clearInterval(VO.tick); try { if (VO.rec.state !== 'inactive') VO.rec.stop(); else voiceSave(); } catch (e) { voiceSave(); } }
+function voiceStop() { if (!VO.rec) return; clearInterval(VO.tick); if (VO.raf) cancelAnimationFrame(VO.raf); VO.raf = 0; VO.busy = 'stop'; voFloatSync(); try { if (VO.rec.state !== 'inactive') VO.rec.stop(); else voiceSave(); } catch (e) { voiceSave(); } }
 async function voiceSave() {
-  const mr = VO.rec, o = VO.owner, dur = (Date.now() - VO.t0) / 1000, type = (mr && mr.mimeType) || 'audio/webm';
+  const mr = VO.rec, o = VO.owner, dur = voElapsed(), type = (mr && mr.mimeType) || 'audio/webm', sid = VO.sid, maxHit = VO.maxHit;
   if (!mr) return;
   if (VO.stream) VO.stream.getTracks().forEach(t => t.stop()); try { VO.ctx && VO.ctx.close(); } catch (e) {}
   const blob = new Blob(VO.chunks, { type }), pk = downsample(VO.pk, 40);
-  Object.assign(VO, { rec: null, chunks: [], stream: null, ctx: null, an: null, owner: null });
-  if (dur < 1 || !blob.size) { toast('التسجيل أقصر من أن يُحفظ'); voUi(); return; }
+  Object.assign(VO, { rec: null, chunks: [], stream: null, ctx: null, an: null, owner: null, paused: false, busy: 'save', sid: '' });
+  voUi();
+  if (dur < 1 || !blob.size) { VO.busy = ''; voLiveClear(sid); toast('التسجيل أقصر من أن يُحفظ'); voUi(); return; }
   const id = uid('vo');
-  try { await IDB.set('aud:' + id, blob); } catch (e) { toast('تعذّر حفظ التسجيل على هذا الجهاز'); voUi(); return; }
-  const it = voiceAttach(o, { id, at: Date.now(), dur: Math.round(dur), pk }); if (!it) { voUi(); return; }
-  save(); haptic('success');
+  try { await IDB.set('aud:' + id, blob); } catch (e) { VO.busy = ''; toast('تعذّر حفظ التسجيل على هذا الجهاز، وبقيت نسخته للاسترداد'); voUi(); return; }
+  VO.busy = '';
+  const it = voiceAttach(o, { id, at: Date.now(), dur: Math.round(dur), pk }); if (!it) { voLiveClear(sid); voUi(); return; }
+  save(); voLiveClear(sid); haptic('success'); voSay(`حُفظ التسجيل، ومدته ${mmss(dur)}`);
   if (o.sheet) { const top = sheetStack[sheetStack.length - 1]; if (top && top.dataset.mic) closeSheet(); }
   render(); voUi();
-  if (o.after) o.after(it); else toast('حُفظ تسجيلك على جهازك');
+  if (maxHit) toast(`بلغ التسجيل حده (${cw(VO_MAX / 60, W.minute)}) فحُفظ. سجّل ما بقي في تسجيل جديد`);
+  else if (o.after) o.after(it); else toast('حُفظ تسجيلك على جهازك');
 }
-async function voicePlay(id) {
+async function voRecoverCheck() {
+  if (VO.rec || PREVIEW) return;
+  let m = null; try { m = JSON.parse(localStorage.getItem(VOL_K) || 'null'); } catch (e) {}
+  if (!m || !m.sid) return;
+  let c = null; try { c = await IDB.get('audrec:' + m.sid); } catch (e) {}
+  if (!c || !c.length) { voLiveClear(m.sid); return; }
+  VO.recov = m;
+  openSheet('تسجيل لم يكتمل حفظه', `<p style="margin-top:0">انقطع تسجيل بدأ ${fmtShort(isoMs(m.at))} قبل أن يُحفظ، ومدته نحو ${mmss(m.dur)}.</p><p>ما وصل منه إلى جهازك محفوظ، ويمكن أن تسترده.</p><p class="small muted" style="margin:0">قد يفوته آخر ثانية سُجّلت قبل الانقطاع.</p>`, `<button class="btn primary" data-act="voRecSave">استرداده وحفظه</button><button class="btn soft" data-act="voRecDrop">حذفه</button>`);
+}
+async function voRecSave() {
+  const m = VO.recov; if (!m) return; VO.recov = null;
+  let c = null; try { c = await IDB.get('audrec:' + m.sid); } catch (e) {}
+  closeSheet();
+  if (!c || !c.length) { voLiveClear(m.sid); toast('لم يصل منه شيء إلى الجهاز'); return; }
+  const blob = new Blob(c, { type: m.type || 'audio/webm' }), id = uid('vo');
+  try { await IDB.set('aud:' + id, blob); } catch (e) { toast('تعذّر الحفظ على هذا الجهاز'); return; }
+  let o = { k: m.k, id: m.id };
+  if (!['j', 'c', 's', 'i'].includes(m.k) || !voiceOwner(o)) o = state.role === 'supervisor' ? { k: 'qi' } : { k: 'qj', ch: () => (m.ch || []).filter(x => activeProject() && activeProject().chapters.some(c2 => c2.id === x)) };
+  const it = voiceAttach(o, { id, at: m.at || Date.now(), dur: clamp(Math.round(num(m.dur)), 1, 3600), pk: Array.isArray(m.pk) ? m.pk : [] });
+  if (!it) { toast('لم أجد موضعًا أحفظه فيه. أنشئ مشروعًا ثم أعد فتح مَسار'); return; }
+  save(); voLiveClear(m.sid); render(); micAfter(o, it);
+}
+/* الميكروفون العائم: لوحة صغيرة فوقه ترى فيها صوتك وأنت تتكلم */
+function voFloatSync() {
+  let f = $('#voFloat'); const on = (VO.rec || VO.busy) && VO.owner && VO.owner.fab || (VO.busy && FAB.busyFab);
+  if (VO.rec && VO.owner && VO.owner.fab) FAB.busyFab = true; else if (!VO.busy) FAB.busyFab = false;
+  if (!on) { if (f) f.remove(); return; }
+  if (!f) { f = document.createElement('div'); f.id = 'voFloat'; document.body.appendChild(f); }
+  f.innerHTML = VO.rec ? voPanelHtml() : voBusyHtml();
+  const b = FAB.el && FAB.el.getBoundingClientRect(); if (b && b.height) f.style.bottom = Math.round(innerHeight - b.top + 12) + 'px';
+}
+function voPanelHtml() {
+  const canP = VO.rec && typeof VO.rec.pause === 'function', [k, txt] = voStatus();
+  return `<div class="vo-rec ${VO.paused ? 'paused' : ''}" role="group" aria-label="التسجيل الجاري">
+    <div class="vo-live" aria-hidden="true"><canvas></canvas></div>
+    <div class="vo-lv"><span class="vo-dot" aria-hidden="true"></span><b class="vo-time" dir="ltr">${mmss(voElapsed())}</b><span class="vo-max">الحد ${mmss(VO_MAX)}</span><div class="vo-meter" aria-hidden="true" title="مستوى الصوت"><i></i></div></div>
+    <p class="vo-st" data-st="${k}">${txt}</p>
+    <div class="vo-ctl">${canP ? `<button class="btn soft" data-act="voPR">${VO.paused ? `${ic('play', 'sm')} استئناف` : `${ic('pause', 'sm')} إيقاف مؤقت`}</button>` : ''}<button class="btn primary vo-end" data-act="voEnd">${ic('check', 'sm')} إنهاء وحفظ</button></div>
+  </div>`;
+}
+function voBusyHtml() {
+  return `<div class="vo-rec busy" role="status"><p class="vo-st" data-st="busy">يُحفظ تسجيلك على جهازك…</p><ol class="vo-steps"><li class="ok">إنهاء التسجيل</li><li class="now">الحفظ على جهازك</li></ol><p class="xs muted" style="margin:0">لا يُرفع التسجيل إلى أي خدمة، ولا يُفرَّغ نصًّا.</p></div>`;
+}
+const voRate = () => { let r = 1; try { r = num(localStorage.getItem(VRATE_K)) || 1; } catch (e) {} return VO_RATES.includes(r) ? r : 1; };
+const voRateTxt = () => { const r = voRate(), [a, f] = String(r).split('.'); return ar(+a) + (f ? (UI_AR ? '٫' : '.') + [...f].map(d => ar(+d)).join('') : '') + '×'; };
+function voRowHtml(v, del) {
+  const on = VO.playing === v.id && VO.audio && !VO.audio.paused, bars = (v.pk.length ? v.pk : Array(24).fill(3)).map(h => `<i style="--h:${h}"></i>`).join('');
+  return `<div class="vo-row" data-vo="${v.id}"><button class="vo-pl ${on ? 'on' : ''}" data-act="voPlay" data-id="${v.id}" aria-label="${on ? 'إيقاف مؤقت' : 'استمع'}">${ic(on ? 'pause' : 'play', 'sm')}</button>
+    <div class="vo-m"><div class="vo-wv" role="slider" tabindex="0" data-id="${v.id}" data-dur="${v.dur}" aria-label="موضع الاستماع. بالأسهم تتقدم أو تعود خمس ثوانٍ" aria-valuemin="0" aria-valuemax="${v.dur}" aria-valuenow="0" aria-valuetext="${mmss(0)} من ${mmss(v.dur)}"><span class="vo-wb">${bars}</span><span class="vo-wp" aria-hidden="true">${bars}</span></div><b>${fmtShort(isoMs(v.at))}، <span dir="ltr">${mmss(v.dur)}</span></b></div>
+    <button class="vo-rt" data-act="voRate" aria-label="سرعة الاستماع ${voRateTxt()}">${voRateTxt()}</button>
+    <button class="vo-x" data-act="voDl" data-id="${v.id}" aria-label="نزّل نسخة من التسجيل" title="نزّل نسخة">${ic('download', 'sm')}</button>
+    <button class="vo-x" data-act="voDel" ${del || ''} data-id="${v.id}" aria-label="احذف التسجيل" title="احذف">${ic('trash', 'sm')}</button></div>`;
+}
+function voProg() {
+  const a = VO.audio, id = VO.playing; if (!a || !id) return;
+  const row = $(`[data-vo="${id}"] .vo-wv`), dur = isFinite(a.duration) && a.duration > 0 ? a.duration : num(row && row.dataset.dur) || 1;
+  const p = clamp(a.currentTime / dur, 0, 1), rtl = voRtl();
+  $$(`[data-vo="${id}"] .vo-wv`).forEach(w => { const wp = w.querySelector('.vo-wp'); if (wp) wp.style.clipPath = rtl ? `inset(0 0 0 ${((1 - p) * 100).toFixed(2)}%)` : `inset(0 ${((1 - p) * 100).toFixed(2)}% 0 0)`; w.setAttribute('aria-valuenow', Math.round(a.currentTime)); w.setAttribute('aria-valuetext', `${mmss(a.currentTime)} من ${mmss(dur)}`); });
+}
+function voPLoop() { VO.praf = 0; if (!VO.audio || VO.audio.paused) return; voProg(); VO.praf = requestAnimationFrame(voPLoop); }
+async function voicePlay(id, at) {
   if (VO.rec) return;
-  if (VO.playing === id && VO.audio) { if (VO.audio.paused) VO.audio.play().catch(() => {}); else VO.audio.pause(); voUi(); return; }
+  if (VO.playing === id && VO.audio) {
+    if (at != null) { voSeekSet(at); if (VO.audio.paused) VO.audio.play().catch(() => {}); voUi(); return; }
+    if (VO.audio.paused) VO.audio.play().catch(() => {}); else VO.audio.pause(); voUi(); return;
+  }
   voicePause();
   let b = null; try { b = await IDB.get('aud:' + id); } catch (e) {}
   if (!b) { toast('هذا التسجيل محفوظ على جهاز آخر، فاستمع إليه هناك'); return; }
   VO.url = URL.createObjectURL(b); VO.audio = new Audio(VO.url); VO.playing = id;
-  VO.audio.ontimeupdate = () => { const el = $(`[data-vo="${id}"] .vo-bar`); if (el && VO.audio && VO.audio.duration > 0 && isFinite(VO.audio.duration)) el.style.setProperty('--p', (VO.audio.currentTime / VO.audio.duration).toFixed(3)); };
+  VO.audio.playbackRate = voRate();
+  VO.audio.onplay = () => { if (!VO.praf) VO.praf = requestAnimationFrame(voPLoop); };
+  VO.audio.ontimeupdate = voProg;
   VO.audio.onended = () => { voicePause(); voUi(); };
   VO.audio.onpause = () => voUi();
+  if (at != null) voSeekSet(at);
   try { await VO.audio.play(); } catch (e) { toast('تعذّر تشغيل التسجيل'); voicePause(); }
   voUi();
 }
-function voicePause() { if (VO.audio) { VO.audio.onpause = VO.audio.onended = VO.audio.ontimeupdate = null; try { VO.audio.pause(); } catch (e) {} } if (VO.url) URL.revokeObjectURL(VO.url); Object.assign(VO, { audio: null, url: '', playing: '' }); }
+function voSeekSet(f) {
+  const a = VO.audio; if (!a) return;
+  const row = $(`[data-vo="${VO.playing}"] .vo-wv`), dur = isFinite(a.duration) && a.duration > 0 ? a.duration : num(row && row.dataset.dur) || 0;
+  try { a.currentTime = clamp(f, 0, 1) * dur; } catch (e) {}
+  voProg();
+}
+function voicePause() { if (VO.praf) cancelAnimationFrame(VO.praf); VO.praf = 0; if (VO.audio) { VO.audio.onpause = VO.audio.onended = VO.audio.ontimeupdate = VO.audio.onplay = null; try { VO.audio.pause(); } catch (e) {} } if (VO.url) URL.revokeObjectURL(VO.url); Object.assign(VO, { audio: null, url: '', playing: '' }); }
+/* النقر على الموجة ينقل إلى موضعه، والأسهم تتقدم وتعود خمس ثوانٍ */
+if (!PREVIEW) {
+  document.addEventListener('click', e => {
+    const w = e.target.closest && e.target.closest('.vo-wv'); if (!w) return;
+    const r = w.getBoundingClientRect(), f = voRtl() ? (r.right - e.clientX) / r.width : (e.clientX - r.left) / r.width;
+    voicePlay(w.dataset.id, clamp(f, 0, 1));
+  });
+  document.addEventListener('keydown', e => {
+    const w = e.target.closest && e.target.closest('.vo-wv'); if (!w || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const dur = num(w.dataset.dur) || 1, cur = VO.playing === w.dataset.id && VO.audio ? VO.audio.currentTime : 0;
+    const fwd = (e.key === 'ArrowLeft') === voRtl();
+    const t = e.key === 'Home' ? 0 : e.key === 'End' ? dur - .5 : cur + (fwd ? 5 : -5);
+    voicePlay(w.dataset.id, clamp(t / dur, 0, 1));
+  });
+  /* لا تسجيل في الخلفية: يتوقف مؤقتًا إن غابت الصفحة، ويُحفظ ما سُجّل للاسترداد */
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && VO.rec && !VO.paused) { if (!voPauseRec(true)) voiceStop(); } });
+  addEventListener('pagehide', () => { if (VO.rec) { try { VO.rec.requestData(); } catch (e) {} voMeta(); } });
+}
+function voGcOne(id) {
+  setTimeout(() => {
+    const used = state.projects.some(p => p.juthadat.some(j => (j.voice || []).some(v => v.id === id)) || p.chapters.some(c => (c.voice || []).some(v => v.id === id))) || state.ideas.some(x => (x.voice || []).some(v => v.id === id)) || state.students.some(x => (x.voice || []).some(v => v.id === id));
+    if (!used) IDB.del('aud:' + id).catch(() => {});
+  }, 15000);
+}
 async function voiceGc() {
   try {
     const keep = new Set(); state.projects.forEach(p => p.juthadat.forEach(j => (j.voice || []).forEach(v => keep.add('aud:' + v.id)))); state.ideas.forEach(x => (x.voice || []).forEach(v => keep.add('aud:' + v.id))); state.projects.forEach(p => p.chapters.forEach(c => (c.voice || []).forEach(v => keep.add('aud:' + v.id)))); state.students.forEach(x => (x.voice || []).forEach(v => keep.add('aud:' + v.id)));
@@ -5337,19 +5593,21 @@ if (!PREVIEW) setTimeout(voiceGc, 90000);
 
 /* بطاقة الصوت: تُستعمل في اللوحتين */
 function voiceCard(o, it, title, hint) {
-  const L = (it.voice || []).slice().sort((a, b) => b.at - a.at), recNow = VO.rec && VO.owner && VO.owner.id === o.id, last = L[0];
+  const L = (it.voice || []).slice().sort((a, b) => b.at - a.at), mine = VO.owner && VO.owner.id === o.id && VO.owner.k === o.k, recNow = !!(VO.rec && mine), busyNow = !!(VO.busy && !VO.rec && DASH.busyFor === o.k + o.id), last = L[0];
+  if (VO.rec && mine) DASH.busyFor = o.k + o.id;
   const tot = sum(L, v => v.dur);
-  const wave = recNow ? `<div class="dc-wave live" id="voLive">${VO.pk.slice(-44).map(v => `<i style="--h:${Math.round(v)}"></i>`).join('')}</div>`
-    : last && last.pk.length ? `<div class="dc-wave">${last.pk.map(v => `<i style="--h:${v}"></i>`).join('')}</div>`
+  const wave = recNow || busyNow ? '' : last && last.pk.length ? `<div class="dc-wave">${last.pk.map(v => `<i style="--h:${v}"></i>`).join('')}</div>`
     : `<div class="dc-wave dim">${Array.from({ length: 40 }, (_, i) => `<i style="--h:${2 + Math.round(Math.abs(Math.sin(i * .7)) * 3)}"></i>`).join('')}</div>`;
-  const rows = L.map(v => { const on = VO.playing === v.id && VO.audio && !VO.audio.paused; return `<div class="vo-row" data-vo="${v.id}"><button class="vo-pl ${on ? 'on' : ''}" data-act="voPlay" data-id="${v.id}" aria-label="${on ? 'إيقاف مؤقت' : 'استمع'}">${ic(on ? 'pause' : 'play', 'sm')}</button><div class="vo-m"><b>${fmtShort(isoMs(v.at))} · ${mmss(v.dur)}</b><div class="vo-bar"><i></i></div></div><button class="vo-x" data-act="voDel" data-id="${v.id}" aria-label="احذف التسجيل">${ic('trash', 'sm')}</button></div>`; }).join('');
+  const rows = L.map(v => voRowHtml(v, '')).join('');
   return `<div class="dc dc-vo">
-    <div class="dc-h"><div><b>${title}</b><small>${recNow ? 'يُسجَّل الآن، ويُحفظ على جهازك وحده' : hint}</small></div><button class="dc-rnd" data-act="voPlay" data-id="${last ? last.id : ''}" ${last && !recNow ? '' : 'disabled'} aria-label="استمع إلى آخر تسجيل">${ic(last && VO.playing === last.id && VO.audio && !VO.audio.paused ? 'pause' : 'play', 'sm')}</button></div>
+    <div class="dc-h"><div><b>${title}</b><small>${recNow ? 'يُسجَّل الآن، ويُحفظ على جهازك وحده' : busyNow ? 'يُحفظ على جهازك' : hint}</small></div><button class="dc-rnd" data-act="voPlay" data-id="${last ? last.id : ''}" ${last && !recNow ? '' : 'disabled'} aria-label="استمع إلى آخر تسجيل">${ic(last && VO.playing === last.id && VO.audio && !VO.audio.paused ? 'pause' : 'play', 'sm')}</button></div>
     ${wave}
-    <div class="dc-big">${recNow ? `<b id="voTime">${mmss((Date.now() - VO.t0) / 1000)}</b><span>دقيقة</span>` : `<b>${mmss(tot)}</b><span>${L.length ? 'من صوتك' : 'لم تسجّل بعد'}</span>${L.length ? `<em class="ok">${cw(L.length, W_REC)}</em>` : ''}`}</div>
+    ${recNow ? voPanelHtml() : busyNow ? voBusyHtml() : ''}
+    <div class="dc-big" ${recNow || busyNow ? 'hidden' : ''}>${recNow ? '' : `<b>${mmss(tot)}</b><span>${L.length ? 'من صوتك' : 'لم تسجّل بعد'}</span>${L.length ? `<em class="ok">${cw(L.length, W_REC)}</em>` : ''}`}</div>
     ${rows ? `<div class="vo-list">${rows}</div>` : ''}
     ${o.k === 'j' && (DASH.note || (it.note || '').trim()) ? `<textarea class="input dc-note" data-change="dashNote" aria-label="تأملك في هذه الجذاذة" placeholder="أو اكتب تأملك: لماذا نقلتها؟ وأين تضعها؟ وبماذا تعلّق عليها؟">${esc(it.note || '')}</textarea>` : ''}
-    <div class="dc-act">${recNow ? `<button class="btn primary rec" data-act="voRec"><span class="rec-dot"></span> أوقف واحفظ</button>` : `<button class="btn primary" data-act="voRec">${ic('mic', 'sm')} سجّل بصوتك</button>`}${o.k === 'j' ? `<button class="btn icon" data-act="dashNoteTog" aria-label="اكتب تأملك">${ic('edit', 'sm')}</button>` : ''}</div>
+    <div class="dc-act">${recNow || busyNow ? '' : `<button class="btn primary" data-act="voRec">${ic('mic', 'sm')} سجّل بصوتك</button>${last && Date.now() - last.at < 10 * 60e3 ? `<button class="btn soft" data-act="voRedo" data-k="${o.k}" data-oid="${o.id}" data-id="${last.id}">أعد التسجيل</button>` : ''}`}${o.k === 'j' ? `<button class="btn icon" data-act="dashNoteTog" aria-label="اكتب تأملك">${ic('edit', 'sm')}</button>` : ''}</div>
+    ${!L.length && !recNow && !busyNow ? `<p class="vo-ready">يُحفظ على جهازك وحده ولا يسمعه غيرك، وأقصى التسجيل الواحد ${cw(VO_MAX / 60, W.minute)}.</p>` : ''}
   </div>`;
 }
 const dashRing = (pct, inner) => { const C = 2 * Math.PI * 112, a = clamp(pct, 0, 100) / 100, x = 125 + 112 * Math.cos(2 * Math.PI * a), y = 125 + 112 * Math.sin(2 * Math.PI * a); return `<div class="dring"><svg class="arc" viewBox="0 0 250 250" aria-hidden="true"><circle cx="125" cy="125" r="112" class="tr"/><circle cx="125" cy="125" r="112" class="pr" stroke-dasharray="${(C * a).toFixed(1)} ${C.toFixed(1)}"/>${a > 0 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" class="kn"/>` : ''}</svg><div class="dring-in">${inner}</div></div>`; };
@@ -5624,14 +5882,15 @@ function micSheetBody() {
     ${!sup && p && p.chapters.length ? `<div class="field"><span class="lbl">أين تضعها؟ <small class="muted">اختياري</small></span><div class="jch-pick">${p.chapters.filter(c => c.level !== 'باب').map(c => `<button type="button" class="chip jch-o" data-act="jChTog" data-cid="${c.id}" aria-pressed="${c.id === pre}">${esc(c.title)}</button>`).join('')}</div></div>` : ''}`;
 }
 function qrecHtml() {
-  const rec = VO.rec && VO.owner && VO.owner.sheet;
-  return `<div class="qrec"><div class="dc-wave ${rec ? 'live' : 'dim'}" id="voLive">${(rec ? VO.pk.slice(-44) : Array.from({ length: 36 }, (_, i) => 2 + Math.abs(Math.sin(i * .7)) * 3)).map(v => `<i style="--h:${Math.round(v)}"></i>`).join('')}</div>
-    <button class="qrec-b ${rec ? 'on' : ''}" data-act="qRec" aria-label="${rec ? 'أوقف واحفظ' : 'ابدأ التسجيل'}">${rec ? '<span class="rec-dot"></span>' : ic('mic')}</button><b id="voTime">${rec ? mmss((Date.now() - VO.t0) / 1000) : VO.rec ? 'يسجّل الميكروفون العائم الآن' : 'المس لتسجّل'}</b></div>`;
+  const rec = VO.rec && VO.owner && VO.owner.sheet, busy = VO.busy && !VO.rec && VO.qBusy;
+  if (rec) VO.qBusy = true; else if (!VO.busy) VO.qBusy = false;
+  if (rec || busy) return `<div class="qrec qrec-on">${rec ? voPanelHtml() : voBusyHtml()}</div>`;
+  return `<div class="qrec"><button class="qrec-b" data-act="qRec" aria-label="ابدأ التسجيل" ${VO.rec ? 'disabled' : ''}>${ic('mic')}</button><b>${VO.rec ? 'يسجّل الميكروفون العائم الآن' : 'سجّل فكرتك بصوتك'}</b><span class="vo-ready">على جهازك وحده ولا يسمعه غيرك، وحتى ${cw(VO_MAX / 60, W.minute)}. ولك أن تكتبها بدل ذلك.</span></div>`;
 }
 function stuQ3(s) { return supQ3(s); }
 function stuVoice(s) {
   const L = (s.voice || []).slice().sort((a, b) => b.at - a.at); if (!L.length) return '';
-  return `<div class="card" style="margin-bottom:14px"><div class="between"><div class="sec-title" style="margin:0">ملاحظاتك الصوتية عنه</div><span class="xs muted">على جهازك، ولا تصل إليه</span></div><div class="vo-list">${L.map(v => { const on = VO.playing === v.id && VO.audio && !VO.audio.paused; return `<div class="vo-row" data-vo="${v.id}"><button class="vo-pl ${on ? 'on' : ''}" data-act="voPlay" data-id="${v.id}" aria-label="استمع">${ic(on ? 'pause' : 'play', 'sm')}</button><div class="vo-m"><b>${fmtShort(isoMs(v.at))} · ${mmss(v.dur)}</b><div class="vo-bar"><i></i></div></div><button class="vo-x" data-act="voDel" data-ok="s" data-oid="${s.id}" data-id="${v.id}" aria-label="احذف">${ic('trash', 'sm')}</button></div>`; }).join('')}</div></div>`;
+  return `<div class="card" style="margin-bottom:14px"><div class="between"><div class="sec-title" style="margin:0">ملاحظاتك الصوتية عنه</div><span class="xs muted">على جهازك، ولا تصل إليه</span></div><div class="vo-list">${L.map(v => voRowHtml(v, `data-ok="s" data-oid="${s.id}"`)).join('')}</div></div>`;
 }
 
 
@@ -9195,7 +9454,27 @@ const A = {
   dashGo(d) { if (!d.id || !dashAlive()) return; voiceStop(); voicePause(); DASH.id = d.id; DASH.note = false; dashRefresh(); const s = $('.sheet', DASH.ov); if (s) s.scrollTop = 0; },
   voRec() { if (!dashAlive()) return; voiceStart({ k: DASH.k, id: DASH.id }); },
   voPlay(d) { if (d.id) voicePlay(d.id); },
-  voDel(d) { const it = voiceOwner(d.ok ? { k: d.ok, id: d.oid } : { k: DASH.k, id: DASH.id }); if (!it) return; if (VO.playing === d.id) voicePause(); withUndo('حُذف التسجيل', () => { it.voice = (it.voice || []).filter(v => v.id !== d.id); }); },
+  voPR() { if (VO.paused) voResume(); else voPauseRec(false); },
+  voEnd() { voiceStop(); },
+  voPermGo() { const o = VO.pend; VO.pend = null; VO.permGo = true; closeSheet(); if (o) setTimeout(() => { if (o.fab) { o.after = it => micAfter(o, it); voiceStart(o).then(micSync); } else voiceStart(o); }, 60); },
+  voWrite() { VO.pend = null; closeSheet(); if (dashAlive() && DASH.k === 'j') { DASH.note = true; dashRefresh(); setTimeout(() => $('.dc-note')?.focus(), 80); return; } if (!$('[data-mic]')) A.micSheet(); setTimeout(() => { const q = $last('#qText'); if (q) q.focus(); }, 160); },
+  voRate() { const r = voRate(), n = VO_RATES[(VO_RATES.indexOf(r) + 1) % VO_RATES.length]; try { localStorage.setItem(VRATE_K, String(n)); } catch (e) {} if (VO.audio) VO.audio.playbackRate = n; $$('.vo-rt').forEach(b => { b.textContent = voRateTxt(); b.setAttribute('aria-label', 'سرعة الاستماع ' + voRateTxt()); }); voSay('السرعة ' + voRateTxt()); },
+  async voDl(d) {
+    let b = null; try { b = await IDB.get('aud:' + d.id); } catch (e) {}
+    if (!b) { toast('هذا التسجيل محفوظ على جهاز آخر'); return; }
+    const ext = /mp4|m4a|aac/.test(b.type) ? 'm4a' : /ogg/.test(b.type) ? 'ogg' : 'webm', u = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = u; a.download = `مسار-تسجيل-${isoMs(Date.now())}-${d.id.slice(-4)}.${ext}`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+    toast('نُزّلت نسخة من التسجيل إلى جهازك');
+  },
+  voRedo(d) {
+    const o = { k: d.k, id: d.oid }, it = voiceOwner(o); if (!it) return;
+    if (VO.playing === d.id) voicePause();
+    withUndo('حُذف التسجيل السابق، وبدأ تسجيل جديد', () => { it.voice = (it.voice || []).filter(v => v.id !== d.id); });
+    voGcOne(d.id); voiceStart(o);
+  },
+  voRecSave() { voRecSave(); },
+  async voRecDrop() { const m = VO.recov; if (!m) { closeSheet(); return; } if (!(await confirmBox('حذف التسجيل المنقطع', 'يُحذف نهائيًا من جهازك، ولا يمكن استرداده بعد ذلك.', 'احذفه نهائيًا', true))) return; VO.recov = null; voLiveClear(m.sid); closeSheet(); toast('حُذف التسجيل المنقطع'); },
+  voDel(d) { const it = voiceOwner(d.ok ? { k: d.ok, id: d.oid } : { k: DASH.k, id: DASH.id }); if (!it) return; if (VO.playing === d.id) voicePause(); voGcOne(d.id); withUndo('حُذف التسجيل', () => { it.voice = (it.voice || []).filter(v => v.id !== d.id); }); },
   dashNoteTog() { DASH.note = !DASH.note; dashRefresh(); if (DASH.note) setTimeout(() => { const t = $('.dashov .dc-note'); if (t) t.focus(); }, 60); },
   dashDel(d) { closeSheet(); A.delJ(d); },
   dashIdeaDel(d) { closeSheet(); A.ideaDel(d); },
@@ -13768,6 +14047,7 @@ function hqActivate() {
 (function hqBoot() {
   hqActivate(); window.addEventListener('hashchange', hqActivate);
   pingDaily(); hqFlush(); setTimeout(remRefresh, 1500); try { prsSession(); } catch (e) {}
+  setTimeout(() => { if (state.onboarded) voRecoverCheck(); }, 2200);
   window.addEventListener('online', hqFlush);
   window.addEventListener('appinstalled', () => ping('pwa'));
 })();

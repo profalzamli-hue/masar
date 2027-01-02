@@ -1517,6 +1517,48 @@ body.dark .dc-act .btn.primary{background:var(--primary);border-color:var(--prim
 .rec-dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:recp 1s infinite}
 @keyframes recp{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.rec-dot{animation:none}}
+/* المسجّل المرئي: موجة من الصوت نفسه بالذهبي على الورق، ولون تنبيه واحد للتسجيل */
+.vo-rec{--rec:#B0472F;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:18px;background:var(--paper);border:1px solid var(--border);text-align:start}
+.vo-live{height:56px;color:#B47A2E}
+.vo-live canvas{display:block;width:100%;height:100%}
+.vo-rec.paused .vo-live{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+.vo-lv{display:flex;align-items:center;gap:8px;min-width:0}
+.vo-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--rec);animation:vodot 1.8s ease-in-out infinite}
+@keyframes vodot{50%{opacity:.35}}
+.vo-rec.paused .vo-dot{animation:none;background:var(--muted)}
+.vo-time{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.vo-max{font-size:12px;color:var(--muted);white-space:nowrap}
+.vo-meter{flex:1;min-width:60px;height:8px;border-radius:99px;position:relative;overflow:hidden;background:linear-gradient(to right,color-mix(in srgb,var(--muted) 18%,transparent) 0 35%,color-mix(in srgb,var(--forest) 14%,transparent) 35% 85%,color-mix(in srgb,#B0472F 22%,transparent) 85%)}
+.vo-meter i{position:absolute;inset:0;background:var(--forest);transform-origin:left center;transform:scaleX(0);border-radius:inherit}
+.vo-meter.clip i{background:#B0472F}
+.vo-st{margin:0;font-size:13px;line-height:1.6;color:var(--ink2);min-height:1.6em}
+.vo-st[data-st=weak],.vo-st[data-st=clip],.vo-st[data-st=silent],.vo-st[data-st=near]{color:#A23D27;font-weight:600}
+body.dark .vo-st[data-st=weak],body.dark .vo-st[data-st=clip],body.dark .vo-st[data-st=silent],body.dark .vo-st[data-st=near]{color:#E59A84}
+.vo-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.vo-ctl .btn{flex:1;min-height:44px}
+.vo-ctl .btn.vo-end{background:var(--rec);border-color:var(--rec);color:#fff}
+.vo-steps{list-style:none;margin:0;padding:0;display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+.vo-steps li::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--border-strong)}
+.vo-steps li.ok{color:var(--forest)}.vo-steps li.ok::before{background:var(--forest)}
+.vo-steps li.now::before{background:#B47A2E;animation:vodot 1.2s ease-in-out infinite}
+.vo-ready{display:block;margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.vo-why{margin:0 0 4px;padding-inline-start:18px;line-height:1.9;font-size:14px}
+#voFloat{position:fixed;z-index:65;right:12px;left:12px;max-width:440px;margin:0 auto;box-shadow:0 18px 40px -20px rgba(20,35,29,.55);border-radius:18px}
+html.is-desk #voFloat{right:28px;left:auto;width:380px;margin:0}
+.qrec-on{padding:0;background:none;align-items:stretch}
+.qrec-on>.vo-rec{width:100%;box-sizing:border-box}
+.qrec .vo-ready{text-align:center;margin:0}
+.vo-wv{position:relative;height:26px;cursor:pointer;touch-action:manipulation;border-radius:6px}
+.vo-wv:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vo-wv>span{position:absolute;inset:0;display:flex;align-items:center;gap:2px}
+.vo-wv i{flex:1;min-width:2px;max-width:4px;border-radius:2px;height:calc(var(--h)*10%)}
+.vo-wb i{background:color-mix(in srgb,var(--muted) 40%,transparent)}
+.vo-wp{clip-path:inset(0 100% 0 0)}
+.vo-wp i{background:#B47A2E}
+.vo-row .vo-m b{margin-top:2px;font-weight:600;color:var(--ink2)}
+.vo-rt{flex:none;min-width:36px;height:32px;padding:0 4px;border:0;border-radius:8px;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.vo-rt:hover,.vo-row .vo-x:hover{background:var(--paper)}
+@media(prefers-reduced-motion:reduce){.vo-dot,.vo-steps li.now::before{animation:none}}
 .dc-note{width:100%;margin-top:10px;min-height:70px}
 .dc-cite .dc-big b{font-size:26px}
 .ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
