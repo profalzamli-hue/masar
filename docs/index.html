@@ -74,6 +74,11 @@ svg.i{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 svg.i.sm{width:17px;height:17px}
 a{color:var(--forest)}
 .hidden{display:none!important}
+/* الرأس في الجوال: الشعار وما بقي على التسليم، والدليل أيقونة هادئة كجاراتها */
+html:not(.is-desk) .topbar .btn.guide-btn{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;justify-content:center;border-radius:50%;background:transparent;border:0;box-shadow:none;color:var(--ink2)}
+html:not(.is-desk) .topbar .btn.guide-btn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html:not(.is-desk) .topbar .btn.guide-btn .dk-i{display:inline-flex}
+html:not(.is-desk) .topbar .btn.guide-btn.fresh::after{animation:none;content:'';position:absolute;top:7px;left:7px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg)}
 .btn.guide-btn{position:relative;min-height:38px;padding:6px 16px;font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--forest);border:1px solid rgba(185,154,97,.55);border-radius:99px;background:linear-gradient(180deg,#FCF8EE,#F2E7CC);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 10px -5px rgba(140,113,67,.55);transition:transform .15s,box-shadow .2s}
 .btn.guide-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -6px rgba(140,113,67,.6)}
 body.dark .btn.guide-btn{color:#EAD9AA;background:rgba(216,195,142,.12);border-color:rgba(216,195,142,.38);box-shadow:none}
@@ -271,8 +276,9 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
   .lay2>aside{margin:0;position:sticky;top:calc(var(--top-h,120px) + 12px)}
   .lay2>aside .grid.g3{grid-template-columns:1fr 1fr}
   .dayhero{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:32px;align-items:start}
-  .dayhero>.myday{grid-column:2;grid-row:1/span 6;position:sticky;top:calc(var(--top-h,120px) + 12px)}
-  .dayhero>:not(.myday){grid-column:1}
+  .dayhero>.dh-side{display:block;grid-column:2;grid-row:1/span 9}
+  .dayhero>:not(.dh-side){grid-column:1}
+  .dh-side>.road{margin:0 0 14px;max-width:none}
   .dayhero .greet{margin-top:10px}
   .dayhero .orb-wrap{margin-top:20px}
 }
@@ -393,7 +399,43 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
 .myday li.done .t{text-decoration:line-through;color:var(--muted)}
 .md-meta{font-size:12.5px;color:var(--muted);white-space:nowrap;padding:0 6px}
 .md-meta.red{color:var(--danger);font-weight:700}.md-meta.orange{color:var(--warn);font-weight:700}
-.greet{margin:36px 0 6px}
+/* الطريق: خط واحد من البداية إلى التسليم، واليوم نقطة مضيئة عليه */
+@property --w{syntax:'<percentage>';inherits:true;initial-value:0%}
+.road{--rdl:var(--border-strong);margin:20px auto 6px;max-width:30rem;text-align:right}
+.road ol{list-style:none;margin:0;padding:0}
+.road li{position:relative}
+.road li::before{content:'';position:absolute;right:11px;top:0;bottom:0;width:2px;background:var(--rdl)}
+.road li:first-child::before{top:50%}.road li:last-child::before{bottom:50%}
+.road .rd-past::before{background:var(--gold)}
+.road .rd-now::before{background:linear-gradient(var(--gold) 50%,var(--rdl) 50%)}
+.road .rd-dot{position:relative;z-index:1;justify-self:center;align-self:center;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--rdl)}
+.road .rd-past,.road .rd-now,.road .rd-st button{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;align-items:center}
+.road .rd-past{padding:4px 0 10px;font-size:13px;color:var(--muted)}
+.road .rd-past .rd-dot{width:8px;height:8px;border:0;background:var(--gold)}
+.road .rd-now{grid-template-rows:auto auto;padding:8px 0}
+.road .rd-now .rd-dot{grid-row:1/span 2;width:24px;height:24px;border:0;background:conic-gradient(var(--gold) var(--w),rgba(185,154,97,.22) 0);transition:--w .3s cubic-bezier(.22,1,.36,1)}
+.road .rd-now .rd-dot::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--forest)}
+.road .rd-now b{font-size:16px;color:var(--forest)}
+.road .rd-now .rd-d{grid-column:2}
+.road .rd-st button{grid-template-rows:auto auto;width:100%;min-height:48px;padding:9px 0;border:0;background:none;font:inherit;color:inherit;text-align:right;cursor:pointer;border-radius:10px}
+.road .rd-st button .rd-dot{grid-row:1/span 2}
+.road .rd-st button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.road .rd-t{font-size:15px;font-weight:600;color:var(--ink);line-height:1.5}
+.road .rd-d{font-size:13px;color:var(--muted);line-height:1.5}
+.road .k-orange .rd-dot{border-color:var(--gold)}
+.road .k-red .rd-dot{border-color:#B6452C;background:#B6452C}
+.road .k-red .rd-d{color:#A23D27}
+.road .rd-end .rd-dot{width:16px;height:16px;border:3px solid var(--gold);background:var(--forest)}
+.road .rd-end .rd-t{font-family:'Amiri',serif;font-size:19px;font-weight:700;color:var(--forest)}
+.road .rd-empty .rd-t,.road .rd-more .rd-t{font-weight:500;color:var(--ink2)}
+.road .rd-more .rd-dot{width:6px;height:6px;border:0;background:var(--rdl)}
+@media(hover:hover){.road .rd-st button:hover .rd-t{color:var(--forest);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+@media(prefers-reduced-motion:reduce){.road .rd-now .rd-dot{transition:none}}
+.dh-side{display:contents}
+.dh-next:empty{display:none}
+.dh-next>.card,.dh-next>div{text-align:right}
+body.dark .road .k-red .rd-d{color:#E59A84}
+.greet{margin:22px 0 6px}
 .greet h1{font-family:'Amiri',serif;font-size:35px;font-weight:700;line-height:1.35;color:var(--forest)}
 .greet .gdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:5px;animation:gpulse 2.6s ease-in-out infinite}
 .greet p{font-size:17px;color:var(--muted);margin:6px auto 0;max-width:30em}
@@ -524,9 +566,9 @@ html.is-desk .demo-banner{padding:8px 14px;margin-bottom:18px;font-size:13px}
 html.is-desk .demo-banner .btn{min-height:34px;padding:4px 12px;font-size:13px}
 /* اليوم: المنصّة في الوسط، و«يومي» عمود ثابت بجانبها */
 html.is-desk .dayhero{grid-template-columns:minmax(0,1fr) 340px;column-gap:48px}
-html.is-desk .dayhero>.myday{top:30px;grid-row:1/span 9}
-html.is-desk .dayhero>.myday ul{display:block!important}
-html.is-desk .dayhero>.myday .myday-h svg{display:none}
+html.is-desk .dayhero>.dh-side{grid-row:1/span 9}
+html.is-desk .dayhero .myday ul{display:block!important}
+html.is-desk .dayhero .myday .myday-h svg{display:none}
 html.is-desk .dayhero .greet{margin-top:0}
 html.is-desk .dayhero .greet h1{font-size:34px}
 html.is-desk .dayhero .orb-wrap.core-glass{width:clamp(220px,33vh,300px);margin-top:14px}
@@ -1579,6 +1621,10 @@ button.dtl-n{border:0;background:none;font:inherit;cursor:pointer;color:inherit}
 svg.i.flip{transform:scaleX(-1)}
 #micFab{position:fixed;left:16px;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(150deg,#2c6a55,#173f33);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(18,63,53,.7),inset 0 1px 0 rgba(255,255,255,.22);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #micFab[hidden]{display:none}
+html:not(.is-desk) body.mic-dock .nav-mob{left:70px}
+html:not(.is-desk) body.mic-dock #micFab{left:10px;width:52px;height:52px;box-shadow:0 10px 24px -12px rgba(18,63,53,.7)}
+html:not(.is-desk) body.mic-dock.fab-on{padding-bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom))}
+html:not(.is-desk) body.mic-dock.fab-on .toast{bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom))}
 #micFab svg{stroke:#fff;width:24px;height:24px}
 #micFab:active{transform:scale(.94)}
 #micFab span{position:absolute;bottom:calc(100% + 8px);background:#B6452C;color:#fff;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
@@ -2125,7 +2171,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.28.0';
+const APP_VERSION = '6.29.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -3445,8 +3491,7 @@ function dayHero(p, c) {
   const lvl = Math.round(sum(parts) / parts.length * 100);
   const name = (state.profile.name || '').trim().split(/\s+/)[0], stk = streak(p);
   return `<section class="dayhero">
-    <div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span>${!open && peek && p.log.length ? `<span class="md-peek">${esc(peek.text)}</span>` : ''}<span class="cnt">${ar(doneN)} من ${cw(items.length, { one: 'مهمة واحدة', two: 'مهمتين', few: 'مهام', many: 'مهمة', sing: 'مهمة' })}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div>
-    <div class="greet"><h1>${cpGreet('res')}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p>${fbFresh(p) ? fbCard(p) : wkDue(p, c) ? wkCard(p) : compassCard(cx.act, p, c)}${fbFresh(p) ? '' : (() => { const tn = toneOf(p, c); return tn.key && tn.key !== 'flow' && (tn.key !== 'heavy' || cx.k === 'heavy') ? `<div class="why-row">${whyBtn(tn)}${tn.key === 'heavy' ? '<button type="button" class="linkbtn why-btn" data-act="heavyNo">ليس الآن</button>' : ''}</div>` : ''; })()}</div>
+    <div class="greet"><h1>${cpGreet('res')}<span class="gdot" aria-hidden="true"></span></h1><p>${sub}</p>${fbFresh(p) ? '' : (() => { const tn = toneOf(p, c); return tn.key && tn.key !== 'flow' && (tn.key !== 'heavy' || cx.k === 'heavy') ? `<div class="why-row">${whyBtn(tn)}${tn.key === 'heavy' ? '<button type="button" class="linkbtn why-btn" data-act="heavyNo">ليس الآن</button>' : ''}</div>` : ''; })()}</div>
     ${corePiece(c, lvl)}
     <div class="orb-hint" id="orbHint"></div>
     ${over ? `<div class="over">+${cw(over, W.page)} فوق وردك</div>` : ''}
@@ -3454,8 +3499,48 @@ function dayHero(p, c) {
       <span class="tgrp"><button class="tpill" id="tPill" data-act="timerToggle"></button><button class="tmore" data-act="timerMenu" aria-label="مدة الجلسة">${ic('chev', 'sm')}</button></span>
       <button class="tpill soft" data-act="taskSheet">${ic('plus', 'sm')} مهمة</button>
     </div>
+    <div class="dh-side">${roadHtml(p, c)}<div class="myday" data-open="${open}"><button class="myday-h" data-act="toggleMyDay" aria-expanded="${open}"><span>يومي</span>${!open && peek && p.log.length ? `<span class="md-peek">${esc(peek.text)}</span>` : ''}<span class="cnt">${ar(doneN)} من ${cw(items.length, { one: 'مهمة واحدة', two: 'مهمتين', few: 'مهام', many: 'مهمة', sing: 'مهمة' })}</span>${ic('chev', 'sm')}</button><ul>${li}${ordered.length > 3 ? `<li class="more"><button class="md-main" data-act="dayAll">${all ? 'أقلّ' : `عرض الكل (${ar(ordered.length)})`}</button></li>` : ''}</ul></div></div>
+    <div class="dh-next">${fbFresh(p) ? fbCard(p) : wkDue(p, c) ? wkCard(p) : compassCard(cx.act, p, c)}</div>
   </section>
 `;
+}
+/* ===================== الطريق: من التسجيل إلى التسليم، واليوم نقطة عليه =====================
+ * محطات ذات تاريخ من بيانات الباحث وحدها: مهام الخطة، ونهايات المراحل، وموعد تقرير المشرف، والموعد الشخصي، والتسليم.
+ * لا يُخترع موعد، وإن خلت الخطة قيل ذلك صراحة. */
+const RD = { w: null };
+function rdWhen(iso) {
+  const d = dnum(iso) - dnum(today());
+  return d === 0 ? 'اليوم' : d === 1 ? 'غدًا' : d > 0 ? `بعد ${cw(d, W.day)}` : `فات منذ ${cw(-d, W.day)}`;
+}
+function roadStations(p, c) {
+  const t = today(), L = [];
+  p.milestones.filter(m => !m.done && validIso(m.due)).forEach(m => L.push({ due: m.due, text: m.title, act: `data-act="editMs" data-id="${m.id}"`, sup: !!m.noteId }));
+  (p.stages || []).filter(st => !st.done && validIso(st.end)).forEach(st => L.push({ due: st.end, text: `نهاية مرحلة: ${st.name}`, act: `data-act="editStage" data-kind="p" data-id="${p.id}" data-sid="${st.id}"` }));
+  if (p.cadence) { const nx = validIso(p.reportAt) ? addDays(p.reportAt, p.cadence) : t; L.push({ due: dnum(nx) < dnum(t) ? t : nx, text: 'تقريرك لمشرفك', act: 'data-act="reportSheet"' }); }
+  if (c.personal && validIso(c.end) && c.end !== p.deadline) L.push({ due: c.end, text: 'موعدك الشخصي', act: `data-act="editProject" data-id="${p.id}"` });
+  return L.filter(x => !validIso(p.deadline) || dnum(x.due) <= dnum(p.deadline)).sort((a, b) => dnum(a.due) - dnum(b.due));
+}
+function roadHtml(p, c) {
+  if (c.paused) return '';
+  const all = roadStations(p, c), shown = all.slice(0, 4), more = all.length - shown.length;
+  const w = c.quotaW ? Math.round(clamp(c.tw / c.quotaW, 0, 1) * 100) : (c.tw ? 100 : 0);
+  const st = x => { const k = dueState(x.due, false).k; return `<li class="rd-st k-${k}"><button ${x.act}><span class="rd-dot" aria-hidden="true"></span><span class="rd-t">${esc(x.text)}</span><span class="rd-d">${rdWhen(x.due)}، ${fmtShort(x.due)}</span></button></li>`; };
+  const past = femAr(`قطعتَ ${pct(c.expectedPct)} من مدتك، وكتبتَ ${pct(c.donePct)} من صفحاتك`);
+  const now = c.quotaW ? `وردك: ${ar(c.tw)} من ${ar(c.quotaW)}${c.tw >= c.quotaW ? '، تمّ' : ''}` : (c.isWorkday ? 'لا ورد محددًا اليوم' : 'يوم راحة في خطتك');
+  const end = validIso(p.deadline) ? `<li class="rd-st rd-end"><button data-act="editProject" data-id="${p.id}"><span class="rd-dot" aria-hidden="true"></span><span class="rd-t">التسليم</span><span class="rd-d">${rdWhen(p.deadline)}، ${fmtShort(p.deadline)}</span></button></li>` : '';
+  const empty = !all.length ? `<li class="rd-st rd-empty"><button data-act="tab" data-tab="plan"><span class="rd-dot" aria-hidden="true"></span><span class="rd-t">لا محطات بمواعيد بعد</span><span class="rd-d">أضف مواعيد مراحلك ومهامك في «الخطة» فتظهر هنا</span></button></li>` : '';
+  const moreLi = more > 0 ? `<li class="rd-st rd-more"><button data-act="tab" data-tab="plan"><span class="rd-dot" aria-hidden="true"></span><span class="rd-t">و${cw(more, { one: 'محطة أخرى', two: 'محطتان أخريان', few: 'محطات أخرى', many: 'محطة أخرى', sing: 'محطة أخرى' })} في الخطة</span></button></li>` : '';
+  return `<section class="road" aria-label="طريقك إلى التسليم"><ol>
+    <li class="rd-past"><span class="rd-dot" aria-hidden="true"></span><span>${past}</span></li>
+    <li class="rd-now" data-w="${w}" style="--w:${RD.w == null ? w : RD.w}%"><span class="rd-dot" aria-hidden="true"></span><b>اليوم</b><span class="rd-d">${now}</span></li>
+    ${empty}${shown.map(st).join('')}${moreLi}${end}
+  </ol></section>`;
+}
+function roadKick() {
+  const el = $('.road .rd-now'); if (!el) { return; }
+  const w = num(el.dataset.w);
+  if (RD.w == null || RD.w === w || reduceMotion()) { el.style.setProperty('--w', w + '%'); RD.w = w; return; }
+  RD.w = w; requestAnimationFrame(() => requestAnimationFrame(() => el.style.setProperty('--w', w + '%')));
 }
 /* ===== شريط المهام في «اليوم» ===== */
 function dueOf(v) {
@@ -4354,7 +4439,7 @@ function applyTheme() {
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (state.theme === 'auto') applyTheme(); });
 function activeOn(p, iso) { return dayLog(p, iso).some(e => e.written > 0 || e.read > 0); }
 function brandLine(role) {
-  if (role === 'researcher') { const p = activeProject(); if (p) { if (p.log.length && workGap(p) >= 3) return 'مرحبًا بعودتك'; const k = consistency(p); if (k.a > 0 && k.n >= 3) return `${ar(k.a)} من آخر ${ar(k.n)} ${k.n > 10 ? 'يوم' : 'أيام'} عمل`; } }
+  if (role === 'researcher') { const p = activeProject(); if (p) { if (p.log.length && workGap(p) >= 3) return 'مرحبًا بعودتك'; const c = calc(p); if (c.paused) return 'بحثك متوقف مؤقتًا'; return c.daysLeft > 0 ? `بقي ${cw(c.daysLeft, W.day)} على ${c.personal ? 'موعدك' : 'التسليم'}` : c.daysLeft === 0 ? (c.personal ? 'موعدك اليوم' : 'موعد التسليم اليوم') : `مضى الموعد منذ ${cw(-c.daysLeft, W.day)}`; } }
   if (role === 'supervisor') {
     const act = state.students.filter(s => !s.archived), red = sum(act, s => redForStudent(s).length);
     const mt = state.supervisionLogs.filter(l => daysSince(l.date) <= 30).length;
@@ -4375,7 +4460,7 @@ function renderChrome() {
   $('#brandSub').textContent = brandLine(role);
   let gSeen = false; try { gSeen = !!localStorage.getItem('masar_guide_seen'); } catch (e) {}
   /* الرأس للأساسيات وحدها: الحقيبة، والرسائل حين يرتبط الحساب، والإعدادات. والدليل يظهر للجديد حتى يفتحه مرة، ثم يسكن الحقيبة والإعدادات */
-  $('#topActions').innerHTML = (gSeen && role ? '' : `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" title="دليل الاستخدام" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><i class="dk-i">${ic('book', 'sm')}</i><span>دليل الاستخدام</span></a>`) + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث${tkNewN() ? '، فيها جديد' : ''}" title="أدوات الباحث">${ic('toolbox')}<span class="dk-l">أدوات الباحث</span></button>${msgBtnHtml()}${role === 'researcher' ? `<button class="btn icon ghost dk-only" data-act="dfEnter" aria-label="بلا مشتتات" title="بلا مشتتات (Alt+Z)">${ic('moon')}<span class="dk-l">بلا مشتتات</span></button>` : ''}<button class="btn icon ghost dk-only" data-act="supportOpen" aria-label="ادعم مَسار" title="ادعم مَسار">${ic('heart')}<span class="dk-l">ادعم مَسار</span></button><button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}<span class="dk-l">الإعدادات</span></button>` : '');
+  $('#topActions').innerHTML = (gSeen && role ? '' : `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" title="دليل الاستخدام" aria-label="دليل الاستخدام" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><i class="dk-i">${ic('book', 'sm')}</i><span>دليل الاستخدام</span></a>`) + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث${tkNewN() ? '، فيها جديد' : ''}" title="أدوات الباحث">${ic('toolbox')}<span class="dk-l">أدوات الباحث</span></button>${msgBtnHtml()}${role === 'researcher' ? `<button class="btn icon ghost dk-only" data-act="dfEnter" aria-label="بلا مشتتات" title="بلا مشتتات (Alt+Z)">${ic('moon')}<span class="dk-l">بلا مشتتات</span></button>` : ''}<button class="btn icon ghost dk-only" data-act="supportOpen" aria-label="ادعم مَسار" title="ادعم مَسار">${ic('heart')}<span class="dk-l">ادعم مَسار</span></button><button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}<span class="dk-l">الإعدادات</span></button>` : '');
 }
 let tiltBound = false;
 /* نسبة العدّاد: الرقم والعلامة نصّان مستقلان؛ Safari يضع tspan ذا الإزاحة في النص العربي في غير موضعه */
@@ -4413,6 +4498,7 @@ function render() {
   if (typeof FAB !== 'undefined' && FAB) { micInit(); micSync(); }
   updateTimerUI();
   bindSlog();
+  roadKick();
   if (state.onboarded && state.role === 'researcher' && state.ui.tab === 'today') setTimeout(checkWins, 120);
   if (state.onboarded && state.role === 'supervisor' && !PREVIEW) {
     const red = sum(state.students.filter(s => !s.archived && !s.demo), s => redForStudent(s).length), prev = state.ui.supRed;
@@ -5464,7 +5550,11 @@ function micSync() {
   const rec = !!(VO.rec && VO.owner && VO.owner.fab);
   const show = rec || (state.onboarded && !PREVIEW && (state.role === 'supervisor' || (state.role === 'researcher' && activeProject())) && !document.querySelector('.overlay') && !$('#focusOv'));
   f.hidden = !show; f.classList.toggle('rec', rec); document.body.classList.toggle('fab-on', !!show);
-  const ib = document.querySelector('.install-bar'); f.style.bottom = ib && ib.offsetHeight ? `calc(var(--nav-h) + ${ib.offsetHeight + 24}px + env(safe-area-inset-bottom))` : '';
+  const ib = document.querySelector('.install-bar'), ibH = ib && ib.offsetHeight;
+  /* في الجوال يسكن الميكروفون طرف الشريط السفلي فلا يغطي النص. وفي اللغات اللاتينية تطول أسماء الأقسام فيبقى عائمًا كما كان */
+  const nav = $('#navMob'), nr = !ibH && show && UI_AR && !isDesk() && nav && !nav.classList.contains('hidden') && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
+  document.body.classList.toggle('mic-dock', !!(nr && nr.height));
+  f.style.bottom = ibH ? `calc(var(--nav-h) + ${ibH + 24}px + env(safe-area-inset-bottom))` : nr && nr.height ? `${Math.max(0, Math.round(innerHeight - nr.bottom + (nr.height - (f.offsetHeight || 52)) / 2))}px` : '';
   f.setAttribute('aria-label', rec ? 'أوقف التسجيل واحفظه' : state.role === 'supervisor' ? (state.ui.studentId ? 'ملاحظة صوتية عن الطالب: اضغط مطوّلًا وتكلّم، أو المس' : 'فكرة صوتية: اضغط مطوّلًا وتكلّم، أو المس') : 'سجّل فكرة: اضغط مطوّلًا وتكلّم، أو المس');
   if (!rec) { const t = $('#micT', f); if (t) t.textContent = ''; }
 }
@@ -13595,7 +13685,7 @@ function remReadForm(r) {
 }
 
 /* ===================== التشغيل ===================== */
-window.addEventListener('resize', () => renderChrome());
+window.addEventListener('resize', () => { renderChrome(); micSync(); });
 window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
 render();
 i18nStart();

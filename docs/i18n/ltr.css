@@ -48,6 +48,11 @@ svg.i{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-
 svg.i.sm{width:17px;height:17px}
 a{color:var(--forest)}
 .hidden{display:none!important}
+/* الرأس في الجوال: الشعار وما بقي على التسليم، والدليل أيقونة هادئة كجاراتها */
+html:not(.is-desk) .topbar .btn.guide-btn{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;justify-content:center;border-radius:50%;background:transparent;border:0;box-shadow:none;color:var(--ink2)}
+html:not(.is-desk) .topbar .btn.guide-btn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html:not(.is-desk) .topbar .btn.guide-btn .dk-i{display:inline-flex}
+html:not(.is-desk) .topbar .btn.guide-btn.fresh::after{animation:none;content:'';position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg)}
 .btn.guide-btn{position:relative;min-height:38px;padding:6px 16px;font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--forest);border:1px solid rgba(185,154,97,.55);border-radius:99px;background:linear-gradient(-180deg,#FCF8EE,#F2E7CC);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 10px -5px rgba(140,113,67,.55);transition:transform .15s,box-shadow .2s}
 .btn.guide-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -6px rgba(140,113,67,.6)}
 body.dark .btn.guide-btn{color:#EAD9AA;background:rgba(216,195,142,.12);border-color:rgba(216,195,142,.38);box-shadow:none}
@@ -245,8 +250,9 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
   .lay2>aside{margin:0;position:sticky;top:calc(var(--top-h,120px) + 12px)}
   .lay2>aside .grid.g3{grid-template-columns:1fr 1fr}
   .dayhero{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:32px;align-items:start}
-  .dayhero>.myday{grid-column:2;grid-row:1/span 6;position:sticky;top:calc(var(--top-h,120px) + 12px)}
-  .dayhero>:not(.myday){grid-column:1}
+  .dayhero>.dh-side{display:block;grid-column:2;grid-row:1/span 9}
+  .dayhero>:not(.dh-side){grid-column:1}
+  .dh-side>.road{margin:0 0 14px;max-width:none}
   .dayhero .greet{margin-top:10px}
   .dayhero .orb-wrap{margin-top:20px}
 }
@@ -367,7 +373,43 @@ textarea.input{min-height:110px;resize:vertical;line-height:1.8}
 .myday li.done .t{text-decoration:line-through;color:var(--muted)}
 .md-meta{font-size:12.5px;color:var(--muted);white-space:nowrap;padding:0 6px}
 .md-meta.red{color:var(--danger);font-weight:700}.md-meta.orange{color:var(--warn);font-weight:700}
-.greet{margin:36px 0 6px}
+/* الطريق: خط واحد من البداية إلى التسليم، واليوم نقطة مضيئة عليه */
+@property --w{syntax:'<percentage>';inherits:true;initial-value:0%}
+.road{--rdl:var(--border-strong);margin:20px auto 6px;max-width:30rem;text-align:left}
+.road ol{list-style:none;margin:0;padding:0}
+.road li{position:relative}
+.road li::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--rdl)}
+.road li:first-child::before{top:50%}.road li:last-child::before{bottom:50%}
+.road .rd-past::before{background:var(--gold)}
+.road .rd-now::before{background:linear-gradient(var(--gold) 50%,var(--rdl) 50%)}
+.road .rd-dot{position:relative;z-index:1;justify-self:center;align-self:center;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--rdl)}
+.road .rd-past,.road .rd-now,.road .rd-st button{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;align-items:center}
+.road .rd-past{padding:4px 0 10px;font-size:13px;color:var(--muted)}
+.road .rd-past .rd-dot{width:8px;height:8px;border:0;background:var(--gold)}
+.road .rd-now{grid-template-rows:auto auto;padding:8px 0}
+.road .rd-now .rd-dot{grid-row:1/span 2;width:24px;height:24px;border:0;background:conic-gradient(var(--gold) var(--w),rgba(185,154,97,.22) 0);transition:--w .3s cubic-bezier(.22,1,.36,1)}
+.road .rd-now .rd-dot::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--forest)}
+.road .rd-now b{font-size:16px;color:var(--forest)}
+.road .rd-now .rd-d{grid-column:2}
+.road .rd-st button{grid-template-rows:auto auto;width:100%;min-height:48px;padding:9px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:10px}
+.road .rd-st button .rd-dot{grid-row:1/span 2}
+.road .rd-st button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.road .rd-t{font-size:15px;font-weight:600;color:var(--ink);line-height:1.5}
+.road .rd-d{font-size:13px;color:var(--muted);line-height:1.5}
+.road .k-orange .rd-dot{border-color:var(--gold)}
+.road .k-red .rd-dot{border-color:#B6452C;background:#B6452C}
+.road .k-red .rd-d{color:#A23D27}
+.road .rd-end .rd-dot{width:16px;height:16px;border:3px solid var(--gold);background:var(--forest)}
+.road .rd-end .rd-t{font-family:'Amiri',serif;font-size:19px;font-weight:700;color:var(--forest)}
+.road .rd-empty .rd-t,.road .rd-more .rd-t{font-weight:500;color:var(--ink2)}
+.road .rd-more .rd-dot{width:6px;height:6px;border:0;background:var(--rdl)}
+@media(hover:hover){.road .rd-st button:hover .rd-t{color:var(--forest);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+@media(prefers-reduced-motion:reduce){.road .rd-now .rd-dot{transition:none}}
+.dh-side{display:contents}
+.dh-next:empty{display:none}
+.dh-next>.card,.dh-next>div{text-align:left}
+body.dark .road .k-red .rd-d{color:#E59A84}
+.greet{margin:22px 0 6px}
 .greet h1{font-family:'Amiri',serif;font-size:35px;font-weight:700;line-height:1.35;color:var(--forest)}
 .greet .gdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-left:8px;vertical-align:5px;animation:gpulse 2.6s ease-in-out infinite}
 .greet p{font-size:17px;color:var(--muted);margin:6px auto 0;max-width:30em}
@@ -498,9 +540,9 @@ html.is-desk .demo-banner{padding:8px 14px;margin-bottom:18px;font-size:13px}
 html.is-desk .demo-banner .btn{min-height:34px;padding:4px 12px;font-size:13px}
 /* اليوم: المنصّة في الوسط، و«يومي» عمود ثابت بجانبها */
 html.is-desk .dayhero{grid-template-columns:minmax(0,1fr) 340px;column-gap:48px}
-html.is-desk .dayhero>.myday{top:30px;grid-row:1/span 9}
-html.is-desk .dayhero>.myday ul{display:block!important}
-html.is-desk .dayhero>.myday .myday-h svg{display:none}
+html.is-desk .dayhero>.dh-side{grid-row:1/span 9}
+html.is-desk .dayhero .myday ul{display:block!important}
+html.is-desk .dayhero .myday .myday-h svg{display:none}
 html.is-desk .dayhero .greet{margin-top:0}
 html.is-desk .dayhero .greet h1{font-size:34px}
 html.is-desk .dayhero .orb-wrap.core-glass{width:clamp(220px,33vh,300px);margin-top:14px}
@@ -550,7 +592,7 @@ html.is-desk .top-actions .btn.icon:hover{background:var(--soft);color:var(--ink
 html.is-desk .top-actions .msg-n{position:static;margin-inline-start:auto;box-shadow:none}
 html.is-desk.desk-rail .top-actions .btn.icon{justify-content:center;padding:8px 0}
 html.is-desk .tk-btn.pulse::before,html.is-desk .tk-btn.pulse::after{animation:none;opacity:0}
-html.is-desk .tk-btn.dot,html.is-desk .tk-btn.pulse{background-image:radial-gradient(circle at 18px 10px,#B99A61 0 3.5px,transparent 4px)}
+html.is-desk .tk-btn.dot,html.is-desk .tk-btn.pulse{background-image:radial-gradient(circle at right 18px top 10px,#B99A61 0 3.5px,transparent 4px)}
 html.is-desk .top-actions .btn.guide-btn{order:9;min-height:34px;justify-content:flex-start;gap:12px;padding:6px 12px;margin-top:4px;background:none;border:0;box-shadow:none;font-size:13px;font-weight:500;color:var(--muted);border-radius:12px}
 html.is-desk .top-actions .btn.guide-btn:hover{color:var(--forest);background:var(--soft)}
 html.is-desk .top-actions .btn.guide-btn svg{width:18px;height:18px}
@@ -1553,6 +1595,10 @@ button.dtl-n{border:0;background:none;font:inherit;cursor:pointer;color:inherit}
 svg.i.flip{transform:scaleX(-1)}
 #micFab{position:fixed;right:16px;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(-150deg,#2c6a55,#173f33);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(18,63,53,.7),inset 0 1px 0 rgba(255,255,255,.22);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #micFab[hidden]{display:none}
+html:not(.is-desk) body.mic-dock .nav-mob{right:70px}
+html:not(.is-desk) body.mic-dock #micFab{right:10px;width:52px;height:52px;box-shadow:0 10px 24px -12px rgba(18,63,53,.7)}
+html:not(.is-desk) body.mic-dock.fab-on{padding-bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom))}
+html:not(.is-desk) body.mic-dock.fab-on .toast{bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom))}
 #micFab svg{stroke:#fff;width:24px;height:24px}
 #micFab:active{transform:scale(.94)}
 #micFab span{position:absolute;bottom:calc(100% + 8px);background:#B6452C;color:#fff;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
@@ -1868,11 +1914,11 @@ body.dark .mrj-note.warn{background:rgba(217,165,60,.16);color:#F1DCA6}
 .tk-btn{position:relative;color:var(--forest)}
 .tk-btn.pulse::before{content:'';position:absolute;inset:3px;border-radius:12px;border:2px solid var(--forest);opacity:0;pointer-events:none;animation:tkp 2.6s cubic-bezier(.2,.6,.3,1) 1.2s 8}
 .tk-btn.pulse::after{content:'';position:absolute;inset:3px;border-radius:12px;background:rgba(31,78,61,.10);opacity:0;pointer-events:none;animation:tkg 2.6s ease-in-out 1.2s 8}
-.tk-btn.dot{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}
+.tk-btn.dot{background-image:radial-gradient(circle at calc(100% - (100% - 7px)) 7px,#B99A61 0 4px,transparent 4.5px)}
 @keyframes tkp{0%{transform:scale(.85);opacity:.55}70%{transform:scale(1.45);opacity:0}100%{opacity:0}}
 @keyframes tkg{0%,100%{opacity:0}35%{opacity:1}}
 body.dark .tk-btn.pulse::before{border-color:#8FC9AE}body.dark .tk-btn{color:#CFE3D8}
-@media (prefers-reduced-motion:reduce){.tk-btn.pulse::before,.tk-btn.pulse::after{animation:none;opacity:0}.tk-btn.pulse{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}}
+@media (prefers-reduced-motion:reduce){.tk-btn.pulse::before,.tk-btn.pulse::after{animation:none;opacity:0}.tk-btn.pulse{background-image:radial-gradient(circle at calc(100% - (100% - 7px)) 7px,#B99A61 0 4px,transparent 4.5px)}}
 .msg-btn{position:relative}.msg-btn svg{width:21px;height:21px}
 .msg-n{position:absolute;top:2px;inset-inline-end:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#B23B2E;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--bg)}
 .msg-th .msg-n{position:static;box-shadow:none}
@@ -1959,7 +2005,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 .gd-done{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--soft)}.gd-done .ai{width:32px;height:32px}.gd-done span{flex:1}.gd-done b{display:block;font-size:14px}.gd-done small{font-size:12.5px;color:var(--muted)}
 .tk-fresh{display:flex;align-items:center;gap:10px;width:100%;text-align:start;margin:0 0 12px;padding:11px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:linear-gradient(-135deg,#FBF5E6,#F3E6C6);color:var(--ink);font:inherit;cursor:pointer}.tk-fresh .i{color:#7D6431;flex:none}.tk-fresh span{flex:1;min-width:0}.tk-fresh b{display:block}.tk-fresh small{color:var(--muted);font-size:12px}body.dark .tk-fresh{background:rgba(216,195,142,.1);border-color:rgba(216,195,142,.35)}
 .nw-btn{position:relative}.nw-btn svg,.idn-btn svg{width:21px;height:21px}
-.nw-btn.dot{background-image:radial-gradient(circle at calc(100% - 7px) 7px,#B99A61 0 4px,transparent 4.5px)}
+.nw-btn.dot{background-image:radial-gradient(circle at calc(100% - (100% - 7px)) 7px,#B99A61 0 4px,transparent 4.5px)}
 .nwov .sheet{max-width:780px}.nw-lead{color:var(--ink2);line-height:1.9;margin:0 0 10px}
 .nw-h{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .nw-list{display:flex;flex-direction:column;gap:8px}.nw-it{border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:var(--paper)}
