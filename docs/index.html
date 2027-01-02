@@ -1346,6 +1346,11 @@ body.dark .hq-t{background:rgba(0,0,0,.18)}
 .hq-msg p{margin:8px 0;white-space:pre-wrap;line-height:1.8}
 .hq-act{gap:6px;margin-top:6px}.btn.sm{min-height:34px;padding:4px 12px;font-size:13px}
 .hq-link{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;word-break:break-all}
+.rm-trial{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rm-trial small{display:block;font-size:12px;color:var(--muted)}
+.rm-trial b{display:block;font-family:'Amiri',serif;font-size:24px;color:var(--forest);line-height:1.3}
+.rm-trial span{font-size:13px;color:var(--ink2)}
+.hl-r.hl-hi span{color:#A23D27;font-weight:700}
 .fb-line{display:flex;align-items:center;gap:10px;width:100%;margin:18px 0 4px;padding:12px 4px;border:0;border-top:1px solid var(--border);background:none;font:inherit;font-size:13.5px;color:var(--muted);text-align:start;cursor:pointer}
 .fb-line b{white-space:nowrap;color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .fb-line svg{flex:none;color:var(--forest)}
@@ -2177,7 +2182,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.30.0';
+const APP_VERSION = '6.31.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -12257,6 +12262,62 @@ if (!PREVIEW) {
   window.addEventListener('error', e => { if (e && e.filename && !/masar|localhost|github\.io|127\.0\.0\.1/.test(e.filename)) return; errMark(errCode(e && e.message)); });
   window.addEventListener('unhandledrejection', e => { const r = e && e.reason; if (r && /^(net|limit|bad|tool|busy|old|AbortError)$/.test(String(r.message || r))) return; errMark(errCode(r && (r.message || r))); });
 }
+/* ===================== التواجد والتوقف (٦٫٣١، معلن في صفحة الخصوصية) =====================
+ * على الجهاز وحده: دقائق الحضور الفعلي في كل قسم (الصفحة ظاهرة، وتفاعل في آخر دقيقة)، والفترة من اليوم، وعدد الجلسات.
+ * يُرسل مرة في اليوم التالي رمزًا مضغوطًا مثل t12j25h4n2، بلا تاريخ ولا معرّف ولا محتوى.
+ * و«أين يتوقف الزائر»: رمز الشاشة عند مغادرة الصفحة، للأجهزة في أسبوعها الأول فقط، ثلاث مرات في اليوم على الأكثر. */
+const PRS_K = 'masar_prs', EXIT_K = 'masar_exit';
+const PRS_L = { today: 't', plan: 'p', juth: 'j', ai: 'a', sup: 's', xtool: 'x', students: 'u', ideas: 'i', meetings: 'm', exams: 'e', dept: 'd' };
+const PRS = { last: Date.now(), hidAt: 0, t: 0 };
+function prsOk() { return statsOn() && !hqKey() && !PREVIEW && !LAB && !!HQ.url; }
+function prsScreen() {
+  if (!state.onboarded) return state.ui.ob === 'researcher' ? 'o2' : state.ui.ob === 'supervisor' ? 'o3' : 'o1';
+  if (typeof dfOn === 'function' && dfOn()) return 'f';
+  return PRS_L[state.ui.tab] || 't';
+}
+function prsSlot(h) { return h >= 3 && h < 6 ? 0 : h >= 6 && h < 11 ? 1 : h >= 11 && h < 15 ? 2 : h >= 15 && h < 18 ? 3 : h >= 18 && h < 21 ? 4 : 5; }
+function prsGet() { let o = null; try { o = JSON.parse(localStorage.getItem(PRS_K) || 'null'); } catch (e) {} return o && o.m ? o : { d: today(), m: {}, h: [0, 0, 0, 0, 0, 0], n: 0 }; }
+function prsPut(o) { try { localStorage.setItem(PRS_K, JSON.stringify(o)); } catch (e) {} }
+function prsCode(o) {
+  const keys = Object.keys(o.m).filter(k => o.m[k] >= .5).sort((x, y) => o.m[y] - o.m[x]).slice(0, 14);
+  if (!keys.length) return '';
+  const hs = o.h.indexOf(Math.max(...o.h));
+  return keys.map(k => k + Math.min(240, Math.round(o.m[k]))).join('') + 'h' + hs + 'n' + Math.min(9, Math.max(1, o.n || 1));
+}
+/* يوم جديد: يُرسل ملخص اليوم الماضي مرة ثم يبدأ عدّ جديد */
+function prsRoll() {
+  const o = prsGet(), t = today();
+  if (o.d === t) return o;
+  const code = prsCode(o); if (code && prsOk()) ping('pres', code);
+  const n = { d: t, m: {}, h: [0, 0, 0, 0, 0, 0], n: 0 }; prsPut(n); return n;
+}
+function prsTick() {
+  if (!prsOk() || document.visibilityState !== 'visible') return;
+  if (Date.now() - PRS.last > 60e3) return;   /* لا تفاعل في آخر دقيقة: لا يُعدّ حضورًا */
+  const o = prsRoll(), k = prsScreen();
+  o.m[k] = Math.min(600, (o.m[k] || 0) + .25); o.h[prsSlot(new Date().getHours())] += .25; prsPut(o);
+}
+function prsSession() { if (!prsOk()) return; const o = prsRoll(); o.n = (o.n || 0) + 1; prsPut(o); }
+function exitMark() {
+  if (!prsOk()) return;
+  let m = {}; try { m = JSON.parse(localStorage.getItem(HQD) || '{}'); } catch (e) {}
+  const age = validIso(m.first) ? dnum(today()) - dnum(m.first) : 0;
+  if (state.onboarded && age > 7) return;   /* التوقف يعني الجديد: أسبوعه الأول، أو قبل إكمال الإعداد */
+  let x = {}; try { x = JSON.parse(localStorage.getItem(EXIT_K) || '{}'); } catch (e) {}
+  if (x.d !== today()) x = { d: today(), n: 0, t: 0 };
+  if (x.n >= 3 || Date.now() - x.t < 5 * 60e3) return;
+  const code = prsScreen() + (document.querySelector('.overlay.open') ? '+' : '') + (!state.onboarded || age <= 1 ? '.n' : '');
+  x.n++; x.t = Date.now(); try { localStorage.setItem(EXIT_K, JSON.stringify(x)); } catch (e) {}
+  ping('exit', code);
+}
+if (!PREVIEW) {
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { PRS.last = Date.now(); }, { passive: true, capture: true }));
+  setInterval(prsTick, 15e3);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { PRS.hidAt = Date.now(); exitMark(); }
+    else { PRS.last = Date.now(); if (PRS.hidAt && Date.now() - PRS.hidAt > 30 * 60e3) prsSession(); PRS.hidAt = 0; }
+  });
+}
 function pingDaily() {
   if (!statsOn() || hqKey() || PREVIEW || !HQ.url) return;
   let m = {}; try { m = JSON.parse(localStorage.getItem(HQD) || '{}'); } catch (e) {}
@@ -13134,7 +13195,7 @@ function hqBody() {
    المطّلع يرى ما يخصه للقراءة فقط، ولا يرى شاشات المفاتيح والقرارات والأدوات. */
 const ROOM = [
   ['المتابعة', [['now', 'الآن', 'compass'], ['live', 'البث الحي', 'spark'], ['report', 'التقرير', 'notes']]],
-  ['الجمهور', [['growth', 'النمو', 'chart'], ['people', 'الأدوار والبلدان', 'users'], ['versions', 'الإصدارات والأعطال', 'alert']]],
+  ['الجمهور', [['growth', 'النمو', 'chart'], ['behav', 'أين يتوقفون', 'flag'], ['people', 'الأدوار والبلدان', 'users'], ['versions', 'الإصدارات والأعطال', 'alert']]],
   ['الاستعمال', [['tools', 'الأدوات', 'toolbox'], ['khz', 'الخزانة', 'book'], ['learn', 'التعلّم والتذكير', 'cap'], ['counters', 'كل العدّادات', 'cards']]],
   ['الرسائل', [['inbox', 'صندوق الرسائل', 'inbox']]],
   ['الأمان', [['guard', 'الحارس', 'shield'], ['access', 'المطّلعون والمفاتيح', 'finger', 1], ['audit', 'سجل القرارات', 'flag', 1]]],
@@ -13232,7 +13293,7 @@ function roomScreen(id, s) {
   const t = s.totals || {}, fb = s.feedback || [], nNew = fb.filter(f => f.status === 'new').length, a = s.a || {};
   if (id === 'now') {
     const N = roomNeeds(s);
-    return `<div class="card rm-needs"><div class="sec-title">${N.length ? 'ما يحتاج قرارك' : 'لا شيء ينتظرك'}</div>${N.length ? `<div class="list">${N.map(x => `<button type="button" class="rm-need ${x.tone}" data-act="roomGo" data-s="${x.go}"><span>${esc(x.t)}</span>${ic('chev', 'sm')}</button>`).join('')}</div>` : `<p class="small muted" style="margin:4px 0 0">الحارس هادئ، والرسائل مقروءة، والمفاتيح في أيدي أصحابها.</p>`}</div>
+    return `${rmTrialCard(s)}<div class="card rm-needs"><div class="sec-title">${N.length ? 'ما يحتاج قرارك' : 'لا شيء ينتظرك'}</div>${N.length ? `<div class="list">${N.map(x => `<button type="button" class="rm-need ${x.tone}" data-act="roomGo" data-s="${x.go}"><span>${esc(x.t)}</span>${ic('chev', 'sm')}</button>`).join('')}</div>` : `<p class="small muted" style="margin:4px 0 0">الحارس هادئ، والرسائل مقروءة، والمفاتيح في أيدي أصحابها.</p>`}</div>
       <div class="hq-grid" style="margin-top:12px">${hqTile(t.install || 0, 'التثبيتات', 'منذ البداية')}${hqTile(s.todayOpen || 0, 'نشطون اليوم', 'جهاز فتحه اليوم')}${hqTile(s.weekOpen || 0, 'نشاط الأسبوع', 'فتحات يومية في ٧ أيام')}${hqTile(nNew, 'رسائل جديدة')}${hqTile(s.council || 0, 'يكتبون الآن', 'في جلسة هذه اللحظة')}${hqTile(s.subs || 0, 'مفعّلو التذكير')}</div>
       ${hqAnalystCard(s)}
       <div class="card" style="margin-top:12px"><b class="small">آخر ٣٠ يومًا</b>${a.bd90 ? rmChart(a.bd90, a.in90, 30) : hqSpark(s.byDay)}</div>`;
@@ -13255,6 +13316,7 @@ function roomScreen(id, s) {
       <div class="card" style="margin-top:12px"><b class="small">الفتح والتثبيت يومًا بيوم</b>${a.bd90 ? rmChart(a.bd90, a.in90, n) : `${hqSpark(s.byDay)}<p class="xs muted">مدة ٧ و٩٠ يومًا بعد تحديث الخادم إلى ٦٫٢٨.</p>`}</div>
       ${s.a ? hqFunnel(s) + hqAdopt(s) : ''}`;
   }
+  if (id === 'behav') return roomBehav(s);
   if (id === 'people') return s.a ? hqRoles(s) + hqGeo(s) : `<div class="empty">يظهر بعد تحديث الخادم.</div>`;
   if (id === 'versions') return (s.a ? hqVer(s) : '') + hqErrors(s);
   if (id === 'tools') return hqTools(s);
@@ -13290,7 +13352,7 @@ function roomInbox(s) {
     ${hqGuest() ? '' : `<div class="row hq-act">${['new', 'doing', 'done', 'archived'].filter(k => k !== f.status).map(k => `<button class="btn ghost sm" data-act="hqStatus" data-id="${esc(f.id)}" data-s="${k}">${k === 'archived' ? 'أرشف' : 'اجعلها: ' + ST_L[k]}</button>`).join('')}</div>`}</article>`).join('') : `<div class="empty">لا رسائل هنا.</div>`}
   </div>`;
 }
-const RM_AUD = { rotate: 'غيّر مفتاح المنظِّم', lock: 'أوقف الاستقبال مؤقتًا', unlock: 'استأنف الاستقبال', backup: 'أخذ نسخة احتياطية', archive: 'نقل القديم إلى الأرشيف', export: 'نزّل نسخة إلى جهازه', grant: 'منح الاطلاع', revoke: 'سحب الصلاحية', adopt: 'ربط جهاز المنح القديم', status: 'غيّر حالة رسالة' };
+const RM_AUD = { rotate: 'غيّر مفتاح المنظِّم', lock: 'أوقف الاستقبال مؤقتًا', unlock: 'استأنف الاستقبال', backup: 'أخذ نسخة احتياطية', archive: 'نقل القديم إلى الأرشيف', export: 'نزّل نسخة إلى جهازه', grant: 'منح الاطلاع', revoke: 'سحب الصلاحية', adopt: 'ربط جهاز المنح القديم', status: 'غيّر حالة رسالة', launch: 'عدّل يوم الإطلاق' };
 function roomAudit(s) {
   if (!s.audit) return `<div class="empty">سجل القرارات يعمل بعد تحديث الخادم إلى ٦٫٢٨.</div>`;
   const L = s.audit.slice().reverse(), V = (s.guests || []).filter(g => g.l).map(g => ({ t: g.l, w: g.n, a: 'visit', x: `${ar(num(g.v))} دخول` }));
@@ -13319,7 +13381,8 @@ function roomReport(s) {
   const tools = Object.entries(a.tool || {}).map(([k, v]) => [k, v[0] + v[1] + v[2]]).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k, v]) => `${(TK.find(t => t.id === k) || {}).name || k} (${ar(v)})`);
   const msgs = fb.filter(f => Date.parse(f.at) >= since), errs = Object.values(a.err || {}).reduce((x, o) => x + Object.values(o).reduce((y, z) => y + z, 0), 0);
   const N = roomNeeds(s), G = (s.guests || []).filter(g => !g.rv && g.l >= since);
-  const L = [`تقرير مَسار، آخر ${ar(n)} يومًا (حتى ${fmtShort(today())})`, '',
+  const TD = rmTrial(s);
+  const L = [`تقرير مَسار، آخر ${ar(n)} يومًا (حتى ${fmtShort(today())})`, TD ? `اليوم ${ar(TD.n)} من الإطلاق التجريبي (بدأ ${fmtShort(TD.d)})` : '', '',
     `• تثبيتات جديدة: ${ar(ins)}`, op != null ? `• متوسط النشطين يوميًا: ${ar(Math.round(op / n))}` : `• نشطون اليوم: ${ar(num(s.todayOpen))}`,
     `• باحثون جدد: ${ar(num(E.role_researcher))}، ومشرفون جدد: ${ar(num(E.role_supervisor))}`,
     tools.length ? `• أكثر الأدوات استعمالًا (٣٠ يومًا): ${tools.join('، ')}` : '',
@@ -13329,6 +13392,108 @@ function roomReport(s) {
     G.length ? `• المطّلعون على اللوحة: ${G.map(g => `${g.n} (${ar(num(g.v))} دخول)`).join('، ')}` : '',
     '', N.length ? 'ما يحتاج قرارًا:\n' + N.map(x => '– ' + x.t).join('\n') : 'لا شيء ينتظر قرارًا.'];
   return L.filter(x => x != null && x !== false).join('\n').replace(/\n{3,}/g, '\n\n').replace(/\n\n(?=•)/g, '\n');
+}
+/* ===================== أين يتوقفون، وكيف يمكثون (٦٫٣١) =====================
+ * من أعداد مجمّعة بلا هوية: خطوات البداية، ورمز الشاشة عند المغادرة للأجهزة الجديدة، ودقائق الحضور في كل قسم.
+ * الأرقام «أيام أجهزة» لا أشخاص. والتوصيات قواعد مكتوبة بعتبات، لا ذكاء اصطناعي، ولا تظهر إلا إذا كفت البيانات. */
+const BEH_L = { o1: 'شاشة اختيار الدور', o2: 'إعداد مشروع الباحث', o3: 'إعداد المشرف', t: 'اليوم', p: 'الخطة', j: 'الجذاذات', a: 'المساعد', s: 'صفحة المشرف عند الباحث', x: 'أداة من الحقيبة', u: 'الطلاب', i: 'الأفكار', m: 'المحاضر', e: 'المناقشات', d: 'القسم', f: 'بلا مشتتات' };
+const BEH_SLOT = ['من ٣ إلى ٦ فجرًا', 'من ٦ إلى ١١ صباحًا', 'من ١١ إلى ٣ ظهرًا', 'من ٣ إلى ٦ عصرًا', 'من ٦ إلى ٩ مساءً', 'من ٩ ليلًا إلى ٣'];
+const BEH_PM = [['a', 'أقل من ٥ دقائق'], ['b', 'من ٥ إلى ١٥'], ['c', 'من ١٥ إلى ٤٥'], ['d', '٤٥ دقيقة فأكثر']];
+const HW_DD = { one: 'يوم جهاز واحد', two: 'يوما جهاز', few: 'أيام أجهزة', many: 'يوم جهاز', sing: 'يوم جهاز' };
+function rmTrial(s) {
+  const L = s && s.a && s.a.launch; if (!L || !validIso(L.d)) return null;
+  return { d: L.d, n: Math.max(1, dnum(today()) - dnum(L.d) + 1), set: !!L.set };
+}
+function rmTrialCard(s) {
+  const T = rmTrial(s);
+  if (!T) return '';
+  const wk = Math.floor(T.n / 7);
+  return `<div class="card rm-trial"><div><small>الإطلاق التجريبي</small><b>اليوم ${ar(T.n)}</b><span>${T.n >= 14 ? `مضى ${cw(wk, { one: 'أسبوع', two: 'أسبوعان', few: 'أسابيع', many: 'أسبوعًا', sing: 'أسبوع' })}` : `مضى ${cw(T.n - 1, W.day)}`} منذ ${fmtShort(T.d)}${T.set ? '' : '، من أول حدث سجّله الخادم'}</span></div>${hqGuest() ? '' : `<button type="button" class="linkbtn" data-act="rmLaunch">عدّل التاريخ</button>`}</div>`;
+}
+function behData(s) {
+  const a = (s && s.a) || {}, e = a.e30 || {}, W1 = a.wk1 || {};
+  const dw = a.dw || {}, pd = a.pd || [0, 0, 0], ex = a.ex || {}, exN = a.exN || {};
+  const tot = i => Object.values(dw).reduce((t, v) => t + num(v[i]), 0);
+  const exT = Object.values(exN).reduce((t, n) => t + num(n), 0);
+  const steps = [
+    ['فتحوا مَسار أول مرة', num(e.install)],
+    ['اختاروا دورًا', num(e.role_researcher) + num(e.role_supervisor)],
+    ['بدأوا عملًا حقيقيًا', num(e.start)]
+  ];
+  const w1 = Object.values(W1).reduce((t, n) => t + num(n), 0), back = num(W1['1']) + num(W1['2-3']) + num(W1['4+']), loyal = num(W1['4+']);
+  return { a, e, dw, pd, ex, exN, exT, steps, w1, back, loyal, rMin: tot(0), sMin: tot(1), has: 'dw' in a };
+}
+/* أكبر هبوط بين خطوتين متتاليتين */
+function behDrop(D) {
+  let best = null;
+  for (let i = 1; i < D.steps.length; i++) { const [l0, n0] = D.steps[i - 1], [l1, n1] = D.steps[i]; if (n0 < 10) continue; const lost = 1 - ratio(n1, n0); if (!best || lost > best.lost) best = { i, from: l0, to: l1, n0, n1, lost }; }
+  return best;
+}
+function behRecs(s) {
+  const D = behData(s), R = [];
+  if (!D.has) return R;
+  const add = (tone, num, title, act) => R.push({ tone, num, title, act });
+  /* ١) أين تنقطع البداية */
+  const dr = behDrop(D);
+  if (dr && dr.lost >= .35) {
+    const adv = dr.i === 1 ? 'شاشة الدور تفقد أكثرهم: اجعل الخيارين أوضح، وزر «جرّب المثال» في أول الشاشة، فالتجربة قبل الالتزام أسهل.' : 'يختارون الدور ولا يكملون: اجعل إعداد المشروع عنوانًا وموعدًا فقط، وأخّر الباقي إلى ما بعد أول ورد.';
+    add('warn', pct(dr.lost * 100), `أكبر انقطاع في البداية بين «${dr.from}» و«${dr.to}»: ${ar(dr.n1)} من ${ar(dr.n0)} في ٣٠ يومًا`, adv);
+  }
+  /* ٢) الشاشة التي يغادر عندها الجدد */
+  if (D.exT >= 10) {
+    const top = Object.entries(D.exN).sort((x, y) => y[1] - x[1])[0], sh = ratio(top[1], D.exT), base = top[0].replace('+', ''), withSheet = Object.entries(D.exN).filter(([k]) => k.includes('+')).reduce((t, [, n]) => t + n, 0);
+    if (sh >= .3) add('warn', pct(sh * 100), `${pct(sh * 100)} من مغادرات الأجهزة الجديدة عند «${BEH_L[base] || base}»${top[0].includes('+') ? ' ونافذة مفتوحة' : ''}`, base === 'o1' ? 'أول شاشة تصرف الزائر: قلّل نصها، واجعل فيها سطرًا واحدًا يقول ما يكسبه الباحث في دقيقة.' : base === 'o2' || base === 'o3' ? 'نموذج الإعداد يتعبهم: احذف منه كل خانة يمكن تأجيلها، واملأ الباقي بقيم مقترحة.' : `راجع «${BEH_L[base] || base}» بعين الزائر الجديد: هل يعرف ما المطلوب منه في أول ثوانٍ؟`);
+    if (ratio(withSheet, D.exT) >= .3) add('info', pct(ratio(withSheet, D.exT) * 100), `${pct(ratio(withSheet, D.exT) * 100)} من مغادرات الجدد ونافذة مفتوحة أمامهم`, 'النوافذ الطويلة تُترك في منتصفها: اختصر أول نافذة يراها الجديد، واحفظ ما كتبه تلقائيًا.');
+  }
+  /* ٣) أين يقضون وقتهم فعلًا */
+  const rd = num(D.pd[0]);
+  if (rd >= 20 && D.rMin > 0) {
+    const L = Object.entries(D.dw).map(([k, v]) => [k, num(v[0])]).filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]), top = L[0], sh = ratio(top[1], D.rMin);
+    if (sh >= .45 && top[0] !== 't') add('info', pct(sh * 100), `الباحثون يقضون ${pct(sh * 100)} من وقتهم في «${BEH_L[top[0]] || top[0]}»`, `هذا مكانهم الحقيقي: اجعل الوصول إليه من «اليوم» بلمسة، وابدأ تحسين الواجهة منه.`);
+    const avg = D.rMin / rd;
+    if (avg < 4) add('info', ar(Math.round(avg * 10) / 10), `متوسط حضور الباحث نحو ${ar(Math.round(avg * 10) / 10)} دقيقة في اليوم`, 'زيارات قصيرة لتسجيل الورد غالبًا: اجعل التسجيل أسرع ما في التطبيق، ولا تضع أمامه ما يؤخره.');
+    const f = num((D.dw.f || [0])[0]);
+    if (ratio(f, D.rMin) >= .15) add('good', pct(ratio(f, D.rMin) * 100), `${pct(ratio(f, D.rMin) * 100)} من وقت الباحثين في «بلا مشتتات»`, 'الوضع نافع لهم: اعرضه على من يبدأ جلسة طويلة، ولا تزد فيه شيئًا.');
+  }
+  /* ٤) متى يعملون */
+  const HS = D.a.hs || {}, hT = Object.values(HS).reduce((t, n) => t + num(n), 0);
+  if (hT >= 20) {
+    const top = Object.entries(HS).sort((x, y) => y[1] - x[1])[0], sh = ratio(top[1], hT), i = num(top[0]);
+    if (sh >= .4) add('info', pct(sh * 100), `${pct(sh * 100)} من أيام العمل أغلبها ${BEH_SLOT[i]} (بتوقيت أجهزتهم)`, i === 5 ? 'يعملون ليلًا: اجعل الوضع الداكن تلقائيًا بعد المغرب، ولا ترسل تذكيرًا في هذه الساعات.' : 'اجعل موعد التذكير الافتراضي قبل هذه الفترة بقليل، لا بعدها.');
+  }
+  /* ٥) العودة */
+  if (D.w1 >= 10 && ratio(D.back, D.w1) < .4) add('warn', pct(ratio(D.back, D.w1) * 100), `يعود ${pct(ratio(D.back, D.w1) * 100)} فقط من الأجهزة الجديدة في أسبوعها الأول`, 'من يعود في يومه الثاني يبقى غالبًا: اجعل أول يوم ينتهي بخطوة صغيرة لغدٍ يراها في «اليوم».');
+  return R;
+}
+function roomBehav(s) {
+  const D = behData(s);
+  const bar = (l, n, of, hi) => `<div class="hl-r ${hi ? 'hl-hi' : ''}"><span>${l}</span><i style="--w:${of ? Math.round(Math.min(1, n / of) * 100) : 0}%"></i><b>${ar(n)}${of && n <= of && of !== n ? ` <span class="xs muted">${pct(n / of * 100)}</span>` : ''}</b></div>`;
+  const dr = behDrop(D);
+  const s0 = D.steps[0][1];
+  const funnel = `<div class="card hq-learn"><b class="small">أين تنقطع البداية، آخر ٣٠ يومًا</b>
+    <div style="margin-top:8px">${D.steps.map(([l, n], i) => bar(l, n, s0, dr && dr.i === i)).join('')}${D.w1 ? bar('عادوا في أسبوعهم الأول (٩٠ يومًا)', D.back, D.w1) + bar('عادوا أربعة أيام فأكثر', D.loyal, D.w1) : ''}</div>
+    ${dr ? `<p class="small" style="margin:10px 0 0">أكبر انقطاع بين «${dr.from}» و«${dr.to}»: يكمل ${pct(ratio(dr.n1, dr.n0) * 100)} فقط.</p>` : `<p class="xs muted" style="margin:10px 0 0">تتضح النسب بعد عشرة أجهزة جديدة على الأقل.</p>`}</div>`;
+  if (!D.has) return funnel + `<div class="card" style="margin-top:12px"><b class="small">التوقف والتواجد</b><p class="small muted" style="margin:6px 0 0">يظهر بعد تحديث الخادم إلى ٦٫٣١، ويبدأ العدّ من التحديث.</p></div>`;
+  const exL = Object.entries(D.exN).sort((x, y) => y[1] - x[1]), exAll = Object.entries(D.ex).sort((x, y) => y[1] - x[1]);
+  const exMx = Math.max(1, ...exL.map(x => x[1]));
+  const exits = `<div class="card hq-learn" style="margin-top:12px"><b class="small">أين يغادر الزائر الجديد</b><p class="xs muted" style="margin:2px 0 8px">الشاشة التي كانت أمام الجهاز حين أُغلقت الصفحة، في يومه الأول أو قبل أن يكمل الإعداد، ٣٠ يومًا. «ونافذة مفتوحة» أي غادر وفي يده نموذج.</p>
+    ${exL.length ? exL.slice(0, 8).map(([k, n]) => bar(`${BEH_L[k.replace('+', '')] || k}${k.includes('+') ? '، ونافذة مفتوحة' : ''}`, n, exMx)).join('') : '<div class="empty small">لم تصل مغادرات من أجهزة جديدة بعد.</div>'}
+    ${exAll.length > exL.length ? `<details class="hq-more"><summary>كل مغادرات الأسبوع الأول (${ar(exAll.reduce((t, x) => t + x[1], 0))})</summary>${exAll.slice(0, 10).map(([k, n]) => bar(`${BEH_L[k.replace('+', '')] || k}${k.includes('+') ? '، ونافذة مفتوحة' : ''}`, n, exAll[0][1])).join('')}</details>` : ''}</div>`;
+  const rd = num(D.pd[0]), sd = num(D.pd[1]);
+  const share = i => { const T = i ? D.sMin : D.rMin, L = Object.entries(D.dw).map(([k, v]) => [k, num(v[i])]).filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]); return L.length ? L.slice(0, 8).map(([k, n]) => bar(BEH_L[k] || k, n, L[0][1])).join('') + `<p class="xs muted" style="margin:6px 0 0">بالدقائق. المتوسط ${ar(Math.round(T / Math.max(1, i ? sd : rd)))} دقيقة في يوم الجهاز.</p>` : '<div class="empty small">لا بيانات بعد.</div>'; };
+  const HS = D.a.hs || {}, hT = Object.values(HS).reduce((t, n) => t + num(n), 0), PM = D.a.pm || {}, pT = Object.values(PM).reduce((t, n) => t + num(n), 0), NS = D.a.ns || {}, nT = Object.values(NS).reduce((t, n) => t + num(n), 0);
+  const pres = `<div class="card hq-learn" style="margin-top:12px"><b class="small">أين يمكثون، آخر ٣٠ يومًا</b><p class="xs muted" style="margin:2px 0 8px">دقائق الحضور الفعلي (الصفحة ظاهرة وفيها تفاعل) في كل قسم، من ${cw(rd + sd + num(D.pd[2]), HW_DD)}.</p>
+    ${rd ? `<div class="xs muted" style="margin:8px 0 4px">الباحثون (${cw(rd, HW_DD)})</div>${share(0)}` : ''}
+    ${sd ? `<div class="xs muted" style="margin:12px 0 4px">المشرفون (${cw(sd, HW_DD)})</div>${share(1)}` : ''}
+    ${!rd && !sd ? '<div class="empty small">لم تصل بيانات تواجد بعد. يُرسل كل جهاز ملخص يومه في اليوم التالي.</div>' : ''}
+    ${hT ? `<div class="xs muted" style="margin:12px 0 4px">الفترة الغالبة على يوم العمل (بتوقيت الجهاز)</div>${BEH_SLOT.map((l, i) => bar(l, num(HS[i]), Math.max(...Object.values(HS).map(num)))).join('')}` : ''}
+    ${pT ? `<div class="xs muted" style="margin:12px 0 4px">مدة الحضور في اليوم</div>${BEH_PM.map(([k, l]) => bar(l, num(PM[k]), pT)).join('')}` : ''}
+    ${nT ? `<div class="xs muted" style="margin:12px 0 4px">الجلسات في اليوم</div>${[['1', 'جلسة واحدة'], ['2', 'جلستان'], ['3+', 'ثلاث فأكثر']].map(([k, l]) => bar(l, num(NS[k]), nT)).join('')}` : ''}</div>`;
+  const R = behRecs(s);
+  const recs = `<div class="card" style="margin-top:12px"><b class="small">ما يقوله سلوكهم</b>
+    ${R.length ? `<ol class="hq-recs">${R.map(r => `<li class="hq-rec ${r.tone}"><div class="hq-rn"><b>${r.num}</b><span>${ic(HQ_TONE[r.tone][0], 'sm')}${HQ_TONE[r.tone][1]}</span></div><div class="hq-rt"><p>${r.title}</p><small>${r.act}</small></div></li>`).join('')}</ol>` : `<p class="small muted" style="margin:6px 0 0">البيانات قليلة بعد. تظهر الاستنتاجات حين تبلغ عشرين يوم جهاز من التواجد، أو عشر مغادرات من أجهزة جديدة، أو عشرة أجهزة جديدة في البداية.</p>`}
+    <p class="xs muted" style="margin:10px 0 0">قواعد مكتوبة بعتبات على أعداد مجمّعة بلا هوية، لا ذكاء اصطناعي. من أوقف الإحصاء لا يُعدّ، والجهاز الواحد قد يكون لشخصين أو العكس.</p></div>`;
+  return `${rmTrialCard(s)}${recs}${funnel.replace('class="card hq-learn"', 'class="card hq-learn" style="margin-top:12px"')}${exits}${pres}`;
 }
 /* ——— البث الحي ——— */
 async function roomLiveTick() {
@@ -13377,6 +13542,12 @@ document.addEventListener('keydown', e => {
 }, true);
 Object.assign(A, {
   roomGo(d) { roomGo(d.s); },
+  rmLaunch() {
+    const T = rmTrial(HQS || {}) || {};
+    openSheet('يوم الإطلاق التجريبي', `<p class="small" style="margin-top:0">يُحسب منه عدد أيام التجربة في غرفة القيادة والتقرير. إن تركته تلقائيًا فهو أول يوم سجّل فيه الخادم حدثًا.</p><label class="field"><span class="lbl">التاريخ</span><input class="input" type="date" id="rmLd" value="${T.d || today()}" max="${today()}"></label>`, `<button class="btn primary" data-act="rmLaunchSave">احفظ</button>${T.set ? '<button class="btn soft" data-act="rmLaunchAuto">تلقائي</button>' : ''}<button class="btn ghost" data-act="closeSheet">إلغاء</button>`);
+  },
+  async rmLaunchSave() { const d = val('rmLd'); if (!validIso(d)) { toast('اختر تاريخًا'); return; } try { await hqAdmin('launch', '&d=' + d); closeSheet(); toast('حُفظ يوم الإطلاق'); hqLoad(); } catch (e) { toast('تعذّر الحفظ، تأكد من الاتصال وتحديث الخادم'); } },
+  async rmLaunchAuto() { try { await hqAdmin('launch', '&d=auto'); closeSheet(); toast('عاد التاريخ تلقائيًا'); hqLoad(); } catch (e) { toast('تعذّر الحفظ'); } },
   roomClose() { roomClose(); },
   roomCmd() { roomCmd(); },
   roomNav() { RM.nav = !RM.nav; roomChrome(); },
@@ -13493,6 +13664,7 @@ function hqAnalyst(s) {
     if (oSh >= .1) add(22, 'info', pct(oSh * 100), `${pct(oSh * 100)} من النشاط من مناطق زمنية لا تعرف اللوحة بلدها`, `أضفها إلى جدول البلدان في التطبيق: ${oth[2].z.slice(0, 3).map(esc).join('، ')}.`);
   }
   labRecs(s).forEach(r => R.push(r));
+  behRecs(s).slice(0, 2).forEach(r => R.push(Object.assign({ p: 46 }, r)));
   R.sort((x, y) => y.p - x.p);
   return { recs: R.slice(0, little ? 4 : 6), little, A };
 }
@@ -13595,7 +13767,7 @@ function hqActivate() {
 }
 (function hqBoot() {
   hqActivate(); window.addEventListener('hashchange', hqActivate);
-  pingDaily(); hqFlush(); setTimeout(remRefresh, 1500);
+  pingDaily(); hqFlush(); setTimeout(remRefresh, 1500); try { prsSession(); } catch (e) {}
   window.addEventListener('online', hqFlush);
   window.addEventListener('appinstalled', () => ping('pwa'));
 })();

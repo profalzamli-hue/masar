@@ -50,7 +50,7 @@ async def main():
         ok('settings box has one entry: the command room', await pg.locator('#hqWrap button').count() == 1 and 'غرفة القيادة' in await pg.locator('#hqWrap').inner_text())
         await pg.click('#hqWrap [data-act="hqOpen"]'); await pg.wait_for_timeout(1200)
         ids = await pg.evaluate("roomList().map(x => x.id)")
-        ok('owner sees 6 groups and 17 screens', len(ids) == 17 and await pg.locator('.rm-gh').count() == 6, ids)
+        ok('owner sees 6 groups and 18 screens', len(ids) == 18 and await pg.locator('.rm-gh').count() == 6, ids)
         empty = []
         for i in ids:
             await pg.evaluate(f"roomGo('{i}')"); await pg.wait_for_timeout(120)
