@@ -1320,6 +1320,12 @@ body.dark .hq-t{background:rgba(0,0,0,.18)}
 .hq-msg p{margin:8px 0;white-space:pre-wrap;line-height:1.8}
 .hq-act{gap:6px;margin-top:6px}.btn.sm{min-height:34px;padding:4px 12px;font-size:13px}
 .hq-link{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;word-break:break-all}
+.fb-line{display:flex;align-items:center;gap:10px;width:100%;margin:18px 0 4px;padding:12px 4px;border:0;border-top:1px solid var(--border);background:none;font:inherit;font-size:13.5px;color:var(--muted);text-align:start;cursor:pointer}
+.fb-line b{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.fb-line svg{flex:none;color:var(--forest)}
+.fb-line:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.fb-inv{text-align:left;border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fb-more summary{cursor:pointer;font-size:13px;color:var(--ink2)}
 .fb-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--paper);border:1px dashed color-mix(in srgb,var(--forest) 40%,transparent);border-radius:var(--r-md);padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer}
 .fb-cta .i{color:var(--forest);flex:none}.fb-cta b{display:block}.fb-cta small{color:var(--muted);font-size:12.5px}
 /* ادعم مَسار */

@@ -1346,6 +1346,12 @@ body.dark .hq-t{background:rgba(0,0,0,.18)}
 .hq-msg p{margin:8px 0;white-space:pre-wrap;line-height:1.8}
 .hq-act{gap:6px;margin-top:6px}.btn.sm{min-height:34px;padding:4px 12px;font-size:13px}
 .hq-link{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;word-break:break-all}
+.fb-line{display:flex;align-items:center;gap:10px;width:100%;margin:18px 0 4px;padding:12px 4px;border:0;border-top:1px solid var(--border);background:none;font:inherit;font-size:13.5px;color:var(--muted);text-align:start;cursor:pointer}
+.fb-line b{white-space:nowrap;color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.fb-line svg{flex:none;color:var(--forest)}
+.fb-line:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.fb-inv{text-align:right;border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.fb-more summary{cursor:pointer;font-size:13px;color:var(--ink2)}
 .fb-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--paper);border:1px dashed color-mix(in srgb,var(--forest) 40%,transparent);border-radius:var(--r-md);padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer}
 .fb-cta .i{color:var(--forest);flex:none}.fb-cta b{display:block}.fb-cta small{color:var(--muted);font-size:12.5px}
 /* ادعم مَسار */
@@ -2171,7 +2177,7 @@ body.dark .gd-c{background:rgba(216,195,142,.08)}
 /* ===================== أدوات عامة ===================== */
 const LAB = window.__LAB || '';
 const STORAGE_KEY = 'masar_research_lab_v2';
-const APP_VERSION = '6.29.0';
+const APP_VERSION = '6.30.0';
 const $ = (s, r = document) => r.querySelector(s);
 /* ===================== اللغات: لغة الواجهة وجسر الترجمة =====================
  * العربية هي لغة المصدر. لكل لغة أخرى ملف i18n/<code>.json فيه:
@@ -4460,7 +4466,7 @@ function renderChrome() {
   $('#brandSub').textContent = brandLine(role);
   let gSeen = false; try { gSeen = !!localStorage.getItem('masar_guide_seen'); } catch (e) {}
   /* الرأس للأساسيات وحدها: الحقيبة، والرسائل حين يرتبط الحساب، والإعدادات. والدليل يظهر للجديد حتى يفتحه مرة، ثم يسكن الحقيبة والإعدادات */
-  $('#topActions').innerHTML = (gSeen && role ? '' : `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" title="دليل الاستخدام" aria-label="دليل الاستخدام" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><i class="dk-i">${ic('book', 'sm')}</i><span>دليل الاستخدام</span></a>`) + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث${tkNewN() ? '، فيها جديد' : ''}" title="أدوات الباحث">${ic('toolbox')}<span class="dk-l">أدوات الباحث</span></button>${msgBtnHtml()}${role === 'researcher' ? `<button class="btn icon ghost dk-only" data-act="dfEnter" aria-label="بلا مشتتات" title="بلا مشتتات (Alt+Z)">${ic('moon')}<span class="dk-l">بلا مشتتات</span></button>` : ''}<button class="btn icon ghost dk-only" data-act="supportOpen" aria-label="ادعم مَسار" title="ادعم مَسار">${ic('heart')}<span class="dk-l">ادعم مَسار</span></button><button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}<span class="dk-l">الإعدادات</span></button>` : '');
+  $('#topActions').innerHTML = (gSeen && role ? '' : `<a class="btn guide-btn ${gSeen ? '' : 'fresh'}" href="guide.html" title="دليل الاستخدام" aria-label="دليل الاستخدام" onclick="try{localStorage.setItem('masar_guide_seen','1')}catch(e){}"><i class="dk-i">${ic('book', 'sm')}</i><span>دليل الاستخدام</span></a>`) + (role ? `<button class="btn icon ghost tk-btn ${tkPulse()}" data-act="tkOpen" aria-label="أدوات الباحث${tkNewN() ? '، فيها جديد' : ''}" title="أدوات الباحث">${ic('toolbox')}<span class="dk-l">أدوات الباحث</span></button>${msgBtnHtml()}${role === 'researcher' ? `<button class="btn icon ghost dk-only" data-act="dfEnter" aria-label="بلا مشتتات" title="بلا مشتتات (Alt+Z)">${ic('moon')}<span class="dk-l">بلا مشتتات</span></button>` : ''}<button class="btn icon ghost dk-only" data-act="feedback" aria-label="أرسل ملاحظة" title="أرسل ملاحظة على مَسار">${ic('send')}<span class="dk-l">أرسل ملاحظة</span></button><button class="btn icon ghost dk-only" data-act="supportOpen" aria-label="ادعم مَسار" title="ادعم مَسار">${ic('heart')}<span class="dk-l">ادعم مَسار</span></button><button class="btn icon ghost" data-act="settings" aria-label="الإعدادات">${ic('gear')}<span class="dk-l">الإعدادات</span></button>` : '');
 }
 let tiltBound = false;
 /* نسبة العدّاد: الرقم والعلامة نصّان مستقلان؛ Safari يضع tspan ذا الإزاحة في النص العربي في غير موضعه */
@@ -4640,6 +4646,7 @@ function viewToday() {
   ${ramadanCard(p)}
   ${firstTip()}
   ${backupNudge}
+  ${fbInvite(p)}
   <details class="acc-card" data-keep="todayDetails" ${state.ui.todayDetails ? 'open' : ''}>
     <summary><span>تفاصيل وردك</span><small>موعد التسليم ومراجعة الأسبوع</small></summary>
     <div class="grid g2" style="margin-top:12px">
@@ -4663,7 +4670,21 @@ function viewToday() {
       <div class="row" style="margin-top:12px"><button class="btn soft" data-act="editProject" data-id="${p.id}">${ic('edit', 'sm')} عدّل الخطة</button><button class="btn ghost" data-act="manualSession">سجّل جلسة يدويًا</button></div>
     </div>
     </div>
-  </details>`;
+  </details>
+  ${fbLine()}`;
+}
+/* ===================== الملاحظات على مَسار: طريق قريب بلا إلحاح =====================
+ * سطر هادئ ثابت في آخر «اليوم» وصفحة المشرف، وصف في الحقيبة والشريط الجانبي، ورابط ?do=feedback.
+ * ودعوة واحدة فقط في اليوم الثالث من العمل الفعلي، تزول بإرسال ملاحظة أو بـ«لا، شكرًا» ولا تعود. */
+function fbLine() {
+  if (PREVIEW || dfOn()) return '';
+  return `<button type="button" class="fb-line" data-act="feedback">${ic('send', 'sm')}<span>مَسار في مرحلة التجربة. رأيت ما يُحسَّن أو ما لا يعمل؟ <b>اكتب ملاحظتك</b></span></button>`;
+}
+function fbInvite(p) {
+  if (PREVIEW || p.demo || state.ui.fbInv || dfOn()) return '';
+  const days = new Set(p.log.filter(e => e.written > 0 || e.read > 0).map(e => e.date)).size;
+  if (days < 3) return '';
+  return `<div class="card fb-inv"><div class="card-k">${ic('send', 'sm')} رأيك يصنع مَسار</div><p class="small" style="margin:6px 0 12px">${femAr('عملتَ مع مَسار أيامًا. ما الذي نفعك، وما الذي أتعبك أو لم يعمل كما توقعت؟ سطر واحد يكفي، ويقرؤه المنظِّم بنفسه.')}</p><div class="row"><button class="btn primary" data-act="feedback" data-from="inv">${ic('send', 'sm')} اكتب ملاحظتك</button><button class="btn ghost" data-act="fbInvNo">لا، شكرًا</button></div></div>`;
 }
 function needsBackupNudge() {
   const hasData = state.projects.some(p => !p.demo && (p.juthadat.length || p.log.length)) || state.students.some(s => !s.demo);
@@ -6889,6 +6910,7 @@ function viewSupHome() {
     ${weekPulse(act)}
     ${fruits.length ? `<div class="fruits"><div class="fr-h">ثمرة الغرس</div>${fruits.map(o => `<div class="fr"><span>تقدّم <b>${esc(o.x.studentName)}</b> ${ar(o.dl)}٪ في تقريره الأخير</span><button class="linkbtn" data-act="blessStudent" data-id="${o.x.id}">بارك الله في جهده ←</button></div>`).join('')}</div>` : ''}
     <h2 class="nh nh-off">مكتبك في نظرة</h2>${officeSummary(act)}${officeCalHtml(act)}
+    ${fbLine()}
   </section>`;
 }
 function viewStudents() {
@@ -9179,20 +9201,24 @@ const A = {
   closeSheet() { closeSheet(); },
   feedback() {
     openSheet('اقترح أو بلّغ عن عطل', feedbackForm(), `<button class="btn primary" data-act="sendFeedback">${ic('send', 'sm')} أرسل</button><button class="btn soft" data-act="closeSheet">إلغاء</button>`);
-    setTimeout(() => $('#fbText')?.focus(), 120);
+    const ta = $last('#fbText'); if (ta) ta.addEventListener('input', () => { try { if (ta.value.trim()) localStorage.setItem(FB_DR, ta.value); else localStorage.removeItem(FB_DR); } catch (e) {} });
+    setTimeout(() => { if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} } }, 120);
   },
   async sendFeedback() {
     const text = val('fbText').trim();
-    if (text.length < 3) { toast('اكتب رسالتك أولًا'); $('#fbText')?.focus(); return; }
+    if (text.length < 3) { toast('اكتب ملاحظتك أولًا'); $('#fbText')?.focus(); return; }
     const km = !hqKey() && text.match(/^(?:\S*#hq=)?([A-Za-z0-9]{16,64})$/);
     if (km && await hqTryKey(km[1])) return;
-    const info = $('#fbInfo')?.checked;
-    const msg = { t: 'fb', type: segVal('fbType') || 'idea', text, contact: val('fbContact').trim(), v: info ? APP_VERSION : '', dev: info ? `${hqDev()} · ${isStandalone() ? 'مثبّت' : 'متصفح'} · ${(navigator.userAgent.match(/iPhone|iPad|Android|Windows|Mac OS X|Linux/) || [''])[0]}` : '', role: info ? state.role : '', tz: info ? hqTz() : '' };
-    if (!HQ.url) { toast('استقبال الرسائل لم يُفعَّل بعد، فحُفظت رسالتك وتُرسل لاحقًا'); }
-    else if (!navigator.onLine) { toast('لا اتصال الآن، فحُفظت رسالتك وتُرسل عند الاتصال'); }
-    if (!HQ.url || !navigator.onLine) { let q = []; try { q = JSON.parse(localStorage.getItem(HQQ) || '[]'); } catch (e) {} q.push(msg); try { localStorage.setItem(HQQ, JSON.stringify(q.slice(-20))); } catch (e) {} closeSheet(); return; }
-    hqSend(msg); haptic(); closeSheet(); toast('وصلت رسالتك، شكرًا لك. يقرؤها المنظِّم بنفسه');
+    const info = $('#fbInfo') ? $('#fbInfo').checked : true;
+    const msg = { t: 'fb', type: segVal('fbType') || 'idea', text, contact: (val('fbContact') || '').trim(), v: info ? APP_VERSION : '', dev: info ? `${hqDev()} · ${isStandalone() ? 'مثبّت' : 'متصفح'} · ${(navigator.userAgent.match(/iPhone|iPad|Android|Windows|Mac OS X|Linux/) || [''])[0]}` : '', role: info ? state.role : '', tz: info ? hqTz() : '' };
+    const b = $last('[data-act="sendFeedback"]'); if (b) { b.disabled = true; b.textContent = 'يُرسل…'; }
+    const done = () => { try { localStorage.removeItem(FB_DR); } catch (e) {} state.ui.fbInv = 1; saveQuiet(); closeSheet(); render(); };
+    const r = await fbPost(msg);
+    if (r === 'ok') { haptic(); done(); toast('وصلت ملاحظتك، شكرًا لك. يقرؤها المنظِّم بنفسه'); return; }
+    if (r === 'beacon') { hqSend(msg); done(); toast('أُرسلت ملاحظتك، شكرًا لك'); return; }
+    fbQueue(msg); done(); toast(navigator.onLine ? 'لم يرد الخادم الآن، فحُفظت ملاحظتك وتُرسل تلقائيًا لاحقًا' : 'لا اتصال الآن، فحُفظت ملاحظتك وتُرسل عند الاتصال');
   },
+  fbInvNo() { state.ui.fbInv = 1; save(); render(); toast('حسنًا. وتجد «اكتب ملاحظتك» في آخر هذه الصفحة متى شئت'); },
   agentsDemo() { if (LAB) { toast('أنت في مختبر الوكلاء الآن'); return; } openSheet('تجربة الوكلاء', agentsDemoBody(), `<button class="btn soft" data-act="closeSheet">إغلاق</button>`); },
   agentsRun() { agentsRun(); },
   async agentsLab(d) { const w = window.open('about:blank', '_blank'); labClear('r'); labClear('s'); await labEnsure(); if (w) w.location.href = `./?lab=${d.k}`; else location.href = `./?lab=${d.k}`; },
@@ -10180,7 +10206,7 @@ function tkBody(q) {
   const U = tkUses(), recent = L.filter(t => U[t.id]).sort((a, b) => U[b.id] - U[a.id]).slice(0, 4);
   const sec = TK_CATS.map(c => { const T = L.filter(t => t.cat === c.id && hit(t)); return T.length ? `<section class="tk-cat"><div class="tk-ch"><b>${esc(c.name)}</b><span>${esc(c.desc)}</span></div><div class="tk-grid">${T.map(tkCard).join('')}</div></section>` : ''; }).join('');
   const nn = !qq ? tkNewN() : 0;
-  return `${nn ? `<button type="button" class="tk-fresh" data-act="tkRun" data-id="news">${ic('news', 'sm')}<span><b>${ar(nn)} ${nn === 1 ? 'بحث جديد' : nn === 2 ? 'بحثان جديدان' : nn <= 10 ? 'بحوث جديدة' : 'بحثًا جديدًا'} في موضوعك</b><small>منذ زيارتك الأخيرة للمستجدات</small></span>${ic('chev', 'sm')}</button>` : ''}${!qq && recent.length ? `<div class="tk-recent"><span>استعملتها مؤخرًا</span>${recent.map(t => `<button type="button" class="chip" data-act="tkRun" data-id="${t.id}">${ic(t.icon, 'sm')} ${esc(t.name)}</button>`).join('')}</div>` : ''}${sec || `<div class="empty small">لا أداة بهذا الاسم. جرّب كلمة أخرى.</div>`}`;
+  return `${qq ? '' : `<button type="button" class="tk-fresh tk-fb" data-act="feedback">${ic('send', 'sm')}<span><b>اقترح أو بلّغ عن عطل</b><small>ملاحظتك تصل إلى المنظِّم مباشرة</small></span>${ic('chev', 'sm')}</button>`}${nn ? `<button type="button" class="tk-fresh" data-act="tkRun" data-id="news">${ic('news', 'sm')}<span><b>${ar(nn)} ${nn === 1 ? 'بحث جديد' : nn === 2 ? 'بحثان جديدان' : nn <= 10 ? 'بحوث جديدة' : 'بحثًا جديدًا'} في موضوعك</b><small>منذ زيارتك الأخيرة للمستجدات</small></span>${ic('chev', 'sm')}</button>` : ''}${!qq && recent.length ? `<div class="tk-recent"><span>استعملتها مؤخرًا</span>${recent.map(t => `<button type="button" class="chip" data-act="tkRun" data-id="${t.id}">${ic(t.icon, 'sm')} ${esc(t.name)}</button>`).join('')}</div>` : ''}${sec || `<div class="empty small">لا أداة بهذا الاسم. جرّب كلمة أخرى.</div>`}`;
 }
 function tkNeed(t) {
   if (t.need === 'p' && !activeProject()) return 'أنشئ مشروع رسالتك أولًا، ثم تعمل هذه الأداة';
@@ -10894,6 +10920,7 @@ function doLinkRun(q) {
   /* من الدليل: ?do=tk تفتح الحقيبة، و?do=tool:معرّف تفتح الأداة نفسها */
   if (q === 'tk') { setTimeout(() => A.tkOpen(), 120); return; }
   if (q === 'support') { setTimeout(() => A.supportOpen(), 120); return; }
+  if (q === 'feedback') { setTimeout(() => A.feedback(), 120); return; }
   if (/^tool:[a-z0-9-]{2,24}$/.test(q)) { const id = q.slice(5); setTimeout(() => { const t = tkMine().find(x => x.id === id); if (t) A.tkRun({ id }); else A.tkOpen(); }, 150); return; }
   if (state.role === 'supervisor') { if (q === 'report') setTimeout(() => A.receiveSheet(), 80); return; }
   if (!activeProject()) return;
@@ -12260,13 +12287,28 @@ function hqFlush() {
   q.forEach(hqSend); try { localStorage.removeItem(HQQ); } catch (e) {}
 }
 const FB_T = [['idea', 'اقتراح تطوير'], ['bug', 'عطل أو خلل'], ['question', 'سؤال'], ['thanks', 'شكر']];
+const FB_DR = 'masar_fb_draft';
+/* إرسال مؤكَّد: يُقرأ رد الخادم، فلا يقال «وصلت» إلا إن وصلت. وإن تعذّر حُفظت وأُعيدت لاحقًا */
+async function fbPost(msg) {
+  if (!HQ.url) return 'queue';
+  const ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), 15000) : 0;
+  try {
+    const r = await fetch(HQ.url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(msg), signal: ac ? ac.signal : undefined });
+    const j = await r.json(); clearTimeout(tm);
+    return j && j.ok ? 'ok' : 'queue';
+  } catch (e) { clearTimeout(tm); return navigator.onLine ? 'beacon' : 'queue'; }
+}
+function fbQueue(msg) { let q = []; try { q = JSON.parse(localStorage.getItem(HQQ) || '[]'); } catch (e) {} q.push(msg); try { localStorage.setItem(HQQ, JSON.stringify(q.slice(-20))); } catch (e) {} }
 function feedbackForm() {
+  let dr = ''; try { dr = localStorage.getItem(FB_DR) || ''; } catch (e) {}
   return `<div class="stack" style="gap:12px">
-  <p class="small" style="margin:0">رسالتك تصل إلى منظِّم مَسار مباشرة، ويقرؤها بنفسه. لا يُرسَل معها شيء من بحثك.</p>
-  <div class="field"><span class="lbl">نوع الرسالة</span><div class="seg" id="fbType">${FB_T.map(([k, l], i) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
-  <label class="field"><span class="lbl">رسالتك</span><textarea id="fbText" aria-label="رسالتك" rows="5" maxlength="4000" placeholder="اكتب فكرتك أو صف ما حدث: ماذا فعلت، وماذا توقعت، وماذا ظهر لك"></textarea></label>
-  <label class="field"><span class="lbl">وسيلة للرد عليك (اختياري)</span><input id="fbContact" aria-label="وسيلة للرد عليك" maxlength="120" inputmode="email" placeholder="بريد أو رقم جوال، إن أحببت أن نرد عليك"></label>
+  <label class="field"><span class="lbl">ملاحظتك</span><textarea class="input" id="fbText" aria-label="ملاحظتك" rows="5" maxlength="4000" placeholder="سطر واحد يكفي. مثال: في «الخطة» لم أجد كيف أحذف فصلًا، أو: أتمنى لو…">${esc(dr)}</textarea></label>
+  <div class="field"><span class="lbl">نوعها (اختياري)</span><div class="seg" id="fbType">${FB_T.map(([k, l], i) => `<button type="button" data-act="segPick" data-v="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div></div>
+  <details class="fb-more"><summary>وسيلة للرد عليك، ومعلومات الجهاز</summary>
+  <label class="field" style="margin-top:10px"><span class="lbl">وسيلة للرد عليك (اختياري)</span><input class="input" id="fbContact" aria-label="وسيلة للرد عليك" maxlength="120" inputmode="email" placeholder="بريد أو رقم جوال، إن أحببت أن نرد عليك"></label>
   <label class="chk"><input type="checkbox" id="fbInfo" checked> أرفق الإصدار ونوع الجهاز، ليسهل تتبع العطل</label>
+  </details>
+  <p class="xs muted" style="margin:0">تصل إلى منظِّم مَسار مباشرة ويقرؤها بنفسه. لا يُرسَل معها شيء من بحثك.</p>
   </div>`;
 }
 function hqTile(n, label, sub) { if (typeof n === 'number' && !isFinite(n)) n = 0; return `<div class="hq-t"><span>${label}</span><b>${typeof n === 'number' ? ar(n) : n}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
@@ -13725,6 +13767,8 @@ window.addEventListener('scroll', () => $('.topbar')?.classList.toggle('scrolled
   }
   const q = SP.get('do'); if (!q) return;
   history.replaceState(null, '', location.pathname + location.hash);
+  /* رابط الملاحظات يعمل لكل أحد، ولو قبل إنشاء حساب */
+  if (q === 'feedback') { setTimeout(() => A.feedback(), 300); return; }
   /* مستخدم جديد فتح رابط مهمة أرسله مشرفه: يُحفظ الرابط حتى ينشئ بحثه، ثم يُفتح ما أُرسل إليه. وأداة الباحث تبدأ به في صفحة الباحث مباشرة */
   if (!state.onboarded) {
     try { localStorage.setItem(DO_K, JSON.stringify({ q, at: Date.now() })); } catch (e) {}
